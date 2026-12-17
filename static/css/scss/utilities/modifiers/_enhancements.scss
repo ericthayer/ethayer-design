@@ -58,6 +58,11 @@ figure.lazyload {
   position: fixed;  
   width: 400px;
   z-index: 5000; 
+  // The fixed ribbon sat on top of project tiles and blocked taps below
+  // ~1600px wide. Only show it where the gutter can hold it.
+  @media (max-width: $break-1600 - .01) {
+    display: none;
+  }
   svg {
     fill: #FFFFFF;
     height: 45px; 

@@ -1,0 +1,19 @@
+{{/* Project card. Context: a page in the "work" section. */}}
+{{ $id := printf "card-%s" (.File.ContentBaseName | urlize) }}
+<article class="project-card" style="--accent: {{ .Params.color | default "#639" | safeCSS }}" aria-labelledby="{{ $id }}">
+  <div class="project-card__poster" aria-hidden="true">
+    <span class="project-card__glyph">{{ .Params.glyph }}</span>
+  </div>
+  <div class="project-card__body">
+    <p class="project-card__meta"><time datetime="{{ .Params.year }}">{{ .Params.year }}</time> · {{ .Params.role }}</p>
+    <h3 class="project-card__title" id="{{ $id }}">
+      <a class="project-card__link" href="{{ .RelPermalink }}">{{ .Params.headline }}</a>
+    </h3>
+    <p class="project-card__tagline">{{ .Params.tagline }}</p>
+    {{ with .Params.stack }}
+    <ul class="project-card__tags" aria-label="Tools and topics">
+      {{ range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{ end }}
+  </div>
+</article>

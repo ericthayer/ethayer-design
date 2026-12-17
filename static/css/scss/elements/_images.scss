@@ -205,6 +205,23 @@
   }
 }
 
+// Touch screens have no hover, so project names never appeared.
+// Show the caption as a persistent label under each tile instead.
+@media (hover: none) {
+  .media-item .media-caption,
+  .lazyloaded .media-item .media-caption {
+    opacity: 1;
+    position: static;
+    display: block;
+    transform: none;
+    line-height: 1.25;
+  }
+  .media-item a:hover .media-caption,
+  .media-item a:focus .media-caption {
+    transform: none;
+  }
+}
+
 .project-desc {
   display: none;
   opacity: 0;

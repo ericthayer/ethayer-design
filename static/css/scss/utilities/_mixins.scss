@@ -488,7 +488,8 @@
 
   .fonts-loaded & {
     font-family: $Roboto;
-    font-weight: normal;
+    font-stretch: $ui-stretch;
+    font-weight: 500;
   }
 }
 

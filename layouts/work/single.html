@@ -1,0 +1,35 @@
+{{ partial "4_templates/header.html" . }}
+{{ partial "2_components/headlines/headline.html" (dict "Params" (dict "headline" .Params.headline "subtitle" .Params.tagline "bannerStyle" .Params.bannerStyle "subtitleStyle" "")) }}
+</header>
+<main id="main" class="main-content" role="main">
+  <article class="case-study" style="--accent: {{ .Params.color | default "#639" | safeCSS }}">
+    <div class="container case-study__layout pt-4 pb-4">
+      <aside class="case-study__facts" aria-label="Project facts">
+        <dl>
+          <div><dt>Year</dt><dd>{{ .Params.year }}</dd></div>
+          <div><dt>Role</dt><dd>{{ .Params.role }}</dd></div>
+          {{ with .Params.stack }}<div><dt>Stack</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+        </dl>
+        {{ with .Params.link }}
+          <a class="case-study__cta" href="{{ . }}">{{ $.Params.linkLabel | default "View project" }}<span class="sr-only"> (external site)</span></a>
+        {{ else }}
+          {{ with .Params.linkLabel }}<p class="case-study__note">{{ . }}</p>{{ end }}
+        {{ end }}
+      </aside>
+      <div class="case-study__content text-block">
+        {{ with .Params.image }}
+        <figure class="case-study__figure">
+          <img src="{{ . }}" alt="{{ $.Params.imageAlt }}" width="1440" height="900" loading="lazy" decoding="async">
+        </figure>
+        {{ end }}
+        {{ .Content }}
+        <nav class="case-study__nav" aria-label="More case studies">
+          {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev">{{ .Params.headline }}</a>{{ end }}
+          <a href="{{ "work/" | relURL }}">All case studies</a>
+          {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next">{{ .Params.headline }}</a>{{ end }}
+        </nav>
+      </div>
+    </div>
+  </article>
+</main>
+{{ partial "4_templates/footer.html" . }}

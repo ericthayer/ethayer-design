@@ -1,8 +1,8 @@
 // Names of the two caches used in this version of the service worker.
 // Change to v2, etc. when you update any of the local resources, which will
 // in turn trigger the install event again.
-const PRECACHE = 'precache-v3'
-const RUNTIME = 'runtime'
+const PRECACHE = 'precache-v4'
+const RUNTIME = 'runtime-v4'
 
 // A list of local resources we always want to be cached.
 const PRECACHE_URLS = [
@@ -13,8 +13,7 @@ const PRECACHE_URLS = [
   '/images/content-img/portfolio/web/img-portfolio-curiteva-home-v1.4.webp',
   '/css/fonts/Knockout-HTF29-JuniorLiteweight-subset.woff',
   '/css/fonts/Knockout-HTF29-JuniorLiteweight-subset.woff2',
-  '/css/fonts/RobotoCondensed-Regular-subset.woff',
-  '/css/fonts/RobotoCondensed-Regular-subset.woff2'
+  '/css/fonts/InstrumentSans-Variable-latin.woff2'
 ]
 
 // The install handler takes care of precaching the resources we always need.
@@ -40,27 +39,26 @@ self.addEventListener('activate', event => {
   )
 })
 
-// The fetch handler serves responses for same-origin resources from a cache.
-// If no response is found, it populates the runtime cache with the response
-// from the network before returning it to the page.
+// The fetch handler: network-first for pages and styles so new deploys show up
+// on the next visit; cache-first for everything else (images, fonts, scripts).
+// Falls back to the cache when offline.
 self.addEventListener('fetch', event => {
-  // Skip cross-origin requests, like those for Google Analytics.
-  if (event.request.url.startsWith(self.location.origin)) {
-    event.respondWith(
-      caches.match(event.request).then(cachedResponse => {
-        if (cachedResponse) {
-          return cachedResponse
-        }
+  const { request } = event
+  if (request.method !== 'GET' || !request.url.startsWith(self.location.origin)) return
 
-        return caches.open(RUNTIME).then(cache => {
-          return fetch(event.request).then(response => {
-            // Put a copy of the response in the runtime cache.
-            return cache.put(event.request, response.clone()).then(() => {
-              return response
-            })
-          })
-        })
-      })
-    )
-  }
+  const networkFirst = request.mode === 'navigate' || request.destination === 'style'
+
+  const fromNetwork = () => fetch(request).then(response => {
+    if (response.ok) {
+      const copy = response.clone()
+      caches.open(RUNTIME).then(cache => cache.put(request, copy))
+    }
+    return response
+  })
+
+  event.respondWith(
+    networkFirst
+      ? fromNetwork().catch(() => caches.match(request))
+      : caches.match(request).then(cached => cached || fromNetwork())
+  )
 })

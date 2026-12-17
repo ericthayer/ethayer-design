@@ -1,0 +1,16 @@
+{{ partial "4_templates/header.html" . }}
+{{ partial "2_components/headlines/headline.html" . }}
+</header>
+<main id="main" class="main-content" role="main">
+  <section class="recent-work pt-4 pb-4" aria-label="Case studies">
+    <div class="container-xl">
+      <div class="project-grid">
+        {{ range .Pages.ByWeight }}
+          {{ partial "2_components/project-card.html" . }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ .Content }}
+</main>
+{{ partial "4_templates/footer.html" . }}

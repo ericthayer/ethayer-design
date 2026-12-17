@@ -1,0 +1,262 @@
+// Project cards + case study template (v6)
+// Data-driven from content/work. Accent color injected per item via --accent.
+
+.recent-work__header {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em 1.5em;
+  justify-content: space-between;
+  margin-bottom: 1.5em;
+  padding-inline: 1.5em;
+}
+
+.recent-work__all {
+  @include fonts-loaded-Roboto;
+}
+
+.project-grid {
+  display: grid;
+  gap: 1.5em;
+  grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 14rem)"}, 1fr));
+  padding-inline: 1.5em;
+
+  // Four projects read as one row on desktop instead of 3 + an orphan
+  @media (min-width: $break-992) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.project-card {
+  background: #FFF;
+  box-shadow: 0 0 0 1px #E5E5E5;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: box-shadow .3s ease, transform .3s ease;
+
+  &:hover,
+  &:focus-within {
+    box-shadow: 0 0 0 2px var(--accent, #639);
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover,
+    &:focus-within { transform: none; }
+  }
+}
+
+.project-card__poster {
+  align-items: flex-end;
+  aspect-ratio: 16 / 9;
+  background: var(--accent, #639);
+  display: flex;
+  overflow: hidden;
+  padding: .25em .5em;
+}
+
+// Full-width cards (phones) get a shorter poster so the list scans faster
+@container (min-width: 17rem) {
+  .project-card__poster {
+    aspect-ratio: 5 / 2;
+  }
+}
+
+.project-card__glyph {
+  @include fonts-loaded-KO;
+  color: #FFF;
+  font-size: clamp(3.5rem, 30cqi, 7rem);
+  letter-spacing: -.02em;
+  line-height: .8;
+  opacity: .95;
+}
+
+.project-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .5em;
+  padding: 1em 1.25em 1.25em;
+}
+
+.project-card__meta {
+  color: #595959;
+  font-size: .875em;
+  margin: 0;
+}
+
+.project-card__title {
+  margin: 0;
+}
+
+// Whole card is clickable; the link stays the single tab stop.
+.project-card__link {
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.project-card:has(.project-card__link:focus-visible) {
+  outline: 3px solid var(--accent, #639);
+  outline-offset: 3px;
+}
+
+.project-card__tagline {
+  margin: 0;
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375em;
+  list-style: none;
+  margin: auto 0 0;
+  padding: .5em 0 0;
+
+  li {
+    border: 1px solid #D0D0D0;
+    border-radius: 2em;
+    font-size: .75em;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 .75em;
+  }
+}
+
+// Case study page
+.case-study__layout {
+  display: grid;
+  gap: 2em;
+
+  @media (min-width: $break-900) {
+    align-items: start;
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+
+.case-study__facts {
+  border-top: 4px solid var(--accent, #639);
+  padding-top: 1em;
+
+  @media (min-width: $break-900) {
+    position: sticky;
+    top: 1.5em;
+  }
+
+  dl { margin: 0 0 1.5em; padding: 0; }
+  dl > div { padding: 0; }
+  div + div { margin-top: .75em; }
+
+  dt {
+    @include fonts-loaded-Roboto;
+    color: #595959;
+    font-size: .8em;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  dd { margin: 0; }
+}
+
+.case-study__cta {
+  @include fonts-loaded-Roboto;
+  background: #222;
+  color: #FFF;
+  display: inline-block;
+  min-height: 44px;
+  padding: .6em 1.1em;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--accent, #639);
+    color: #FFF;
+  }
+}
+
+.case-study__note {
+  color: #595959;
+  font-style: italic;
+}
+
+.case-study__content {
+  max-width: 44em;
+
+  h2 {
+    margin-top: 1.5em;
+    &:first-child { margin-top: 0; }
+  }
+}
+
+.case-study__figure {
+  box-shadow: 0 0 0 1px #E5E5E5;
+  margin: 0 0 2em;
+
+  img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+}
+
+.case-study__nav {
+  border-top: 1px solid #E5E5E5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em 2em;
+  justify-content: space-between;
+  margin-top: 3em;
+  padding-top: 1.5em;
+
+  a {
+    @include fonts-loaded-Roboto;
+    min-height: 44px;
+  }
+}
+
+// Versions archive
+.version-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.version-list__item {
+  border-left: 4px solid #E5E5E5;
+  margin: 0 0 2em;
+  padding-left: 1.25em;
+
+  &:first-child { border-left-color: #639; }
+}
+
+.version-list__badge {
+  @include fonts-loaded-Roboto;
+  background: #639;
+  color: #FFF;
+  font-size: .6em;
+  padding: .15em .6em;
+  vertical-align: middle;
+}
+
+.version-list__date {
+  color: #595959;
+  margin: 0 0 .5em;
+}
+
+.version-list__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em 1.5em;
+}
