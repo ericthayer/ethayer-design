@@ -1,0 +1,8 @@
+{{/* Credits dialog: data/credits.toml -> JSON -> <credits-dialog> (static/js/credits). */}}
+{{ $c := site.Data.credits }}
+{{ with $c }}
+{{ $data := merge . (dict "lede" (replace .lede "{version}" (printf "v%s" site.Params.versionTag))) }}
+<credits-dialog button-class="credits__btn" primary-class="credits__btn--primary"></credits-dialog>
+<script type="application/json" id="credits-data">{{ $data | jsonify | safeJS }}</script>
+<script type="module" src="{{ "js/credits/main.js" | relURL }}"></script>
+{{ end }}
