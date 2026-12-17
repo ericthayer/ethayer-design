@@ -1,0 +1,9 @@
+# Pin the Hugo version. Without it Netlify uses its newest Hugo, which removed
+# resources.ToCSS / resources.PostCSS that layouts/partials/1_elements/head.html uses.
+[build]
+  command = "hugo"
+  publish = "public"
+
+[build.environment]
+  HUGO_VERSION = "0.127.0"
+  HUGO_ENV = "production"
