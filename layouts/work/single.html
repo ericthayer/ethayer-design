@@ -6,23 +6,44 @@
     <div class="container case-study__layout pt-4 pb-4">
       <aside class="case-study__facts" aria-label="Project facts">
         <dl>
-          <div><dt>Year</dt><dd>{{ .Params.year }}</dd></div>
+          <div><dt>When</dt><dd>{{ .Params.when }}</dd></div>
           <div><dt>Role</dt><dd>{{ .Params.role }}</dd></div>
-          {{ with .Params.stack }}<div><dt>Stack</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+          {{ with .Params.stack }}<div><dt>Focus</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+          {{ if .Params.client }}<div><dt>Type</dt><dd>Client concept</dd></div>{{ end }}
         </dl>
         {{ with .Params.link }}
-          <a class="case-study__cta" href="{{ . }}">{{ $.Params.linkLabel | default "View project" }}<span class="sr-only"> (external site)</span></a>
-        {{ else }}
-          {{ with .Params.linkLabel }}<p class="case-study__note">{{ . }}</p>{{ end }}
+          <a class="case-study__cta" href="{{ . }}">{{ $.Params.linkLabel | default "View project" }}</a>
+        {{ end }}
+        {{ with .Params.links }}
+        <ul class="case-study__links">
+          {{ range . }}<li><a href="{{ .href }}">{{ .label }}</a></li>{{ end }}
+        </ul>
         {{ end }}
       </aside>
       <div class="case-study__content text-block">
         {{ with .Params.image }}
         <figure class="case-study__figure">
-          <img src="{{ . }}" alt="{{ $.Params.imageAlt }}" width="1440" height="900" loading="lazy" decoding="async">
+          <img src="{{ . }}" alt="{{ $.Params.imageAlt }}" width="1280" height="720" fetchpriority="high" decoding="async">
         </figure>
         {{ end }}
+        {{ with .Params.summary }}<p class="case-study__lede">{{ . }}</p>{{ end }}
+        {{ range .Params.story }}
+        <section class="case-study__beat">
+          <h2 class="h3">{{ .heading }}</h2>
+          <p>{{ .body }}</p>
+        </section>
+        {{ end }}
         {{ .Content }}
+        {{ with .Params.gallery }}
+        <section class="case-study__gallery" aria-label="More screens">
+          {{ range . }}
+          <figure class="case-study__figure">
+            <img src="{{ .src }}" alt="{{ .alt }}" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption>{{ .alt }}</figcaption>
+          </figure>
+          {{ end }}
+        </section>
+        {{ end }}
         <nav class="case-study__nav" aria-label="More case studies">
           {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev">{{ .Params.headline }}</a>{{ end }}
           <a href="{{ "work/" | relURL }}">All case studies</a>

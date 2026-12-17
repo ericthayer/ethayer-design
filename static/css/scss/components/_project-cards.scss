@@ -21,9 +21,9 @@
   grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 14rem)"}, 1fr));
   padding-inline: 1.5em;
 
-  // Four projects read as one row on desktop instead of 3 + an orphan
-  @media (min-width: $break-992) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  // Nine projects: a clean 3 x 3 on desktop
+  @media (min-width: $break-900) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -56,13 +56,17 @@
   display: flex;
   overflow: hidden;
   padding: .25em .5em;
+  position: relative;
 }
 
-// Full-width cards (phones) get a shorter poster so the list scans faster
-@container (min-width: 17rem) {
-  .project-card__poster {
-    aspect-ratio: 5 / 2;
-  }
+.project-card__img {
+  display: block;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: top center;
+  position: absolute;
+  width: 100%;
 }
 
 .project-card__glyph {
@@ -186,9 +190,38 @@
   }
 }
 
-.case-study__note {
-  color: #595959;
-  font-style: italic;
+.case-study__links {
+  list-style: none;
+  margin: 1em 0 0;
+  padding: 0;
+
+  li { margin: 0 0 .5em; }
+
+  a {
+    @include fonts-loaded-Roboto;
+    display: inline-block;
+    min-height: 24px;
+  }
+}
+
+.case-study__lede {
+  font-size: 1.2em;
+  line-height: 1.5;
+}
+
+.case-study__beat h2 {
+  margin-top: 1.25em;
+}
+
+.case-study__gallery {
+  margin-top: 2.5em;
+
+  figcaption {
+    color: #595959;
+    font-size: .875em;
+    line-height: 1.4;
+    padding: .75em 1em;
+  }
 }
 
 .case-study__content {
