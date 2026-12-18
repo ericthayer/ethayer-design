@@ -178,7 +178,8 @@ $cs-wide: $break-992;
 .case-study__plate {
   margin: 0;
 
-  img {
+  img,
+  video {
     box-shadow: 0 0 0 1px #E5E5E5;
     display: block;
     height: auto;
@@ -206,14 +207,14 @@ $cs-wide: $break-992;
 
 .case-study__plate--wide {
   @media (min-width: $cs-wide) {
-    img { grid-column: 1 / 10; grid-row: 1; }
+    img, video { grid-column: 1 / 10; grid-row: 1; }
     figcaption { grid-column: 10 / -1; grid-row: 1; }
   }
 }
 
 .case-study__plate--offset {
   @media (min-width: $cs-wide) {
-    img { grid-column: 4 / -1; grid-row: 1; }
+    img, video { grid-column: 4 / -1; grid-row: 1; }
     figcaption { grid-column: 1 / 4; grid-row: 1; text-align: right; }
   }
 }

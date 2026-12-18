@@ -21,6 +21,7 @@
 
       <aside class="case-study__facts" aria-label="Project facts">
         <dl>
+          {{ with .Params.clientName }}<div><dt>Client</dt><dd>{{ . }}</dd></div>{{ end }}
           <div><dt>When</dt><dd>{{ .Params.when }}</dd></div>
           {{ with .Params.role }}<div><dt>Role</dt><dd>{{ . }}</dd></div>{{ end }}
           {{ with .Params.stack }}<div><dt>Focus</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
@@ -53,7 +54,14 @@
       {{ $gallery := .Params.gallery | default slice }}
       {{ if ge (len $gallery) 1 }}{{ with index $gallery 0 }}
       <figure class="case-study__plate case-study__plate--wide">
+        {{ if .video }}
+        <video controls muted loop playsinline preload="none" poster="{{ .src }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" aria-label="{{ .alt }}">
+          <source src="{{ .video }}" type="video/webm">
+          {{ with .videoMp4 }}<source src="{{ . }}" type="video/mp4">{{ end }}
+        </video>
+        {{ else }}
         <img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" loading="lazy" decoding="async">
+        {{ end }}
         <figcaption>{{ .alt }}</figcaption>
       </figure>
       {{ end }}{{ end }}
@@ -62,7 +70,14 @@
 
       {{ if ge (len $gallery) 2 }}{{ with index $gallery 1 }}
       <figure class="case-study__plate case-study__plate--offset">
+        {{ if .video }}
+        <video controls muted loop playsinline preload="none" poster="{{ .src }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" aria-label="{{ .alt }}">
+          <source src="{{ .video }}" type="video/webm">
+          {{ with .videoMp4 }}<source src="{{ . }}" type="video/mp4">{{ end }}
+        </video>
+        {{ else }}
         <img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" loading="lazy" decoding="async">
+        {{ end }}
         <figcaption>{{ .alt }}</figcaption>
       </figure>
       {{ end }}{{ end }}

@@ -2,15 +2,15 @@
 title = "QR Landing Page · Client Work · Eric Thayer"
 type = "work"
 headline = "QR Landing Page"
-tagline = "A mobile-only product page for Onsite Support customers."
-summary = "A front-end landing page prototype for Onsite Support customers. It is mobile-only by design: the content is cut to a few items with grouped actions, so the hero video and the product stay in view."
+tagline = "Scan a code, land on help."
+summary = "A QR-driven landing page that routes Amazon sellers into onboarding and live support. Sellers scanning printed codes had been landing on pages built for desktop."
+clientName = "Onsite Support"
 when = "2023"
-role = "Front-end prototype"
-stack = ["Mobile-only", "Performance"]
-glyph = "QL"
+role = "Lead UI/UX designer + front-end developer"
+workType = "Contract"
+stack = ["HTML/CSS", "JavaScript", "Netlify"]
 color = "#0B6E4F"
 weight = 1
-workType = "Product work"
 headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/clients/qr-landing-hero.webp"
 imageAlt = "QR Landing Page: the product page on phones"
@@ -18,12 +18,28 @@ phone = "/images/clients/qr-landing-phone.webp"
 phoneAlt = "The QR landing page on a phone"
 link = "https://qrlanding.netlify.app/"
 linkLabel = "View the demo"
-
 processStyle = "notes"
 processTitle = "Trade-offs"
+
 [[links]]
   href = "https://github.com/ericthayer/qr-landing"
   label = "Source on GitHub"
+
+[[links]]
+  href = "/clients/figma-design-template/"
+  label = "Related: the Figma design template"
+
+[[story]]
+  heading = "Where it started"
+  body = "Sellers scanned a QR code on printed material and landed on pages built for a desktop browser."
+
+[[story]]
+  heading = "What I built"
+  body = "A landing page tuned for the scan-to-support flow: one product, actions grouped together, and the hero video up front, with registration and support a tap away."
+
+[[story]]
+  heading = "What happened next"
+  body = "It shipped on Netlify and became the template for later campaign pages."
 
 [[process]]
   kind = "failed"
@@ -33,13 +49,13 @@ processTitle = "Trade-offs"
 
 [[process]]
   kind = "held"
-  heading = "No desktop layout, on purpose"
+  heading = "Phone first, and nearly phone only"
   when = "2023"
-  body = "Because the page holds only a few items, it needs no separate layout for large screens. That kept the build small."
+  body = "The page holds only a few items, so it was designed for the phone in a seller's hand rather than scaled down from a desktop layout."
 
 [[gallery]]
   src = "/images/clients/qr-landing-lighthouse.webp"
-  alt = "QR Landing Page: Lighthouse performance scores with video autoplay on"
+  alt = "Lighthouse performance scores with video autoplay on"
   width = 998
   height = 352
 
