@@ -1,0 +1,19 @@
+# Squash merges use the PR title as the commit message, and release-please
+# reads those commits to pick the next version, so titles must follow
+# Conventional Commits (feat:, fix:, chore:, ...).
+name: PR title
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional-title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

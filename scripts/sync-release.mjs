@@ -1,0 +1,76 @@
+#!/usr/bin/env node
+// Adds the release that release-please is preparing to data/versions.toml,
+// so /versions/ lists it. Runs on the release PR branch (see
+// .github/workflows/release.yml); the footer reads the version from
+// config.toml, which release-please bumps itself.
+//
+// Usage: node scripts/sync-release.mjs [--date YYYY-MM-DD]
+// Idempotent: an existing entry for the version keeps its summary and only
+// gets its date refreshed.
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const VERSIONS = 'data/versions.toml';
+const MAX_ITEMS = 3;
+
+const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
+const dateArg = process.argv.indexOf('--date');
+const date = dateArg > -1 ? process.argv[dateArg + 1] : new Date().toISOString().slice(0, 10);
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`Bad version in package.json: ${version}`);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`Bad date: ${date}`);
+
+/** Release notes for `version` from CHANGELOG.md, as plain one-line items. */
+function changelogItems(v) {
+  let text;
+  try { text = readFileSync('CHANGELOG.md', 'utf8'); } catch { return []; }
+  const lines = text.split('\n');
+  const start = lines.findIndex((l) => /^##\s/.test(l) && l.includes(v));
+  if (start < 0) return [];
+  const items = [];
+  for (const line of lines.slice(start + 1)) {
+    if (/^##\s/.test(line)) break;
+    const m = line.match(/^\s*[*-]\s+(.*)$/);
+    if (!m) continue;
+    const item = m[1]
+      .replace(/\s*\(\[[0-9a-f]{7,}\]\([^)]*\)\)/g, '') // commit links
+      .replace(/\s*\(\[#\d+\]\([^)]*\)\)/g, '') // PR links
+      .replace(/\*\*([^*]+):\*\*\s*/g, '') // **scope:** prefix
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // remaining links
+      .trim();
+    if (item) items.push(item);
+  }
+  return items;
+}
+
+function sentence(s) {
+  const t = s.charAt(0).toUpperCase() + s.slice(1);
+  return /[.!?]$/.test(t) ? t : `${t}.`;
+}
+
+function tomlString(s) {
+  return JSON.stringify(s); // JSON string escapes are valid TOML basic strings
+}
+
+const items = changelogItems(version);
+const summary = items.length
+  ? items.slice(0, MAX_ITEMS).map(sentence).join(' ')
+  : 'Maintenance release.';
+
+const toml = readFileSync(VERSIONS, 'utf8');
+const firstEntry = toml.indexOf('[[release]]');
+if (firstEntry < 0) throw new Error(`${VERSIONS} has no [[release]] entries`);
+const header = toml.slice(0, firstEntry);
+const entries = toml.slice(firstEntry).split(/(?=^\[\[release\]\]\s*$)/m);
+const versionLine = new RegExp(`^\\s*version\\s*=\\s*"${version.replace(/\./g, '\\.')}"\\s*$`, 'm');
+const existing = entries.findIndex((e) => versionLine.test(e));
+
+if (existing > -1) {
+  entries[existing] = entries[existing].replace(/^(\s*date\s*=\s*)"[^"]*"/m, `$1"${date}"`);
+  console.log(`v${version} already listed; date set to ${date}.`);
+} else {
+  entries.unshift(
+    `[[release]]\n  version = "${version}"\n  date = "${date}"\n  summary = ${tomlString(summary)}\n\n`
+  );
+  console.log(`Added v${version} (${date}): ${summary}`);
+}
+
+writeFileSync(VERSIONS, header + entries.join(''));
