@@ -34,6 +34,7 @@
         </section>
         {{ end }}
         {{ .Content }}
+        {{ partial "2_components/process-log.html" . }}
         {{ with .Params.gallery }}
         <section class="case-study__gallery" aria-label="More screens">
           {{ range . }}

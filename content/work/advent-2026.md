@@ -15,6 +15,8 @@ imageAlt = "Boardwalk ’26: a pixel-art boardwalk at sunset with a skater at th
 link = "https://advent-design-boardwalk.netlify.app/"
 linkLabel = "Play Boardwalk ’26"
 
+lesson = "One shared data file kept three very different calendars honest. Every fix to a project's details landed everywhere at once."
+
 [[links]]
   href = "https://advent-design.netlify.app/"
   label = "Visit The Tower"
@@ -38,6 +40,36 @@ linkLabel = "Play Boardwalk ’26"
 [[story]]
   heading = "Built to keep"
   body = "TypeScript and Web Components with no framework, installable as offline web apps on Netlify. This portfolio’s Recent Work section reads the same project file."
+
+[[process]]
+  kind = "iterated"
+  heading = "24 doors from a longer list"
+  when = "November 2026"
+  body = "I kept a candidates inventory and cut it down to 24. Day 13 was swapped for the white-label brand kit, and Univia moved to day 1."
+
+[[process]]
+  kind = "iterated"
+  heading = "A quiz you can turn off"
+  when = "November 2026"
+  body = "Each door asks a Laws of UX question. I added an on and off switch to the quiz on all three calendars, then put it inside every detail view."
+
+[[process]]
+  kind = "failed"
+  heading = "Safari broke the Tower"
+  when = "November 2026"
+  body = "The Tower's floor sheared in Safari and its color modes failed on iOS Safari. Both needed fixes specific to Safari."
+
+[[process]]
+  kind = "pivot"
+  heading = "Drawn intro out, supplied artwork in"
+  when = "December 2026"
+  body = "I drew an aerial view of the whole Boardwalk for the intro, then replaced it the next day with a dusk shoreline illustration."
+
+[[process]]
+  kind = "iterated"
+  heading = "Consistency across three calendars"
+  when = "December 2026"
+  body = "Atlas did not open past days on load the way Tower and Boardwalk did, and Boardwalk cropped 16:9 screenshots on phones. Sound effects ship off by default."
 
 [[gallery]]
   src = "/images/advent/advent-tower.webp"

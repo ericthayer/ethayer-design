@@ -1,0 +1,80 @@
+// Case study process log: misfires, pivots and decisions revisited.
+// Each kind has a text label, so color is never the only signal.
+
+.process-log {
+  --pl-failed: #B3261E;
+  --pl-pivot: #5B2A9A;
+  --pl-iterated: #1F5F7A;
+  --pl-held: #222;
+
+  border-top: 1px solid #E5E5E5;
+  margin-top: 2.5em;
+  padding-top: 2em;
+}
+
+.process-log__intro {
+  color: #595959;
+  margin-top: .25em;
+}
+
+.process-log__list {
+  counter-reset: none;
+  list-style: none;
+  margin: 1.5em 0 0;
+  padding: 0;
+}
+
+.process-log__item {
+  --pl-kind: var(--pl-iterated);
+
+  border-left: 3px solid var(--pl-kind);
+  margin: 0 0 1.75em;
+  padding: 0 0 0 1.25em;
+
+  p { margin: 0; }
+  p + p,
+  h3 + p { margin-top: .4em; }
+}
+
+.process-log__item--failed { --pl-kind: var(--pl-failed); }
+.process-log__item--pivot { --pl-kind: var(--pl-pivot); }
+.process-log__item--held { --pl-kind: var(--pl-held); }
+
+.process-log__meta {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em .75em;
+}
+
+.process-log__kind {
+  @include fonts-loaded-Roboto;
+  background: var(--pl-kind);
+  color: #FFF;
+  display: inline-block;
+  font-size: .75em;
+  letter-spacing: .06em;
+  line-height: 1.6;
+  padding: 0 .6em;
+  text-transform: uppercase;
+}
+
+.process-log__when {
+  color: #595959;
+  font-size: .875em;
+}
+
+.process-log__heading {
+  font-size: 1.35em;
+  line-height: 1.2;
+  margin: .4em 0 0;
+}
+
+.process-log__lesson {
+  background: #F5F5F5;
+  border-left: 3px solid var(--accent, #639);
+  margin-top: 2em;
+  padding: 1em 1.25em;
+
+  p { margin: 0; }
+}
