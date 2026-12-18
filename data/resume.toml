@@ -12,6 +12,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[links]]
   label = "Portfolio"
+  printOnly = true
   href = "https://ethayer.design/"
   display = "ethayer.design"
 [[links]]

@@ -23,7 +23,7 @@ p.copyrights {
   // < 645
   @media (max-width: 40.313em) {
     @include flex-grow-1;
-    @include text-center;
+    text-align: right;
   }
 }
 

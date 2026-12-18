@@ -15,6 +15,7 @@ headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/clients/merchants-hero.webp"
 imageAlt = "Merchants: the home page hero"
 
+
 [[story]]
   heading = "The brief"
   body = "A Denver company with eighty years of history needed a storefront that looked like it belonged to this decade."
@@ -42,3 +43,16 @@ imageAlt = "Merchants: the home page hero"
   height = 720
 
 +++
+
+## A showroom that sells projects, not chairs
+
+The design leads with a line that sets the tone, "Not Your Average Desk Job", over a finished office, and puts **Create a Quote** in the hero instead of a shop button. Commercial furniture jobs start with a conversation.
+
+## Finished projects as proof
+
+A numbered carousel shows completed installs with the client, the location and the size, such as a 44,000 square foot office in downtown Denver, under the line "Complex problems are best solved together."
+
+## Details
+
+- A gold monogram and "Est. 1940" under the wordmark, to carry the company's history
+- Search, cart and account in the header, for repeat buyers

@@ -195,3 +195,6 @@
   line-height: 1.45;
   margin: 0 0 .9em;
 }
+
+// Shown only in print and the PDF.
+.resume__print-only { display: none; }

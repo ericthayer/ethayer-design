@@ -59,8 +59,11 @@
       }
     }
   }
-  // > 645
+  // < 645: icons span the container so the first and last align with its edges
   @media (max-width: 40.313em) {
+    ul {
+      justify-content: space-between;
+    }
     .flush-l {
       left: calc(50% - 2.5rem);
       &::before {
