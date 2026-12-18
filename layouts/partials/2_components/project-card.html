@@ -9,7 +9,7 @@
     {{ end }}
   </div>
   <div class="project-card__body">
-    <p class="project-card__meta">{{ .Params.when }} · {{ .Params.role }}</p>
+    <p class="project-card__meta">{{ replaceRE `^[A-Za-z]+\s+(\d{4})$` "$1" .Params.when }} · {{ .Params.role }}</p>
     <h3 class="project-card__title" id="{{ $id }}">
       <a class="project-card__link" href="{{ .RelPermalink }}">{{ .Params.headline }}</a>
     </h3>
