@@ -9,6 +9,11 @@
   justify-content: space-between;
   margin-bottom: 1.5em;
   padding-inline: 1.5em;
+
+  // Phones: line up with the intro and Background text edges
+  @media (max-width: $break-540 - .01) {
+    padding-inline: 0;
+  }
 }
 
 .recent-work__all {
@@ -20,6 +25,10 @@
   gap: 1.5em;
   grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 14rem)"}, 1fr));
   padding-inline: 1.5em;
+
+  @media (max-width: $break-540 - .01) {
+    padding-inline: 0;
+  }
 
   // Nine projects: a clean 3 x 3 on desktop
   @media (min-width: $break-900) {

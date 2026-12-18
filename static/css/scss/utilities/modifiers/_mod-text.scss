@@ -154,3 +154,18 @@ li {
 .list-parent {
   @include list-parent;
 }
+// Left-aligned on phones, centered from 768px up.
+// Centered paragraphs read poorly in a narrow column.
+.md-align-center {
+  text-align: left;
+
+  @media (min-width: $break-768) {
+    text-align: center;
+
+    .subtitle {
+      margin-right: auto;
+      margin-left: auto;
+      max-width: 60ch;
+    }
+  }
+}
