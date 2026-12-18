@@ -10,8 +10,8 @@
   margin-bottom: 1.5em;
   padding-inline: 1.5em;
 
-  // Phones: line up with the intro and Background text edges
-  @media (max-width: $break-540 - .01) {
+  // Phones (portrait and landscape) and portrait tablets: line up with the intro text
+  @media (max-width: $break-992 - .01) {
     padding-inline: 0;
   }
 }
@@ -26,7 +26,7 @@
   grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 14rem)"}, 1fr));
   padding-inline: 1.5em;
 
-  @media (max-width: $break-540 - .01) {
+  @media (max-width: $break-992 - .01) {
     padding-inline: 0;
   }
 

@@ -159,7 +159,9 @@ li {
 .md-align-center {
   text-align: left;
 
-  @media (min-width: $break-768) {
+  // Phones in landscape (up to ~932px) and tablets in portrait stay left so the
+  // intro lines up with the left-aligned work cards below. Center from 992px.
+  @media (min-width: $break-992) {
     text-align: center;
 
     .subtitle {
