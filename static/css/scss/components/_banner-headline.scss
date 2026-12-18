@@ -69,3 +69,17 @@
     }
   }
 }
+
+// Phones and portrait tablets: headline and subtitle share one left edge,
+// matching the left-aligned body text. Centered again from 992px.
+.banner-headline .container {
+  @media (max-width: $break-992 - .01) {
+    align-items: flex-start;
+    text-align: left;
+
+    h1,
+    .subtitle { margin-left: 0; margin-right: 0; }
+  }
+
+  @media (min-width: $break-992) { text-align: center; }
+}
