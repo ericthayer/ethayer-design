@@ -2,8 +2,10 @@
 {{ $labels := dict "failed" "Failed fast" "pivot" "Pivot" "iterated" "Iterated" "held" "Held the line" }}
 {{ with .Params.process }}
 <section class="process-log" aria-labelledby="process-log-title">
-  <h2 id="process-log-title" class="h3">How it actually went</h2>
-  <p class="process-log__intro">The misfires, pivots and calls I had to revisit.</p>
+  <header class="process-log__header">
+    <h2 id="process-log-title" class="process-log__title">How it actually went</h2>
+    <p class="process-log__intro">The misfires, pivots and calls I had to revisit.</p>
+  </header>
   <ol class="process-log__list">
     {{ range . }}
     <li class="process-log__item process-log__item--{{ .kind }}">
@@ -13,10 +15,5 @@
     </li>
     {{ end }}
   </ol>
-  {{ with $.Params.lesson }}
-  <aside class="process-log__lesson" aria-label="What I'd keep">
-    <p><strong>What I'd keep.</strong> {{ . }}</p>
-  </aside>
-  {{ end }}
 </section>
 {{ end }}

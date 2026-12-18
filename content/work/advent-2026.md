@@ -12,6 +12,8 @@ weight = 9
 headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/advent/advent-boardwalk.webp"
 imageAlt = "Boardwalk ’26: a pixel-art boardwalk at sunset with a skater at the start line"
+phone = "/images/work/advent-2026-phone.webp"
+phoneAlt = "The Tower calendar on a phone"
 link = "https://advent-design-boardwalk.netlify.app/"
 linkLabel = "Play Boardwalk ’26"
 

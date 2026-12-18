@@ -13,6 +13,8 @@ weight = 4
 headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/advent/day-04.webp"
 imageAlt = "Agentic Orchestrator: the agentic-orchestrator.netlify.app home page"
+phone = "/images/work/agentic-orchestrator-phone.webp"
+phoneAlt = "The Agentic Orchestrator home page on a phone"
 link = "https://agentic-orchestrator.netlify.app/"
 linkLabel = "Visit agentic-orchestrator.netlify.app"
 

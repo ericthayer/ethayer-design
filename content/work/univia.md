@@ -13,6 +13,8 @@ weight = 1
 headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/advent/day-01.webp"
 imageAlt = "Univia: the audit performance dashboard"
+phone = "/images/work/univia-phone.webp"
+phoneAlt = "The Univia home page on a phone"
 link = "https://univia.help/"
 linkLabel = "Visit univia.help"
 

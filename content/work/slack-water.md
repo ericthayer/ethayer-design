@@ -13,6 +13,8 @@ weight = 5
 headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/advent/day-15.webp"
 imageAlt = "Slack Water: the app-slack-water.netlify.app home page"
+phone = "/images/work/slack-water-phone.webp"
+phoneAlt = "The Slack Water app on a phone"
 link = "https://app-slack-water.netlify.app/"
 linkLabel = "Visit the brand guide"
 

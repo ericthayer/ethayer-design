@@ -14,6 +14,8 @@ headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/advent/day-21.webp"
 imageAlt = "Integrity Infrastructure: the integrity-infrastructure.netlify.app home page"
 client = true
+phone = "/images/work/lit-fiber-phone.webp"
+phoneAlt = "The Integrity Infrastructure home page on a phone"
 link = "https://integrity-infrastructure.netlify.app/"
 linkLabel = "Visit integrity-infrastructure.netlify.app"
 

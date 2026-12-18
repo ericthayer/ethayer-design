@@ -8,8 +8,35 @@
   --pl-held: #222;
 
   border-top: 1px solid #E5E5E5;
-  margin-top: 2.5em;
   padding-top: 2em;
+
+  // Wide screens: sticky title on the left, entries on the right
+  @media (min-width: $break-992) {
+    align-items: start;
+    column-gap: 2rem;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.process-log__header {
+  @media (min-width: $break-992) {
+    grid-column: 1 / 5;
+    position: sticky;
+    top: 1.5em;
+  }
+}
+
+.process-log__title {
+  @include fonts-loaded-KO;
+  font-size: 2.25em;
+  line-height: 1;
+  margin: 0;
+
+  @media (min-width: $break-992) {
+    font-size: #{"clamp(3rem, 5vw, 5rem)"};
+    line-height: .95;
+  }
 }
 
 .process-log__intro {
@@ -18,10 +45,14 @@
 }
 
 .process-log__list {
-  counter-reset: none;
   list-style: none;
   margin: 1.5em 0 0;
   padding: 0;
+
+  @media (min-width: $break-992) {
+    grid-column: 5 / -1;
+    margin-top: 0;
+  }
 }
 
 .process-log__item {
@@ -68,13 +99,4 @@
   font-size: 1.35em;
   line-height: 1.2;
   margin: .4em 0 0;
-}
-
-.process-log__lesson {
-  background: #F5F5F5;
-  border-left: 3px solid var(--accent, #639);
-  margin-top: 2em;
-  padding: 1em 1.25em;
-
-  p { margin: 0; }
 }

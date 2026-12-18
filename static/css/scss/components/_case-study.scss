@@ -1,0 +1,259 @@
+// Case study page: editorial layout.
+// Phones stack in reading order. From 992px a 12-column grid art-directs
+// the page: overlapping phone plate, oversized numeral, three-up beats,
+// offset plates with side captions, a sticky process header and a pull quote.
+
+$cs-wide: $break-992;
+
+.case-study__grid {
+  display: grid;
+  gap: 2em;
+
+  @media (min-width: $cs-wide) {
+    column-gap: 2rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: 4em;
+
+    > * { grid-column: 1 / -1; }
+  }
+}
+
+// Hero: wide desktop shot with the phone view overlapping its corner
+.case-study__hero {
+  margin: 0;
+  position: relative;
+
+  &.has-phone { margin-bottom: 18%; }
+
+  @media (min-width: $cs-wide) {
+    &.has-phone { margin-bottom: 4%; padding-right: 14%; }
+  }
+}
+
+.case-study__hero-shot {
+  box-shadow: 0 0 0 1px #E5E5E5, 0 1.5em 3em -1.5em rgba(0, 0, 0, .35);
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.case-study__phone {
+  border: 6px solid #111;
+  border-radius: 1.75em;
+  bottom: -18%;
+  box-shadow: 0 1.5em 3em -1em rgba(0, 0, 0, .45);
+  height: auto;
+  position: absolute;
+  right: 4%;
+  width: 30%;
+
+  @media (min-width: $cs-wide) {
+    border-width: 8px;
+    border-radius: 2.25em;
+    bottom: -4%;
+    right: 0;
+    width: 22%;
+  }
+}
+
+// Intro: oversized day numeral beside a display-size lede
+.case-study__intro {
+  @media (min-width: $cs-wide) {
+    align-items: start;
+    display: grid;
+    gap: 2rem;
+    grid-column: 1 / 10 !important;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 7fr);
+  }
+}
+
+.case-study__numeral {
+  @include fonts-loaded-KO;
+  color: var(--accent, #639);
+  display: block;
+  font-size: 5em;
+  line-height: .8;
+
+  @media (min-width: $cs-wide) {
+    font-size: #{"clamp(7rem, 11vw, 11rem)"};
+  }
+}
+
+.case-study__lede {
+  font-size: 1.25em;
+  line-height: 1.45;
+  margin: 0;
+
+  @media (min-width: $cs-wide) {
+    font-size: #{"clamp(1.4rem, 1.9vw, 1.85rem)"};
+    grid-column: 2;
+    line-height: 1.35;
+  }
+}
+
+.case-study__facts {
+  border-top: 4px solid var(--accent, #639);
+  padding-top: 1em;
+
+  @media (min-width: $cs-wide) {
+    grid-column: 10 / -1 !important;
+    grid-row: 2;
+  }
+
+  dl { margin: 0 0 1.5em; padding: 0; }
+  dl > div { padding: 0; }
+  div + div { margin-top: .75em; }
+
+  dt {
+    @include fonts-loaded-Roboto;
+    color: #595959;
+    font-size: .8em;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  dd { margin: 0; }
+}
+
+.case-study__cta {
+  @include fonts-loaded-Roboto;
+  background: #222;
+  color: #FFF;
+  display: inline-block;
+  min-height: 44px;
+  padding: .6em 1.1em;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible { background: var(--accent, #639); color: #FFF; }
+}
+
+.case-study__links {
+  list-style: none;
+  margin: 1em 0 0;
+  padding: 0;
+
+  li { margin: 0 0 .5em; }
+
+  a {
+    @include fonts-loaded-Roboto;
+    display: inline-block;
+    min-height: 24px;
+  }
+}
+
+// Beats: three columns on wide screens, each under an accent rule
+.case-study__beats {
+  display: grid;
+  gap: 2em;
+
+  @media (min-width: $break-768) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.case-study__beat {
+  border-top: 2px solid #222;
+  padding-top: .75em;
+
+  h2 { margin: .25em 0 .5em; }
+  p { margin: 0; }
+}
+
+.case-study__beat-num {
+  @include fonts-loaded-KO;
+  color: var(--accent, #639);
+  font-size: 2.5em;
+  line-height: 1;
+}
+
+.case-study__body {
+  @media (min-width: $cs-wide) { grid-column: 3 / 11 !important; }
+}
+
+// Plates: screenshots with captions set in the margin on wide screens
+.case-study__plate {
+  margin: 0;
+
+  img {
+    box-shadow: 0 0 0 1px #E5E5E5;
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  figcaption {
+    border-top: 1px solid #222;
+    color: #595959;
+    font-size: .875em;
+    line-height: 1.4;
+    margin-top: .75em;
+    padding-top: .5em;
+  }
+
+  @media (min-width: $cs-wide) {
+    align-items: end;
+    column-gap: 2rem;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+
+    figcaption { margin: 0; }
+  }
+}
+
+.case-study__plate--wide {
+  @media (min-width: $cs-wide) {
+    img { grid-column: 1 / 10; grid-row: 1; }
+    figcaption { grid-column: 10 / -1; grid-row: 1; }
+  }
+}
+
+.case-study__plate--offset {
+  @media (min-width: $cs-wide) {
+    img { grid-column: 4 / -1; grid-row: 1; }
+    figcaption { grid-column: 1 / 4; grid-row: 1; text-align: right; }
+  }
+}
+
+// Pull quote: the takeaway, set large
+.case-study__pull {
+  border-top: 6px solid var(--accent, #639);
+  padding-top: 1em;
+
+  @media (min-width: $cs-wide) { grid-column: 2 / 12 !important; }
+}
+
+.case-study__pull-label {
+  @include fonts-loaded-Roboto;
+  color: #595959;
+  font-size: .8em;
+  letter-spacing: .08em;
+  margin: 0 0 .5em;
+  text-transform: uppercase;
+}
+
+.case-study__pull-text {
+  @include fonts-loaded-KO;
+  color: #222;
+  font-size: 2em;
+  line-height: 1.1;
+  margin: 0;
+
+  @media (min-width: $cs-wide) {
+    font-size: #{"clamp(2.5rem, 4.2vw, 4.25rem)"};
+  }
+}
+
+.case-study__nav {
+  border-top: 1px solid #E5E5E5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em 2em;
+  justify-content: space-between;
+  padding-top: 1.5em;
+
+  a {
+    @include fonts-loaded-Roboto;
+    min-height: 44px;
+  }
+}

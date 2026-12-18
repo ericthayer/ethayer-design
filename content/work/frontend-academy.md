@@ -13,6 +13,8 @@ weight = 8
 headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/advent/day-19.webp"
 imageAlt = "Frontend Academy: the masterd3v.netlify.app home page"
+phone = "/images/work/frontend-academy-phone.webp"
+phoneAlt = "The Frontend Academy home page on a phone"
 link = "https://masterd3v.netlify.app/"
 linkLabel = "Visit masterd3v.netlify.app"
 

@@ -13,6 +13,8 @@ weight = 3
 headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/advent/day-03.webp"
 imageAlt = "Solving UX: the pattern library home page with categories and pattern cards"
+phone = "/images/work/solving-ux-phone.webp"
+phoneAlt = "The Solving UX home page on a phone"
 link = "https://solving-ux.netlify.app/"
 linkLabel = "Visit solving-ux.netlify.app"
 
