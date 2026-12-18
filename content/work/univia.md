@@ -20,16 +20,19 @@ linkLabel = "Visit univia.help"
 
 lesson = "Test with the messiest real input first. A clean sample PDF would have hidden the extractor bug for months."
 
+processStyle = "log"
+processTitle = "How it actually went"
+processIntro = "Real documents and real bills found most of these."
 [[links]]
   href = "https://github.com/ericthayer/univia"
   label = "Source on GitHub"
 
 [[story]]
-  heading = "The problem"
+  heading = "Who it’s for"
   body = "Small businesses get ADA demand letters and rarely have anyone on staff who can read one, let alone fix the site it describes."
 
 [[story]]
-  heading = "What I built"
+  heading = "What’s inside"
   body = "Lighthouse audits on desktop and mobile, a reader that turns a demand letter into plain language, weekly scans with email alerts, and a fix tracker. The printable remediation record is still in progress."
 
 [[story]]

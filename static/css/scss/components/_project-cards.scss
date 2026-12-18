@@ -148,6 +148,18 @@
   }
 }
 
+// Client & Product Work tiles share the Recent Work card edges:
+// the container gutter (2em), plus the card grid inset (1.5em) from 992px.
+.container-xl.client-grid {
+  padding-left: 2em;
+  padding-right: 2em;
+
+  @media (min-width: $break-992) {
+    padding-left: 3.5em;
+    padding-right: 3.5em;
+  }
+}
+
 // Versions archive
 .version-list {
   list-style: none;

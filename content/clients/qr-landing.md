@@ -19,6 +19,8 @@ phoneAlt = "The QR landing page on a phone"
 link = "https://qrlanding.netlify.app/"
 linkLabel = "View the demo"
 
+processStyle = "notes"
+processTitle = "Trade-offs"
 [[links]]
   href = "https://github.com/ericthayer/qr-landing"
   label = "Source on GitHub"

@@ -20,6 +20,9 @@ linkLabel = "Visit agentic-orchestrator.netlify.app"
 
 lesson = "Write down why, not just what. The reason for a change is the part an agent, or a teammate, needs most."
 
+processStyle = "notes"
+processTitle = "Two versions, one idea"
+processIntro = "What the January build taught the November one."
 [[links]]
   href = "https://github.com/ericthayer/agentic-orchestrator"
   label = "Source on GitHub"
@@ -49,22 +52,10 @@ lesson = "Write down why, not just what. The reason for a change is the part an 
   body = "When I changed a design by hand, such as button corner radius, the spec no longer matched the code. I started logging those as manual sync entries so the spec stayed the source of truth."
 
 [[process]]
-  kind = "failed"
-  heading = "Visual testing in, then out, the same day"
-  when = "January 2026"
-  body = "I added Storybook with a hosted visual testing service to the pipeline and took the service out of the pipeline the same day. Storybook stayed for reviewing components in isolation."
-
-[[process]]
   kind = "pivot"
   heading = "From one landing page to a site about the method"
   when = "November 2026"
   body = "The first version in January was a single landing page with a particle hero and 3D sections. In November I rebuilt it as a six-page site that teaches the workflow itself."
-
-[[process]]
-  kind = "iterated"
-  heading = "Deep links returned errors"
-  when = "November 2026"
-  body = "Inner pages worked when you clicked through but failed when opened directly on Netlify. Serving page routes from index.html fixed it."
 
 [[gallery]]
   src = "/images/advent/day-04-2.webp"

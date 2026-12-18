@@ -18,15 +18,11 @@ phoneAlt = "The Motion UI home page on a phone"
 link = "https://motion-ui.netlify.app/"
 linkLabel = "Visit motion-ui.netlify.app"
 
-lesson = "Every animation needs a no-animation version that still works. Building that first made the motion easier to get right."
-
+processStyle = "notes"
+processTitle = "Notes from the lab"
 [[links]]
   href = "https://github.com/ericthayer/view-transitions"
   label = "Source on GitHub"
-
-[[story]]
-  heading = "The goal"
-  body = "A hands-on field guide to the View Transitions API that shows the accessible way to use it, not just the flashy one."
 
 [[story]]
   heading = "What's in it"
@@ -47,12 +43,6 @@ lesson = "Every animation needs a no-animation version that still works. Buildin
   heading = "Honest about test coverage"
   when = "October 2026"
   body = "The QA notes say plainly that testing covered one browser, keyboard paths and 390px layouts, not a full cross-browser or screen reader audit."
-
-[[process]]
-  kind = "iterated"
-  heading = "Theme default, decided twice"
-  when = "October to November 2026"
-  body = "The dark theme first followed the system setting until you changed it. In November I made dark the default, with a saved choice still taking priority."
 
 [[process]]
   kind = "failed"

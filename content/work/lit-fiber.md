@@ -19,8 +19,9 @@ phoneAlt = "The Integrity Infrastructure home page on a phone"
 link = "https://integrity-infrastructure.netlify.app/"
 linkLabel = "Visit integrity-infrastructure.netlify.app"
 
-lesson = "A first pass that says \"we don't know this yet\" out loud gets better answers from a client than one that only looks finished."
-
+processStyle = "cards"
+processTitle = "Working with the client"
+processIntro = "A first pass built to get straight answers."
 [[links]]
   href = "https://github.com/ericthayer/integrity-infrastructure"
   label = "Source on GitHub"
@@ -60,12 +61,6 @@ lesson = "A first pass that says \"we don't know this yet\" out loud gets better
   heading = "Safety figures moved into the packet"
   when = "November 2026"
   body = "Home and Safety were set to show safety rates with their reporting year. Until the figures are verified, they now live in the safety packet instead of on the pages."
-
-[[process]]
-  kind = "iterated"
-  heading = "Short screens and a broken build"
-  when = "November 2026"
-  body = "The values rail and lead tile clipped on short screens and had to be refit. A test that compared image markup failed on Vite's srcset formatting and broke the Netlify build until I fixed the test."
 
 [[gallery]]
   src = "/images/advent/day-21-2.webp"

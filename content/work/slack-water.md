@@ -20,6 +20,8 @@ linkLabel = "Visit the brand guide"
 
 lesson = "Pick the platform you can verify. A faster app you can test beats a native one you can't."
 
+processStyle = "decisions"
+processTitle = "The calls that shaped it"
 [[links]]
   href = "https://app-slack-water.netlify.app/app/"
   label = "Visit the Slack Water app"
@@ -37,7 +39,7 @@ lesson = "Pick the platform you can verify. A faster app you can test beats a na
   body = "Strict TypeScript and native Web Components as an installable web app, with no runtime dependencies and a small hand-written service worker for offline use at sea."
 
 [[story]]
-  heading = "Where it stands"
+  heading = "Today"
   body = "Live with its own design system, end-to-end and axe tests, and tide predictions from NOAA."
 
 [[process]]
@@ -57,12 +59,6 @@ lesson = "Pick the platform you can verify. A faster app you can test beats a na
   heading = "Tides on the wrong day"
   when = "October 2026"
   body = "Review found that on daylight saving nights the hour around midnight landed on the wrong local day, and stations at UTC+10 such as Guam ran out of data before day seven. I fixed the time math with a regression test and widened the data request."
-
-[[process]]
-  kind = "failed"
-  heading = "A config change that did nothing"
-  when = "October 2026"
-  body = "I tried turning off module preload to drop Vite's preload helper. It did not remove the helper, so I put the config back."
 
 [[process]]
   kind = "iterated"

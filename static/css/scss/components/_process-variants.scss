@@ -1,0 +1,118 @@
+// Process section variants. Base (log) styles live in _process-log.scss.
+
+.process-log__tag {
+  @include fonts-loaded-Roboto;
+  color: var(--pl-kind);
+  font-size: .75em;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+// Shared: variants other than log put the header on top, full width
+.process-log--notes,
+.process-log--cards,
+.process-log--decisions {
+  @media (min-width: $break-992) {
+    .process-log__header {
+      grid-column: 1 / -1;
+      margin-bottom: 2em;
+      position: static;
+    }
+  }
+
+  .process-log__item {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+// Notes: numbered prose, larger text, narrower measure
+.process-log--notes {
+  .process-log__list {
+    @media (min-width: $break-992) { grid-column: 3 / 11; }
+  }
+
+  .process-log__item {
+    column-gap: 1.25em;
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    margin-bottom: 2.25em;
+
+    > :not(.process-log__num) { grid-column: 2; }
+  }
+
+  .process-log__num {
+    @include fonts-loaded-KO;
+    color: var(--accent, #639);
+    font-size: 3em;
+    grid-row: 1 / span 2;
+    line-height: .85;
+  }
+
+  .process-log__heading { margin-top: 0; }
+
+  .process-log__body {
+    font-size: 1.15em;
+    line-height: 1.55;
+  }
+}
+
+// Cards: two-up panels with an accent rule
+.process-log--cards {
+  .process-log__list {
+    display: grid;
+    gap: 1.5em;
+    grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 18rem)"}, 1fr));
+
+    @media (min-width: $break-992) { grid-column: 1 / -1; }
+  }
+
+  .process-log__item {
+    background: #F5F5F5;
+    border-top: 4px solid var(--accent, #639);
+    margin: 0;
+    padding: 1.25em 1.5em 1.5em;
+  }
+
+  .process-log__heading { margin-top: .25em; }
+
+  .process-log__body {
+    font-size: .95em;
+    line-height: 1.5;
+  }
+}
+
+// Decisions: one row per call, when | call | detail
+.process-log--decisions {
+  .process-log__list {
+    border-bottom: 1px solid #222;
+
+    @media (min-width: $break-992) { grid-column: 1 / -1; }
+  }
+
+  .process-log__item {
+    border-top: 1px solid #222;
+    margin: 0;
+    padding: 1.25em 0;
+
+    @media (min-width: $break-768) {
+      column-gap: 2rem;
+      display: grid;
+      grid-template-columns: 10rem minmax(0, 1fr) minmax(0, 2fr);
+
+      > * { margin: 0 !important; }
+    }
+  }
+
+  .process-log__meta {
+    display: flex;
+    flex-direction: column;
+    gap: .25em;
+  }
+
+  .process-log__heading {
+    @include fonts-loaded-Roboto;
+    font-size: 1.1em;
+    line-height: 1.3;
+  }
+}

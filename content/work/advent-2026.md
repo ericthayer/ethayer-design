@@ -19,6 +19,9 @@ linkLabel = "Play Boardwalk ’26"
 
 lesson = "One shared data file kept three very different calendars honest. Every fix to a project's details landed everywhere at once."
 
+processStyle = "decisions"
+processTitle = "Small calls, made three times"
+processIntro = "Most of the work was keeping three calendars in step."
 [[links]]
   href = "https://advent-design.netlify.app/"
   label = "Visit The Tower"
@@ -60,12 +63,6 @@ lesson = "One shared data file kept three very different calendars honest. Every
   heading = "Safari broke the Tower"
   when = "November 2026"
   body = "The Tower's floor sheared in Safari and its color modes failed on iOS Safari. Both needed fixes specific to Safari."
-
-[[process]]
-  kind = "pivot"
-  heading = "Drawn intro out, supplied artwork in"
-  when = "December 2026"
-  body = "I drew an aerial view of the whole Boardwalk for the intro, then replaced it the next day with a dusk shoreline illustration."
 
 [[process]]
   kind = "iterated"
