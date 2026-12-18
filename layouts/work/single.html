@@ -2,7 +2,7 @@
 {{ partial "2_components/headlines/headline.html" (dict "Params" (dict "headline" .Params.headline "subtitle" .Params.tagline "bannerStyle" .Params.bannerStyle "subtitleStyle" "")) }}
 </header>
 <main id="main" class="main-content" role="main">
-  <article class="case-study" style="--accent: {{ .Params.color | default "#639" | safeCSS }}">
+  <article class="case-study" style="--accent: {{ .Params.color | default "#639" | safeCSS }}; --vt: shot-{{ .File.ContentBaseName | urlize }}">
     <div class="container case-study__grid pt-4 pb-4">
 
       {{ with .Params.image }}

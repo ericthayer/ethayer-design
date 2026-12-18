@@ -1,0 +1,98 @@
+// Motion: cross-document view transitions and CSS scroll-driven animations.
+// Progressive enhancement only. Browsers without support get the static page,
+// and prefers-reduced-motion turns all of it off.
+
+// 1. Cross-document view transitions (same-origin page loads)
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .3s;
+}
+
+::view-transition-group(*) {
+  animation-duration: .45s;
+  animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+
+// Page titles morph from one page's banner to the next
+.banner-headline h1 { view-transition-name: page-title; }
+
+// Screenshots morph from a home page card or tile into the case study hero.
+// The name comes from --vt, set per page in the templates.
+.project-card__img,
+.case-study__hero-shot {
+  view-transition-name: var(--vt, none);
+}
+
+$client-slugs: qr-landing, hs-component-library, mad-ramps, figma-design-template,
+  nyt-ui, dmns, sublist, merchants, curiteva;
+
+@each $slug in $client-slugs {
+  .client-grid a[href$="/clients/#{$slug}/"] img { view-transition-name: shot-#{$slug}; }
+}
+
+// 2. Scroll-driven animations
+@keyframes motion-reveal {
+  from { opacity: 0; transform: translateY(2.5rem) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes motion-float {
+  from { transform: translateY(2.5rem); }
+  to { transform: translateY(-2.5rem); }
+}
+
+@keyframes motion-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes motion-numeral {
+  from { opacity: 0; transform: translateX(-1.5rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .project-card,
+    .client-grid .media-item,
+    .case-study__beat,
+    .case-study__plate,
+    .process-log__item,
+    .case-study__pull,
+    .version-list__item {
+      animation: motion-reveal linear both;
+      animation-range: entry 0% entry 70%;
+      animation-timeline: view();
+    }
+
+    .case-study__phone {
+      animation: motion-float linear both;
+      animation-range: cover 0% cover 100%;
+      animation-timeline: view();
+    }
+
+    .case-study__numeral {
+      animation: motion-numeral linear both;
+      animation-range: entry 10% entry 90%;
+      animation-timeline: view();
+    }
+
+    // Reading progress on case studies, in the project's accent color
+    .case-study::before {
+      animation: motion-progress linear both;
+      animation-timeline: scroll(root);
+      background: var(--accent, #639);
+      content: "";
+      height: 4px;
+      inset: 0 0 auto;
+      pointer-events: none;
+      position: fixed;
+      transform-origin: 0 50%;
+      z-index: 1000;
+    }
+  }
+}
