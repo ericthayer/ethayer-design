@@ -1,0 +1,129 @@
+# Résumé content. Source: Eric-Thayer-Design-Engineer-Resume.pdf (Dec 2026).
+# Rendered by layouts/resume/list.html and printed to static/files/ as a PDF.
+# Public versions leave out the phone number and reference contact details.
+
+name = "Eric Thayer"
+title = "Principal Design Engineer"
+location = "Denver, CO"
+email = "ethayer.design@gmail.com"
+pdf = "/files/Eric-Thayer-Design-Engineer-Resume.pdf"
+
+summary = "Principal Design Engineer with extensive experience building AI-enabled design systems, agentic engineering workflows, and scalable front-end platforms across React, Angular, and Vue ecosystems. Bridges design systems leadership, accessibility standards, and developer enablement to accelerate feature delivery, eliminate code drift, and optimize reusable UI infrastructure."
+
+[[links]]
+  label = "Portfolio"
+  href = "https://ethayer.design/"
+  display = "ethayer.design"
+[[links]]
+  label = "LinkedIn"
+  href = "https://www.linkedin.com/in/ethayerdesign/"
+  display = "in/ethayerdesign"
+[[links]]
+  label = "GitHub"
+  href = "https://github.com/ericthayer"
+  display = "github.com/ericthayer"
+[[links]]
+  label = "CodePen"
+  href = "https://codepen.io/ericthayer"
+  display = "codepen.io/ericthayer"
+
+[[highlights]]
+  value = "40%"
+  label = "less feature development time with an agentic engineering loop"
+[[highlights]]
+  value = "33%"
+  label = "fewer drift-related release fixes from CI/CD spec checks"
+[[highlights]]
+  value = "120+"
+  label = "developers and designers served by one component architecture"
+
+[[competencies]]
+  group = "Engineering & Architecture"
+  items = ["Design Systems", "Agentic Engineering Loops", "Front-End Architecture", "Prototyping", "Accessibility (WCAG)", "CI/CD Drift Detection"]
+[[competencies]]
+  group = "Languages & Frameworks"
+  items = ["React", "Angular", "Vue.js", "Material UI (MUI, Angular Material, Vuetify)", "JavaScript", "TypeScript", "HTML/CSS", "Bootstrap", "Tailwind", "GraphQL", "W3C Design Tokens"]
+[[competencies]]
+  group = "Tools & Platforms"
+  items = ["Figma", "Storybook", "Unity UI Toolkit (VR)", "Model Context Protocol (MCP)", "Git", "Netlify", "Kentico CMS", "AWS"]
+[[competencies]]
+  group = "Design & Methodologies"
+  items = ["UI/UX Design", "Design Sprint Facilitation", "Token-to-Code Pipelines", "Cross-Functional Team Enablement"]
+
+[[experience]]
+  company = "CoBank"
+  role = "Senior UX Engineer / Systems Lead"
+  location = "Greenwood Village, CO"
+  dates = "Dec 2023 – Present"
+  bullets = [
+    "Direct multi-framework design system strategy supporting React applications across enterprise software products.",
+    "Build and maintain a React/MUI component architecture serving 120+ cross-functional developers and designers.",
+    "Developed an agentic engineering loop with an MCP server and agent toolkit, reducing feature development time by 40%.",
+    "Built a design token pipeline syncing Figma variables directly to JSON-based tokens, Material UI styles, and Storybook component libraries.",
+    "Engineered an automated agentic spec and drift detection tool integrated into CI/CD pipelines, cutting drift-related release fixes by 33%.",
+    "Decreased runtime performance and accessibility errors by 37% by standardizing component access and implementation guidelines.",
+  ]
+
+[[experience]]
+  company = "Threecolts, Inc. (Onsite Support)"
+  role = "Lead UI/UX Designer & Front-End Developer"
+  location = "Remote"
+  dates = "Jun 2023 – Nov 2024"
+  bullets = [
+    "Guided Amazon sellers through onboarding by designing modular Figma themes and implementing scalable front-end architecture.",
+    "Built a custom CSS and grid framework to automate layouts across dynamic content types, including live support, FAQs, and media widgets.",
+    "Modernized over 200 non-responsive web properties into mobile-optimized, responsive layouts.",
+  ]
+
+[[experience]]
+  company = "Health Scholars"
+  role = "UI/UX Designer & Front-End Developer"
+  location = "Westminster, CO"
+  dates = "Dec 2017 – Jul 2023"
+  bullets = [
+    "Established core brand and UI design systems for 6 web applications and 10 VR simulation products, including the \"Workbench\" developer platform.",
+    "Built a scalable web component library using Vue.js and Storybook.",
+    "Designed and implemented a VR design system within the Unity UI Toolkit, accelerating rapid 3D prototyping.",
+    "Facilitated design sprints and interface development workshops across engineering, VR, and product marketing teams.",
+  ]
+
+[[experience]]
+  company = "ethayer.design / KyaMedia"
+  role = "UI/UX Designer & Front-End Architecture Consultant"
+  location = "Denver, CO"
+  dates = "Jul 2015 – Dec 2017"
+  bullets = [
+    "Designed custom CSS frameworks and front-end architectures for 3 early-stage startups.",
+    "Produced 2 front-end design systems and HTML prototype templates to expedite client validation and CMS development.",
+    "Refactored non-responsive legacy codebases to improve cross-device usability and performance.",
+  ]
+
+[[experience]]
+  company = "The Navigators"
+  role = "UI Designer & Front-End Developer"
+  location = "Colorado Springs, CO"
+  dates = "Jan 2011 – Jul 2015"
+  bullets = [
+    "Delivered 40+ responsive web platforms, standardizing UI patterns and significantly improving conversion and donation workflows.",
+    "Built a reusable Bootstrap-based framework and UI template system for Kentico CMS, cutting delivery cycles.",
+    "Authored system documentation and UX guidelines for cross-functional project teams and client discovery.",
+  ]
+
+[[experience]]
+  company = "Defense Language Institute Foreign Language Center (DOD)"
+  role = "Multimedia Specialist & Front-End Designer"
+  location = "Monterey, CA"
+  dates = "Jul 2010 – Sep 2013"
+  bullets = [
+    "Built mobile learning UI assets and produced 100+ training media assets for military personnel communication systems.",
+    "Introduced responsive front-end template systems and optimized legacy administrative dashboards for mobile accessibility.",
+  ]
+
+[[education]]
+  degree = "Bachelor of Science (B.S.) in Media Arts"
+  school = "Platt College, San Diego, CA"
+  year = "2005"
+[[education]]
+  degree = "Associate of Applied Science (A.A.S.) in Graphic Design"
+  school = "Platt College, San Diego, CA"
+  year = "2003"

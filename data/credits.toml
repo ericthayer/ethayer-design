@@ -1,0 +1,96 @@
+# Credits dialog content. Copy rules: US English, first person, no em dashes.
+# Text between `backticks` renders as <code>. {version} is replaced with params.versionTag.
+eyebrow = "About this site"
+title = "Credits"
+lede = "This is {version} of my portfolio, rebuilt in December 2026. Every earlier version stays online."
+footer = "Built with Hugo on Netlify."
+
+[contact]
+  heading = "Work with me"
+  body = "I design and build interfaces, design systems and the front ends behind them. If you have a project or a role in mind, I would love to hear about it."
+  [contact.primary]
+    label = "Email Me"
+    href = "mailto:ethayer.design@gmail.com?subject=ethayer.design%3A%20let's%20talk"
+    detail = "ethayer.design@gmail.com"
+  [[contact.more]]
+    label = "LinkedIn"
+    href = "https://www.linkedin.com/in/ethayerdesign/"
+    detail = "in/ethayerdesign"
+  [[contact.more]]
+    label = "GitHub"
+    href = "https://github.com/ericthayer"
+    detail = "@ericthayer"
+  [[contact.more]]
+    label = "CodePen"
+    href = "https://codepen.io/ericthayer/"
+    detail = "@ericthayer"
+
+[[sections]]
+  kind = "pairs"
+  id = "made"
+  heading = "Made by"
+  [[sections.items]]
+    term = "Design and code"
+    detail = "Eric Thayer"
+  [[sections.items]]
+    term = "Process"
+    detail = "Agentic engineering, directed by me"
+  [[sections.items]]
+    term = "Headlines"
+    detail = "Knockout by Jonathan Hoefler, Hoefler&Co."
+  [[sections.items]]
+    term = "Text"
+    detail = "Instrument Sans by Rodrigo Fuenzalida and Jordan Egstad"
+
+[[sections]]
+  kind = "pairs"
+  id = "stack"
+  heading = "Tech stack"
+  [[sections.items]]
+    term = "Site"
+    detail = "Hugo, a static site generator"
+  [[sections.items]]
+    term = "Styles"
+    detail = "Sass and PostCSS with Autoprefixer"
+  [[sections.items]]
+    term = "Scripts"
+    detail = "Vanilla JavaScript and a Web Component for this dialog"
+  [[sections.items]]
+    term = "Platform"
+    detail = "Service worker for offline visits, hosted on Netlify"
+
+[[sections]]
+  kind = "notes"
+  id = "facts"
+  heading = "Fun facts"
+  items = [
+    "Recent Work reads the same project data as my three 2026 advent calendars.",
+    "The text font is one variable file that covers every weight and width on the page.",
+    "The version number in the footer opens the archive of every release.",
+  ]
+
+[[sections]]
+  kind = "notes"
+  id = "tips"
+  heading = "Tips"
+  items = [
+    "Add `?credits` to any address to open this dialog on load.",
+    "Every case study links to the live project and, where it is public, its source.",
+  ]
+
+[[sections]]
+  kind = "links"
+  id = "more"
+  heading = "More"
+  [[sections.items]]
+    label = "All Versions"
+    href = "/versions/"
+    detail = "Every release of this site"
+  [[sections.items]]
+    label = "Advent 2026"
+    href = "https://advent-design-boardwalk.netlify.app/"
+    detail = "A year of work as a boardwalk"
+  [[sections.items]]
+    label = "Source Code"
+    href = "https://github.com/ericthayer/ethayer-design"
+    detail = "This site on GitHub"

@@ -1,0 +1,31 @@
+{{ partial "4_templates/header.html" . }}
+{{ partial "2_components/headlines/headline.html" . }}
+</header>
+<main id="main" class="main-content" role="main">
+  <section class="container mw-48em pt-4" aria-labelledby="site-credits-title">
+    <div class="versions-credits">
+      <h2 id="site-credits-title" class="h4 mb-sm">About this site</h2>
+      <p class="mb-sm">Who designed and built this version, the tools and typefaces behind it, and how to reach me.</p>
+      <button type="button" class="versions-credits__button" data-credits-open>Open Credits</button>
+    </div>
+  </section>
+  <section class="container mw-48em pt-2 pb-4" aria-label="Release history">
+    <ol class="version-list" reversed>
+      {{ range site.Data.versions.release }}
+      <li class="version-list__item">
+        <h2 class="h4 mb-0">
+          v{{ .version }}{{ if .current }} <span class="version-list__badge">Current</span>{{ end }}
+        </h2>
+        <p class="version-list__date"><time datetime="{{ .date }}">{{ dateFormat "January 2006" .date }}</time></p>
+        <p class="mb-sm">{{ .summary }}</p>
+        <p class="version-list__links mb-0">
+          {{ $v := .version }}
+          {{ if .current }}<span>You are viewing this version.</span>{{ else }}{{ with .url }}<a href="{{ . }}">Visit v{{ $v }}</a>{{ end }}{{ end }}
+          {{ with .source }}<a href="{{ . }}">Source<span class="sr-only"> for v{{ $v }}</span></a>{{ end }}
+        </p>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+</main>
+{{ partial "4_templates/footer.html" . }}

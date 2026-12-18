@@ -1,0 +1,238 @@
+// Credits dialog (markup from static/js/credits/element.js).
+// Site language: off-white card, Knockout headings, the header gradient for contact.
+
+.credits-trigger {
+  @include fonts-loaded-Roboto;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font-size: inherit;
+  min-height: 24px;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+:root:has(.credits[open]) { overflow: hidden; }
+
+dialog.credits {
+  background: transparent;
+  border: 0;
+  color: #333;
+  max-height: calc(100dvh - 2rem);
+  max-width: #{"min(46rem, calc(100vw - 2rem))"};
+  overflow: hidden;
+  padding: 0;
+  width: 100%;
+
+  &::backdrop { background: rgba(20, 12, 40, .6); }
+}
+
+.credits__card {
+  background: #FCFCFC;
+  box-shadow: 0 2.5em 5em -2em rgba(0, 0, 0, .5);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2rem);
+}
+
+.credits__head {
+  align-items: start;
+  border-bottom: 1px solid #E5E5E5;
+  display: flex;
+  gap: .75em;
+  justify-content: space-between;
+  padding: 1.25em 1.5em .75em;
+}
+
+.credits__eyebrow {
+  @include fonts-loaded-Roboto;
+  color: #595959;
+  font-size: .8em;
+  letter-spacing: .06em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.credits__title { margin: 0; }
+
+.credits__close {
+  @include fonts-loaded-Roboto;
+  background: #222;
+  border: 0;
+  color: #FFF;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 1em;
+
+  &:focus-visible { outline: 3px solid #639; outline-offset: 2px; }
+}
+
+.credits__scroll {
+  container-type: inline-size;
+  display: grid;
+  gap: 1.5em;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1.25em 1.5em 1.5em;
+}
+
+.credits__lede { font-size: 1.15em; margin: 0; max-width: 46ch; }
+
+.credits__contact {
+  @include gradient-blue-purple-270;
+  // Darken the gradient so white text keeps 4.5:1 at the light-blue end
+  box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, .38);
+  color: #FFF;
+  display: grid;
+  gap: .75em;
+  justify-items: start;
+  padding: 1.5em;
+
+  a { color: #FFF; }
+}
+
+.credits__contact-title { margin: 0; }
+.credits__contact-body { margin: 0; max-width: 52ch; }
+
+.credits__btn {
+  @include fonts-loaded-Roboto;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, .7);
+  display: inline-flex;
+  gap: .5em;
+  line-height: 1.2;
+  min-height: 44px;
+  padding: .4em 1em;
+  text-decoration: none;
+
+  @media (hover: hover) {
+    &:hover { background: rgba(255, 255, 255, .15); }
+  }
+}
+
+.credits__btn--primary {
+  background: #FFF;
+  border-color: #FFF;
+  color: #222 !important;
+
+  @media (hover: hover) {
+    &:hover { background: #F0F0F0; }
+  }
+}
+
+.credits__contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  .credits__link-detail { display: none; }
+}
+
+.credits__cta .credits__link-detail { font-size: .8em; opacity: .75; }
+
+.credits__sections { display: grid; gap: 1.25em 1.75em; }
+
+@container (min-width: 34rem) {
+  .credits__sections { grid-template-columns: 1fr 1fr; }
+  .credits__section--more { grid-column: 1 / -1; }
+  .credits__links { grid-template-columns: repeat(3, 1fr); }
+}
+
+.credits__section { align-content: start; display: grid; gap: .6em; }
+
+.credits__heading {
+  @include fonts-loaded-Roboto;
+  border-bottom: 1px solid #E5E5E5;
+  color: #595959;
+  font-size: .8em;
+  letter-spacing: .06em;
+  margin: 0;
+  padding-bottom: .5em;
+  text-transform: uppercase;
+}
+
+.credits__pairs { display: grid; gap: .5em; margin: 0; padding: 0; }
+.credits__pair { margin: 0; padding: 0; }
+.credits__term { margin: 0; padding: 0; }
+.credits__term { color: #595959; font-size: .85em; }
+.credits__detail { margin: 0; }
+
+.credits__notes,
+.credits__links {
+  display: grid;
+  gap: .5em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.credits__note { padding-left: 1em; position: relative; }
+
+.credits__note::before {
+  background: #639;
+  border-radius: 50%;
+  content: "";
+  height: 6px;
+  left: 0;
+  position: absolute;
+  top: .62em;
+  width: 6px;
+}
+
+.credits__code {
+  background: #EEE;
+  font-size: .85em;
+  padding: 0 .35em;
+  white-space: nowrap;
+}
+
+.credits__link {
+  background: #F0F0F0;
+  color: #222;
+  display: grid;
+  gap: 2px;
+  min-height: 44px;
+  padding: .75em 1em;
+  text-decoration: none;
+
+  @media (hover: hover) {
+    &:hover { background: #E5E5E5; }
+  }
+}
+
+.credits__link-label { @include fonts-loaded-Roboto; }
+.credits__link .credits__link-detail { color: #595959; font-size: .85em; }
+.credits__footer { color: #595959; font-size: .85em; margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.credits[open] { animation: credits-in .3s ease-out; }
+}
+
+@keyframes credits-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+// Phones: the whole screen
+@media (max-width: 40em) {
+  dialog.credits {
+    height: 100dvh;
+    margin: 0;
+    max-height: none;
+    max-width: none;
+    width: 100vw;
+  }
+
+  .credits__card { box-shadow: none; height: 100%; max-height: none; }
+  .credits__head { padding-top: #{"max(1.25em, env(safe-area-inset-top))"}; }
+  .credits__scroll { padding-bottom: #{"max(1.5em, env(safe-area-inset-bottom))"}; }
+  .credits__cta { justify-content: center; width: 100%; }
+  .credits__contact-links { width: 100%; }
+  .credits__contact-links li { display: flex; flex: 1 1 0; }
+  .credits__contact-links .credits__btn { flex: 1; height: 44px; justify-content: center; margin: 0; }
+}

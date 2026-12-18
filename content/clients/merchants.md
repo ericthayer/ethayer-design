@@ -1,0 +1,44 @@
++++
+title = "Merchants Office Furniture · Client Work · Eric Thayer"
+type = "work"
+headline = "Merchants Office Furniture"
+tagline = "A modern storefront for a company founded in 1940."
+summary = "Web design in Sketch for Merchants Office Furniture, a Denver office furniture company established in 1940 that needed a modern storefront."
+clientName = "Merchants Office Furniture"
+when = "2020"
+role = "Web design"
+workType = "Freelance"
+stack = ["Sketch", "Web design"]
+color = "#E07A1F"
+weight = 8
+headerStyle = "small bg-dark gradient-blue-purple-270"
+image = "/images/clients/merchants-hero.webp"
+imageAlt = "Merchants: the home page hero"
+
+[[story]]
+  heading = "The brief"
+  body = "A Denver company with eighty years of history needed a storefront that looked like it belonged to this decade."
+
+[[story]]
+  heading = "The design"
+  body = "Designed in Sketch from the hero through featured projects to the quote builder."
+
+[[story]]
+  heading = "Since then"
+  body = "Delivered in 2020. The live site has since been redesigned by others, so the design lives here."
+
+[[gallery]]
+  src = "/media/clients/merchants-clip-poster.webp"
+  alt = "A scroll through the home page design"
+  width = 960
+  height = 600
+  video = "/media/clients/merchants-clip.webm"
+  videoMp4 = "/media/clients/merchants-clip.mp4"
+
+[[gallery]]
+  src = "/images/clients/merchants-section.webp"
+  alt = "A featured project on the home page"
+  width = 1280
+  height = 720
+
++++

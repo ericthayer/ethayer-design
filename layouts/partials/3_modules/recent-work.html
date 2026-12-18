@@ -1,0 +1,17 @@
+{{/* Recent Work: data-driven from content/work/*.md, ordered by weight. */}}
+{{ $projects := where site.RegularPages "Section" "work" }}
+{{ with $projects }}
+<section class="recent-work pt-2 pb-4" aria-labelledby="recent-work-title">
+  <div class="container-xl">
+    <header class="recent-work__header">
+      <h2 id="recent-work-title" class="h3 mb-0">Recent Work</h2>
+      <a class="recent-work__all" href="{{ "work/" | relURL }}">All Case Studies</a>
+    </header>
+    <div class="project-grid">
+      {{ range .ByWeight }}
+        {{ partial "2_components/project-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

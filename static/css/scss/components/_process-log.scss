@@ -1,0 +1,102 @@
+// Case study process log: misfires, pivots and decisions revisited.
+// Each kind has a text label, so color is never the only signal.
+
+.process-log {
+  --pl-failed: #B3261E;
+  --pl-pivot: #5B2A9A;
+  --pl-iterated: #1F5F7A;
+  --pl-held: #222;
+
+  border-top: 1px solid #E5E5E5;
+  padding-top: 2em;
+
+  // Wide screens: sticky title on the left, entries on the right
+  @media (min-width: $break-992) {
+    align-items: start;
+    column-gap: 2rem;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.process-log__header {
+  @media (min-width: $break-992) {
+    grid-column: 1 / 5;
+    position: sticky;
+    top: 1.5em;
+  }
+}
+
+.process-log__title {
+  @include fonts-loaded-KO;
+  font-size: 2.25em;
+  line-height: 1;
+  margin: 0;
+
+  @media (min-width: $break-992) {
+    font-size: #{"clamp(3rem, 5vw, 5rem)"};
+    line-height: .95;
+  }
+}
+
+.process-log__intro {
+  color: #595959;
+  margin-top: .25em;
+}
+
+.process-log__list {
+  list-style: none;
+  margin: 1.5em 0 0;
+  padding: 0;
+
+  @media (min-width: $break-992) {
+    grid-column: 5 / -1;
+    margin-top: 0;
+  }
+}
+
+.process-log__item {
+  --pl-kind: var(--pl-iterated);
+
+  border-left: 3px solid var(--pl-kind);
+  margin: 0 0 1.75em;
+  padding: 0 0 0 1.25em;
+
+  p { margin: 0; }
+  p + p,
+  h3 + p { margin-top: .4em; }
+}
+
+.process-log__item--failed { --pl-kind: var(--pl-failed); }
+.process-log__item--pivot { --pl-kind: var(--pl-pivot); }
+.process-log__item--held { --pl-kind: var(--pl-held); }
+
+.process-log__meta {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em .75em;
+}
+
+.process-log__kind {
+  @include fonts-loaded-Roboto;
+  background: var(--pl-kind);
+  color: #FFF;
+  display: inline-block;
+  font-size: .75em;
+  letter-spacing: .06em;
+  line-height: 1.6;
+  padding: 0 .6em;
+  text-transform: uppercase;
+}
+
+.process-log__when {
+  color: #595959;
+  font-size: .875em;
+}
+
+.process-log__heading {
+  font-size: 1.35em;
+  line-height: 1.2;
+  margin: .4em 0 0;
+}

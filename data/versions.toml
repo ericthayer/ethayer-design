@@ -1,0 +1,16 @@
+# Portfolio release archive. Newest first.
+# Each archived release lives on its own git branch (archive/vN) with a
+# Netlify branch deploy, so its URL never expires under deploy retention.
+[[release]]
+  version = "6.0.0"
+  date = "2026-12-18"
+  current = true
+  summary = "Recent Work section and case studies, Instrument Sans for body and UI type, mobile layout fixes."
+  source = "https://github.com/ericthayer/ethayer-design"
+
+[[release]]
+  version = "5.5.0"
+  date = "2024-04-09"
+  summary = "Flexbox project grid, QR landing and component library samples, Knockout and Roboto Condensed type."
+  url = "https://archive-v5--ethayer.netlify.app"
+  source = "https://github.com/ericthayer/ethayer-design/tree/v5.5.0"

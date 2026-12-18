@@ -30,15 +30,18 @@ $break-2400: 150em; // 2400px
 
 // Default Font Stacks
 
-$sans-serif: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$sans-serif: "Instrument Sans", -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-$sans-serif-narrow: "Roboto Condensed", $sans-serif;
+$sans-serif-narrow: "Instrument Sans", "Roboto Condensed", $sans-serif;
 
 $serif: "Garamond", "Cambria", Georgia, serif;
 
 $KO: "Knockout-29", $sans-serif-narrow;
 
-$Roboto: "Roboto Condensed", $sans-serif-narrow;
+$Roboto: "Instrument Sans", $sans-serif-narrow;
+
+// Condensed width used for UI labels, links and nav
+$ui-stretch: 85%;
 
 // Colors
 

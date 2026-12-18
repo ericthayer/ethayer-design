@@ -1,79 +1,20 @@
-
-<main id="main" class="main-content" role="main">
-  <!-- header-->
-<header class="sg-header" role="banner">
-  <button class="toggle-button" id="menu-toggle" data-text-original="☰" data-text-swap="✕" role="button" aria-label="open-main-menu" aria-expanded="false">☰</button>
-  <div class="option-select">
-    <p class="title"><a class="home-link" href="/">DMNS</a> - <a href="//github.com/dmnscreativetech/DMNS-Website-2018-2019/">v0.26.1</a></p>
-    <div class="dropdown">
-      <button class="screen-size-toggle" id="resize-toggle" aria-label="resize-content-window" aria-expanded="false"><svg class="icon icon-resize"><use xlink:href="#icon-resize"></use></svg></button>
-      <ul class="toggle-list" hidden>
-        <li><button id="toggle-sm" aria-label="view-content-in-small-screen-mode"><svg class="icon icon-mobile"><use xlink:href="#icon-mobile"></use></svg><span aria-hidden="true">SM</span></button></li>
-        <li class="md"><button id="toggle-md" aria-label="view-content-in-medium-screen-mode"><svg class="icon icon-tablet"><use xlink:href="#icon-tablet"></use></svg><span aria-hidden="true">MD</span></button></li>
-        <li class="lg"><button id="toggle-lg" aria-label="view-content-in-large-screen-mode"><svg class="icon icon-display"><use xlink:href="#icon-display"></use></svg><span aria-hidden="true">LG</span></button></li>
-        <li><button class="no-caps jc-center pr-1 is-active" id="toggle-full" aria-label="view-content-in-fullscreen-mode"><svg class="icon icon-resize-full-screen"><use xlink:href="#icon-resize-full-screen"></use></svg><span aria-hidden="true">Full</span></button></li>
-      </ul>
-    </div>
-  </div>
-</header>
-<!-- nav-->
-<nav class="sg-sidebar" id="sg-sidebar" aria-label="sidebar" hidden>
-  <ul class="sg-sidebar-nav nav flex-column" id="pattern-library-sidenav" role="tablist" aria-orientation="vertical">
-    <li class="nav-item dropdown">
-      <a class="nav-link active show" id="elements-tab" data-toggle="pill" href="#elements-tab-content" role="tab" aria-controls="elements-tab-content" aria-selected="false">Elements</a>
-      <div class="dropdown-menu">
-        <a class="dropdown-item" href="#elements-overview" data-scroll>Overview</a>
-        <a class="dropdown-item" href="#colors" data-scroll>Colors</a>
-        <a class="dropdown-item" href="#typography" data-scroll>Typography</a>
-        <a class="dropdown-item" href="#buttons" data-scroll>Buttons</a>
-        <a class="dropdown-item" href="#actions" data-scroll>Actions</a>
-      </div>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link" id="components-tab" data-toggle="pill" href="#components-tab-content" role="tab" aria-controls="components-tab-content" aria-selected="false">Components</a>
-      <div class="dropdown-menu">
-        <a class="dropdown-item" href="#components-overview" data-scroll>Overview</a>
-        <a class="dropdown-item" href="#components-actions" data-scroll>Actions</a>
-        <a class="dropdown-item" href="#banners" data-scroll>Banners</a>
-        <a class="dropdown-item" href="#bars" data-scroll>Bars</a>
-        <a class="dropdown-item" href="#cards" data-scroll>Cards</a>
-        <a class="dropdown-item" href="#carousels" data-scroll>Carousels</a>
-        <a class="dropdown-item" href="#features" data-scroll>Features</a>
-        <a class="dropdown-item" href="#calendar-filter" data-scroll>Filter</a>
-        <a class="dropdown-item" href="#components-media" data-scroll>Media</a>
-        <a class="dropdown-item" href="#menus" data-scroll>Menus</a>
-        <a class="dropdown-item" href="#comparison-table" data-scroll>Tables</a>
-        <a class="dropdown-item" href="#tabs" data-scroll>Tabs</a>
-        <a class="dropdown-item" href="#text" data-scroll>Text</a>
-      </div>
-    </li>
-    <!-- <li class="nav-item">
-      <a class="nav-link" id="modules-tab" data-toggle="pill" href="#modules-tab-content" role="tab" aria-controls="modules-tab-content" aria-selected="false">Modules</a>
-      <div class="dropdown-menu">
-        <a class="dropdown-item" href="#modules-overview" data-scroll>Overview</a>
-        <a class="dropdown-item" href="#modules-actions" data-scroll>Calendar Filter</a>
-        <a class="dropdown-item" href="#main-menu" data-scroll>Main Menu</a>
-        <a class="dropdown-item" href="#site-header" data-scroll>Site Header</a>
-        <a class="dropdown-item" href="#site-footer" data-scroll>Site Footer</a>
-      </div>
-    </li> -->
-    <!-- <li class="nav-item"><a class="nav-link" id="templates-tab" data-toggle="pill" href="#templates-tab-content" role="tab" aria-controls="templates-tab-content" aria-selected="false">Templates</a></li>
-    <li class="nav-item"><a class="nav-link" id="pages-tab" data-toggle="pill" href="#pages-tab-content" role="tab" aria-controls="pages-tab-content" aria-selected="false">Pages</a></li> -->
-    <li class="nav-item">
-      <a class="nav-link view-all-tabs" id="welcome-tab" data-toggle="pill" href="#0" role="tab" aria-controls="welcome-tab-content" aria-selected="true" data-text-original="View All" data-text-swap="Hide All">View All</a>
-    </li>
-    <li class="nav-item sg-brand">
-      {{ partial "1_elements/site-title.html" . }}
-    </li>
-  </ul>
-</nav>
-<main class="sg-main" id="main" role="main">
-  <div class="sg-content">
-    <!-- Patterns -->
-    <div class="sg-content-wrap tab-content">
-      <!-- Elements -->
-      <div class="tab-pane fade active show" id="elements-tab-content" role="tabpanel" aria-labelledby="elements-tab">
-<pre><code>    &lt;!-- Introduction --&gt;
+<main id=main class=main-content role=main><header class=sg-header role=banner><button class=toggle-button id=menu-toggle data-text-original=☰ data-text-swap=✕ role=button aria-label=open-main-menu aria-expanded=false>☰</button><div class=option-select><p class=title><a class=home-link href=/>DMNS</a> - <a href=//github.com/dmnscreativetech/DMNS-Website-2018-2019/>v0.26.1</a></p><div class=dropdown><button class=screen-size-toggle id=resize-toggle aria-label=resize-content-window aria-expanded=false><svg class="icon icon-resize"><use xlink:href="#icon-resize"/></svg></button><ul class=toggle-list hidden><li><button id=toggle-sm aria-label=view-content-in-small-screen-mode><svg class="icon icon-mobile"><use xlink:href="#icon-mobile"/></svg><span aria-hidden=true>SM</span></button></li><li class=md><button id=toggle-md aria-label=view-content-in-medium-screen-mode><svg class="icon icon-tablet"><use xlink:href="#icon-tablet"/></svg><span aria-hidden=true>MD</span></button></li><li class=lg><button id=toggle-lg aria-label=view-content-in-large-screen-mode><svg class="icon icon-display"><use xlink:href="#icon-display"/></svg><span aria-hidden=true>LG</span></button></li><li><button class="no-caps jc-center pr-1 is-active" id=toggle-full aria-label=view-content-in-fullscreen-mode><svg class="icon icon-resize-full-screen"><use xlink:href="#icon-resize-full-screen"/></svg><span aria-hidden=true>Full</span></button></li></ul></div></div></header><nav class=sg-sidebar id=sg-sidebar aria-label=sidebar hidden><ul class="sg-sidebar-nav nav flex-column" id=pattern-library-sidenav role=tablist aria-orientation=vertical><li class="nav-item dropdown"><a class="nav-link active show" id=elements-tab data-toggle=pill href=#elements-tab-content role=tab aria-controls=elements-tab-content aria-selected=false>Elements</a><div class=dropdown-menu><a class=dropdown-item href=#elements-overview data-scroll>Overview</a>
+<a class=dropdown-item href=#colors data-scroll>Colors</a>
+<a class=dropdown-item href=#typography data-scroll>Typography</a>
+<a class=dropdown-item href=#buttons data-scroll>Buttons</a>
+<a class=dropdown-item href=#actions data-scroll>Actions</a></div></li><li class=nav-item><a class=nav-link id=components-tab data-toggle=pill href=#components-tab-content role=tab aria-controls=components-tab-content aria-selected=false>Components</a><div class=dropdown-menu><a class=dropdown-item href=#components-overview data-scroll>Overview</a>
+<a class=dropdown-item href=#components-actions data-scroll>Actions</a>
+<a class=dropdown-item href=#banners data-scroll>Banners</a>
+<a class=dropdown-item href=#bars data-scroll>Bars</a>
+<a class=dropdown-item href=#cards data-scroll>Cards</a>
+<a class=dropdown-item href=#carousels data-scroll>Carousels</a>
+<a class=dropdown-item href=#features data-scroll>Features</a>
+<a class=dropdown-item href=#calendar-filter data-scroll>Filter</a>
+<a class=dropdown-item href=#components-media data-scroll>Media</a>
+<a class=dropdown-item href=#menus data-scroll>Menus</a>
+<a class=dropdown-item href=#comparison-table data-scroll>Tables</a>
+<a class=dropdown-item href=#tabs data-scroll>Tabs</a>
+<a class=dropdown-item href=#text data-scroll>Text</a></div></li><li class=nav-item><a class="nav-link view-all-tabs" id=welcome-tab data-toggle=pill href=#0 role=tab aria-controls=welcome-tab-content aria-selected=true data-text-original="View All" data-text-swap="Hide All">View All</a></li><li class="nav-item sg-brand">{{ partial "1_elements/site-title.html" . }}</li></ul></nav><main class=sg-main id=main role=main><div class=sg-content><div class="sg-content-wrap tab-content"><div class="tab-pane fade active show" id=elements-tab-content role=tabpanel aria-labelledby=elements-tab><pre><code>    &lt;!-- Introduction --&gt;
     &lt;section class=&quot;sg-module sg-module-intro&quot; id=&quot;elements-overview&quot;&gt;
       &lt;h2 class=&quot;sg-module-title&quot;&gt;Elements&lt;/h2&gt;
       &lt;p class=&quot;sg-module-description mb-0&quot;&gt;The &lt;strong&gt;Elements&lt;/strong&gt; of our interfaces serve as the foundational building blocks that comprise all our user interfaces. These elements include basic HTML elements like form labels, inputs, buttons, and others that can’t be broken down any further without ceasing to be functional.&lt;/p&gt;
@@ -461,135 +402,10 @@
   &lt;/div&gt;
 &lt;!-- END / SG Content Wrap--&gt;
 &lt;/div&gt;
-</code></pre>
-  </div>
-</main>
-  
-</main>
-
-<a class="corner-ribbon bottom-right wip" href="#0">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85 75">
-    <title>construction icon</title>
-    <desc>icon by Yu Luck via https://thenounproject.com/yuluck/</desc>
-    <path d="M57.38,7.33a7,7,0,1,1-7-7A7,7,0,0,1,57.38,7.33Zm-57,68h37l-3-12h-15l-7-12-9,5ZM49.8,48.76l-6.42,9.57,3,17h10l-2-14,8-5,5,12,13,6,4-7.68-9-6.32L71.85,41.54l12.24-4,1.29-.2-3-13-17-10-20,7L34.51,49.57l-5.76,1.89-1.37-3.12-10,4,4,7H32.2l-1.84-4.2Zm0.58-14.43L51.62,44l-7.2,2.36Zm20.73,3.24-1.73-9.24,6.93,3L77,35.66Z"
-      transform="translate(-0.38 -0.33)" />
-  </svg><span>work in progress</span>
-</a>
-  
-  <footer class="site-footer pt-pb-1" role="contentinfo">
-
-  
-<section class="contact-banner container">
-  <h2 class="h3 mb-sm hidden">Contact Me</h2>
-  
-  <div class="flex flex-wrap ai-center jc-between gap-1">
-    
-    
-<div class="contact-nav">
-  <nav class="nav-icons" role="navigation">
-    <ul aria-label="contact-nav">
-      <li class="has-tooltip">
-        <a class="icon-link" href="mailto:ethayer.design@gmail.com?subject=Hi%20Eric.%20Let's%20talk%20about...%20&amp;body=(answering%20these%20items%20will%20help%20me%20better%20understand%20your%20goals)%0A%0AContact%20information%20(company%2C%20name%2C%20role%2C%20phone%20number%2C%20etc)%3A%0A%0AWhat%20can%20I%20help%20you%20with?%20(project%20type%2C%20concept %2C%20outline%2C%20etc)%3A%0A%0ATimeline%20(start%20date%2C%20end%20date)%3A%0A%0AProject%20budget%20(greater%20than%20%2450%2C000%20range%20%7C%20%2430%2C000%E2%80%93%2420%2C000%20range%20%7C%20%2420%2C000%E2%80%93%2410%2C000%20range%20%7C%20less%20than%20%245%2C000)%3A%0A%0ASincerely%2C&#10;">
-          <svg class="icon icon-mail">
-            <use xlink:href="#icon-envelope" />
-          </svg><span class="sr-only">Send me an email</span>
-          <span class="icon-tooltip flush-l">Email Me</span>
-        </a>
-      </li>
-      <li class="has-tooltip">
-        <a class="icon-link" href="//linkedin.com/in/ethayerdesign/">
-          <svg class="icon">
-            <use xlink:href="#icon-linkedin" />
-          </svg><span class="sr-only">Find me on LinkedIn.</span>
-          <span class="icon-tooltip">LinkedIn</span>
-        </a>
-      </li>
-      <li class="has-tooltip">
-        <a class="icon-link" href="//github.com/ericthayer/">
-          <svg class="icon">
-            <use xlink:href="#icon-github" />
-          </svg><span class="sr-only">Visit my GitHub profile.</span>
-          <span class="icon-tooltip">GitHub</span>
-        </a>
-      </li>
-      <li class="has-tooltip">
-        <a class="icon-link" href="//codepen.io/ericthayer/">
-          <svg class="icon">
-            <use xlink:href="#icon-codepen" />
-          </svg><span class="sr-only">Visit my CodePen page.</span>
-          <span class="icon-tooltip">CodePen</span>
-        </a>
-      </li>
-      <li class="has-tooltip">
-        <a class="icon-link" href="//dribbble.com/ethayer/">
-          <svg class="icon">
-            <use xlink:href="#icon-dribbble" />
-          </svg><span class="sr-only">View my Dribbble profile.</span>
-          <span class="icon-tooltip">Dribbble</span>
-        </a>
-      </li>
-    </ul>
-  </nav>
-</div>
-
-    <p class="copyrights mb-0"><a href="https://github.com/ericthayer/ethayer-design">
-  <span class="sr-only">release version</span>
-  <span aria-hidden="true">v</span>5.5.0</a> -
-  
-  <span>Built with <a href="//gohugo.io/">Hugo</a></span>
-  <span>/ <a href="//app.netlify.com/">Netlify</a></span>
-</p>
-
-
-  </div>
-</section>
-  
-  </footer>
-
-  
-
-
-
- 
-
-
-<script>
-  if ('serviceWorker' in navigator) {
-
-    navigator.serviceWorker.register('\/sw.js').then(function() {
-      
-      console.log('ServiceWorker registration successful');
-    }).catch(function(err) {
-      
-      console.log('ServiceWorker registration failed: ', err);
-    });
-  }
-</script>
-
-<script src="/js/min/script.min.js" defer></script>
-
-<script defer>
-  var html = document.documentElement;
-
-  if (sessionStorage.fontsLoaded) {
-    html.classList.add("fonts-loaded");
-  } else {
-    var script = document.createElement("script");
-    script.src = "\/js/libs/fontfaceobserver.js";
-    script.async = true;
-
-    script.onload = function() {
-      var KO94 = new FontFaceObserver("Knockout-29");
-      var Roboto = new FontFaceObserver("Roboto Condensed", {});
-
-      Promise.all([KO94.load(), Roboto.load()]).then(function() {
-        html.classList.add("fonts-loaded");
-        sessionStorage.fontsLoaded = true;
-      });
-    };
-    document.head.appendChild(script);
-  }
-</script>
-
-  </body>
-</html>
+</code></pre></div></main></main><a class="corner-ribbon bottom-right wip" href=#0><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85 75"><title>construction icon</title><desc>icon by Yu Luck via https://thenounproject.com/yuluck/</desc><path d="M57.38 7.33a7 7 0 11-7-7 7 7 0 017 7zm-57 68h37l-3-12h-15l-7-12-9 5zM49.8 48.76l-6.42 9.57 3 17h10l-2-14 8-5 5 12 13 6 4-7.68-9-6.32-3.53-18.79 12.24-4 1.29-.2-3-13-17-10-20 7L34.51 49.57l-5.76 1.89-1.37-3.12-10 4 4 7H32.2l-1.84-4.2zm.58-14.43L51.62 44l-7.2 2.36zm20.73 3.24-1.73-9.24 6.93 3L77 35.66z" transform="translate(-0.38 -0.33)"/></svg><span>work in progress</span></a><footer class="site-footer pt-pb-1" role=contentinfo><section class="contact-banner container"><h2 class="h3 mb-sm hidden">Contact Me</h2><div class="flex flex-wrap ai-center jc-between gap-1"><div class=contact-nav><nav class=nav-icons role=navigation><ul aria-label=contact-nav><li class=has-tooltip><a class=icon-link href="mailto:ethayer.design@gmail.com?subject=Hi%20Eric.%20Let's%20talk%20about...%20&amp;body=(answering%20these%20items%20will%20help%20me%20better%20understand%20your%20goals)%0A%0AContact%20information%20(company%2C%20name%2C%20role%2C%20phone%20number%2C%20etc)%3A%0A%0AWhat%20can%20I%20help%20you%20with?%20(project%20type%2C%20concept %2C%20outline%2C%20etc)%3A%0A%0ATimeline%20(start%20date%2C%20end%20date)%3A%0A%0AProject%20budget%20(greater%20than%20%2450%2C000%20range%20%7C%20%2430%2C000%E2%80%93%2420%2C000%20range%20%7C%20%2420%2C000%E2%80%93%2410%2C000%20range%20%7C%20less%20than%20%245%2C000)%3A%0A%0ASincerely%2C"><svg class="icon icon-mail"><use xlink:href="#icon-envelope"/></svg><span class=sr-only>Send Me an Email</span>
+<span class="icon-tooltip flush-l">Email Me</span></a></li><li class=has-tooltip><a class=icon-link href=//linkedin.com/in/ethayerdesign/><svg class="icon"><use xlink:href="#icon-linkedin"/></svg><span class=sr-only>Find Me on LinkedIn</span>
+<span class=icon-tooltip>LinkedIn</span></a></li><li class=has-tooltip><a class=icon-link href=//github.com/ericthayer/><svg class="icon"><use xlink:href="#icon-github"/></svg><span class=sr-only>Visit My GitHub Profile</span>
+<span class=icon-tooltip>GitHub</span></a></li><li class=has-tooltip><a class=icon-link href=//codepen.io/ericthayer/><svg class="icon"><use xlink:href="#icon-codepen"/></svg><span class=sr-only>Visit My CodePen Page</span>
+<span class=icon-tooltip>CodePen</span></a></li><li class=has-tooltip><a class=icon-link href=//dribbble.com/ethayer/><svg class="icon"><use xlink:href="#icon-dribbble"/></svg><span class=sr-only>View My Dribbble Profile</span>
+<span class=icon-tooltip>Dribbble</span></a></li></ul></nav></div><p class="copyrights mb-0"><a href=/versions/><span class=sr-only>release version</span>
+<span aria-hidden=true>v</span>6.0.0</a></p></div></section></footer><script>"serviceWorker"in navigator&&navigator.serviceWorker.register("/sw.js").then(function(){console.log("ServiceWorker registration successful")}).catch(function(e){console.log("ServiceWorker registration failed: ",e)})</script><script src=/js/min/script.min.js defer></script><script defer>var script,html=document.documentElement;sessionStorage.fontsLoaded?html.classList.add("fonts-loaded"):(script=document.createElement("script"),script.src="/js/libs/fontfaceobserver.js",script.async=!0,script.onload=function(){var e=new FontFaceObserver("Knockout-29"),t=new FontFaceObserver("Instrument Sans",{});Promise.all([e.load(),t.load()]).then(function(){html.classList.add("fonts-loaded"),sessionStorage.fontsLoaded=!0})},document.head.appendChild(script))</script></body></html>

@@ -32,9 +32,9 @@
 
     script.onload = function() {
       var KO94 = new FontFaceObserver("Knockout-29");
-      var Roboto = new FontFaceObserver("Roboto Condensed", {});
+      var UISans = new FontFaceObserver("Instrument Sans", {});
 
-      Promise.all([KO94.load(), Roboto.load()]).then(function() {
+      Promise.all([KO94.load(), UISans.load()]).then(function() {
         html.classList.add("fonts-loaded");
         sessionStorage.fontsLoaded = true;
       });
