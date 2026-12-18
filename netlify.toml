@@ -1,9 +1,13 @@
-# Pin the Hugo version. Without it Netlify uses its newest Hugo, which removed
-# resources.ToCSS / resources.PostCSS that layouts/partials/1_elements/head.html uses.
+# ethayer.design publishes the prebuilt public/ folder, the same way the
+# repo has always committed public/. Netlify does not run Hugo, so a build
+# image change (Node, Hugo, dashboard command) cannot break the deploy.
+#
+# Before committing a change, rebuild locally:
+#   npm install && hugo   (Hugo extended 0.127.0; 0.128+ removed resources.ToCSS)
 [build]
-  command = "hugo"
+  command = "echo 'Publishing prebuilt public/ (Hugo 0.127.0)'"
   publish = "public"
 
 [build.environment]
   HUGO_VERSION = "0.127.0"
-  HUGO_ENV = "production"
+  NODE_VERSION = "22"

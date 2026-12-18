@@ -25,7 +25,7 @@
   
   
   <link rel="preload" href="/css/fonts/Knockout-HTF29-JuniorLiteweight-subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/css/fonts/RobotoCondensed-Regular-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/css/fonts/InstrumentSans-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="style" href="/css/styles.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="/css/styles.min.css" crossorigin="anonymous">
 </head>
@@ -738,9 +738,9 @@
 
     script.onload = function() {
       var KO94 = new FontFaceObserver("Knockout-29");
-      var Roboto = new FontFaceObserver("Roboto Condensed", {});
+      var UISans = new FontFaceObserver("Instrument Sans", {});
 
-      Promise.all([KO94.load(), Roboto.load()]).then(function() {
+      Promise.all([KO94.load(), UISans.load()]).then(function() {
         html.classList.add("fonts-loaded");
         sessionStorage.fontsLoaded = true;
       });

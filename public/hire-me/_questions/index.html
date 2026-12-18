@@ -105,12 +105,11 @@
   </nav>
 </div>
 
-    <p class="copyrights mb-0"><a href="https://github.com/ericthayer/ethayer-design">
+    <p class="copyrights mb-0"><a href="/versions/">
   <span class="sr-only">release version</span>
-  <span aria-hidden="true">v</span>5.5.0</a> -
+  <span aria-hidden="true">v</span>6.0.0</a> <span aria-hidden="true">·</span>
   
-  <span>Built with <a href="//gohugo.io/">Hugo</a></span>
-  <span>/ <a href="//app.netlify.com/">Netlify</a></span>
+  <button type="button" class="credits-trigger" data-credits-open>Credits</button>
 </p>
 
 
@@ -118,6 +117,16 @@
 </section>
   
   </footer>
+
+  
+
+
+
+<credits-dialog button-class="credits__btn" primary-class="credits__btn--primary"></credits-dialog>
+<script type="application/json" id="credits-data">{"contact":{"body":"I design and build interfaces, design systems and the front ends behind them. If you have a project or a role in mind, I would love to hear about it.","heading":"Work with me","more":[{"detail":"in/ethayerdesign","href":"https://www.linkedin.com/in/ethayerdesign/","label":"LinkedIn"},{"detail":"@ericthayer","href":"https://github.com/ericthayer","label":"GitHub"},{"detail":"@ericthayer","href":"https://codepen.io/ericthayer/","label":"CodePen"}],"primary":{"detail":"ethayer.design@gmail.com","href":"mailto:ethayer.design@gmail.com?subject=ethayer.design%3A%20let's%20talk","label":"Email me"}},"eyebrow":"About this site","footer":"Built with Hugo on Netlify.","lede":"This is v6.0.0 of my portfolio, rebuilt in December 2026. Every earlier version stays online.","sections":[{"heading":"Made by","id":"made","items":[{"detail":"Eric Thayer","term":"Design and code"},{"detail":"Agentic engineering, directed by me","term":"Process"},{"detail":"Knockout by Jonathan Hoefler, Hoefler\u0026Co.","term":"Headlines"},{"detail":"Instrument Sans by Rodrigo Fuenzalida and Jordan Egstad","term":"Text"}],"kind":"pairs"},{"heading":"Tech stack","id":"stack","items":[{"detail":"Hugo, a static site generator","term":"Site"},{"detail":"Sass and PostCSS with Autoprefixer","term":"Styles"},{"detail":"Vanilla JavaScript and a Web Component for this dialog","term":"Scripts"},{"detail":"Service worker for offline visits, hosted on Netlify","term":"Platform"}],"kind":"pairs"},{"heading":"Fun facts","id":"facts","items":["Recent Work reads the same project data as my three 2026 advent calendars.","The text font is one variable file that covers every weight and width on the page.","The version number in the footer opens the archive of every release."],"kind":"notes"},{"heading":"Tips","id":"tips","items":["Add `?credits` to any address to open this dialog on load.","Every case study links to the live project and, where it is public, its source."],"kind":"notes"},{"heading":"More","id":"more","items":[{"detail":"Every release of this site","href":"/versions/","label":"All versions"},{"detail":"A year of work as a boardwalk","href":"https://advent-design-boardwalk.netlify.app/","label":"Advent 2026"},{"detail":"This site on GitHub","href":"https://github.com/ericthayer/ethayer-design","label":"Source code"}],"kind":"links"}],"title":"Credits"}</script>
+<script type="module" src="/js/credits/main.js"></script>
+
+
 
   
 
@@ -153,9 +162,9 @@
 
     script.onload = function() {
       var KO94 = new FontFaceObserver("Knockout-29");
-      var Roboto = new FontFaceObserver("Roboto Condensed", {});
+      var UISans = new FontFaceObserver("Instrument Sans", {});
 
-      Promise.all([KO94.load(), Roboto.load()]).then(function() {
+      Promise.all([KO94.load(), UISans.load()]).then(function() {
         html.classList.add("fonts-loaded");
         sessionStorage.fontsLoaded = true;
       });
