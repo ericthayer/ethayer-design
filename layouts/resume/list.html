@@ -1,0 +1,70 @@
+{{ partial "4_templates/header.html" . }}
+{{ partial "2_components/headlines/headline.html" . }}
+</header>
+{{ $r := site.Data.resume }}
+<main id="main" class="main-content" role="main">
+  <article class="resume container pt-4 pb-4" aria-labelledby="resume-name">
+    <header class="resume__head">
+      <h2 id="resume-name" class="resume__name">{{ $r.name }}</h2>
+      <p class="resume__title">{{ $r.title }} · {{ $r.location }}</p>
+      <ul class="resume__contact" aria-label="Contact and profiles">
+        <li><a href="mailto:{{ $r.email }}">{{ $r.email }}</a></li>
+        {{ range $r.links }}<li><a href="{{ .href }}"><span class="resume__contact-label">{{ .label }}</span> <span class="resume__contact-url">{{ .display }}</span></a></li>{{ end }}
+      </ul>
+      <div class="resume__actions">
+        <a class="resume__button" href="{{ $r.pdf }}" download>Download PDF</a>
+        <button type="button" class="resume__button resume__button--ghost" data-print>Print</button>
+      </div>
+    </header>
+
+    <div class="resume__grid">
+      <div class="resume__main">
+        <section class="resume__section" aria-labelledby="resume-summary">
+          <h2 id="resume-summary" class="resume__label">Summary</h2>
+          <p class="resume__summary">{{ $r.summary }}</p>
+          <ul class="resume__highlights" aria-label="Highlights">
+            {{ range $r.highlights }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span></li>{{ end }}
+          </ul>
+        </section>
+
+        <section class="resume__section" aria-labelledby="resume-experience">
+          <h2 id="resume-experience" class="resume__label">Professional Experience</h2>
+          {{ range $r.experience }}
+          <section class="resume__job">
+            <header class="resume__job-head">
+              <h3 class="resume__role">{{ .role }}</h3>
+              <p class="resume__company">{{ .company }}<span aria-hidden="true"> · </span><span class="resume__where">{{ .location }}</span></p>
+              <p class="resume__dates">{{ .dates }}</p>
+            </header>
+            <ul class="resume__bullets">
+              {{ range .bullets }}<li>{{ . }}</li>{{ end }}
+            </ul>
+          </section>
+          {{ end }}
+        </section>
+      </div>
+
+      <aside class="resume__side" aria-label="Skills and education">
+        <section class="resume__section" aria-labelledby="resume-skills">
+          <h2 id="resume-skills" class="resume__label">Core Competencies</h2>
+          {{ range $r.competencies }}
+          <h3 class="resume__group">{{ .group }}</h3>
+          <ul class="resume__chips">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+          {{ end }}
+        </section>
+        <section class="resume__section" aria-labelledby="resume-education">
+          <h2 id="resume-education" class="resume__label">Education</h2>
+          {{ range $r.education }}
+          <p class="resume__degree"><strong>{{ .degree }}</strong><br>{{ .school }} · {{ .year }}</p>
+          {{ end }}
+        </section>
+        <section class="resume__section" aria-labelledby="resume-refs">
+          <h2 id="resume-refs" class="resume__label">References</h2>
+          <p>Available on request.</p>
+        </section>
+      </aside>
+    </div>
+  </article>
+</main>
+<script type="module" src="{{ "js/resume/print.js" | relURL }}"></script>
+{{ partial "4_templates/footer.html" . }}
