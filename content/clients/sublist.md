@@ -15,7 +15,7 @@ headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/clients/sublist-hero.webp"
 imageAlt = "SubList: app screens and flows in Adobe XD"
 link = "https://xd.adobe.com/view/f6018739-abfe-4c02-9fd3-aa9cfd99a9f8-a352/"
-linkLabel = "Open the prototype"
+linkLabel = "Open the Prototype"
 
 [[story]]
   heading = "The question"

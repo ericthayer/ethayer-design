@@ -17,7 +17,7 @@ imageAlt = "QR Landing Page: the product page on phones"
 phone = "/images/clients/qr-landing-phone.webp"
 phoneAlt = "The QR landing page on a phone"
 link = "https://qrlanding.netlify.app/"
-linkLabel = "View the demo"
+linkLabel = "View the Demo"
 processStyle = "notes"
 processTitle = "Trade-offs"
 
@@ -27,7 +27,7 @@ processTitle = "Trade-offs"
 
 [[links]]
   href = "/clients/figma-design-template/"
-  label = "Related: the Figma design template"
+  label = "Related: The Figma Design Template"
 
 [[story]]
   heading = "Where it started"

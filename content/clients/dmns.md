@@ -17,11 +17,11 @@ imageAlt = "Denver Museum of Nature & Science: the home page"
 phone = "/images/clients/dmns-phone.webp"
 phoneAlt = "The museum home page on a phone"
 link = "https://dmns.netlify.app/"
-linkLabel = "View the build"
+linkLabel = "View the Build"
 
 [[links]]
   href = "https://dmns.netlify.app/pattern-library/"
-  label = "Pattern library"
+  label = "Pattern Library"
 
 [[story]]
   heading = "The audience"

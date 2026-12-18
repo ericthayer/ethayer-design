@@ -9,7 +9,7 @@ footer = "Built with Hugo on Netlify."
   heading = "Work with me"
   body = "I design and build interfaces, design systems and the front ends behind them. If you have a project or a role in mind, I would love to hear about it."
   [contact.primary]
-    label = "Email me"
+    label = "Email Me"
     href = "mailto:ethayer.design@gmail.com?subject=ethayer.design%3A%20let's%20talk"
     detail = "ethayer.design@gmail.com"
   [[contact.more]]
@@ -83,7 +83,7 @@ footer = "Built with Hugo on Netlify."
   id = "more"
   heading = "More"
   [[sections.items]]
-    label = "All versions"
+    label = "All Versions"
     href = "/versions/"
     detail = "Every release of this site"
   [[sections.items]]
@@ -91,6 +91,6 @@ footer = "Built with Hugo on Netlify."
     href = "https://advent-design-boardwalk.netlify.app/"
     detail = "A year of work as a boardwalk"
   [[sections.items]]
-    label = "Source code"
+    label = "Source Code"
     href = "https://github.com/ericthayer/ethayer-design"
     detail = "This site on GitHub"

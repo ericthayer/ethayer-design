@@ -28,7 +28,7 @@ processIntro = "Most of the work was keeping three calendars in step."
 
 [[links]]
   href = "https://advent-design-atlas.netlify.app/"
-  label = "Visit the bento calendar"
+  label = "Visit the Bento Calendar"
 
 [[links]]
   href = "https://github.com/ericthayer/advent-calendar"

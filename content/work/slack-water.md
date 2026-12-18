@@ -16,7 +16,7 @@ imageAlt = "Slack Water: the app-slack-water.netlify.app home page"
 phone = "/images/work/slack-water-phone.webp"
 phoneAlt = "The Slack Water app on a phone"
 link = "https://app-slack-water.netlify.app/"
-linkLabel = "Visit the brand guide"
+linkLabel = "Visit the Brand Guide"
 
 lesson = "Pick the platform you can verify. A faster app you can test beats a native one you can't."
 
@@ -24,7 +24,7 @@ processStyle = "decisions"
 processTitle = "The calls that shaped it"
 [[links]]
   href = "https://app-slack-water.netlify.app/app/"
-  label = "Visit the Slack Water app"
+  label = "Visit the Slack Water App"
 
 [[links]]
   href = "https://github.com/ericthayer/slack-water"

@@ -28,7 +28,7 @@
           {{ with .Params.workType }}<div><dt>Type</dt><dd>{{ . }}</dd></div>{{ else }}{{ if .Params.client }}<div><dt>Type</dt><dd>Client concept</dd></div>{{ end }}{{ end }}
         </dl>
         {{ with .Params.link }}
-          <a class="case-study__cta" href="{{ . }}">{{ $.Params.linkLabel | default "View project" }}</a>
+          <a class="case-study__cta" href="{{ . }}">{{ $.Params.linkLabel | default "View Project" }}</a>
         {{ end }}
         {{ with .Params.links }}
         <ul class="case-study__links">
@@ -91,7 +91,7 @@
 
       <nav class="case-study__nav" aria-label="More case studies">
         {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev">{{ .Params.headline }}</a>{{ end }}
-        {{ if eq .Section "clients" }}<a href="{{ "clients/" | relURL }}">All client work</a>{{ else }}<a href="{{ "work/" | relURL }}">All case studies</a>{{ end }}
+        {{ if eq .Section "clients" }}<a href="{{ "clients/" | relURL }}">All Client Work</a>{{ else }}<a href="{{ "work/" | relURL }}">All Case Studies</a>{{ end }}
         {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next">{{ .Params.headline }}</a>{{ end }}
       </nav>
     </div>

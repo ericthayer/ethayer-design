@@ -19,7 +19,7 @@ linkLabel = "Open in Figma"
 
 [[links]]
   href = "/clients/qr-landing/"
-  label = "Related: the QR landing page"
+  label = "Related: The QR Landing Page"
 
 [[story]]
   heading = "The problem"
