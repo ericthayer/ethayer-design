@@ -21,7 +21,7 @@ _assets/
 
 node_modules/
 
-public/js/libs/
+# public/js/libs/ is published as-is (fontfaceobserver loads from it)
 
 public/css/scss/
 
