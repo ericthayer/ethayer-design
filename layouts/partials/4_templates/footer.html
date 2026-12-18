@@ -5,7 +5,7 @@
   
   </footer>
 
-  {{ partial "2_components/credits-dialog.html" . }}
+  {{ if eq .Section "versions" }}{{ partial "2_components/credits-dialog.html" . }}{{ end }}
 
   {{ partial "scripts/main-js.html" . }}
 
