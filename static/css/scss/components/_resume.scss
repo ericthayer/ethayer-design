@@ -195,3 +195,6 @@
   line-height: 1.45;
   margin: 0 0 .9em;
 }
+
+// The header wordmark already names the page on screen; the PDF and print keep the full name.
+.resume__name-print { display: none; }

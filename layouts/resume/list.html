@@ -6,7 +6,7 @@
 <main id="main" class="main-content" role="main">
   <article class="resume container pt-4 pb-4" aria-labelledby="resume-name">
     <header class="resume__head">
-      <h1 id="resume-name" class="resume__name">{{ $r.name }}</h1>
+      <h1 id="resume-name" class="resume__name"><span class="resume__name-screen">Résumé</span><span class="resume__name-print">{{ $r.name }}</span></h1>
       <p class="resume__title">{{ $r.title }} · {{ $r.location }}</p>
       <ul class="resume__contact" aria-label="Contact and profiles">
         <li><a href="mailto:{{ $r.email }}">{{ $r.email }}</a></li>

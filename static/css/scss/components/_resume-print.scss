@@ -26,6 +26,8 @@
     }
 
     .resume__name { font-size: 30pt; }
+    .resume__name-screen { display: none; }
+    .resume__name-print { display: inline; }
     .resume__title { font-size: 11pt; margin-bottom: .5em; }
     .resume__head { padding-bottom: .9em; }
 
