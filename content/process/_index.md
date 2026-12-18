@@ -2,5 +2,5 @@
 type = "page"
 page = "process/process.html"
 title = "Process"
-description = "Eric Thayer is a Web Designer and Front-end Developer from Denver Colorado"
+description = "Eric Thayer is a Web Designer and Front-End Developer from Denver Colorado"
 +++
