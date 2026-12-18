@@ -7,13 +7,18 @@ when = "October 2026"
 role = "Product design + build"
 stack = ["Onboarding", "Shadow DOM", "React"]
 glyph = "PW"
-color = "#4F46E5"
+color = "#0D9488"
 weight = 13
 headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/projects/playwell.webp"
-imageAlt = "Playwell Studio: picking a target on the live page while editing a three-step tour"
-link = "https://github.com/ericthayer/playwell"
-linkLabel = "View on GitHub"
+imageAlt = "Playwell: the playwell-onboarding-gpxr.bolt.host home page"
+phone = "/images/projects/playwell-phone.webp"
+phoneAlt = "The Playwell home page on a phone"
+link = "https://playwell-onboarding-gpxr.bolt.host/"
+linkLabel = "Try the Live Demo"
+[[links]]
+  href = "https://github.com/ericthayer/playwell"
+  label = "Source on GitHub"
 
 [[story]]
   heading = "Tours that look bolted on"
@@ -25,13 +30,13 @@ linkLabel = "View on GitHub"
 
 [[story]]
   heading = "Private by default"
-  body = "Telemetry is opt-in and never captures page content or form input. The repo covers the contracts and a first local vertical slice, with Playwright and axe suites; cloud and CDN deployment are next on the roadmap."
+  body = "Telemetry is opt-in and never captures page content or form input. The live demo runs a sample tour on a CRM page and opens Studio in the browser; the repo adds the API, Postgres storage and Playwright and axe suites."
 
 [[gallery]]
   src = "/images/projects/playwell-2.webp"
-  alt = "Playwell Studio: previewing a draft step on the host page"
+  alt = "Playwell: the sample tour spotlighting the deal pipeline on a demo CRM"
 
 [[gallery]]
   src = "/images/projects/playwell-3.webp"
-  alt = "Playwell Studio: analytics for the welcome tour, with starts, completions and step views"
+  alt = "Playwell Studio: five steps, a live preview of the CRM and tour theme controls"
 +++
