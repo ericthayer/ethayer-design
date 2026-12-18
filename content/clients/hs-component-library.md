@@ -14,8 +14,6 @@ weight = 2
 headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/clients/hs-hero.webp"
 imageAlt = "Health Scholars Component Library: the HSPagination docs page in Storybook"
-link = "https://hs-library.healthscholars.com/?path=/story/documentation-documentation-home--page"
-linkLabel = "View the Library"
 
 [[story]]
   heading = "Six apps, one interface"
