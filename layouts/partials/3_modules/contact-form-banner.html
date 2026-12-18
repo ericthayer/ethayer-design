@@ -16,27 +16,27 @@
             <label class="flex" for="Name">Name
               <!-- <span class="req-mark ml-a text-sm-r">required</span> -->
             </label>
-            <input id="Name" name="Name" type="text" class="required" title="This is a required field" autocomplete="true" required>
+            <input id="Name" name="Name" type="text" class="required" autocomplete="name" required>
           </div>
           <!-- Email Address -->
           <div class="input-row">
             <label class="flex" for="Email">Email
               <!-- <span class="req-mark ml-a text-sm-r">required</span> -->
             </label>
-            <input id="Email" name="Email" type="email" class="required" title="This is a required field" autocomplete="true" required>
+            <input id="Email" name="Email" type="email" class="required" autocomplete="email" required>
           </div>
           <!-- Phone Number -->
           <div class="input-row">
-            <label for="Phone">Phone</label>
-            <input id="Phone" name="Phone" type="tel" title="your best contact phone number" autocomplete="true">
+            <label for="Phone">Phone <span class="contact-form__optional">(Optional)</span></label>
+            <input id="Phone" name="Phone" type="tel" autocomplete="tel">
           </div>
         </div>
         <!-- Form Group (right) -->
         <div class="form-group form-group-right flex flex-wrap">
           <!-- Message Detail -->
           <div class="input-row">
-            <label for="Message">Project Description</label>
-            <textarea id="Message" name="Message" title="leave me a message if you want"></textarea>
+            <label for="Message">How Can I Help?</label>
+            <textarea id="Message" name="Message" rows="6"></textarea>
           </div>
         </div>
         <p class="sr-only hidden">
@@ -46,7 +46,7 @@
         </p>
         <!-- Submit -->
         <div class="submit-input pt-sm md-pt-1">
-          <button class="submit-button text-sm" type="submit" tabindex="0">
+          <button class="submit-button" type="submit">
             <span>Send</span>
           </button>
         </div>
