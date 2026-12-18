@@ -2,7 +2,7 @@
 <div class="container-xl flex-layout">
   <!-- Onsite Support QR Landing -->
   <figure class="media-item spotlight">
-    <a class="media-wrap web" href="//qrlanding.netlify.app/">
+    <a class="media-wrap web" href="{{ "clients/qr-landing/" | relURL }}">
       <img
         class="lazyload"
         src="https://github.com/ericthayer/qr-landing/raw/main/media/qr-landing-demo-04.png"
@@ -40,7 +40,7 @@
   <!-- Health Scholars Component Library -->
   <figure class="media-item media-light spotlight">
     <a
-      href="//hs-library.healthscholars.com/?path=/story/documentation-documentation-home--page"
+      href="{{ "clients/hs-component-library/" | relURL }}"
       class="media-wrap img"
     >
       <img
@@ -59,7 +59,7 @@
   </figure>
   <!-- MadRamps -->
   <figure class="media-item media-light">
-    <a class="media-wrap img" href="//madramps.com/">
+    <a class="media-wrap img" href="{{ "clients/mad-ramps/" | relURL }}">
       <img
         class="lazyload"
         src="images/content-img/portfolio/web/img-portfolio-mad-ramps-home.webp"
@@ -78,7 +78,7 @@
   <figure class="media-item">
     <a
       class="media-wrap img"
-      href="https://www.figma.com/file/sVLBxIeqZxFLzCOxh0C8vw/onsite-support-landing-page-design-template-CURRENT?type=design&node-id=0%3A1&mode=design&t=vLqzkvIhhXlnsyue-1"
+      href="{{ "clients/figma-design-template/" | relURL }}"
     >
       <img
         class="lazyload"
@@ -96,19 +96,13 @@
   </figure>
   <!-- NYT UI -->
   <figure class="media-item media-light">
-    <a class="media-wrap web lazyload" href="//cdpn.io/pen/LYRMzdM">
-      <iframe
+    <a class="media-wrap img" href="{{ "clients/nyt-ui/" | relURL }}">
+      <img
         class="lazyload"
-        src="//cdpn.io/pen/debug/LYRMzdM"
-        title="NYT UI demo on CodePen"
-        width="100%"
-        height="auto"
-        frameborder="0"
+        src="images/clients/nyt-ui-desk.webp"
+        alt="NYT UI step-by-step guide screens"
         loading="lazy"
-        webkitallowfullscreen
-        mozallowfullscreen
-        allowfullscreen
-      ></iframe>
+      />
       <time class="time-stamp" datetime="2021">
         <span class="sr-only">Successfully delivered</span>2021</time
       >
@@ -119,7 +113,7 @@
   </figure>
   <!-- DMNS -->
   <figure class="media-item media-light">
-    <a href="//dmns.netlify.app/" class="media-wrap img">
+    <a href="{{ "clients/dmns/" | relURL }}" class="media-wrap img">
       <img
         class="lazyload"
         src="images/content-img/16x9/img-16x9-DMNS.webp"
@@ -187,7 +181,7 @@
   <figure class="media-item media-light">
     <a
       class="media-wrap img"
-      href="https://xd.adobe.com/view/f6018739-abfe-4c02-9fd3-aa9cfd99a9f8-a352/"
+      href="{{ "clients/sublist/" | relURL }}"
     >
       <img
         class="lazyload"
@@ -227,7 +221,7 @@
   <figure class="media-item media-light">
     <a
       class="media-wrap img"
-      href="//www.merchantsofficefurniture.com/"
+      href="{{ "clients/merchants/" | relURL }}"
     >
       <img
         class="lazyload"
@@ -246,14 +240,13 @@
   <!-- Curiteva -->
   <figure class="media-item media-light">
     <a
-      data-fslightbox
       class="media-wrap img"
-      href="images/content-img/portfolio/web/img-portfolio-curiteva-home-v1.4.webp"
+      href="{{ "clients/curiteva/" | relURL }}"
     >
       <img
         class="lazyload"
         src="images/content-img/portfolio/web/img-portfolio-curiteva-home-v1.4.webp"
-        alt="Samples of some coded art done in CodePen."
+        alt="Curiteva home page design"
         loading="lazy"
       />
       <time class="time-stamp" datetime="2020">

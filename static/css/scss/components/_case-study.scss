@@ -64,6 +64,9 @@ $cs-wide: $break-992;
     gap: 2rem;
     grid-column: 1 / 10 !important;
     grid-template-columns: minmax(0, 2fr) minmax(0, 7fr);
+
+    &.no-numeral { grid-template-columns: minmax(0, 1fr); }
+    &.no-numeral .case-study__lede { grid-column: 1; }
   }
 }
 

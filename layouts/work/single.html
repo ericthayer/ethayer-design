@@ -14,7 +14,7 @@
       </figure>
       {{ end }}
 
-      <div class="case-study__intro">
+      <div class="case-study__intro{{ if not .Params.adventDay }} no-numeral{{ end }}">
         {{ with .Params.adventDay }}<span class="case-study__numeral" aria-hidden="true">{{ printf "%02d" . }}</span>{{ end }}
         {{ with .Params.summary }}<p class="case-study__lede">{{ . }}</p>{{ end }}
       </div>
@@ -22,9 +22,9 @@
       <aside class="case-study__facts" aria-label="Project facts">
         <dl>
           <div><dt>When</dt><dd>{{ .Params.when }}</dd></div>
-          <div><dt>Role</dt><dd>{{ .Params.role }}</dd></div>
+          {{ with .Params.role }}<div><dt>Role</dt><dd>{{ . }}</dd></div>{{ end }}
           {{ with .Params.stack }}<div><dt>Focus</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
-          {{ if .Params.client }}<div><dt>Type</dt><dd>Client concept</dd></div>{{ end }}
+          {{ with .Params.workType }}<div><dt>Type</dt><dd>{{ . }}</dd></div>{{ else }}{{ if .Params.client }}<div><dt>Type</dt><dd>Client concept</dd></div>{{ end }}{{ end }}
         </dl>
         {{ with .Params.link }}
           <a class="case-study__cta" href="{{ . }}">{{ $.Params.linkLabel | default "View project" }}</a>
@@ -53,7 +53,7 @@
       {{ $gallery := .Params.gallery | default slice }}
       {{ if ge (len $gallery) 1 }}{{ with index $gallery 0 }}
       <figure class="case-study__plate case-study__plate--wide">
-        <img src="{{ .src }}" alt="{{ .alt }}" width="1280" height="720" loading="lazy" decoding="async">
+        <img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" loading="lazy" decoding="async">
         <figcaption>{{ .alt }}</figcaption>
       </figure>
       {{ end }}{{ end }}
@@ -62,7 +62,7 @@
 
       {{ if ge (len $gallery) 2 }}{{ with index $gallery 1 }}
       <figure class="case-study__plate case-study__plate--offset">
-        <img src="{{ .src }}" alt="{{ .alt }}" width="1280" height="720" loading="lazy" decoding="async">
+        <img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" loading="lazy" decoding="async">
         <figcaption>{{ .alt }}</figcaption>
       </figure>
       {{ end }}{{ end }}
@@ -76,7 +76,7 @@
 
       <nav class="case-study__nav" aria-label="More case studies">
         {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev">{{ .Params.headline }}</a>{{ end }}
-        <a href="{{ "work/" | relURL }}">All case studies</a>
+        {{ if eq .Section "clients" }}<a href="{{ "clients/" | relURL }}">All client work</a>{{ else }}<a href="{{ "work/" | relURL }}">All case studies</a>{{ end }}
         {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next">{{ .Params.headline }}</a>{{ end }}
       </nav>
     </div>
