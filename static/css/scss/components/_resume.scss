@@ -197,4 +197,5 @@
 }
 
 // The header wordmark already names the page on screen; the PDF and print keep the full name.
-.resume__name-print { display: none; }
+.resume__name-print,
+.resume__print-only { display: none; }

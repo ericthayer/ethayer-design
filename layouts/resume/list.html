@@ -10,7 +10,7 @@
       <p class="resume__title">{{ $r.title }} · {{ $r.location }}</p>
       <ul class="resume__contact" aria-label="Contact and profiles">
         <li><a href="mailto:{{ $r.email }}">{{ $r.email }}</a></li>
-        {{ range $r.links }}<li><a href="{{ .href }}"><span class="resume__contact-label">{{ .label }}</span> <span class="resume__contact-url">{{ .display }}</span></a></li>{{ end }}
+        {{ range $r.links }}<li{{ if .printOnly }} class="resume__print-only"{{ end }}><a href="{{ .href }}"><span class="resume__contact-label">{{ .label }}</span> <span class="resume__contact-url">{{ .display }}</span></a></li>{{ end }}
       </ul>
       <div class="resume__actions">
         <a class="resume__button" href="{{ $r.pdf }}" download>Download PDF</a>
