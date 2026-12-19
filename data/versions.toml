@@ -9,7 +9,7 @@
 [[release]]
   version = "6.1.0"
   date = "2026-12-19"
-  summary = "Add contribution-grid hero edge (parked, unused). Main navigation, Work tabs, Contact page, About timeline and case study pager."
+  summary = "Main navigation, Work tabs, a new Contact page, an About timeline and next/previous paging between case studies."
 
 [[release]]
   version = "6.0.0"
