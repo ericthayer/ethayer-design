@@ -27,7 +27,7 @@ assetDir = "static"
   weight = 3
 
 [[menu.main]]
-  name = "Hire Me"
+  name = "Contact"
   url = "/hire-me/"
   weight = 4
 

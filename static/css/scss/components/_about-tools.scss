@@ -129,3 +129,14 @@
 
   li { break-inside: avoid; margin-bottom: .35em; }
 }
+
+// Design-systems timeline under Career: sits on the About column, not the wide grid.
+.about-page__timeline {
+  margin-top: 3em;
+
+  .ds-timeline { padding-top: 0 !important; padding-bottom: 0 !important; }
+  .container-xl { padding-inline: 0; }
+  .recent-work__header,
+  .ds-timeline__intro,
+  .ds-timeline__companies { padding-inline: 0; }
+}

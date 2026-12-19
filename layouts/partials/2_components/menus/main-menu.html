@@ -10,10 +10,11 @@
       </button>
       <ul id="nav-main-list" class="nav-main__list">
         {{ $here := .RelPermalink }}
-        {{ $inWork := or (eq .Type "work") (hasPrefix $here "/clients/") (hasPrefix $here "/timeline/") }}
+        {{ $inWork := or (eq .Type "work") (hasPrefix $here "/clients/") }}
+        {{ $inAbout := hasPrefix $here "/timeline/" }}
         {{ range .Site.Menus.main }}
           {{ $exact := eq $here .URL }}
-          {{ $section := and (not $exact) (or (hasPrefix $here .URL) (and $inWork (eq .URL "/work/"))) }}
+          {{ $section := and (not $exact) (or (hasPrefix $here .URL) (and $inWork (eq .URL "/work/")) (and $inAbout (eq .URL "/about/"))) }}
           <li class="nav-main__item{{ if or $exact $section }} active{{ end }}">
             <a class="nav-main__link" href="{{ .URL }}"{{ if $exact }} aria-current="page"{{ else if $section }} aria-current="true"{{ end }}>
               <span>{{ .Name }}</span>

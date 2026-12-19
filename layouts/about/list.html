@@ -40,9 +40,13 @@
       </ol>
     </section>
 
+    <div class="about-page__timeline">
+      {{ partial "3_modules/ds-timeline.html" . }}
+    </div>
+
     <nav class="about-page__actions button-group" aria-label="Next steps">
       <a class="resume__button" href="{{ "resume/" | relURL }}">View Resume</a>
-      <a class="resume__button resume__button--ghost" href="{{ "hire-me/" | relURL }}">Hire Me</a>
+      <a class="resume__button resume__button--ghost" href="{{ "hire-me/" | relURL }}">Contact</a>
     </nav>
   </div>
   {{ .Content }}

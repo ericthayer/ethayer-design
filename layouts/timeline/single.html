@@ -33,7 +33,7 @@
     {{ end }}
 
     <nav class="deep-dive__next button-group" aria-label="More">
-      <a class="resume__button resume__button--ghost" href="{{ "work/#ds-timeline-title" | relURL }}">Back to Work</a>
+      <a class="resume__button resume__button--ghost" href="{{ "about/#ds-timeline-title" | relURL }}">Back to About</a>
       {{ with $t.caseStudy }}<a class="resume__button resume__button--ghost" href="{{ . | relURL }}">{{ $t.caseStudyLabel }}</a>{{ end }}
       {{ with $.Params.other }}<a class="resume__button" href="{{ . | relURL }}">{{ $.Params.otherLabel }}</a>{{ end }}
     </nav>
