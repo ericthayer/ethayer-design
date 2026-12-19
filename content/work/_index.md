@@ -1,6 +1,6 @@
 +++
 title = "Design Work · Eric Thayer"
 headline = "Design Work"
-subtitle = "Products, tools and experiments from 2026: accessibility, agent tooling and design systems."
+subtitle = "Recent case studies and client products, from design systems and agent tooling to storefronts and prototypes."
 headerStyle = "small bg-dark gradient-blue-purple-270"
 +++

@@ -1,10 +1,10 @@
 +++
 type = "page"
 page = "/hire-me"
-title = "Hire Me"
+title = "Contact · Eric Thayer"
 description = "At my dream job, my team and I would…"
-headline = "Hire Me"
-subtitle = "I'm want to be part of a product design or development team that cares deeply about communication, accessibility and performance based UI/UX solutions."
+headline = "Let’s Build Something"
+subtitle = "I want to be part of a product design or development team that cares deeply about communication, accessibility and performance based UI/UX solutions."
 headerStyle = "small bg-dark gradient-blue-purple-270"
 headerBGImage = ""
 +++
