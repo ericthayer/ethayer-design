@@ -19,7 +19,7 @@ linkLabel = "Visit madramps.com"
 
 processStyle = "decisions"
 processTitle = "How it went"
-processIntro = "No process notes survive from this one, so these are the calls the design and the live site show."
+processIntro = "The calls that shaped the storefront, and what happened to them after launch."
 
 [[story]]
   heading = "The brief"

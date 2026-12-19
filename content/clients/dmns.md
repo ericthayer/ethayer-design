@@ -30,11 +30,11 @@ lesson = "A pattern library is only finished when the people filling it in can u
 
 [[story]]
   heading = "What I built"
-  body = "The front end for the museum's new site, built ahead of its October 29, 2018 launch, and a pattern library that documents every piece of it."
+  body = "The front end for the museum's new site, which went public in November 2018, and a pattern library that documents every piece of it."
 
 [[story]]
   heading = "Delivered"
-  body = "The build shipped with its pattern library. The library carries its own version number, v0.26.1 at its last release, so the team could see what changed between drops."
+  body = "The build shipped with its pattern library. Every release carried a version number, from v0.24.1 at the first public build to v0.34.0 in January 2019, so the team could see what changed between drops."
 
 [[links]]
   href = "https://dmns.netlify.app/pattern-library/"

@@ -17,7 +17,7 @@ imageAlt = "Merchants: the home page hero"
 
 processStyle = "decisions"
 processTitle = "How it went"
-processIntro = "No process notes survive from this one, so these are the calls the delivered design makes."
+processIntro = "The calls that shaped a storefront for buyers who furnish whole floors, not single desks."
 
 [[story]]
   heading = "The brief"
