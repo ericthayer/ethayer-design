@@ -13,7 +13,7 @@ caseStudyLabel = "Read the CoBank Design System Case Study"
 [[years]]
   year = "2025"
   title = "Year two: leading the system"
-  intro = "My role moved into design system leadership. I took ownership of CoBank's official design system and led development and governance of Agrikit, our React and Material UI component library, published as a Storybook instance. It serves 100+ developers and 10 designers across 10+ teams."
+  intro = "My role moved into design system leadership. I took ownership of CoBank's official design system and led development and governance of Agrikit, our React and Material UI component library, published as a Storybook instance. It serves 120+ developers and designers."
 
   [[years.sections]]
     heading = "Agrikit: component library and platform"
@@ -93,6 +93,19 @@ caseStudyLabel = "Read the CoBank Design System Case Study"
     ]
 
   [[years.sections]]
+    heading = "CoBank Theme: tokens compiled from Sass"
+    skills = ["Design Tokens", "Sass", "Bootstrap", "Dark Mode", "Technical Writing"]
+    paras = [
+      "I wrote the technical doc for the CoBank theme, a custom CSS configuration that uses Bootstrap Sass loops to compile CoBank's visual language into design tokens. The goal was one source of truth: the same system in the Figma libraries and in the production code.",
+      "At build time, primitive token values in _cobank.scss map to Sass variables in _bootstrap-overrides.scss, and a custom Bootstrap loop in _root.scss compiles them into CSS custom properties. Those properties then drive elements, components and utility classes, so the theme can change at a granular level.",
+    ]
+    points = [
+      "Tokens cover brand and state colors with 0–900 scales, text, background and border variants, typography, sizing, spacing, radius and shadow.",
+      "A light theme and a dark mode, switched with data-bs-theme.",
+      "Guidance for theming with utility classes (text, background and border colors, spacing, layout, breakpoints) and for accessibility helpers such as visually-hidden.",
+    ]
+
+  [[years.sections]]
     heading = "Collaboration across the bank"
     skills = ["Cross-Functional Collaboration", "Information Architecture", "Agile Planning"]
     paras = [
@@ -101,13 +114,13 @@ caseStudyLabel = "Read the CoBank Design System Case Study"
     ]
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/cobank/pi-planning-teams.jpg"
+      src = "/images/timeline/cobank/pi-planning-teams.webp"
       caption = "Teams at our first PI planning event."
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/cobank/ia-card-sorting.jpg"
+      src = "/images/timeline/cobank/ia-card-sorting.webp"
       caption = "Information architecture card sorting during a site mapping session."
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/cobank/dependency-map.jpg"
+      src = "/images/timeline/cobank/dependency-map.webp"
       caption = "A dependency map connecting features to the teams needed to finish them."

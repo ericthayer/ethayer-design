@@ -30,9 +30,9 @@
     <section class="about-page__section" aria-labelledby="about-career">
       <h2 id="about-career" class="about-page__label">Career</h2>
       <ol class="about-page__career" reversed>
-        {{ range $r.experience }}
+        {{ range where $r.experience "aboutHide" "!=" true }}
         <li>
-          <span class="about-page__role">{{ .role }}</span>
+          <span class="about-page__role">{{ .aboutRole | default .role }}</span>
           <span class="about-page__company">{{ .company }}</span>
           <span class="about-page__dates">{{ .dates }}</span>
         </li>

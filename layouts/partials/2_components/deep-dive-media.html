@@ -16,7 +16,7 @@
     {{ else if eq .kind "video" }}
       <video src="{{ .src }}" controls muted playsinline preload="metadata" aria-label="{{ .caption }}"></video>
     {{ else }}
-      <img src="{{ .src }}" alt="{{ .caption }}" loading="lazy" decoding="async">
+      <a class="deep-dive__zoom" href="{{ .src }}" aria-label="Open full size: {{ .caption }}"><img src="{{ .src }}" alt="{{ .caption }}" loading="lazy" decoding="async"></a>
     {{ end }}
     <figcaption>{{ .caption }}</figcaption>
   </figure>

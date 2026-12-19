@@ -33,20 +33,36 @@ story = [
       caption = "Workbench product video."
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/flow-editor-node-redesign.png"
-      caption = "Flow editor node redesign, 2022."
+      src = "/images/timeline/health-scholars/scene-builder-wireframe.webp"
+      caption = "Prōto scene builder wireframe."
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/scene-builder-wireframe.png"
-      caption = "Scene builder wireframe."
+      src = "/images/timeline/health-scholars/course-builder-prototype.webp"
+      caption = "Course builder prototype in Sketch."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/flow-editor-node-audit.webp"
+      caption = "Flow editor node UI audit, September 2022."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/flow-editor-node-redesign.webp"
+      caption = "Flow editor node redesign."
     [[years.sections.media]]
       kind = "video"
-      src = "/images/timeline/health-scholars/proto-ui-layout.mp4"
-      caption = "Prōto UI layout in code."
+      src = "/images/timeline/health-scholars/node-ui.mp4"
+      caption = "Node UI built in code."
+    [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/scene-editor.mp4"
+      caption = "Scene editor 1.0 in code."
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/course-launcher-vr.png"
+      src = "/images/timeline/health-scholars/course-launcher-vr.webp"
       caption = "Cosmōs course launcher UI in VR."
+    [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/course-launcher-review.mp4"
+      caption = "Course launcher UI review, February 2023."
 
   [[years.sections]]
     heading = "Stroke, the facilitator menu and the VR survey"
@@ -54,21 +70,45 @@ story = [
     paras = ["Interfaces for the Stroke application, including eye-gaze and hand-target cues and the scoring UI, a facilitator menu, and a second version of the in-app VR survey."]
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/stroke-scoring-ui.png"
+      src = "/images/timeline/health-scholars/stroke-eye-gaze.webp"
+      caption = "Stroke: eye-gaze point of view."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/stroke-hand-targets.webp"
+      caption = "Stroke: hand targets with tooltips."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/stroke-scoring-ui.webp"
       caption = "Stroke scoring UI."
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/facilitator-menu.png"
+      src = "/images/timeline/health-scholars/facilitator-menu.webp"
       caption = "Facilitator menu mockup."
+    [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/facilitator-menu.mp4"
+      caption = "Facilitator menu demo."
+    [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/vr-survey-v2.mp4"
+      caption = "VR survey version 2, demoed in VR."
 
   [[years.sections]]
     heading = "Web services and hs-library"
     skills = ["Design Systems", "Storybook", "Product Design", "Figma"]
     paras = ["Designed a User Manager prototype in Figma and a Content Library, and published the design system as hs-library, a Storybook component library."]
     [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/content-library.mp4"
+      caption = "Content Library."
+    [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/design-system-0.1.0.png"
-      caption = "Health Scholars design system 0.1.0."
+      src = "/images/timeline/health-scholars/design-system-0.1.0.webp"
+      caption = "hs-library design system 0.1.0 in Storybook."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/design-system-storybook.webp"
+      caption = "hs-library documentation."
 
   [[years.sections]]
     heading = "healthscholars.com"
@@ -76,7 +116,7 @@ story = [
     paras = ["Another theme update for the public website."]
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/healthscholars-home-2022.png"
+      src = "/images/timeline/health-scholars/healthscholars-home-2022.webp"
       caption = "New public design theme."
 
 [[years]]
@@ -90,7 +130,7 @@ story = [
     paras = ["A personal goal this year was to plan and outline one shared system for the Web Services, VR and Marketing teams. Taking inspiration from Spotify, it started from a foundation of design tokens that each team would build on. We aimed to launch the first web version in Q2 2022."]
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/design-system-foundation-deck.png"
+      src = "/images/timeline/health-scholars/design-system-foundation-deck.webp"
       caption = "Presentation deck showing the system foundation and its scopes."
 
   [[years.sections]]
@@ -99,8 +139,12 @@ story = [
     paras = ["We revised the details view and data tables and upgraded Vuetify. The account landing page gained usage charts, facility and department search, contract editing and notes. After performance work and bug fixes, we exported the app as a web component so legacy platform users could use it."]
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/entitlements-details-v4.png"
+      src = "/images/timeline/health-scholars/entitlements-details-v4.webp"
       caption = "Version 4 of the account details view: flexible sections, a lighter theme and reordered content."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/contract-chart.webp"
+      caption = "Alternative mockup of a usage timeline for all licensed applications."
     [[years.sections.media]]
       kind = "video"
       src = "/images/timeline/health-scholars/entitlements-search.mp4"
@@ -112,17 +156,33 @@ story = [
     paras = ["We overhauled intents management into several web apps, with GraphQL and Postgres work and coordination with the VR engineers on new endpoints. The multi-intent voice system lets a learner give several commands in one utterance, such as starting compressions, giving a drug and shocking the patient, and each one triggers a different character."]
     [[years.sections.media]]
       kind = "video"
-      src = "/images/timeline/health-scholars/intents-management.mp4"
-      caption = "Four web apps that let administrators assign voice commands to VR characters."
+      src = "/images/timeline/health-scholars/voice-configuration.mp4"
+      caption = "Voice configuration app."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/intent-keyword-manager-2021.webp"
+      caption = "Intent Keyword Manager."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/course-management.webp"
+      caption = "Course management app prototyping."
 
   [[years.sections]]
     heading = "VR survey with UI Toolkit"
     skills = ["VR UI", "Unity UI Toolkit", "Research Ops"]
     paras = ["We built a VR survey with UI Toolkit that runs after every simulation. It sends feedback straight to our database and emails the product owner."]
     [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/vr-survey-v1.mp4"
+      caption = "VR survey version 1, demoed in VR."
+    [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/survey-panel-listening.png"
+      src = "/images/timeline/health-scholars/survey-panel-listening.webp"
       caption = "Visual feedback while a user speaks their answers."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/survey-panel-details.webp"
+      caption = "Initial mockup with notes."
 
 [[years]]
   year = "2020"
@@ -137,8 +197,16 @@ story = [
       "Entitlement Manager designs were done in code now that we had a code base and theme. The Intent Keyword Manager moved to a GraphQL and Hasura back end with a web app theme built on Vuetify, our first attempt at a micro-service instead of one all-encompassing app. For the Assignment Manager we moved the platform to Vue-only components and refactored the main navigation to work without Laravel.",
     ]
     [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/entitlements-v3.mp4"
+      caption = "Entitlement Manager data table and account details."
+    [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/intent-keyword-manager.png"
+      src = "/images/timeline/health-scholars/entitlements-breakdown.webp"
+      caption = "New imagery and a revised data table layout."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/intent-keyword-manager.webp"
       caption = "Intent Keyword Manager on the new web app theme."
     [[years.sections.media]]
       kind = "video"
@@ -159,8 +227,24 @@ story = [
       caption = "Pediatric Emergency Assessment public demo."
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/pat-chart-v3.png"
-      caption = "Pediatric Assessment Triangle chart, version 3 (final)."
+      src = "/images/timeline/health-scholars/pec-ui-toolkit.webp"
+      caption = "Our first implementation of Unity UI Toolkit."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/pec-panel-placement.webp"
+      caption = "UI panel placement in the Unity environment."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/pat-chart-v1.webp"
+      caption = "Pediatric Assessment Triangle chart, version 1."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/pat-chart-v2.webp"
+      caption = "Version 2."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/pat-chart-v3.webp"
+      caption = "Version 3 (final)."
 
   [[years.sections]]
     heading = "Working through the pandemic"
@@ -181,28 +265,56 @@ story = [
     ]
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/design-sprint-desk.jpg"
-      caption = "My desk covered in design sprint artifacts the night before the last day."
+      src = "/images/timeline/health-scholars/sprint-can-we.webp"
+      caption = "A “Can we…” statement from the sprint."
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/sprint-storyboard.jpg"
+      src = "/images/timeline/health-scholars/sprint-user-map.webp"
+      caption = "Our user map target."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/sprint-dot-voting.webp"
+      caption = "Concept sketches with dot voting."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/sprint-storyboard.webp"
       caption = "Final storyboard for the prototype."
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/priority-guide.png"
+      src = "/images/timeline/health-scholars/design-sprint-desk.webp"
+      caption = "My desk covered in sprint artifacts the night before the last day."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/sprint-artifacts.webp"
+      caption = "Final sprint artifacts. We switched to InVision Freehand soon after to cut waste."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/priority-guide.webp"
       caption = "Priority guide: screen elements ranked by the user's needs."
     [[years.sections.media]]
       kind = "video"
       src = "/images/timeline/health-scholars/entitlement-prototype.mp4"
       caption = "Code prototype built with Vue.js."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/entitlement-dashboard-v1.webp"
+      caption = "Dashboard design version 1: licenses, app usage and status labels."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/entitlement-dashboard-v2.webp"
+      caption = "Version 2 dropped the icons from the status labels."
 
   [[years.sections]]
     heading = "Intents management"
     skills = ["Product Design", "Voice UI"]
     paras = ["We needed a way to manage the voice recordings captured in each voice-enabled app, built on Google's Speech-to-Text, so the system would match learners' spoken commands to the right character actions. A web tool captured real phrases from medical professionals to tune it."]
     [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/voice-recognition.mp4"
+      caption = "A user talking to an application through the voice recognition system."
+    [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/intents-manager-concept.png"
+      src = "/images/timeline/health-scholars/intents-manager-concept.webp"
       caption = "Proposed UI revision in Adobe XD."
 
   [[years.sections]]
@@ -213,6 +325,14 @@ story = [
       kind = "youtube"
       id = "KU5JM__6Jzk"
       caption = "ACLS: I made the intro motion graphic and the in-app displays."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/fior-login.webp"
+      caption = "Fire in the O.R. VR login: form submission."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/fior-login-error.webp"
+      caption = "Input validation error."
 
 [[years]]
   year = "2018"
@@ -228,9 +348,17 @@ story = [
       src = "/images/timeline/health-scholars/sim-ui-styleguide.mp4"
       caption = "My updated version of the platform's component library."
     [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/sim-ui-color.webp"
+      caption = "My first contribution to the design system: the color page."
+    [[years.sections.media]]
       kind = "video"
       src = "/images/timeline/health-scholars/scheduling-calendar.mp4"
       caption = "The SimCalendar scheduling component in the platform."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/personas-whiteboard.webp"
+      caption = "Whiteboard personas for SimCore learners and training admins."
 
   [[years.sections]]
     heading = "Rebrand"
@@ -238,7 +366,7 @@ story = [
     paras = ["A few months in we moved offices and merged with Optera, a VR development company. We took on a new brand identity and rolled out the new UI theme across the platform."]
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/my-todos-rebrand.png"
+      src = "/images/timeline/health-scholars/my-todos-rebrand.webp"
       caption = "My To-dos page with the new brand theme."
 
   [[years.sections]]
@@ -246,9 +374,17 @@ story = [
     skills = ["Design Discovery", "Information Architecture", "Stakeholder Presentations"]
     paras = ["We started imagining the next version of the platform from new user data. I mapped the platform by user type and requirements and built the pitch for the board. The Launch Pad hub concept for training managers and learners became the beginning of Workbench."]
     [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/launch-pad-discovery.mp4"
+      caption = "From outline to final discovery document in Sketch."
+    [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/launch-pad-user-audit.png"
+      src = "/images/timeline/health-scholars/launch-pad-user-audit.webp"
       caption = "Visual map of the new platform hub."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/launch-pad-wireframe.webp"
+      caption = "HTML wireframe of the Launch Pad on CodePen."
 
   [[years.sections]]
     heading = "VR UI, marketing and onboarding"
@@ -260,5 +396,21 @@ story = [
       caption = "Fire in the O.R. public demo, before the new UI revisions."
     [[years.sections.media]]
       kind = "image"
-      src = "/images/timeline/health-scholars/healthscholars-landing.jpg"
-      caption = "The new healthscholars.com landing page after the rebrand."
+      src = "/images/timeline/health-scholars/fior-score-board.webp"
+      caption = "Fire in the O.R. floating panel UI."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/fior-look-target.webp"
+      caption = "Directional cue that guides the learner's eye in VR."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/fior-storyboard.webp"
+      caption = "Storyboard concept for the fire triad assessment."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/fior-hand-control-guide.webp"
+      caption = "VR onboarding guide used at medical trade shows."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/healthscholars-landing.webp"
+      caption = "The healthscholars.com landing page after the rebrand."

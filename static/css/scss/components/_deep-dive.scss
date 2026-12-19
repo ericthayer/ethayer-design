@@ -135,7 +135,7 @@
 .deep-dive__media {
   display: grid;
   gap: 1.25em;
-  grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 16rem)"}, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 13rem)"}, 1fr));
   margin-top: 1.25em;
 }
 
@@ -160,6 +160,25 @@
 }
 
 .deep-dive__figure--wide { grid-column: 1 / -1; }
+
+// Thumbnails share one crop so tall screenshots don't take over; the link opens the full image.
+.deep-dive__zoom {
+  display: block;
+
+  img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: top;
+    transition: box-shadow .2s ease;
+  }
+
+  &:hover img,
+  &:focus-visible img { box-shadow: 0 0 0 2px #639; }
+
+  &:focus-visible { outline: 2px solid #639; outline-offset: 3px; }
+}
+
+.deep-dive__figure video { aspect-ratio: 4 / 3; object-fit: contain; background: #111; }
 
 .deep-dive__frame {
   aspect-ratio: 16 / 9;

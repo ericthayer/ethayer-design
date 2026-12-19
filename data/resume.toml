@@ -67,6 +67,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "Threecolts, Inc. (Onsite Support)"
+  aboutHide = true # left off /about/ (Eric, Dec 2026); still on the résumé
   role = "Lead UI/UX Designer & Front-End Developer"
   location = "Remote"
   dates = "Jun 2023 – Nov 2024"
@@ -78,6 +79,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "Health Scholars"
+  aboutRole = "Design Engineer"
   role = "UI/UX Designer & Front-End Developer"
   location = "Westminster, CO"
   dates = "Dec 2017 – Jul 2023"
@@ -90,6 +92,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "ethayer.design / KyaMedia"
+  aboutRole = "Product Designer"
   role = "UI/UX Designer & Front-End Architecture Consultant"
   location = "Denver, CO"
   dates = "Jul 2015 – Dec 2017"
@@ -101,6 +104,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "The Navigators"
+  aboutRole = "Web Designer"
   role = "UI Designer & Front-End Developer"
   location = "Colorado Springs, CO"
   dates = "Jan 2011 – Jul 2015"
@@ -112,6 +116,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "Defense Language Institute Foreign Language Center (DOD)"
+  aboutRole = "Multimedia Specialist"
   role = "Multimedia Specialist & Front-End Designer"
   location = "Monterey, CA"
   dates = "Jul 2010 – Sep 2013"
