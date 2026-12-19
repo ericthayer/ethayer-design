@@ -8,6 +8,7 @@ role = "Design + build"
 stack = ["Theming", "Web Components", "TypeScript"]
 glyph = "RL"
 color = "#E8590C"
+tool = true
 weight = 11
 headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/projects/right-label.webp"

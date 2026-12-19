@@ -19,6 +19,7 @@
 @import "scss/elements/images";
 @import "scss/elements/icons";
 @import "scss/elements/buttons";
+@import "scss/elements/button-group";
 @import "scss/elements/toggle-button";
 @import "scss/elements/lists";
 @import "scss/elements/tooltip";
@@ -32,6 +33,8 @@
 // Components
 @import "scss/components/navigation";
 @import "scss/components/nav-main";
+@import "scss/components/site-menu";
+@import "scss/components/tab-set";
 @import "scss/components/nav-icons";
 @import "scss/components/cards";
 @import "scss/components/banner-headline";
@@ -47,6 +50,9 @@
 @import "scss/components/process-variants";
 @import "scss/components/motion";
 @import "scss/components/resume";
+@import "scss/components/about-tools";
+@import "scss/components/ds-timeline";
+@import "scss/components/deep-dive";
 @import "scss/components/resume-print";
 
 // Modules

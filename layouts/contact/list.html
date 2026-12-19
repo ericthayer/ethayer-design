@@ -1,0 +1,10 @@
+{{ partial "4_templates/header.html" . }}
+{{ partial "2_components/headlines/headline.html" . }}
+</header>
+<!-- Main: the contact form first, then what I'm looking for. -->
+<main id="main" class="main-content" role="main">
+  {{ partial "3_modules/contact-form-banner.html" . }}
+  {{ .Content }}
+</main>
+{{ partial "1_elements/wip-icon.html" . }}
+{{ partial "4_templates/footer.html" . }}

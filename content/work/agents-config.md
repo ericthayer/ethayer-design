@@ -8,6 +8,7 @@ role = "Design + build"
 stack = ["npm package", "CLI", "AI tooling"]
 glyph = "AC"
 color = "#7AA2FF"
+tool = true
 weight = 12
 headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/projects/agents-config.webp"

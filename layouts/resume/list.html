@@ -12,7 +12,7 @@
         <li><a href="mailto:{{ $r.email }}">{{ $r.email }}</a></li>
         {{ range $r.links }}<li{{ if .printOnly }} class="resume__print-only"{{ end }}><a href="{{ .href }}"><span class="resume__contact-label">{{ .label }}</span> <span class="resume__contact-url">{{ .display }}</span></a></li>{{ end }}
       </ul>
-      <div class="resume__actions">
+      <div class="resume__actions button-group">
         <a class="resume__button" href="{{ $r.pdf }}" download>Download PDF</a>
         <button type="button" class="resume__button resume__button--ghost" data-print>Print</button>
       </div>
@@ -24,7 +24,7 @@
           <h2 id="resume-summary" class="resume__label">Summary</h2>
           <p class="resume__summary">{{ $r.summary }}</p>
           <ul class="resume__highlights" aria-label="Highlights">
-            {{ range $r.highlights }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span></li>{{ end }}
+            {{ range $r.highlights }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span>{{ with .company }} <span class="resume__highlight-company">{{ . }}</span>{{ end }}</li>{{ end }}
           </ul>
         </section>
 

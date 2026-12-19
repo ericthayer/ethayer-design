@@ -1,0 +1,219 @@
+// <site-menu>: main navigation with a full-screen menu below 48em.
+// Inline link styles come from _nav-main.scss; this file adds the toggle and the panel.
+// Without JS the toggle stays hidden and the links render inline (see _nav-main.scss).
+
+$site-menu-ease: cubic-bezier(.2, .7, .2, 1);
+
+site-menu,
+.site-menu {
+  display: flex;
+  align-items: stretch;
+}
+
+// Toggle (only visible once JS marks the menu collapsible)
+
+.menu-toggle {
+  @include fonts-loaded-KO;
+  align-items: center;
+  align-self: stretch;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  font-size: 1.125rem;
+  gap: .625rem;
+  letter-spacing: .05rem;
+  min-height: 3rem;
+  min-width: 3rem;
+  padding: 1rem 1.5rem;
+  position: relative;
+  text-transform: uppercase;
+  transition: background-color .3s ease;
+  z-index: 2;
+
+  &[hidden] { display: none; }
+
+  &:hover,
+  &:focus-visible {
+    background-color: rgba(black, .2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FFF;
+    outline-offset: -4px;
+  }
+}
+
+.menu-toggle__icon {
+  display: inline-block;
+  height: .75rem;
+  position: relative;
+  width: 1.375rem;
+
+  &::before,
+  &::after,
+  span {
+    background-color: currentColor;
+    content: "";
+    height: 2px;
+    left: 0;
+    position: absolute;
+    transition: transform .35s $site-menu-ease, opacity .2s ease;
+    width: 100%;
+  }
+
+  &::before { top: 0; }
+  span { top: calc(50% - 1px); }
+  &::after { bottom: 0; }
+
+  [aria-expanded="true"] > & {
+    &::before { transform: translateY(calc(.375rem - 1px)) rotate(45deg); }
+    span { opacity: 0; }
+    &::after { transform: translateY(calc(-.375rem + 1px)) rotate(-45deg); }
+  }
+}
+
+// Collapsed bar: logo left, toggle right, on one row at every small width.
+
+.main-menu:has(site-menu[collapsible]) {
+  flex-direction: row;
+
+  .site-title {
+    flex: 0 1 14em;
+    padding-top: 1em;
+    padding-bottom: 1em;
+    position: relative;
+    z-index: 2;
+  }
+}
+
+// Full-screen panel
+
+site-menu[collapsible] {
+  .nav-main {
+    align-items: stretch;
+  }
+
+  .nav-main__list {
+    @include gradient-purple-blue-45;
+    background:
+      linear-gradient(rgba(#1b1a1a, .35), rgba(#1b1a1a, .6)),
+      linear-gradient(160deg, $purple 10%, $blue 100%) !important;
+    align-items: stretch;
+    clip-path: inset(0 0 100% 0);
+    flex-direction: column;
+    gap: #{"clamp(1rem, 4vh, 2rem)"};
+    inset: 0;
+    justify-content: center;
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6rem 1.5rem 3rem;
+    position: fixed;
+    text-align: left;
+    transition: clip-path .5s $site-menu-ease, visibility 0s linear .5s;
+    visibility: hidden;
+    z-index: 1;
+  }
+
+  .nav-main__item {
+    flex-grow: 0;
+    justify-content: flex-start;
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity .3s ease, transform .45s $site-menu-ease;
+
+    &.active {
+      background-color: transparent;
+    }
+  }
+
+  .nav-main__link {
+    font-size: #{"clamp(2.75rem, 15vw, 4.5rem)"};
+    line-height: 1;
+    padding: .5rem .25rem;
+    text-align: left;
+
+    .fonts-loaded & {
+      font-size: #{"clamp(2.75rem, 15vw, 4.5rem)"};
+    }
+
+    &::after {
+      display: none;
+    }
+
+    span {
+      background-image: linear-gradient(currentColor, currentColor);
+      background-position: 0 100%;
+      background-repeat: no-repeat;
+      background-size: 0 .08em;
+      padding-bottom: .05em;
+      transition: background-size .35s $site-menu-ease;
+    }
+
+    &:hover span,
+    &:focus-visible span,
+    &[aria-current] span {
+      background-size: 100% .08em;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #FFF;
+      outline-offset: 2px;
+    }
+  }
+
+  &[open] {
+    .nav-main__list {
+      clip-path: inset(0 0 0 0);
+      transition: clip-path .5s $site-menu-ease, visibility 0s;
+      visibility: visible;
+    }
+
+    .nav-main__item {
+      opacity: 1;
+      transform: none;
+
+      @for $i from 1 through 6 {
+        &:nth-child(#{$i}) { transition-delay: #{.12s + ($i - 1) * .05s}; }
+      }
+    }
+  }
+}
+
+// While open: lift the header bar above the page and stop the page scrolling behind it.
+
+.site-menu-open {
+  overflow: hidden;
+
+  .main-menu {
+    position: relative;
+    z-index: 1000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  site-menu[collapsible] .nav-main__list,
+  site-menu[collapsible][open] .nav-main__list {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity .2s ease, visibility 0s linear .2s;
+  }
+
+  site-menu[collapsible][open] .nav-main__list {
+    opacity: 1;
+    transition: opacity .2s ease, visibility 0s;
+  }
+
+  site-menu[collapsible] .nav-main__item,
+  .menu-toggle__icon::before,
+  .menu-toggle__icon::after,
+  .menu-toggle__icon span {
+    transform: none;
+    transition: none;
+  }
+
+  site-menu[collapsible][open] .nav-main__item { transition: none; }
+}

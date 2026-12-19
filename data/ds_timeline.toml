@@ -1,0 +1,76 @@
+# Design-systems timeline shown on /about/ (layouts/partials/3_modules/ds-timeline.html).
+# Source: Eric's Notion employment timeline (CoBank and Health Scholars pages), Dec 2026.
+# Only facts stated there. Entries are newest first inside each company.
+
+title = "Design Systems, Two Teams"
+intro = "Nearly six years at Health Scholars and three at CoBank, building and running design systems."
+
+[[companies]]
+  id = "cobank"
+  name = "CoBank"
+  role = "Senior UX Engineer"
+  dates = "Dec 2023 – Present"
+  summary = "Built a design system from scratch with a team of four, then took ownership of it."
+  deepDive = "/timeline/cobank/"
+  caseStudy = "/work/cobank-ds/"
+  caseStudyLabel = "Case Study"
+
+  [[companies.entries]]
+    year = "2025"
+    heading = "Ran the design system"
+    body = "Took ownership of CoBank's official design system and led development and governance of Agrikit, a React and Material UI component library documented in Storybook. It serves 120+ developers and designers, including the Customer Portal, DAX and 8 internal micro-frontends."
+    points = [
+      "Created and governed the theming system that unifies the visual language, and kept Figma and code aligned with design token sync.",
+      "Owned the work that makes adoption easy: Storybook docs, Figma kits, templates, examples and support.",
+      "Built agentic tooling for a solo front-end steward: rules, instructions and skills, an Agrikit MCP, custom agents and self-healing workflows, driven by specs.",
+      "Produced 50+ coded prototypes and a component-first workflow so non-technical teammates can prototype in a React app with production-ready output.",
+    ]
+
+  [[companies.entries]]
+    year = "2023–24"
+    heading = "Built it from scratch"
+    body = "Hired as a Senior UX Engineer to build a new design system and React component library as part of a newly formed UX team of four. It was my first chance to create a design system with other people."
+    points = [
+      "The first month went to the framework: tokens, wireframes and components that fed our first design and prototype.",
+      "Worked with other departments and stakeholders through planning events and information architecture sessions to keep the system matched to what product teams needed.",
+    ]
+
+[[companies]]
+  id = "health-scholars"
+  name = "Health Scholars"
+  role = "Lead Design Engineer"
+  dates = "Nov 2017 – Jul 2023"
+  deepDive = "/timeline/health-scholars/"
+  summary = "Grew a Vue design system into web components, then planned one token foundation for web, VR and marketing."
+
+  [[companies.entries]]
+    year = "2022"
+    heading = "Published the library"
+    body = "Documented the design system in hs-library, a Storybook library, and worked on interface design for Workbench, a Unity-based VR application publishing tool released in March 2023."
+    points = []
+
+  [[companies.entries]]
+    year = "2021"
+    heading = "Planned one system for web, VR and marketing"
+    body = "Set a personal goal to outline a shared system for the Web Services, VR and Marketing teams. Following Spotify's approach, it started from a foundation of design tokens that each team would build on, with a first web version targeted for Q2 2022."
+    points = [
+      "Packaged the Entitlement Management app as a web component so legacy platform users could use it.",
+    ]
+
+  [[companies.entries]]
+    year = "2020"
+    heading = "Moved to web components"
+    body = "Discontinued the legacy platform and its web component library and planned the next version as web components."
+    points = [
+      "Rebuilt the web app theme on Vuetify components, backed by a GraphQL and Hasura back end.",
+      "Refactored the main navigation template to work without Laravel, so the platform used only Vue components.",
+      "Moved VR menus and text panels to Unity's UI Toolkit, which uses HTML- and CSS-like markup.",
+    ]
+
+  [[companies.entries]]
+    year = "2018"
+    heading = "Extended Sim UI"
+    body = "Spent my first year extending and maintaining Sim UI, the front-end design system built with Laravel and Vue. My first contribution was the branding assets and a scheduling calendar component."
+    points = [
+      "Rolled out a new UI theme when the company merged with a VR development company and rebranded.",
+    ]

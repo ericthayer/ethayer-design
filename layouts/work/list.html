@@ -2,15 +2,33 @@
 {{ partial "2_components/headlines/headline.html" . }}
 </header>
 <main id="main" class="main-content" role="main">
-  <section class="recent-work pt-4 pb-4" aria-label="Case studies">
-    <div class="container-xl">
-      <div class="project-grid">
-        {{ range .Pages.ByWeight }}
-          {{ partial "2_components/project-card.html" . }}
-        {{ end }}
+  {{/* Tabs: static/js/tab-set. Without JS both sets stack in this order. */}}
+  <tab-set class="tab-set work-tabs" label="Work">
+    <div class="container-xl" data-tab-list-slot></div>
+    <section id="recent" class="tab-set__panel" data-tab-label="Recent" aria-label="Recent work">
+      <div class="recent-work pt-4 pb-4">
+        <div class="container-xl">
+          <div class="project-grid">
+            {{ range .Pages.ByWeight }}
+              {{ partial "2_components/project-card.html" . }}
+            {{ end }}
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+    <section id="product" class="tab-set__panel" data-tab-label="Product" aria-label="Product work">
+      <div class="recent-work pt-4 pb-4">
+        <div class="container-xl">
+          <div class="project-grid">
+            {{ range (site.GetPage "/clients").Pages.ByWeight }}
+              {{ partial "2_components/project-card.html" . }}
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    </section>
+  </tab-set>
   {{ .Content }}
 </main>
+<script type="module" src="{{ "js/tab-set/main.js" | relURL }}"></script>
 {{ partial "4_templates/footer.html" . }}

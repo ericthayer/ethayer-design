@@ -8,6 +8,7 @@ role = "Design + build"
 stack = ["Claude Code plugin", "Web Components", "TypeScript"]
 glyph = "RD"
 color = "#D97757"
+tool = true
 weight = 10
 headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/projects/rundown.webp"

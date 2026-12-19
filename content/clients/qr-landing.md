@@ -1,4 +1,5 @@
 +++
+draft = true
 title = "QR Landing Page · Client Work · Eric Thayer"
 type = "work"
 headline = "QR Landing Page"

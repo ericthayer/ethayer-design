@@ -31,12 +31,15 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 [[highlights]]
   value = "40%"
   label = "less feature development time with an agentic engineering loop"
+  company = "CoBank"
 [[highlights]]
-  value = "33%"
-  label = "fewer drift-related release fixes from CI/CD spec checks"
+  value = "6 + 10"
+  label = "web applications and VR simulation products given core design systems"
+  company = "Health Scholars"
 [[highlights]]
-  value = "120+"
-  label = "developers and designers served by one component architecture"
+  value = "40+"
+  label = "responsive web platforms delivered"
+  company = "The Navigators"
 
 [[competencies]]
   group = "Engineering & Architecture"
@@ -53,7 +56,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "CoBank"
-  role = "Senior UX Engineer / Systems Lead"
+  role = "Senior UX Engineer"
   location = "Greenwood Village, CO"
   dates = "Dec 2023 – Present"
   bullets = [
@@ -66,19 +69,8 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
   ]
 
 [[experience]]
-  company = "Threecolts, Inc. (Onsite Support)"
-  role = "Lead UI/UX Designer & Front-End Developer"
-  location = "Remote"
-  dates = "Jun 2023 – Nov 2024"
-  bullets = [
-    "Guided Amazon sellers through onboarding by designing modular Figma themes and implementing scalable front-end architecture.",
-    "Built a custom CSS and grid framework to automate layouts across dynamic content types, including live support, FAQs, and media widgets.",
-    "Modernized over 200 non-responsive web properties into mobile-optimized, responsive layouts.",
-  ]
-
-[[experience]]
   company = "Health Scholars"
-  role = "UI/UX Designer & Front-End Developer"
+  role = "Lead Design Engineer"
   location = "Westminster, CO"
   dates = "Dec 2017 – Jul 2023"
   bullets = [
@@ -90,7 +82,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "ethayer.design / KyaMedia"
-  role = "UI/UX Designer & Front-End Architecture Consultant"
+  role = "Product Designer"
   location = "Denver, CO"
   dates = "Jul 2015 – Dec 2017"
   bullets = [
@@ -101,7 +93,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "The Navigators"
-  role = "UI Designer & Front-End Developer"
+  role = "Web Designer"
   location = "Colorado Springs, CO"
   dates = "Jan 2011 – Jul 2015"
   bullets = [
@@ -112,7 +104,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "Defense Language Institute Foreign Language Center (DOD)"
-  role = "Multimedia Specialist & Front-End Designer"
+  role = "Multimedia Specialist"
   location = "Monterey, CA"
   dates = "Jul 2010 – Sep 2013"
   bullets = [

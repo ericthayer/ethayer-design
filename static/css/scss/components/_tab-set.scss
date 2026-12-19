@@ -1,0 +1,50 @@
+// <tab-set> (static/js/tab-set). Without JS the panels stack and none of this applies.
+tab-set {
+  display: block;
+}
+
+.tab-set__list {
+  border-bottom: 1px solid #DDD;
+  display: flex;
+  gap: .25em 1.75em;
+  margin: 0;
+  overflow-x: auto;
+  padding: 2em 1.5em 0; // lines up with .recent-work__header
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  @media (max-width: $break-992 - .01) {
+    gap: .25em 1.25em;
+    padding-inline: 0;
+  }
+}
+
+// Nested to beat normalize's `html [type="button"]` border reset.
+.tab-set__list .tab-set__tab {
+  @include fonts-loaded-Roboto;
+  background: none;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  border-radius: 0;
+  color: #555;
+  cursor: pointer;
+  flex: none;
+  font-size: 1.1em;
+  margin-bottom: -1px;
+  min-height: 44px;
+  padding: .5em 0 .4em;
+  white-space: nowrap;
+
+  &:hover { color: #222; border-bottom-color: #CCC; }
+
+  &[aria-selected="true"] {
+    border-bottom-color: #639;
+    color: #222;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #639;
+    outline-offset: 2px;
+  }
+}
