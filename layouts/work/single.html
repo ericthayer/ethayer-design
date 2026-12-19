@@ -89,11 +89,7 @@
       </aside>
       {{ end }}
 
-      <nav class="case-study__nav" aria-label="More case studies">
-        {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev">{{ .Params.headline }}</a>{{ end }}
-        {{ if eq .Section "clients" }}<a href="{{ "work/#product" | relURL }}">All Product Work</a>{{ else }}<a href="{{ "work/" | relURL }}">All Case Studies</a>{{ end }}
-        {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next">{{ .Params.headline }}</a>{{ end }}
-      </nav>
+      {{ partial "2_components/case-study-pager.html" . }}
     </div>
   </article>
 </main>

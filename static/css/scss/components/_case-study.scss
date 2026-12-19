@@ -248,16 +248,109 @@ $cs-wide: $break-992;
   }
 }
 
-.case-study__nav {
+// Pager: cycles through the section like pagination, wrapping at the ends
+.case-study__pager {
   border-top: 1px solid #E5E5E5;
+  display: grid;
+  gap: .75em;
+  padding-top: 1em;
+
+  a { margin: 0; text-decoration: none; }
+}
+
+.case-study__pager-head {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 1em 2em;
+  gap: .5em 1.5em;
   justify-content: space-between;
-  padding-top: 1.5em;
+}
+
+.case-study__pager-count {
+  @include fonts-loaded-Roboto;
+  color: #595959;
+  font-size: .8em;
+  letter-spacing: .08em;
+  margin: 0;
+  text-transform: uppercase;
+
+  strong { color: #222; }
+}
+
+.case-study__pager-all {
+  @include fonts-loaded-Roboto;
+  align-items: center;
+  color: #222;
+  display: inline-flex;
+  font-size: .8em;
+  letter-spacing: .08em;
+  min-height: 44px;
+  text-transform: uppercase;
+
+  &:hover, &:focus-visible { color: var(--accent, #639); text-decoration: underline; }
+}
+
+// One segment per study; the current one is filled
+.case-study__pager-steps {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li { flex: 1 1 0; }
 
   a {
-    @include fonts-loaded-Roboto;
-    min-height: 44px;
+    align-items: center;
+    display: flex;
+    height: 24px;
+
+    &::before {
+      background: #D9D9D9;
+      content: "";
+      flex: 1;
+      height: 4px;
+      transition: background-color .2s, height .2s;
+    }
+
+    &:hover::before, &:focus-visible::before { background: #222; height: 8px; }
+    &[aria-current="page"]::before { background: var(--accent, #639); height: 8px; }
   }
+}
+
+.case-study__pager-links {
+  display: grid;
+  gap: 1em;
+  grid-template-columns: 1fr 1fr;
+}
+
+.case-study__pager-link {
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  gap: .35em;
+  min-height: 44px;
+
+  &--next { align-items: flex-end; text-align: right; }
+
+  &:hover, &:focus-visible {
+    .case-study__pager-title { color: var(--accent, #639); }
+  }
+}
+
+.case-study__pager-dir {
+  @include fonts-loaded-Roboto;
+  color: #595959;
+  font-size: .8em;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.case-study__pager-title {
+  @include fonts-loaded-KO;
+  font-size: 1.5em;
+  line-height: 1.1;
+  transition: color .2s;
+
+  @media (min-width: $cs-wide) { font-size: 2em; }
 }

@@ -1,0 +1,35 @@
+{{/* Case study pager: cycles through the section in Work-page order (weight),
+     wrapping from last to first. Segments jump to any study. */}}
+{{ $pages := .CurrentSection.Pages.ByWeight }}
+{{ $total := len $pages }}
+{{ $idx := 0 }}
+{{ range $i, $p := $pages }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end }}
+{{ $prev := index $pages (mod (add $idx (sub $total 1)) $total) }}
+{{ $next := index $pages (mod (add $idx 1) $total) }}
+{{ $isClient := eq .Section "clients" }}
+{{ $allURL := cond $isClient ("work/#product" | relURL) ("work/" | relURL) }}
+{{ $allLabel := cond $isClient "All Product Work" "All Case Studies" }}
+{{ $noun := cond $isClient "Product" "Case Study" }}
+<nav class="case-study__pager" aria-label="{{ cond $isClient "Product work" "Case studies" }}">
+  <div class="case-study__pager-head">
+    <p class="case-study__pager-count">{{ $noun }} <strong>{{ printf "%02d" (add $idx 1) }}</strong><span aria-hidden="true"> / </span><span class="sr-only"> of </span>{{ printf "%02d" $total }}</p>
+    <a class="case-study__pager-all" href="{{ $allURL }}">{{ $allLabel }}</a>
+  </div>
+  {{ if gt $total 1 }}
+  <ol class="case-study__pager-steps">
+    {{ range $i, $p := $pages }}
+    <li><a href="{{ $p.RelPermalink }}"{{ if eq $i $idx }} aria-current="page"{{ end }}><span class="sr-only">{{ $p.Params.headline }}</span></a></li>
+    {{ end }}
+  </ol>
+  <div class="case-study__pager-links">
+    <a class="case-study__pager-link" href="{{ $prev.RelPermalink }}" rel="prev">
+      <span class="case-study__pager-dir"><span aria-hidden="true">← </span>Previous</span>
+      <span class="case-study__pager-title">{{ $prev.Params.headline }}</span>
+    </a>
+    <a class="case-study__pager-link case-study__pager-link--next" href="{{ $next.RelPermalink }}" rel="next">
+      <span class="case-study__pager-dir">Next<span aria-hidden="true"> →</span></span>
+      <span class="case-study__pager-title">{{ $next.Params.headline }}</span>
+    </a>
+  </div>
+  {{ end }}
+</nav>
