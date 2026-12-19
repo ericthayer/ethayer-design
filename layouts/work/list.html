@@ -16,18 +16,12 @@
         </div>
       </div>
     </section>
-    <section id="product" class="tab-set__panel" data-tab-label="Product" aria-labelledby="product-work-title">
-      <div class="pt-4 pb-4">
+    <section id="product" class="tab-set__panel" data-tab-label="Product" aria-label="Product work">
+      <div class="recent-work pt-4 pb-4">
         <div class="container-xl">
-          <header class="recent-work__header">
-            <h2 id="product-work-title" class="h3 mb-0">Product Work</h2>
-            <a class="recent-work__all" href="{{ "clients/" | relURL }}">All Client Work</a>
-          </header>
-        </div>
-        <div class="container-xl">
-          <div class="project-grid project-grid--compact">
+          <div class="project-grid">
             {{ range (site.GetPage "/clients").Pages.ByWeight }}
-              {{ partial "2_components/project-card-compact.html" . }}
+              {{ partial "2_components/project-card.html" . }}
             {{ end }}
           </div>
         </div>
