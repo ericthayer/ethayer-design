@@ -41,13 +41,9 @@
     </section>
 
     <div class="about-page__timeline">
-      {{ partial "3_modules/ds-timeline.html" . }}
+      {{ partial "3_modules/ds-timeline.html" (dict "actions" true) }}
     </div>
 
-    <nav class="about-page__actions button-group" aria-label="Next steps">
-      <a class="btn btn--lg" href="{{ "resume/" | relURL }}">View Resume</a>
-      <a class="btn btn--lg btn--secondary" href="{{ "contact/" | relURL }}">Contact</a>
-    </nav>
   </div>
   {{ .Content }}
 </main>

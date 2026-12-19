@@ -87,14 +87,6 @@
   white-space: nowrap;
 }
 
-.about-page__actions {
-  margin-top: 3em !important;
-
-  @container (min-width: 44rem) {
-    padding-left: calc(10rem + 3rem);
-  }
-}
-
 // Tools
 
 .tools-stack__groups {
