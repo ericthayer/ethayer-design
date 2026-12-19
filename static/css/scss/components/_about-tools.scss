@@ -33,6 +33,33 @@
   line-height: 1.55;
 }
 
+// "Where I Started": a tinted side note that breaks the summary from the highlights.
+// Label column beside the text when wide, stacked when narrow.
+.about-page__origin {
+  background: #F1EDF6;
+  container-type: inline-size;
+  display: grid;
+  gap: .35em 1.5em;
+  margin: 0 0 .5em;
+  padding: 1.1em 1.25em;
+
+  p { margin: 0; }
+
+  @container (min-width: 34rem) {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+}
+
+.about-page__origin-label {
+  @include fonts-loaded-Roboto;
+  color: #639;
+  font-size: .8em;
+  letter-spacing: .1em;
+  line-height: 1.9;
+  margin: 0;
+  text-transform: uppercase;
+}
+
 // View Resume / Contact, between the lead and the "I started out" paragraph.
 .about-page__actions {
   margin: 1.25em 0 1.5em !important;

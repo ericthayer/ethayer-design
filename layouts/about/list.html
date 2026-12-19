@@ -13,7 +13,10 @@
           <a class="btn" href="{{ "resume/" | relURL }}">View Resume</a>
           <a class="btn btn--secondary" href="{{ "contact/" | relURL }}">Contact</a>
         </nav>
-        <p>I started out in San Diego as a <a href="{{ "demo/" | relURL }}">post-production artist</a>. Since moving to Denver I have worked with <a href="https://www.linkedin.com/in/ethayerdesign/">small and large companies</a>, with a focus on UI/UX design and front-end development.</p>
+        <aside class="about-page__origin" aria-labelledby="about-origin">
+          <h3 id="about-origin" class="about-page__origin-label">Where I Started</h3>
+          <p>I started out in San Diego as a <a href="{{ "demo/" | relURL }}">post-production artist</a>. Since moving to Denver I have worked with <a href="https://www.linkedin.com/in/ethayerdesign/">small and large companies</a>, with a focus on UI/UX design and front-end development.</p>
+        </aside>
         <ul class="resume__highlights" aria-label="Highlights">
           {{ range $r.highlights }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span>{{ with .company }} <span class="resume__highlight-company">{{ . }}</span>{{ end }}</li>{{ end }}
         </ul>
