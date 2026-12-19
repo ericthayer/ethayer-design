@@ -23,7 +23,7 @@ p.copyrights {
   // < 645
   @media (max-width: 40.313em) {
     @include flex-grow-1;
-    text-align: right;
+    text-align: center; // on its own line below the icons; shares the row (space-between) from 645px
   }
 }
 
