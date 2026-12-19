@@ -274,7 +274,7 @@ $cs-wide: $break-992;
   min-height: 44px;
   text-transform: uppercase;
 
-  &:hover, &:focus-visible { color: var(--accent, #639); text-decoration: underline; }
+  &:hover, &:focus-visible { color: #639; text-decoration: underline; }
 }
 
 // One segment per study. ::before is the track, ::after the accent fill.
@@ -378,7 +378,7 @@ $pager-ease: cubic-bezier(.2, .7, .2, 1);
   &--next { align-items: flex-end; text-align: right; }
 
   &:hover, &:focus-visible {
-    .case-study__pager-title { color: var(--accent, #639); }
+    .case-study__pager-title { color: #639; }
   }
 }
 
