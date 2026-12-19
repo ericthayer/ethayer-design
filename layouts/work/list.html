@@ -2,16 +2,34 @@
 {{ partial "2_components/headlines/headline.html" . }}
 </header>
 <main id="main" class="main-content" role="main">
-  <section class="recent-work pt-4 pb-4" aria-label="Case studies">
-    <div class="container-xl">
-      <div class="project-grid">
-        {{ range .Pages.ByWeight }}
-          {{ partial "2_components/project-card.html" . }}
-        {{ end }}
+  {{/* Tabs: static/js/tab-set. Without JS both sets stack in this order. */}}
+  <tab-set class="tab-set work-tabs" label="Work">
+    <div class="container-xl" data-tab-list-slot></div>
+    <section id="recent" class="tab-set__panel" data-tab-label="Recent" aria-label="Recent work">
+      <div class="recent-work pt-4 pb-4">
+        <div class="container-xl">
+          <div class="project-grid">
+            {{ range .Pages.ByWeight }}
+              {{ partial "2_components/project-card.html" . }}
+            {{ end }}
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+    <section id="product" class="tab-set__panel" data-tab-label="Product" aria-labelledby="product-work-title">
+      <div class="pt-4 pb-4">
+        <div class="container-xl">
+          <header class="recent-work__header">
+            <h2 id="product-work-title" class="h3 mb-0">Product Work</h2>
+            <a class="recent-work__all" href="{{ "clients/" | relURL }}">All Client Work</a>
+          </header>
+        </div>
+        {{ partial "2_components/media-grid-current.html" . }}
+      </div>
+    </section>
+  </tab-set>
   {{ partial "3_modules/ds-timeline.html" . }}
   {{ .Content }}
 </main>
+<script type="module" src="{{ "js/tab-set/main.js" | relURL }}"></script>
 {{ partial "4_templates/footer.html" . }}
