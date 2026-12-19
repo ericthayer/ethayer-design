@@ -1,0 +1,25 @@
+{{/* Media grid for deep-dive timelines. Context: a slice of {kind, src|id, caption}.
+     Local files render only once they exist in static/; YouTube entries always render. */}}
+{{ $items := slice }}
+{{ range . }}
+  {{ if eq .kind "youtube" }}{{ $items = $items | append . }}
+  {{ else if and .src (fileExists (printf "static%s" .src)) }}{{ $items = $items | append . }}{{ end }}
+{{ end }}
+{{ with $items }}
+<div class="deep-dive__media">
+  {{ range . }}
+  <figure class="deep-dive__figure{{ if eq .kind "youtube" }} deep-dive__figure--wide{{ end }}">
+    {{ if eq .kind "youtube" }}
+      <div class="deep-dive__frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/{{ .id }}" title="{{ .caption }}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    {{ else if eq .kind "video" }}
+      <video src="{{ .src }}" controls muted playsinline preload="metadata" aria-label="{{ .caption }}"></video>
+    {{ else }}
+      <img src="{{ .src }}" alt="{{ .caption }}" loading="lazy" decoding="async">
+    {{ end }}
+    <figcaption>{{ .caption }}</figcaption>
+  </figure>
+  {{ end }}
+</div>
+{{ end }}

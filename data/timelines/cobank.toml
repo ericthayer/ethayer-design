@@ -1,0 +1,113 @@
+# Deep-dive timeline: /timeline/cobank/. Source: Eric's Notion employment timeline (CoBank pages), Dec 2026.
+# Only facts stated there. Media files live in static/images/timeline/cobank/ and render only once present.
+
+name = "CoBank"
+slug = "cobank"
+role = "Senior UX Engineer / Systems Lead"
+dates = "Dec 2023 – Present"
+lead = "CoBank hired me in late 2023 to build a new design system and React component library with a newly formed UX team of four. By 2025 I was leading that system, Agrikit, and the agent tooling that keeps it consistent."
+context = "CoBank is a cooperative bank that serves agriculture, infrastructure and rural communities across the United States."
+caseStudy = "/work/cobank-ds/"
+caseStudyLabel = "Read the CoBank Design System Case Study"
+
+[[years]]
+  year = "2025"
+  title = "Year two: leading the system"
+  intro = "My role moved into design system leadership. I took ownership of CoBank's official design system and led development and governance of Agrikit, our React and Material UI component library, published as a Storybook instance. It serves 100+ developers and 10 designers across 10+ teams."
+
+  [[years.sections]]
+    heading = "Agrikit: component library and platform"
+    skills = ["Design Systems", "Front-End Architecture", "Accessibility"]
+    paras = ["Agrikit powers the Customer Portal, DAX (the Digital Associate Experience) and 8 internal micro-frontends. As its primary steward I set consistent design patterns, kept documentation current and made sure it integrated across very different products."]
+    points = [
+      "Built and maintained the React and MUI component library behind multiple enterprise applications.",
+      "Core components, composables and patterns for enterprise workflows, with integration guidance for teams shipping micro-frontends.",
+      "Quality signals built in: accessibility, consistency and performance-minded implementation.",
+    ]
+    [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/cobank/agrikit-2025.mp4"
+      caption = "Agrikit in use, August 2025."
+
+  [[years.sections]]
+    heading = "Documentation and enablement"
+    skills = ["Documentation", "Developer Enablement", "Figma"]
+    paras = ["Adoption depends on the operational work around the components, so I owned it: templates, examples, patterns and support."]
+    points = [
+      "Storybook documentation and usage guidance.",
+      "Figma kits aligned with production components.",
+      "Design-to-dev handoff workflows that reduce drift.",
+    ]
+
+  [[years.sections]]
+    heading = "Theming and design tokens"
+    skills = ["Design Tokens", "Visual Design", "CSS Architecture"]
+    points = [
+      "Created and governed the theming system that unifies the visual design language.",
+      "Drove CSS optimization and performance-minded styling conventions.",
+      "Implemented design token sync so Figma and code stay aligned.",
+    ]
+
+  [[years.sections]]
+    heading = "Agentic tooling as a solo front-end steward"
+    skills = ["Agentic Engineering", "MCP", "Spec-Driven Development"]
+    paras = ["With one front-end steward for the whole system, I built the harness that makes updates predictable and safe."]
+    points = [
+      "Defined the rules, instructions and skills agents follow when they change the system.",
+      "Built an Agrikit MCP, custom agents and prompts, and self-healing workflows.",
+      "Used spec-driven development to speed up delivery while protecting quality and keeping behavior consistent across apps.",
+    ]
+    [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/cobank/agentic-workflow-2025.mp4"
+      caption = "Agentic workflow demo, August 2025."
+
+  [[years.sections]]
+    heading = "Prototyping velocity"
+    skills = ["Prototyping", "Product Design"]
+    points = [
+      "Produced 50+ coded prototypes to de-risk ideas and validate patterns early.",
+      "Created a component-first workflow that lets non-technical teammates prototype in a React app with production-ready output.",
+      "Cut reliance on static tools, which sped up iteration and improved handoff fidelity.",
+    ]
+
+  [[years.sections]]
+    heading = "UX tech leadership and mentorship"
+    skills = ["Leadership", "Mentorship", "Design Critique"]
+    points = [
+      "Served as UX design tech lead and the front-end UI subject matter expert.",
+      "Led critiques and mentored designers and developers on interaction, UI and implementation details.",
+    ]
+
+[[years]]
+  year = "2023–24"
+  title = "Welcome aboard: building from scratch"
+  intro = "I joined in December 2023 as a Senior UX Engineer on a newly created UX team of four. It was the first time I got to create a design system with other people."
+
+  [[years.sections]]
+    heading = "The first month"
+    skills = ["Design Systems", "Design Tokens", "Wireframing"]
+    paras = ["Our first month went into the framework for the design system. We compiled tokens, wireframes and components, and those fed our first design and prototype."]
+    points = [
+      "Areas of focus: design system, design engineering, interaction design, component library and product design.",
+    ]
+
+  [[years.sections]]
+    heading = "Collaboration across the bank"
+    skills = ["Cross-Functional Collaboration", "Information Architecture", "Agile Planning"]
+    paras = [
+      "The UX team works closely with other departments and stakeholders so that the design and function of each product meet everyone's needs.",
+      "Our mixed backgrounds in UI design, UX design, front-end development and visual design let us come at problems from several angles, and quick progress on tokens, wireframes and components let us prototype and iterate fast.",
+    ]
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/cobank/pi-planning-teams.jpg"
+      caption = "Teams at our first PI planning event."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/cobank/ia-card-sorting.jpg"
+      caption = "Information architecture card sorting during a site mapping session."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/cobank/dependency-map.jpg"
+      caption = "A dependency map connecting features to the teams needed to finish them."

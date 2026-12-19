@@ -11,6 +11,7 @@ intro = "Nearly six years at Health Scholars and three at CoBank, building and r
   role = "Senior UX Engineer / Systems Lead"
   dates = "Dec 2023 – Present"
   summary = "Built a design system from scratch with a team of four, then took ownership of it."
+  deepDive = "/timeline/cobank/"
   caseStudy = "/work/cobank-ds/"
   caseStudyLabel = "Read the CoBank Design System Case Study"
 
@@ -39,6 +40,7 @@ intro = "Nearly six years at Health Scholars and three at CoBank, building and r
   name = "Health Scholars"
   role = "UI/UX Designer & Front-End Developer"
   dates = "Nov 2017 – Jul 2023"
+  deepDive = "/timeline/health-scholars/"
   summary = "Grew a Vue design system into web components, then planned one token foundation for web, VR and marketing."
 
   [[companies.entries]]

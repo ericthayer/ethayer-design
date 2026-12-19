@@ -10,7 +10,7 @@
       </button>
       <ul id="nav-main-list" class="nav-main__list">
         {{ $here := .RelPermalink }}
-        {{ $inWork := or (eq .Type "work") (hasPrefix $here "/clients/") }}
+        {{ $inWork := or (eq .Type "work") (hasPrefix $here "/clients/") (hasPrefix $here "/timeline/") }}
         {{ range .Site.Menus.main }}
           {{ $exact := eq $here .URL }}
           {{ $section := and (not $exact) (or (hasPrefix $here .URL) (and $inWork (eq .URL "/work/"))) }}

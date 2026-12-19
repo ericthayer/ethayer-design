@@ -1,0 +1,183 @@
+// Deep-dive timelines (/timeline/<company>/). One reading column with a year rail,
+// media in a responsive grid. Chips, tags and buttons reuse the résumé and card patterns.
+
+.deep-dive {
+  container-type: inline-size;
+  max-width: 60rem;
+}
+
+.deep-dive__intro {
+  border-bottom: 2px solid #222;
+  margin-bottom: 1em;
+  padding-bottom: 2em;
+
+  p { line-height: 1.6; }
+}
+
+.deep-dive__role {
+  @include fonts-loaded-Roboto;
+  font-size: 1.15em;
+  margin: 0 0 1em;
+}
+
+.deep-dive__dates {
+  color: #595959;
+  font-size: .85em;
+  margin-left: .5em;
+  white-space: nowrap;
+}
+
+.deep-dive__lead {
+  font-size: 1.25em;
+  line-height: 1.5;
+}
+
+.deep-dive__context { color: #444; }
+
+.deep-dive__label {
+  @include fonts-loaded-Roboto;
+  font-size: .8em;
+  letter-spacing: .1em;
+  margin: 2em 0 .75em;
+  text-transform: uppercase;
+}
+
+.deep-dive__years {
+  margin-top: 2em;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5em;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li { margin: 0; }
+
+  a {
+    @include fonts-loaded-KO;
+    border: 2px solid #222;
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.25em;
+    min-height: 44px;
+    padding: .2em .8em;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible { background: #639; border-color: #639; color: #FFF; }
+  }
+}
+
+.deep-dive__year {
+  padding-top: 3em;
+  scroll-margin-top: 1em;
+
+  @container (min-width: 46rem) {
+    column-gap: 2.5rem;
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+
+    > * { grid-column: 2; }
+    .deep-dive__year-head { display: contents; }
+    .deep-dive__year-num { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 1rem; align-self: start; }
+  }
+}
+
+.deep-dive__year-num {
+  @include fonts-loaded-KO;
+  color: #639;
+  font-size: 2.75em;
+  line-height: 1;
+  margin: 0 0 .25em;
+}
+
+.deep-dive__year-title {
+  @include fonts-loaded-KO;
+  font-size: 2.2em;
+  line-height: 1.05;
+  margin: 0 0 .5em;
+}
+
+.deep-dive__year-intro {
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+.deep-dive__section {
+  border-top: 1px solid #DDD;
+  margin-top: 1.75em;
+  padding-top: 1.5em;
+
+  p { line-height: 1.6; }
+}
+
+.deep-dive__heading {
+  @include fonts-loaded-KO;
+  font-size: 1.6em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.deep-dive__tags {
+  margin: .6em 0 1em;
+  padding: 0;
+}
+
+.deep-dive__points {
+  padding-left: 1.1em;
+
+  li { line-height: 1.5; margin-bottom: .4em; }
+}
+
+.deep-dive__media {
+  display: grid;
+  gap: 1.25em;
+  grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 16rem)"}, 1fr));
+  margin-top: 1.25em;
+}
+
+.deep-dive__figure {
+  margin: 0;
+
+  img,
+  video {
+    background: #EEE;
+    box-shadow: 0 0 0 1px #E5E5E5;
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  figcaption {
+    color: #595959;
+    font-size: .85em;
+    line-height: 1.45;
+    margin-top: .5em;
+  }
+}
+
+.deep-dive__figure--wide { grid-column: 1 / -1; }
+
+.deep-dive__frame {
+  aspect-ratio: 16 / 9;
+  background: #111;
+
+  iframe {
+    border: 0;
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+}
+
+.deep-dive__next {
+  border-top: 2px solid #222;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75em;
+  margin-top: 3em;
+  padding-top: 2em;
+}

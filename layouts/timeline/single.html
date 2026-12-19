@@ -1,0 +1,47 @@
+{{ partial "4_templates/header.html" . }}
+{{ partial "2_components/headlines/headline.html" . }}
+</header>
+{{ $t := index site.Data.timelines .Params.timeline }}
+<main id="main" class="main-content" role="main">
+  <article class="deep-dive container pt-4 pb-4" aria-labelledby="deep-dive-title">
+    <header class="deep-dive__intro">
+      <h2 id="deep-dive-title" class="deep-dive__role">{{ $t.role }} <span class="deep-dive__dates">{{ $t.dates }}</span></h2>
+      <p class="deep-dive__lead">{{ $t.lead }}</p>
+      {{ with $t.context }}<p class="deep-dive__context">{{ . }}</p>{{ end }}
+      {{ range $t.story }}<p>{{ . }}</p>{{ end }}
+      {{ $skills := slice }}
+      {{ range $t.years }}{{ range .sections }}{{ $skills = $skills | append .skills }}{{ end }}{{ end }}
+      <h3 class="deep-dive__label">Skills in this story</h3>
+      <ul class="resume__chips deep-dive__skills">{{ range uniq $skills }}<li>{{ . }}</li>{{ end }}</ul>
+      <nav class="deep-dive__years" aria-label="Years">
+        <ul>{{ range $t.years }}<li><a href="#y-{{ .year | urlize }}">{{ .year }}</a></li>{{ end }}</ul>
+      </nav>
+    </header>
+
+    {{ range $t.years }}
+    <section class="deep-dive__year" id="y-{{ .year | urlize }}" aria-labelledby="y-{{ .year | urlize }}-title">
+      <header class="deep-dive__year-head">
+        <p class="deep-dive__year-num" aria-hidden="true">{{ .year }}</p>
+        <h3 id="y-{{ .year | urlize }}-title" class="deep-dive__year-title"><span class="sr-only">{{ .year }}: </span>{{ .title }}</h3>
+        <p class="deep-dive__year-intro">{{ .intro }}</p>
+      </header>
+      {{ range .sections }}
+      <section class="deep-dive__section">
+        <h4 class="deep-dive__heading">{{ .heading }}</h4>
+        {{ with .skills }}<ul class="project-card__tags deep-dive__tags" aria-label="Skills">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        {{ range .paras }}<p>{{ . }}</p>{{ end }}
+        {{ with .points }}<ul class="deep-dive__points">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        {{ partial "2_components/deep-dive-media.html" .media }}
+      </section>
+      {{ end }}
+    </section>
+    {{ end }}
+
+    <nav class="deep-dive__next" aria-label="More">
+      <a class="resume__button resume__button--ghost" href="{{ "work/#ds-timeline-title" | relURL }}">Back to Work</a>
+      {{ with $t.caseStudy }}<a class="resume__button resume__button--ghost" href="{{ . | relURL }}">{{ $t.caseStudyLabel }}</a>{{ end }}
+      {{ with $.Params.other }}<a class="resume__button" href="{{ . | relURL }}">{{ $.Params.otherLabel }}</a>{{ end }}
+    </nav>
+  </article>
+</main>
+{{ partial "4_templates/footer.html" . }}

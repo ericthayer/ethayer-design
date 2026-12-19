@@ -1,0 +1,264 @@
+# Deep-dive timeline: /timeline/health-scholars/. Source: Eric's Notion employment timeline (Health Scholars pages), Dec 2026.
+# Only facts stated there. Media files live in static/images/timeline/health-scholars/ and render only once present.
+# YouTube entries are public product videos and render now.
+
+name = "Health Scholars"
+slug = "health-scholars"
+role = "UI/UX Designer & Front-End Developer"
+dates = "Nov 2017 – Jul 2023"
+lead = "For almost six years I was the UI/UX designer and front-end developer for the web and VR engineering teams at Health Scholars, which builds VR simulation training for medical professionals. The work ran from design systems and web apps to design sprints, VR interfaces, motion graphics and marketing."
+context = "Health Scholars' simulations let medical professionals practice real scenarios in a risk-free environment, with the goal of better patient care."
+story = [
+  "In November 2017 I was wrapping up a long freelance contract when a developer, Jase Smith, emailed me through CodePen about an opening. I assumed he'd found one of my picked pens. It was actually one my son had made almost a year earlier.",
+  "After Thanksgiving I met Jase, Chad (lead engineer) and Dustin (CTO) over tacos. They walked me through SimCore, the mission and their goals, and I liked the idea of a product that could help someone and maybe even save a life. They offered me the job soon after, and I stayed until a round of layoffs in July 2023.",
+]
+
+[[years]]
+  year = "2023"
+  title = "Workbench ships"
+  intro = "Workbench, the VR application publishing tool built with Unity 3D, was released in March 2023. My work on its interfaces is covered in 2022."
+
+[[years]]
+  year = "2022"
+  title = "Workbench, VR apps and the component library"
+  intro = "Year five came in a hurry. The year before left us with a new product, Workbench, a VR application publishing tool built with Unity 3D."
+
+  [[years.sections]]
+    heading = "Workbench: Prōto and Cosmōs"
+    skills = ["VR UI", "Wireframing", "Prototyping", "Unity UI Toolkit"]
+    paras = ["Workbench let non-technical people build VR applications. I worked on its interfaces from wireframes through Sketch prototypes, visual design and the coded UI in Unity, including the scene builder, flow editor nodes and the course launcher."]
+    [[years.sections.media]]
+      kind = "youtube"
+      id = "VGTY7bCSTx8"
+      caption = "Workbench product video."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/flow-editor-node-redesign.png"
+      caption = "Flow editor node redesign, 2022."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/scene-builder-wireframe.png"
+      caption = "Scene builder wireframe."
+    [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/proto-ui-layout.mp4"
+      caption = "Prōto UI layout in code."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/course-launcher-vr.png"
+      caption = "Cosmōs course launcher UI in VR."
+
+  [[years.sections]]
+    heading = "Stroke, the facilitator menu and the VR survey"
+    skills = ["VR UI", "Interaction Design"]
+    paras = ["Interfaces for the Stroke application, including eye-gaze and hand-target cues and the scoring UI, a facilitator menu, and a second version of the in-app VR survey."]
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/stroke-scoring-ui.png"
+      caption = "Stroke scoring UI."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/facilitator-menu.png"
+      caption = "Facilitator menu mockup."
+
+  [[years.sections]]
+    heading = "Web services and hs-library"
+    skills = ["Design Systems", "Storybook", "Product Design", "Figma"]
+    paras = ["Designed a User Manager prototype in Figma and a Content Library, and published the design system as hs-library, a Storybook component library."]
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/design-system-0.1.0.png"
+      caption = "Health Scholars design system 0.1.0."
+
+  [[years.sections]]
+    heading = "healthscholars.com"
+    skills = ["Marketing Design", "Visual Design"]
+    paras = ["Another theme update for the public website."]
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/healthscholars-home-2022.png"
+      caption = "New public design theme."
+
+[[years]]
+  year = "2021"
+  title = "A publishing platform and one shared system"
+  intro = "Year four was full of accomplishments. The team passed 30 people, and we signed with the American Heart Association to build a library of VR training for heart-related emergencies. That meant building a Unity 3D system that lets non-technical people publish VR applications. I was on the UI team for the apps and got to design the developer interface too."
+
+  [[years.sections]]
+    heading = "One design system for web, VR and marketing"
+    skills = ["Design Systems", "Design Tokens", "Strategy"]
+    paras = ["A personal goal this year was to plan and outline one shared system for the Web Services, VR and Marketing teams. Taking inspiration from Spotify, it started from a foundation of design tokens that each team would build on. We aimed to launch the first web version in Q2 2022."]
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/design-system-foundation-deck.png"
+      caption = "Presentation deck showing the system foundation and its scopes."
+
+  [[years.sections]]
+    heading = "Entitlement Management"
+    skills = ["Product Design", "Vue.js", "Web Components", "Data Visualization"]
+    paras = ["We revised the details view and data tables and upgraded Vuetify. The account landing page gained usage charts, facility and department search, contract editing and notes. After performance work and bug fixes, we exported the app as a web component so legacy platform users could use it."]
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/entitlements-details-v4.png"
+      caption = "Version 4 of the account details view: flexible sections, a lighter theme and reordered content."
+    [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/entitlements-search.mp4"
+      caption = "Account overview with search."
+
+  [[years.sections]]
+    heading = "Intents management"
+    skills = ["Front-End Development", "GraphQL", "Internal Tools"]
+    paras = ["We overhauled intents management into several web apps, with GraphQL and Postgres work and coordination with the VR engineers on new endpoints. The multi-intent voice system lets a learner give several commands in one utterance, such as starting compressions, giving a drug and shocking the patient, and each one triggers a different character."]
+    [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/intents-management.mp4"
+      caption = "Four web apps that let administrators assign voice commands to VR characters."
+
+  [[years.sections]]
+    heading = "VR survey with UI Toolkit"
+    skills = ["VR UI", "Unity UI Toolkit", "Research Ops"]
+    paras = ["We built a VR survey with UI Toolkit that runs after every simulation. It sends feedback straight to our database and emails the product owner."]
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/survey-panel-listening.png"
+      caption = "Visual feedback while a user speaks their answers."
+
+[[years]]
+  year = "2020"
+  title = "Remote, Vuetify and UI Toolkit"
+  intro = "In my third year I joined the Art Department team. Most of my time went into refining the web and VR front-end systems from the year before, much of it behind the scenes. We released several more applications and moved our VR menus and text panels to Unity's UI Toolkit."
+
+  [[years.sections]]
+    heading = "Web apps on a new foundation"
+    skills = ["Front-End Development", "Vue.js", "Vuetify", "GraphQL"]
+    paras = [
+      "We discontinued the legacy platform and its web component library and planned the next version as web components.",
+      "Entitlement Manager designs were done in code now that we had a code base and theme. The Intent Keyword Manager moved to a GraphQL and Hasura back end with a web app theme built on Vuetify, our first attempt at a micro-service instead of one all-encompassing app. For the Assignment Manager we moved the platform to Vue-only components and refactored the main navigation to work without Laravel.",
+    ]
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/intent-keyword-manager.png"
+      caption = "Intent Keyword Manager on the new web app theme."
+    [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/assignment-manager.mp4"
+      caption = "Assignment Manager web component in the Health Scholars platform."
+
+  [[years.sections]]
+    heading = "Pediatric Emergency Care and Assessment"
+    skills = ["VR UI", "Unity UI Toolkit", "Iteration"]
+    paras = ["Pediatric Emergency Care was our first attempt at building panels with UI Toolkit, Unity's HTML- and CSS-like interface system. For Pediatric Emergency Assessment I took the Pediatric Assessment Triangle chart through three rounds of mockups."]
+    [[years.sections.media]]
+      kind = "youtube"
+      id = "bRAqxLssNgk"
+      caption = "Pediatric Emergency Care release video."
+    [[years.sections.media]]
+      kind = "youtube"
+      id = "dXb5oPAM7so"
+      caption = "Pediatric Emergency Assessment public demo."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/pat-chart-v3.png"
+      caption = "Pediatric Assessment Triangle chart, version 3 (final)."
+
+  [[years.sections]]
+    heading = "Working through the pandemic"
+    skills = ["Team Process", "Kanban", "Pair Programming"]
+    paras = ["Working mostly remote, we got better at communicating and pair programming and moved from Scrum to Kanban. Simpler tickets and smaller teams kept us aligned and let us shift priorities quickly for customers and the business."]
+
+[[years]]
+  year = "2019"
+  title = "Team building and process"
+  intro = "As the company grew past 25 people, we reset our principles and built our development process around a culture of failure. The hard part was building scalable VR apps while the hardware, APIs and content providers kept changing."
+
+  [[years.sections]]
+    heading = "Entitlement Management design sprint"
+    skills = ["Design Sprint Facilitation", "UX Research", "Prototyping", "Priority Guides"]
+    paras = [
+      "With our VR apps released, education administrators needed to manage purchased licenses and the facilities using them. It was our first design sprint: four days of discovery interviews, user maps, concept sketches and prototyping. I facilitated the sprint and built the prototype, first in Sketch and then in Vue to test interactions and performance.",
+      "I used priority guides to strip the interface back to the interactions each user's task needed, then took the dashboard through two design versions.",
+    ]
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/design-sprint-desk.jpg"
+      caption = "My desk covered in design sprint artifacts the night before the last day."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/sprint-storyboard.jpg"
+      caption = "Final storyboard for the prototype."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/priority-guide.png"
+      caption = "Priority guide: screen elements ranked by the user's needs."
+    [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/entitlement-prototype.mp4"
+      caption = "Code prototype built with Vue.js."
+
+  [[years.sections]]
+    heading = "Intents management"
+    skills = ["Product Design", "Voice UI"]
+    paras = ["We needed a way to manage the voice recordings captured in each voice-enabled app, built on Google's Speech-to-Text, so the system would match learners' spoken commands to the right character actions. A web tool captured real phrases from medical professionals to tune it."]
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/intents-manager-concept.png"
+      caption = "Proposed UI revision in Adobe XD."
+
+  [[years.sections]]
+    heading = "VR UI and motion"
+    skills = ["VR UI", "Motion Graphics", "Unity"]
+    paras = ["I started learning Unity while designing 2D interfaces in 3D space, including a VR login flow for Fire in the O.R. For Advanced Cardiac Life Support I created the intro motion graphic for the video and the in-app display interfaces."]
+    [[years.sections.media]]
+      kind = "youtube"
+      id = "KU5JM__6Jzk"
+      caption = "ACLS: I made the intro motion graphic and the in-app displays."
+
+[[years]]
+  year = "2018"
+  title = "Sim UI, SimCore and a rebrand"
+  intro = "My first year was mostly extending and maintaining our Laravel and Vue design system. I also designed and built features for SimCore, our training management software, and helped with design discovery, marketing and VR UI."
+
+  [[years.sections]]
+    heading = "Sim UI and SimCore"
+    skills = ["Design Systems", "Vue.js", "Laravel", "UX Research"]
+    paras = ["My first contribution to Sim UI was our branding assets and a calendar component, which was also my introduction to Laravel's Blade templates. For SimCore I worked on the scheduling and availability calendar, mapped our users and ran whiteboard sessions that turned into visual design documents."]
+    [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/sim-ui-styleguide.mp4"
+      caption = "My updated version of the platform's component library."
+    [[years.sections.media]]
+      kind = "video"
+      src = "/images/timeline/health-scholars/scheduling-calendar.mp4"
+      caption = "The SimCalendar scheduling component in the platform."
+
+  [[years.sections]]
+    heading = "Rebrand"
+    skills = ["Visual Design", "Theming"]
+    paras = ["A few months in we moved offices and merged with Optera, a VR development company. We took on a new brand identity and rolled out the new UI theme across the platform."]
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/my-todos-rebrand.png"
+      caption = "My To-dos page with the new brand theme."
+
+  [[years.sections]]
+    heading = "Launch Pad design discovery"
+    skills = ["Design Discovery", "Information Architecture", "Stakeholder Presentations"]
+    paras = ["We started imagining the next version of the platform from new user data. I mapped the platform by user type and requirements and built the pitch for the board. The Launch Pad hub concept for training managers and learners became the beginning of Workbench."]
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/launch-pad-user-audit.png"
+      caption = "Visual map of the new platform hub."
+
+  [[years.sections]]
+    heading = "VR UI, marketing and onboarding"
+    skills = ["VR UI", "Marketing Design", "Storyboarding", "WordPress"]
+    paras = ["Fire in the O.R. was my first UI work for VR, where testing interactions, layout and rendering in the headset catches problems early. I also built WordPress templates and the theme style guide for healthscholars.com, and made print, video and web assets for marketing, plus onboarding material for the headsets."]
+    [[years.sections.media]]
+      kind = "youtube"
+      id = "10Ke4kDSpGM"
+      caption = "Fire in the O.R. public demo, before the new UI revisions."
+    [[years.sections.media]]
+      kind = "image"
+      src = "/images/timeline/health-scholars/healthscholars-landing.jpg"
+      caption = "The new healthscholars.com landing page after the rebrand."
