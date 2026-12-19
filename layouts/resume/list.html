@@ -13,8 +13,8 @@
         {{ range $r.links }}<li{{ if .printOnly }} class="resume__print-only"{{ end }}><a href="{{ .href }}"><span class="resume__contact-label">{{ .label }}</span> <span class="resume__contact-url">{{ .display }}</span></a></li>{{ end }}
       </ul>
       <div class="resume__actions button-group">
-        <a class="resume__button" href="{{ $r.pdf }}" download>Download PDF</a>
-        <button type="button" class="resume__button resume__button--ghost" data-print>Print</button>
+        <a class="btn" href="{{ $r.pdf }}" download>Download PDF</a>
+        <button type="button" class="btn btn--secondary" data-print>Print</button>
       </div>
     </header>
 

@@ -137,9 +137,9 @@ p {
   // }
 }
 
-p a:hover,
+p a:not(.btn):hover,
 p:focus,
-a:focus {
+a:not(.btn):focus {
   @include focus-pink;
   text-shadow: none;
 }

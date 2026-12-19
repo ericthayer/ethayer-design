@@ -32,10 +32,10 @@
     </section>
     {{ end }}
 
-    <nav class="deep-dive__next button-group button-group--lg" aria-label="More">
-      <a class="resume__button resume__button--ghost" href="{{ "about/#ds-timeline-title" | relURL }}">Back to About</a>
-      {{ with $t.caseStudy }}<a class="resume__button resume__button--ghost" href="{{ . | relURL }}">{{ $t.caseStudyLabel }}</a>{{ end }}
-      {{ with $.Params.other }}<a class="resume__button" href="{{ . | relURL }}">{{ $.Params.otherLabel }}</a>{{ end }}
+    <nav class="deep-dive__next button-group" aria-label="More">
+      {{ with $.Params.other }}<a class="btn btn--lg" href="{{ . | relURL }}">{{ $.Params.otherLabel }}</a>{{ end }}
+      {{ with $t.caseStudy }}<a class="btn btn--lg btn--secondary" href="{{ . | relURL }}">{{ $t.caseStudyLabel }}</a>{{ end }}
+      <a class="btn btn--lg btn--tertiary" href="{{ "about/#ds-timeline-title" | relURL }}">Back to About</a>
     </nav>
   </article>
 </main>
