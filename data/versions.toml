@@ -7,6 +7,11 @@
 # release PR. "Current" is whichever entry matches params.versionTag.
 # `source` defaults to the release's git tag (repo/tree/vX.Y.Z).
 [[release]]
+  version = "6.1.0"
+  date = "2026-12-19"
+  summary = "Main navigation, Work tabs, a new Contact page, an About timeline and next/previous paging between case studies."
+
+[[release]]
   version = "6.0.0"
   date = "2026-12-18"
   summary = "Recent Work section and case studies, Instrument Sans for body and UI type, mobile layout fixes."
