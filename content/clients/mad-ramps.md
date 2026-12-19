@@ -17,6 +17,9 @@ imageAlt = "MAD-RAMPS: the home page hero for the pivoting ramp system"
 link = "https://madramps.com/"
 linkLabel = "Visit madramps.com"
 
+processStyle = "decisions"
+processTitle = "How it went"
+processIntro = "No process notes survive from this one, so these are the calls the design and the live site show."
 
 [[story]]
   heading = "The brief"
@@ -29,6 +32,24 @@ linkLabel = "Visit madramps.com"
 [[story]]
   heading = "Live"
   body = "The site I designed and prototyped is live at madramps.com."
+
+[[process]]
+  kind = "held"
+  heading = "Fit before price"
+  when = "2021"
+  body = "The home page checks weight, width and bed length before it shows a cart, because a buyer who doesn't fit won't buy at any price."
+
+[[process]]
+  kind = "held"
+  heading = "Two seasons, two kits"
+  when = "2021"
+  body = "Rather than one product page trying to speak to both riders, the ramp leads and then splits into an Off-Road Kit and a Snowmobile Kit, each with its own photography."
+
+[[process]]
+  kind = "iterated"
+  heading = "The fit check became a calculator"
+  when = "Since launch"
+  body = "Today's site, on WordPress and WooCommerce, turns the three checks into a size calculator that adds the 21 inches for you and says whether your truck passes."
 
 [[gallery]]
   src = "/images/clients/madramps-section.webp"

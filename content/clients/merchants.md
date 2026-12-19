@@ -15,6 +15,9 @@ headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/clients/merchants-hero.webp"
 imageAlt = "Merchants: the home page hero"
 
+processStyle = "decisions"
+processTitle = "How it went"
+processIntro = "No process notes survive from this one, so these are the calls the delivered design makes."
 
 [[story]]
   heading = "The brief"
@@ -27,6 +30,24 @@ imageAlt = "Merchants: the home page hero"
 [[story]]
   heading = "Since then"
   body = "Delivered in 2020. The live site has since been redesigned by others, so the design lives here."
+
+[[process]]
+  kind = "held"
+  heading = "Quote first, cart second"
+  when = "2020"
+  body = "Create a Quote sits in the hero where a shop button would usually go. Commercial furniture jobs start with a conversation, not a checkout."
+
+[[process]]
+  kind = "held"
+  heading = "History in the details, not the headline"
+  when = "2020"
+  body = "Eighty years of history could have been the headline. Instead it sits in a gold monogram and \"Est. 1940\" under the wordmark, and the headline speaks to the office of today."
+
+[[process]]
+  kind = "held"
+  heading = "Finished projects as the proof"
+  when = "2020"
+  body = "The proof is finished installs, not product shots: a numbered carousel gives each project's client, location and size."
 
 [[gallery]]
   src = "/media/clients/merchants-clip-poster.webp"

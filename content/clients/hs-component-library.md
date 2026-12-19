@@ -15,8 +15,9 @@ headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/clients/hs-hero.webp"
 imageAlt = "Health Scholars Component Library: the HSPagination docs page in Storybook"
 
-processStyle = "cards"
-processTitle = "Building it"
+processStyle = "log"
+processTitle = "How it went"
+processIntro = "Three foundations in five years, from my year-by-year notes."
 
 [[story]]
   heading = "Six apps, one interface"
@@ -32,15 +33,45 @@ processTitle = "Building it"
 
 [[process]]
   kind = "iterated"
+  heading = "First commit: the brand and a calendar"
+  when = "2018"
+  body = "The library started as Sim UI, a Laravel and Vue design system. My first contribution was the brand assets and the calendar component SimCore used to schedule training, along with my first Blade templates."
+
+[[process]]
+  kind = "pivot"
+  heading = "We stopped building on the legacy library"
+  when = "2020"
+  body = "We discontinued the legacy platform and its web component library and planned the next version. New apps got a web app theme built on Vuetify, starting with the Intent Keyword Manager on a GraphQL and Hasura back end, our first small service instead of one app that did everything."
+
+[[process]]
+  kind = "iterated"
+  heading = "Navigation without Laravel"
+  when = "2020"
+  body = "Assignment Manager needed the platform to run on Vue components only, so the main navigation template had to be refactored to work without Laravel."
+
+[[process]]
+  kind = "iterated"
+  heading = "New app, old platform"
+  when = "2021"
+  body = "After a Vuetify upgrade, we exported the Entitlement Manager as a web component so customers still on the legacy platform could use it inside the screens they already had."
+
+[[process]]
+  kind = "held"
+  heading = "One foundation for web, VR and marketing"
+  when = "2021"
+  body = "I planned a shared foundation, modeled on how Spotify organized its design system, with tokens that the web, VR and marketing teams would each build from. The target for the first web release was Q2 2022."
+
+[[process]]
+  kind = "iterated"
   heading = "Vuetify underneath, our API on top"
-  when = "2017 to 2023"
+  when = "2022"
   body = "Components wrap Vuetify, so they inherit its behavior and accessibility, but teams use Health Scholars names and props. What sits underneath can change without breaking the apps."
 
 [[process]]
   kind = "held"
   heading = "Docs are part of the component"
-  when = "2017 to 2023"
-  body = "A component wasn't done until its Storybook page was: a description, a props table with defaults, and live controls."
+  when = "2022"
+  body = "The library went live in Storybook at v0.1.0. A component wasn't done until its page was: a description, a props table with defaults, and live controls."
 
 +++
 

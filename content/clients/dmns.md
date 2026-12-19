@@ -19,8 +19,9 @@ phoneAlt = "The museum home page on a phone"
 link = "https://dmns.netlify.app/"
 linkLabel = "View the Build"
 
-processStyle = "notes"
-processTitle = "Notes from the build"
+processStyle = "log"
+processTitle = "How it went"
+processIntro = "From the commit history of the site and its pattern library."
 lesson = "A pattern library is only finished when the people filling it in can use it without asking me."
 
 [[story]]
@@ -52,10 +53,34 @@ lesson = "A pattern library is only finished when the people filling it in can u
   body = "Patterns were built accessible from the start rather than checked at the end: a skip link, real heading levels and labeled controls in every component."
 
 [[process]]
+  kind = "failed"
+  heading = "The offline cache fought every deploy"
+  when = "September to November 2018"
+  body = "The first build registered a service worker so pages would load offline. It kept serving old styles and scripts, and one September day went to a run of cache fixes and test pushes, including renaming the files it cached. In November, during the launch fixes, I took the service worker out."
+
+[[process]]
+  kind = "pivot"
+  heading = "The build moved into the museum's repository"
+  when = "November 2018"
+  body = "Development started in my own repository. At v0.24.1 it moved into the museum's creative tech repository, and every release after that shipped from there."
+
+[[process]]
   kind = "iterated"
-  heading = "Versioned, not overwritten"
-  when = "2018"
-  body = "The library went through numbered releases up to v0.26.1. A change to a pattern got a new version instead of quietly replacing the old one."
+  heading = "Phones zoomed into the search box"
+  when = "November 2018"
+  body = "iOS Safari zooms the page when you tap into a field with text under 16px. I set the search field to 1rem and rebalanced its padding so the menu stayed put."
+
+[[process]]
+  kind = "iterated"
+  heading = "Five render fixes in one afternoon"
+  when = "November 2018"
+  body = "After v0.26.0, the site and the pattern library switched between a prebuilt stylesheet and Hugo's asset pipeline across five commits named \"render fix\" before both settled on the pipeline."
+
+[[process]]
+  kind = "iterated"
+  heading = "Internet Explorer, after launch"
+  when = "January 2019"
+  body = "Two months after launch I spent a week on IE11 and Edge: a browser class on the page root, padding fallbacks where vmax and vmin broke, an object-fit polyfill for cropped images, and a Safari grid bug in the main menu. That work shipped as v0.34.0."
 
 [[gallery]]
   src = "/images/clients/dmns-colors.webp"

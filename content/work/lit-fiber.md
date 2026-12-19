@@ -19,9 +19,9 @@ phoneAlt = "The Integrity Infrastructure home page on a phone"
 link = "https://integrity-infrastructure.netlify.app/"
 linkLabel = "Visit integrity-infrastructure.netlify.app"
 
-processStyle = "cards"
-processTitle = "Working with the client"
-processIntro = "A first pass built to get straight answers."
+processStyle = "log"
+processTitle = "How it went"
+processIntro = "A first pass built to get straight answers, then a round of client feedback."
 [[links]]
   href = "https://github.com/ericthayer/integrity-infrastructure"
   label = "Source on GitHub"
@@ -57,10 +57,28 @@ processIntro = "A first pass built to get straight answers."
   body = "The About timeline named a headquarters that our own facts table still marked as pending. I caught it in review and removed it before the client saw it."
 
 [[process]]
+  kind = "iterated"
+  heading = "The client's line replaced mine"
+  when = "November 2026"
+  body = "In the November feedback round, the client's tagline, \"Growing People. Connecting Possibilities.\", replaced my mission headline, \"Build by building people\", across the pages, the brand kit and the design system."
+
+[[process]]
+  kind = "iterated"
+  heading = "Cards cut off on short laptop screens"
+  when = "November 2026"
+  body = "From 1024px wide, the Home values rail pins to the top, so on screens under about 800px tall the bottom of every card stayed below the fold. Card sizes now shrink with the viewport height, and the approved layouts at common screen sizes did not change."
+
+[[process]]
   kind = "pivot"
   heading = "Safety figures moved into the packet"
   when = "November 2026"
-  body = "Home and Safety were set to show safety rates with their reporting year. Until the figures are verified, they now live in the safety packet instead of on the pages."
+  body = "Home and Safety were set to show safety rates with their reporting year. Until the figures are verified, they now live in the safety packet instead of on the pages. The first pass also added a safety record band and moved the packet down the page. I restored the original Safety layout the same day and kept only the move."
+
+[[process]]
+  kind = "failed"
+  heading = "A reformatted image broke the build"
+  when = "November 2026"
+  body = "Splitting one image's srcset across several lines broke the Netlify build. Vite writes every srcset on one line, so my production parity test saw a changed page. The test now compares srcset entries instead of whitespace, and a new test proves that real changes still fail."
 
 [[gallery]]
   src = "/images/advent/day-21-2.webp"
