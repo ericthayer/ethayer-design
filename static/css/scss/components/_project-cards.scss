@@ -225,3 +225,15 @@
   margin-bottom: 3.4em;
 }
 
+
+// Home: centered CTA under the Recent Work grid.
+.recent-work__more {
+  display: flex;
+  justify-content: center;
+  margin: 2.5em 0 0;
+  padding-inline: 1.5em;
+
+  @media (max-width: $break-992 - .01) {
+    padding-inline: 0;
+  }
+}
