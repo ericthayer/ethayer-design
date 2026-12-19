@@ -1,0 +1,34 @@
+{{/* Design-systems timeline for /work/. Data: data/ds_timeline.toml. */}}
+{{ with site.Data.ds_timeline }}
+<section class="ds-timeline pt-2 pb-4" aria-labelledby="ds-timeline-title">
+  <div class="container-xl">
+    <header class="recent-work__header">
+      <h2 id="ds-timeline-title" class="h3 mb-0">{{ .title }}</h2>
+    </header>
+    <p class="ds-timeline__intro">{{ .intro }}</p>
+    <div class="ds-timeline__companies">
+      {{ range .companies }}
+      <article class="ds-timeline__company" aria-labelledby="ds-{{ .id }}">
+        <header class="ds-timeline__company-head">
+          <h3 id="ds-{{ .id }}" class="ds-timeline__name">{{ .name }}</h3>
+          <p class="ds-timeline__role">{{ .role }}</p>
+          <p class="ds-timeline__dates">{{ .dates }}</p>
+          <p class="ds-timeline__summary">{{ .summary }}</p>
+        </header>
+        <ol class="ds-timeline__list">
+          {{ range .entries }}
+          <li class="ds-timeline__entry">
+            <p class="ds-timeline__year">{{ .year }}</p>
+            <h4 class="ds-timeline__heading">{{ .heading }}</h4>
+            <p>{{ .body }}</p>
+            {{ with .points }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+          </li>
+          {{ end }}
+        </ol>
+        {{ if .caseStudy }}<p class="ds-timeline__more"><a class="resume__button resume__button--ghost" href="{{ .caseStudy | relURL }}">{{ .caseStudyLabel }}</a></p>{{ end }}
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
