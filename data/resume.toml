@@ -53,7 +53,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "CoBank"
-  role = "Senior UX Engineer / Systems Lead"
+  role = "Senior UX Engineer"
   location = "Greenwood Village, CO"
   dates = "Dec 2023 – Present"
   bullets = [
@@ -67,7 +67,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "Health Scholars"
-  role = "Design Engineer"
+  role = "Lead Design Engineer"
   location = "Westminster, CO"
   dates = "Dec 2017 – Jul 2023"
   bullets = [

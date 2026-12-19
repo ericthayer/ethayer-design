@@ -3,7 +3,7 @@
 
 name = "CoBank"
 slug = "cobank"
-role = "Senior UX Engineer / Systems Lead"
+role = "Senior UX Engineer"
 dates = "Dec 2023 – Present"
 lead = "CoBank hired me in late 2023 to build a new design system and React component library with a newly formed UX team of four. By 2025 I was leading that system, Agrikit, and the agent tooling that keeps it consistent."
 context = "CoBank is a cooperative bank that serves agriculture, infrastructure and rural communities across the United States."

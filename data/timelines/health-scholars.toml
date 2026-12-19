@@ -4,9 +4,9 @@
 
 name = "Health Scholars"
 slug = "health-scholars"
-role = "Design Engineer"
+role = "Lead Design Engineer"
 dates = "Nov 2017 – Jul 2023"
-lead = "For almost six years I was the design engineer for the web and VR engineering teams at Health Scholars, which builds VR simulation training for medical professionals. The work ran from design systems and web apps to design sprints, VR interfaces, motion graphics and marketing."
+lead = "For almost six years I was the lead design engineer for the web and VR engineering teams at Health Scholars, which builds VR simulation training for medical professionals. The work ran from design systems and web apps to design sprints, VR interfaces, motion graphics and marketing."
 context = "Health Scholars' simulations let medical professionals practice real scenarios in a risk-free environment, with the goal of better patient care."
 story = [
   "In November 2017 I was wrapping up a long freelance contract when a developer, Jase Smith, emailed me through CodePen about an opening. I assumed he'd found one of my picked pens. It was actually one my son had made almost a year earlier.",
