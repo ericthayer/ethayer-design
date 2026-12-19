@@ -98,6 +98,12 @@ button {
   }
 
   @media (prefers-reduced-motion: reduce) { transition: none; }
+
+  // Progressive enhancement: trim the font's built-in leading so the label sits optically
+  // centered (Chrome 133+, Safari 18.2+). Others keep line-height centering; min-height holds the size.
+  @supports (text-box: trim-both cap alphabetic) {
+    text-box: trim-both cap alphabetic;
+  }
 }
 
 // Ties normalize's `html [type="button"]` reset and wins by order, so <a> and <button> match.
