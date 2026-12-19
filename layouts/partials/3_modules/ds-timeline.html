@@ -25,7 +25,7 @@
           </li>
           {{ end }}
         </ol>
-        <p class="ds-timeline__more button-group">
+        <p class="ds-timeline__more button-group button-group--lg">
           {{ with .deepDive }}<a class="resume__button" href="{{ . | relURL }}">Full Story</a>{{ end }}
           {{ if .caseStudy }}<a class="resume__button resume__button--ghost" href="{{ .caseStudy | relURL }}">{{ .caseStudyLabel }}</a>{{ end }}
         </p>
