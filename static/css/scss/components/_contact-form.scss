@@ -104,7 +104,7 @@
   textarea {
     background: #FFF;
     border: 2px solid #767676;
-    border-radius: 0;
+    border-radius: var(--radius-sm, 2px);
     box-shadow: none;
     color: #222;
     min-height: 48px;

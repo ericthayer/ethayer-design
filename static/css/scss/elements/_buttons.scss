@@ -55,8 +55,10 @@ button {
 // - Secondary (.btn--secondary): alternatives beside a primary, or the main action inside content.
 // - Tertiary (.btn--tertiary): "read more" links inside content; text with an arrow, no box.
 // Sizes use rem so a button never grows with the section's type (.btn--lg for section-end groups).
-// Hover and focus always fill brand purple; no shadows, no radius, no per-project accent
+// Hover and focus always fill brand purple; 2px radius (--radius-sm); no shadows, no per-project accent
 // (half the project accents fail 4.5:1 under white text).
+
+:root { --radius-sm: 2px; } // buttons, form fields, button-like links
 
 .btn {
   @include fonts-loaded-Roboto;
@@ -101,7 +103,7 @@ button {
 // Ties normalize's `html [type="button"]` reset and wins by order, so <a> and <button> match.
 :is(a, button).btn {
   border: 2px solid var(--btn-edge);
-  border-radius: 0;
+  border-radius: var(--radius-sm, 2px);
 }
 
 .btn--secondary {
