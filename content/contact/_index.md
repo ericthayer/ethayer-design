@@ -1,6 +1,6 @@
 +++
 type = "page"
-page = "/hire-me"
+page = "/contact"
 title = "Contact · Eric Thayer"
 description = "At my dream job, my team and I would…"
 headline = "Let’s Build Something"

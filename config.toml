@@ -28,7 +28,7 @@ assetDir = "static"
 
 [[menu.main]]
   name = "Contact"
-  url = "/hire-me/"
+  url = "/contact/"
   weight = 4
 
 [taxonomies]
