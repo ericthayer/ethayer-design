@@ -24,7 +24,7 @@
           <h2 id="resume-summary" class="resume__label">Summary</h2>
           <p class="resume__summary">{{ $r.summary }}</p>
           <ul class="resume__highlights" aria-label="Highlights">
-            {{ range $r.highlights }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span></li>{{ end }}
+            {{ range $r.highlights }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span>{{ with .company }} <span class="resume__highlight-company">{{ . }}</span>{{ end }}</li>{{ end }}
           </ul>
         </section>
 

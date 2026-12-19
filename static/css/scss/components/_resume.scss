@@ -118,6 +118,8 @@
 
   li {
     border-top: 4px solid #639;
+    display: flex;
+    flex-direction: column;
     font-size: .9em;
     line-height: 1.35;
     margin: 0;
@@ -130,6 +132,17 @@
     font-size: 2.4em;
     font-weight: normal;
     line-height: 1;
+  }
+
+  .resume__highlight-company {
+    @include fonts-loaded-Roboto;
+    color: #555;
+    display: block;
+    font-size: .85em;
+    letter-spacing: .04em;
+    margin-top: auto;
+    padding-top: .35em;
+    text-transform: uppercase;
   }
 }
 

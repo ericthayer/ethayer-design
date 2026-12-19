@@ -11,7 +11,7 @@
         <p class="about-page__lead">{{ $r.summary }}</p>
         <p>I started out in San Diego as a <a href="{{ "demo/" | relURL }}">post-production artist</a>. Since moving to Denver I have worked with <a href="https://www.linkedin.com/in/ethayerdesign/">small and large companies</a>, with a focus on UI/UX design and front-end development.</p>
         <ul class="resume__highlights" aria-label="Highlights">
-          {{ range $r.highlights }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span></li>{{ end }}
+          {{ range $r.highlights }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span>{{ with .company }} <span class="resume__highlight-company">{{ . }}</span>{{ end }}</li>{{ end }}
         </ul>
       </div>
     </section>
