@@ -131,8 +131,12 @@ site-menu[collapsible] {
   }
 
   .nav-main__link {
+    color: #FFF;
     font-size: #{"clamp(2.75rem, 15vw, 4.5rem)"};
     line-height: 1;
+
+    // The menu focuses the first link on open; beat the legacy global hot pink on :focus.
+    &:is(:hover, :focus, :focus-visible) { color: #FFF; }
     padding: .5rem .25rem;
     text-align: left;
 
