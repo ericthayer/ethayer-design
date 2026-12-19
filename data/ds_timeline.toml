@@ -38,7 +38,7 @@ intro = "Nearly six years at Health Scholars and three at CoBank, building and r
 [[companies]]
   id = "health-scholars"
   name = "Health Scholars"
-  role = "UI/UX Designer & Front-End Developer"
+  role = "Design Engineer"
   dates = "Nov 2017 – Jul 2023"
   deepDive = "/timeline/health-scholars/"
   summary = "Grew a Vue design system into web components, then planned one token foundation for web, VR and marketing."
