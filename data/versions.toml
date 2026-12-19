@@ -7,6 +7,11 @@
 # release PR. "Current" is whichever entry matches params.versionTag.
 # `source` defaults to the release's git tag (repo/tree/vX.Y.Z).
 [[release]]
+  version = "6.1.0"
+  date = "2026-12-19"
+  summary = "Add contribution-grid hero edge (parked, unused). Main navigation, Work tabs, Contact page, About timeline and case study pager."
+
+[[release]]
   version = "6.0.0"
   date = "2026-12-18"
   summary = "Recent Work section and case studies, Instrument Sans for body and UI type, mobile layout fixes."
