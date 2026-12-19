@@ -8,7 +8,7 @@ dates = "Dec 2023 – Present"
 lead = "CoBank hired me in late 2023 to build a new design system and React component library with a newly formed UX team of four. By 2025 I was leading that system, Agrikit, and the agent tooling that keeps it consistent."
 context = "CoBank is a cooperative bank that serves agriculture, infrastructure and rural communities across the United States."
 caseStudy = "/work/cobank-ds/"
-caseStudyLabel = "Read the CoBank Design System Case Study"
+caseStudyLabel = "CoBank Case Study"
 
 [[years]]
   year = "2025"

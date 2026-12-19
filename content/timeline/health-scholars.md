@@ -6,5 +6,5 @@ description = "Eric Thayer at Health Scholars, 2017 to 2023: design systems, pro
 headerStyle = "small bg-dark gradient-blue-purple-270"
 timeline = "health-scholars"
 other = "/timeline/cobank/"
-otherLabel = "Read the CoBank Story"
+otherLabel = "CoBank Story"
 +++

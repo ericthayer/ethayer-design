@@ -88,10 +88,7 @@
 }
 
 .about-page__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .75em;
-  margin-top: 3em;
+  margin-top: 3em !important;
 
   @container (min-width: 44rem) {
     padding-left: calc(10rem + 3rem);
@@ -121,4 +118,14 @@
   @media (min-width: $break-1200) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+.tools-stack__list {
+  columns: 2 10rem;
+  column-gap: 1.5rem;
+  line-height: 1.5;
+  margin: 0;
+  padding-left: 1.1em;
+
+  li { break-inside: avoid; margin-bottom: .35em; }
 }

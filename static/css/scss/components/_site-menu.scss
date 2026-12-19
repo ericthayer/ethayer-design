@@ -104,7 +104,7 @@ site-menu[collapsible] {
     align-items: stretch;
     clip-path: inset(0 0 100% 0);
     flex-direction: column;
-    gap: .25rem;
+    gap: #{"clamp(1rem, 4vh, 2rem)"};
     inset: 0;
     justify-content: center;
     margin: 0;

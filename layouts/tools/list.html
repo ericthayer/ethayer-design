@@ -29,7 +29,7 @@
         {{ range where $r.competencies "group" "in" (slice "Languages & Frameworks" "Tools & Platforms" "Engineering & Architecture") }}
         <section class="tools-stack__group" aria-label="{{ .group }}">
           <h3 class="resume__group">{{ .group }}</h3>
-          <ul class="resume__chips">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+          <ul class="tools-stack__list">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
         </section>
         {{ end }}
       </div>

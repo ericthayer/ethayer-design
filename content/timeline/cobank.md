@@ -6,5 +6,5 @@ description = "Eric Thayer at CoBank, 2023 to today: building and leading the Ag
 headerStyle = "small bg-dark gradient-blue-purple-270"
 timeline = "cobank"
 other = "/timeline/health-scholars/"
-otherLabel = "Read the Health Scholars Story"
+otherLabel = "Health Scholars Story"
 +++

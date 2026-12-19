@@ -13,7 +13,7 @@ intro = "Nearly six years at Health Scholars and three at CoBank, building and r
   summary = "Built a design system from scratch with a team of four, then took ownership of it."
   deepDive = "/timeline/cobank/"
   caseStudy = "/work/cobank-ds/"
-  caseStudyLabel = "Read the CoBank Design System Case Study"
+  caseStudyLabel = "Case Study"
 
   [[companies.entries]]
     year = "2025"
