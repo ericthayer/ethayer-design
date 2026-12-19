@@ -83,3 +83,12 @@
 
   @media (min-width: $break-992) { text-align: center; }
 }
+
+// Larger screens: 25% more vertical padding in the heroes (4em -> 5em).
+@media (min-width: $break-992) {
+  .banner-headline.pt-pb-4,
+  .banner-headline .pt-pb-4 {
+    padding-top: 5em;
+    padding-bottom: 5em;
+  }
+}

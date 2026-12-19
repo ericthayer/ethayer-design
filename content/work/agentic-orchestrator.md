@@ -9,6 +9,7 @@ stack = ["AI tooling", "React 19", "Specs"]
 glyph = "AO"
 color = "#F8B800"
 adventDay = 4
+tool = true
 weight = 4
 headerStyle = "small bg-dark gradient-blue-purple-270"
 image = "/images/advent/day-04.webp"

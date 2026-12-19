@@ -11,30 +11,25 @@ assetDir = "static"
   versionTag = "6.0.0" # x-release-please-version
   repoURL = "https://github.com/ericthayer/ethayer-design"
 
-# [[menu.main]]
-#   name = "About"
-#   url = "/#about"
-#   weight = 1
-  
-# [[menu.main]]
-#   name = "Work"
-#   url = "/#work"
-#   weight = 2
-  
-# [[menu.main]]
-#   name = "Contact"
-#   url = "/contact"
-#   weight = 4
-
-# [[menu.main]]
-#   name = "Articles"
-#   url = "/articles"
-#   weight = 5
+[[menu.main]]
+  name = "About"
+  url = "/about/"
+  weight = 1
 
 [[menu.main]]
-  name = "Hire Me"
-  url = "/hire-me"
-  weight = 6
+  name = "Work"
+  url = "/work/"
+  weight = 2
+
+[[menu.main]]
+  name = "Tools"
+  url = "/tools/"
+  weight = 3
+
+[[menu.main]]
+  name = "Contact"
+  url = "/contact/"
+  weight = 4
 
 [taxonomies]
   tag = "tags"

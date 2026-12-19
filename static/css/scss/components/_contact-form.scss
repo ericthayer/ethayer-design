@@ -1,6 +1,7 @@
 #contact-form {
   display: none;
-  &:target {
+  &:target,
+  &.is-open {
     display: block;
   }
 }

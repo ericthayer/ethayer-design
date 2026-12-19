@@ -2,7 +2,7 @@
 {{ $id := printf "card-%s" (.File.ContentBaseName | urlize) }}
 <article class="project-card" style="--accent: {{ .Params.color | default "#639" | safeCSS }}; --vt: shot-{{ .File.ContentBaseName | urlize }}" aria-labelledby="{{ $id }}">
   <div class="project-card__poster" aria-hidden="true">
-    {{ with .Params.image }}
+    {{ with .Params.cardImage | default .Params.image }}
       <img class="project-card__img" src="{{ . }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
     {{ else }}
       <span class="project-card__glyph">{{ .Params.glyph }}</span>

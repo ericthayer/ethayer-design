@@ -30,10 +30,6 @@ linkLabel = "Open in Figma"
   heading = "Now"
   body = "New pages start from the shared template and change theme instead of starting over."
 
-[[links]]
-  href = "/clients/qr-landing/"
-  label = "Related: The QR Landing Page"
-
 [[gallery]]
   src = "/images/clients/figma-page-template.webp"
   alt = "The standard page template themed for one seller: header, welcome message, support banner and the first support cards"

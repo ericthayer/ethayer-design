@@ -1,0 +1,19 @@
+// Button group: consistent spacing for buttons that sit together.
+// A wrapping row at every size: buttons share a row when they fit and wrap only when they don't.
+
+.button-group {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin: 0;
+
+  > * { margin: 0 !important; }
+}
+
+// Section-end calls to action: larger buttons.
+.button-group--lg .resume__button {
+  font-size: 1.2em;
+  min-height: 3.25rem;
+  padding: .65em 1.5em;
+}
