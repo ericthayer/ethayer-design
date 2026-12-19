@@ -7,11 +7,14 @@ headline = "Let’s Build Something"
 subtitle = "I want to be part of a product design or development team that cares deeply about communication, accessibility and performance based UI/UX solutions."
 headerStyle = "small bg-dark gradient-blue-purple-270"
 headerBGImage = ""
+contactHeading = "How Can I Help?"
+contactOpen = true
 +++
 
-<div class="container text-block mw-48em pt-pb-2 pr-pl-2">
+<section class="container text-block mw-48em pt-pb-2 pr-pl-2" aria-labelledby="looking-for">
 
-  <h2 class="h4 mb-3 mr-ml-a mw-25em text-center lg-pr-pl-2">At my dream job, my team and I would…</h2>
+  <h2 id="looking-for" class="mb-sm text-center">What I’m Looking For</h2>
+  <p class="subtitle text-center mb-0">At my dream job, my team and I would…</p>
   <ul class="grid-list">
     <li>
       <svg class="icon c-blue"><use xlink:href="#icon-draw" /></svg>
@@ -27,7 +30,7 @@ headerBGImage = ""
     </li>
     <li>
       <svg class="icon c-purple"><use xlink:href="#icon-touch" /></svg>
-      <span><strong>Make research based design decisions</strong> Collaboration with users is key to improvement or success. Discovering ways to improve our user experience by better understanding them.</span>
+      <span><strong>Make research-based design decisions</strong> Collaboration with users is key to improvement or success. Discovering ways to improve our user experience by better understanding them.</span>
     </li>
     <li>
       <svg class="icon c-blue-rich"><use xlink:href="#icon-tools-alt" /></svg>
@@ -39,7 +42,7 @@ headerBGImage = ""
     </li>
     <li>
       <svg class="icon c-yellow"><use xlink:href="#icon-puzzle" /></svg>
-      <span><strong>Contribute to open source projects</strong> Try to give back to a non-profit project once a year. We are thankful for the wonderful community in which we a part of and want to give back.</span>
+      <span><strong>Contribute to open source projects</strong> Try to give back to a non-profit project once a year. We are thankful for the wonderful community we’re a part of and want to give back.</span>
     </li>
     <li>
       <svg class="icon c-green"><use xlink:href="#icon-people" /></svg>
@@ -47,8 +50,5 @@ headerBGImage = ""
     </li> 
   </ul>
 
-  <p class="mb-0">
-    <a href="/#contact-form" class="cta-link">How can I help?</a>
-  </p>
 
-</div>
+</section>
