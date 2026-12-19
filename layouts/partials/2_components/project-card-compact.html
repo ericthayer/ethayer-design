@@ -1,0 +1,17 @@
+{{/* Condensed project card: image + title, the whole card is one link.
+     Context: a work or clients page. Shares .project-card styles; see .project-card--compact. */}}
+{{ $id := printf "card-%s-%s" .Section (.File.ContentBaseName | urlize) }}
+<article class="project-card project-card--compact" style="--accent: {{ .Params.color | default "#639" | safeCSS }}" aria-labelledby="{{ $id }}">
+  <div class="project-card__poster" aria-hidden="true">
+    {{ with .Params.cardImage | default .Params.image }}
+      <img class="project-card__img" src="{{ . }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    {{ else }}
+      <span class="project-card__glyph">{{ .Params.glyph }}</span>
+    {{ end }}
+  </div>
+  <div class="project-card__body">
+    <h3 class="project-card__title" id="{{ $id }}">
+      <a class="project-card__link" href="{{ .RelPermalink }}">{{ .Params.headline }}</a>
+    </h3>
+  </div>
+</article>
