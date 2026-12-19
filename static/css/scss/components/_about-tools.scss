@@ -1,0 +1,124 @@
+// /about/ and /tools/ pages. Stats, chips and buttons reuse the résumé patterns
+// (.resume__highlights, .resume__chips, .resume__button) so the three pages match.
+
+.about-page {
+  container-type: inline-size;
+  max-width: 64rem;
+}
+
+.about-page__section {
+  display: grid;
+  gap: .75em 3rem;
+
+  & + & { margin-top: 3em; }
+
+  @container (min-width: 44rem) {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}
+
+.about-page__label {
+  @include fonts-loaded-Roboto;
+  align-self: start;
+  border-bottom: 1px solid #222;
+  font-size: .8em;
+  letter-spacing: .1em;
+  margin: 0;
+  padding-bottom: .4em;
+  text-transform: uppercase;
+}
+
+.about-page__lead {
+  font-size: 1.2em;
+  line-height: 1.55;
+}
+
+.about-page__focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em 1.75em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li { margin: 0; }
+
+  a {
+    @include fonts-loaded-KO;
+    display: inline-block;
+    font-size: 1.6em;
+    line-height: 1.2;
+    min-height: 24px;
+  }
+}
+
+.about-page__career {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    border-bottom: 1px solid #DDD;
+    column-gap: 1em;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin: 0;
+    padding: .75em 0;
+  }
+}
+
+.about-page__role {
+  @include fonts-loaded-KO;
+  font-size: 1.4em;
+  line-height: 1.15;
+}
+
+.about-page__company {
+  grid-column: 1;
+  @include fonts-loaded-Roboto;
+}
+
+.about-page__dates {
+  color: #595959;
+  font-size: .9em;
+  grid-column: 2;
+  grid-row: 1;
+  padding-top: .3em;
+  white-space: nowrap;
+}
+
+.about-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75em;
+  margin-top: 3em;
+
+  @container (min-width: 44rem) {
+    padding-left: calc(10rem + 3rem);
+  }
+}
+
+// Tools
+
+.tools-stack__groups {
+  container-type: inline-size;
+  display: grid;
+  gap: 2em;
+  grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 18rem)"}, 1fr));
+  padding-inline: 1.5em;
+
+  @media (max-width: $break-992 - .01) {
+    padding-inline: 0;
+  }
+}
+
+// Four tools: 2 x 2 on tablets and small laptops, one row of four on wide screens.
+.project-grid--tools {
+  @media (min-width: $break-640) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: $break-1200) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

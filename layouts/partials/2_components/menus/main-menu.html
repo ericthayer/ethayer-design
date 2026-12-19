@@ -1,16 +1,27 @@
-<div class="main-menu">   
-  {{ partial "1_elements/site-title.html" . }}  
-  <nav class="nav-main" role="navigation">
-    <!-- {{ partial "2_components/menus/toggle-button.html" . }} -->
-    <ul>
-      {{ $currentPage := . }}
-      {{ range .Site.Menus.main }}
-      <li{{if $currentPage.IsMenuCurrent "main" . }} class="active" {{end}}>
-        <a href="{{ .URL}}">
-          <span>{{ .Name }} {{if $currentPage.IsMenuCurrent "main" . }}<span class="sr-only">current page</span>{{end}}</span>              
-        </a>
-      </li>
-      {{end}}
-    </ul>
-  </nav>
+<div class="main-menu">
+  {{ partial "1_elements/site-title.html" . }}
+  {{/* <site-menu> collapses the list into a full-screen menu below 48em once its
+       script runs. Without JS the links stay inline. See static/js/site-menu/. */}}
+  <site-menu class="site-menu">
+    <nav class="nav-main" aria-label="Main">
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-main-list" hidden>
+        <span class="menu-toggle__icon" aria-hidden="true"><span></span></span>
+        <span class="menu-toggle__label" data-open-label="Menu" data-close-label="Close">Menu</span>
+      </button>
+      <ul id="nav-main-list" class="nav-main__list">
+        {{ $here := .RelPermalink }}
+        {{ $inWork := or (eq .Type "work") (hasPrefix $here "/clients/") }}
+        {{ range .Site.Menus.main }}
+          {{ $exact := eq $here .URL }}
+          {{ $section := and (not $exact) (or (hasPrefix $here .URL) (and $inWork (eq .URL "/work/"))) }}
+          <li class="nav-main__item{{ if or $exact $section }} active{{ end }}">
+            <a class="nav-main__link" href="{{ .URL }}"{{ if $exact }} aria-current="page"{{ else if $section }} aria-current="true"{{ end }}>
+              <span>{{ .Name }}</span>
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </nav>
+  </site-menu>
 </div>
+<script type="module" src="{{ "js/site-menu/main.js" | relURL }}"></script>

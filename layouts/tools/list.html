@@ -1,0 +1,40 @@
+{{ partial "4_templates/header.html" . }}
+{{ partial "2_components/headlines/headline.html" . }}
+</header>
+{{ $built := where (where site.RegularPages "Section" "work") "Params.tool" true }}
+{{ $r := site.Data.resume }}
+<main id="main" class="main-content" role="main">
+  {{ with $built }}
+  <section class="recent-work pt-4 pb-2" aria-labelledby="tools-built">
+    <div class="container-xl">
+      <header class="recent-work__header">
+        <h2 id="tools-built" class="h3 mb-0">Tools I've Built</h2>
+        <a class="recent-work__all" href="https://github.com/ericthayer">View on GitHub</a>
+      </header>
+      <div class="project-grid project-grid--tools">
+        {{ range .ByWeight }}
+          {{ partial "2_components/project-card.html" . }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  <section class="tools-stack pt-2 pb-4" aria-labelledby="tools-stack">
+    <div class="container-xl">
+      <header class="recent-work__header">
+        <h2 id="tools-stack" class="h3 mb-0">What I Build With</h2>
+      </header>
+      <div class="tools-stack__groups">
+        {{ range where $r.competencies "group" "in" (slice "Languages & Frameworks" "Tools & Platforms" "Engineering & Architecture") }}
+        <section class="tools-stack__group" aria-label="{{ .group }}">
+          <h3 class="resume__group">{{ .group }}</h3>
+          <ul class="resume__chips">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+        </section>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ .Content }}
+</main>
+{{ partial "4_templates/footer.html" . }}
