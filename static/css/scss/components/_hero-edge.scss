@@ -1,6 +1,6 @@
 // Hero edge: the header's gradient dissolves into a contribution-graph grid
 // (static/images/hero-edge-contrib.svg, 600x78 tile). Opt in per page with
-// headerStyle = "... hero-edge-contrib". Pilot on /about/ (Dec 2026).
+// headerStyle = "... hero-edge-contrib". Parked Dec 2026: no page uses it yet.
 // Drawn on ::after (not a mask on the header) so the fixed full-screen
 // menu inside the header is never clipped. The header gradients run
 // horizontally, so `background: inherit` lines up with the strip.
