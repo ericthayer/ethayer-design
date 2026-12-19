@@ -1,12 +1,17 @@
 # Portfolio release archive. Newest first.
 # Each archived release lives on its own git branch (archive/vN) with a
 # Netlify branch deploy, so its URL never expires under deploy retention.
+#
+# Releases are automated: release-please bumps the version in config.toml
+# (footer) and scripts/sync-release.mjs adds the new entry here on the
+# release PR. "Current" is whichever entry matches params.versionTag.
+# `source` defaults to the release's git tag (repo/tree/vX.Y.Z).
 [[release]]
   version = "6.0.0"
   date = "2026-12-18"
-  current = true
   summary = "Recent Work section and case studies, Instrument Sans for body and UI type, mobile layout fixes."
-  source = "https://github.com/ericthayer/ethayer-design"
+  # No v6.0.0 tag exists; point at the last commit before automated releases.
+  source = "https://github.com/ericthayer/ethayer-design/tree/25387229e03b5d05ec1f13cf6d874cf07bafa92f"
 
 [[release]]
   version = "5.5.0"
