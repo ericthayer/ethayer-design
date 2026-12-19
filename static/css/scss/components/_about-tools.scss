@@ -33,6 +33,11 @@
   line-height: 1.55;
 }
 
+// View Resume / Contact, between the lead and the "I started out" paragraph.
+.about-page__actions {
+  margin: 1.25em 0 1.5em !important;
+}
+
 .about-page__focus {
   display: flex;
   flex-wrap: wrap;

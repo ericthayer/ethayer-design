@@ -1,16 +1,9 @@
 {{/* Design-systems timeline for /about/ (under Career). Data: data/ds_timeline.toml. */}}
-{{ $actions := and (reflect.IsMap .) (index . "actions") }}
 {{ with site.Data.ds_timeline }}
 <section class="ds-timeline pt-2 pb-4" aria-labelledby="ds-timeline-title">
   <div class="container-xl">
-    <header class="recent-work__header ds-timeline__header">
+    <header class="recent-work__header">
       <h2 id="ds-timeline-title" class="h3 mb-0">{{ .title }}</h2>
-      {{ if $actions }}
-      <nav class="ds-timeline__header-actions button-group" aria-label="Next steps">
-        <a class="btn" href="{{ "resume/" | relURL }}">View Resume</a>
-        <a class="btn btn--secondary" href="{{ "contact/" | relURL }}">Contact</a>
-      </nav>
-      {{ end }}
     </header>
     <p class="ds-timeline__intro">{{ .intro }}</p>
     <div class="ds-timeline__companies">

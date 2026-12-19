@@ -7,12 +7,6 @@
   container-type: inline-size;
 }
 
-// Header row: title left, View Resume / Contact right; the actions wrap below when narrow.
-.ds-timeline__header {
-  align-items: center;
-  row-gap: 1em;
-}
-
 .ds-timeline__intro {
   font-size: 1.15em;
   margin: 0 0 2em;
