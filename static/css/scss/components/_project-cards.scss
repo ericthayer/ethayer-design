@@ -214,3 +214,13 @@
   flex-wrap: wrap;
   gap: .5em 1.5em;
 }
+
+// Home intro ("Designer & Developer"): evens out the space above and below the heading.
+// Top is 10% more than the old 4em; the gap to Recent Work is 15% less than the old 4em.
+.home-intro {
+  padding-top: 4.4em;
+}
+
+.home-intro__text {
+  margin-bottom: 3.4em;
+}
