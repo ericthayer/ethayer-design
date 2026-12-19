@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.2.0](https://github.com/ericthayer/ethayer-design/compare/v6.1.0...v6.2.0) (2026-12-19)
+
+
+### Features
+
+* How it went on Integrity, DMNS, MAD-RAMPS, Merchants and HS library ([#7](https://github.com/ericthayer/ethayer-design/issues/7)) ([1e39f32](https://github.com/ericthayer/ethayer-design/commit/1e39f3246d7b4755e1a1f127b24b8f4c21bef2c1))
+
 ## [6.1.0](https://github.com/ericthayer/ethayer-design/compare/v6.0.0...v6.1.0) (2026-12-19)
 
 
