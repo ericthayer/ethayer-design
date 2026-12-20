@@ -16,7 +16,7 @@ imageAlt = "Right Label: the rightlabel.netlify.app home page"
 phone = "/images/projects/right-label-phone.webp"
 phoneAlt = "The Right Label home page on a phone"
 link = "https://rightlabel.netlify.app/"
-linkLabel = "Visit rightlabel.netlify.app"
+linkLabel = "Visit Live Site"
 [[links]]
   href = "https://github.com/ericthayer/right-label"
   label = "Source on GitHub"

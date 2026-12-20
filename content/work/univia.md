@@ -16,7 +16,7 @@ imageAlt = "Univia: the audit performance dashboard"
 phone = "/images/work/univia-phone.webp"
 phoneAlt = "The Univia home page on a phone"
 link = "https://univia.help/"
-linkLabel = "Visit univia.help"
+linkLabel = "Visit Live Site"
 
 lesson = "Test with the messiest real input first. A clean sample PDF would have hidden the extractor bug for months."
 

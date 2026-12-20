@@ -17,7 +17,7 @@ client = true
 phone = "/images/work/lit-fiber-phone.webp"
 phoneAlt = "The Integrity Infrastructure home page on a phone"
 link = "https://integrity-infrastructure.netlify.app/"
-linkLabel = "Visit integrity-infrastructure.netlify.app"
+linkLabel = "Visit Live Site"
 
 processStyle = "log"
 processTitle = "How it went"

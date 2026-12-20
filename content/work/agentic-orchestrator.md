@@ -17,7 +17,7 @@ imageAlt = "Agentic Orchestrator: the agentic-orchestrator.netlify.app home page
 phone = "/images/work/agentic-orchestrator-phone.webp"
 phoneAlt = "The Agentic Orchestrator home page on a phone"
 link = "https://agentic-orchestrator.netlify.app/"
-linkLabel = "Visit agentic-orchestrator.netlify.app"
+linkLabel = "Visit Live Site"
 
 lesson = "Write down why, not just what. The reason for a change is the part an agent, or a teammate, needs most."
 

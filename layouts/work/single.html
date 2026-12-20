@@ -28,7 +28,8 @@
           {{ with .Params.workType }}<div><dt>Type</dt><dd>{{ . }}</dd></div>{{ else }}{{ if .Params.client }}<div><dt>Type</dt><dd>Client concept</dd></div>{{ end }}{{ end }}
         </dl>
         {{ with .Params.link }}
-          <a class="btn case-study__cta" href="{{ . }}">{{ $.Params.linkLabel | default "View Project" }}</a>
+          {{ $label := $.Params.linkLabel | default "View Project" }}
+          <a class="btn case-study__cta" href="{{ . }}" aria-label="{{ $label }}: {{ $.Params.headline | default $.Title }}">{{ $label }}</a>
         {{ end }}
         {{ with .Params.links }}
         <ul class="case-study__links">

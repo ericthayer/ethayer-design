@@ -16,7 +16,7 @@ imageAlt = "CoBank Design System: the cobank.design home page"
 phone = "/images/work/cobank-ds-phone.webp"
 phoneAlt = "The CoBank Design System home page on a phone"
 link = "https://cobank.design/"
-linkLabel = "Visit cobank.design"
+linkLabel = "Visit Live Site"
 
 [[links]]
   href = "https://state-of-agrikit.netlify.app/"

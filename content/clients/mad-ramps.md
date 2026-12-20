@@ -15,7 +15,7 @@ headerStyle = "small bg-dark hero-graphite"
 image = "/images/clients/madramps-hero.webp"
 imageAlt = "MAD-RAMPS: the home page hero for the pivoting ramp system"
 link = "https://madramps.com/"
-linkLabel = "Visit madramps.com"
+linkLabel = "Visit Live Site"
 
 processStyle = "decisions"
 processTitle = "How it went"

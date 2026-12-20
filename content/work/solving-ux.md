@@ -16,7 +16,7 @@ imageAlt = "Solving UX: the pattern library home page with categories and patter
 phone = "/images/work/solving-ux-phone.webp"
 phoneAlt = "The Solving UX home page on a phone"
 link = "https://solving-ux.netlify.app/"
-linkLabel = "Visit solving-ux.netlify.app"
+linkLabel = "Visit Live Site"
 
 lesson = "Showing the broken version first makes the case for the fix better than any guideline citation."
 

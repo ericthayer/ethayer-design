@@ -16,7 +16,7 @@ imageAlt = "Motion UI: the motion-ui.netlify.app home page"
 phone = "/images/work/motion-ui-phone.webp"
 phoneAlt = "The Motion UI home page on a phone"
 link = "https://motion-ui.netlify.app/"
-linkLabel = "Visit motion-ui.netlify.app"
+linkLabel = "Visit Live Site"
 
 processStyle = "notes"
 processTitle = "Notes from the lab"
