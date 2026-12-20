@@ -146,12 +146,14 @@
 .main-menu .menu-toggle__icon span { display:none }
 .main-menu .menu-toggle__icon::before,
 .main-menu .menu-toggle__icon::after {
-  width:82%; height:2px; border-radius:2px;
+  left:auto; right:0; width:100%; height:2px; border-radius:2px;
 }
-.main-menu .menu-toggle__icon::after { left:auto; right:0 }
+.main-menu .menu-toggle:not([aria-expanded=true]) .menu-toggle__icon::before,
+.main-menu .menu-toggle:not([aria-expanded=true]) .menu-toggle__icon::after { transform-origin:right center }
+.main-menu .menu-toggle:not([aria-expanded=true]) .menu-toggle__icon::after { transform:scaleX(.68) }
 @media (prefers-reduced-motion:no-preference) {
-  .main-menu .menu-toggle:is(:hover,:focus-visible)[aria-expanded=false] .menu-toggle__icon::before { transform:translateX(22%) }
-  .main-menu .menu-toggle:is(:hover,:focus-visible)[aria-expanded=false] .menu-toggle__icon::after { transform:translateX(-22%) }
+  .main-menu .menu-toggle:is(:hover,:focus-visible)[aria-expanded=false] .menu-toggle__icon::before { transform:scaleX(.68) }
+  .main-menu .menu-toggle:is(:hover,:focus-visible)[aria-expanded=false] .menu-toggle__icon::after { transform:scaleX(1) }
 }
 /* A cached pre-panel module appends a second button outside the nav. */
 .main-menu site-menu:has(.menu-disclosure) > button.folio-trigger { display:none }
