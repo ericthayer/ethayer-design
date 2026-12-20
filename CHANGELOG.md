@@ -1,5 +1,18 @@
 # Changelog
 
+## [6.3.0](https://github.com/ericthayer/ethayer-design/compare/v6.2.0...v6.3.0) (2026-12-20)
+
+
+### Features
+
+* **resume:** link the references line to email ([47da777](https://github.com/ericthayer/ethayer-design/commit/47da777c003ee0d7e6576c1275fb506626e60d79))
+
+
+### Bug fixes
+
+* **footer:** no light strip below the footer on mobile ([47da777](https://github.com/ericthayer/ethayer-design/commit/47da777c003ee0d7e6576c1275fb506626e60d79))
+* **hero:** more space under text-only hero banners ([47da777](https://github.com/ericthayer/ethayer-design/commit/47da777c003ee0d7e6576c1275fb506626e60d79))
+
 ## [6.2.0](https://github.com/ericthayer/ethayer-design/compare/v6.1.0...v6.2.0) (2026-12-20)
 
 

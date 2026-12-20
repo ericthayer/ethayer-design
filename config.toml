@@ -8,7 +8,7 @@ assetDir = "static"
 [params]
   author = "Eric Thayer"
   description = "I'm a UI/UX designer and developer with a passion for building design systems and inclusive components with other like-minded people."
-  versionTag = "6.2.0" # x-release-please-version
+  versionTag = "6.3.0" # x-release-please-version
   repoURL = "https://github.com/ericthayer/ethayer-design"
 
 [[menu.main]]
