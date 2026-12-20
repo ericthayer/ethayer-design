@@ -214,6 +214,15 @@
     linear-gradient(black,black) center / 100% calc(100% - 2 * var(--edge) + 2px) no-repeat,
     var(--wave-bottom) center bottom / 100% var(--edge) no-repeat;
 }
+/* When this section ends the page it runs straight into the footer: no
+   bottom wave or margin, so the footer's own wave meets the pink. */
+.interests:last-child { margin-bottom:0; padding-bottom:calc(var(--swirl) + #{"clamp(2rem,4vw,4rem)"}) }
+.interests:last-child::before {
+  mask:
+    var(--wave-top) center top / 100% var(--edge) no-repeat,
+    linear-gradient(black,black) center bottom / 100% calc(100% - var(--edge) + 1px) no-repeat;
+}
+#main:has(> .interests:last-child) { margin-bottom:0 }
 .interests > p { max-width:none }
 .interests ul {
   display:grid; list-style:none; margin:#{"clamp(3rem,6vw,6rem)"} 0 0; padding:0;
