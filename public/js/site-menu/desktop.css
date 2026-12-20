@@ -4,7 +4,7 @@ button.folio-trigger:is(:hover,:focus-visible,:active) { background:#171c29; col
 dialog.folio-menu {
   --gap:clamp(.5rem,.72vw,.875rem);
   --ease:cubic-bezier(.2,.76,.22,1);
-  --display:knockout-29,"DM Sans",sans-serif;
+  --display:"DM Sans",system-ui,sans-serif;
   --menu-ink:#1f6e80;
   box-sizing:border-box; position:fixed; inset:0; margin:auto; border:none;
   width:calc(100% - 2 * var(--gap)); height:calc(100dvh - 2 * var(--gap)); max-width:none; max-height:none; padding:var(--gap);
@@ -31,7 +31,7 @@ dialog.folio-menu {
 .folio-brand { display:grid; place-items:center; min-height:44px; width:min(52%,13rem) }
 .folio-brand .alt-logo { display:block; width:100%; height:auto; fill:currentColor }
 .folio-menu .folio-close {
-  display:flex; align-items:center; gap:.55rem; font:400 1.125rem/1 var(--display);
+  display:flex; align-items:center; gap:.55rem; font:500 1rem/1 var(--display);
   letter-spacing:.06em; text-transform:uppercase; min-height:44px;
 }
 .folio-close [aria-hidden] { font:300 1.9rem/1 Arial,sans-serif }
@@ -41,7 +41,7 @@ dialog.folio-menu {
 }
 .folio-menu .folio-tile {
   position:relative; isolation:isolate; overflow:hidden; overflow-wrap:anywhere;
-  font:400 clamp(1.65rem,4vw,4.5rem)/1.05 var(--display);
+  font:700 clamp(1.5rem,3.4vw,3.75rem)/1.05 var(--display); letter-spacing:-.025em;
   padding:clamp(.8rem,2vw,2.25rem); padding-bottom:3.75rem;
   color:white;
 }

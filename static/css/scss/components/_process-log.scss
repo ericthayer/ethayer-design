@@ -28,13 +28,13 @@
 }
 
 .process-log__title {
-  @include fonts-loaded-KO;
-  font-size: 2.25em;
+  @include display-sans(700);
+  font-size: 1.75em;
   line-height: 1;
   margin: 0;
 
   @media (min-width: $break-992) {
-    font-size: #{"clamp(3rem, 5vw, 5rem)"};
+    font-size: #{"clamp(2.25rem, 4vw, 3.75rem)"};
     line-height: .95;
   }
 }

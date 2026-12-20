@@ -107,9 +107,9 @@
   li { margin: 0; }
 
   a {
-    @include fonts-loaded-KO;
+    @include display-sans(600);
     display: inline-block;
-    font-size: 1.6em;
+    font-size: 1.25em;
     line-height: 1.2;
     min-height: 24px;
   }
@@ -146,8 +146,8 @@
 }
 
 .about-page__role {
-  @include fonts-loaded-KO;
-  font-size: 1.4em;
+  @include display-sans;
+  font-size: 1.125em;
   line-height: 1.15;
 }
 

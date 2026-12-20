@@ -63,7 +63,7 @@ body {
 }
 
 // Headings use DM Sans. Knockout (fonts-loaded-KO) is reserved for project
-// card titles and callouts: list item names, numerals and pull quotes.
+// card titles and the case study pager titles.
 @mixin headline {
   color: currentColor;
   font-family: $sans-serif;

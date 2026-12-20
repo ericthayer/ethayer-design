@@ -67,8 +67,8 @@
 }
 
 .ds-timeline__name {
-  @include fonts-loaded-KO;
-  font-size: 2.6em;
+  @include display-sans(700);
+  font-size: 2em;
   line-height: 1;
   margin: 0;
 }

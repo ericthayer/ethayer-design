@@ -42,9 +42,9 @@
   }
 
   .process-log__num {
-    @include fonts-loaded-KO;
+    @include display-sans(700);
     color: var(--accent, #639);
-    font-size: 3em;
+    font-size: 2.5em;
     grid-row: 1 / span 2;
     line-height: .85;
   }

@@ -77,9 +77,9 @@
 }
 
 .bio__name {
-  @include fonts-loaded-KO;
-  font-size: #{"clamp(1.375rem, 1.2rem + .6vw, 1.75rem)"};
-  line-height: 1.15;
+  @include display-sans;
+  font-size: #{"clamp(1.125rem, 1rem + .4vw, 1.3125rem)"};
+  line-height: 1.25;
   text-wrap: balance;
 
   abbr[title] { text-decoration: none; }

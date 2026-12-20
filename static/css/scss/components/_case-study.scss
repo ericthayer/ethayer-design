@@ -77,14 +77,15 @@ $cs-wide: $break-992;
 }
 
 .case-study__numeral {
-  @include fonts-loaded-KO;
+  @include display-sans(700);
   color: var(--accent, #639);
   display: block;
-  font-size: 5em;
+  font-size: 4em;
+  letter-spacing: -.04em;
   line-height: .8;
 
   @media (min-width: $cs-wide) {
-    font-size: #{"clamp(7rem, 11vw, 11rem)"};
+    font-size: #{"clamp(5rem, 8vw, 8rem)"};
   }
 }
 
@@ -157,9 +158,9 @@ $cs-wide: $break-992;
 }
 
 .case-study__beat-num {
-  @include fonts-loaded-KO;
+  @include display-sans(700);
   color: var(--accent, #639);
-  font-size: 2.5em;
+  font-size: 2em;
   line-height: 1;
 }
 
@@ -230,14 +231,14 @@ $cs-wide: $break-992;
 }
 
 .case-study__pull-text {
-  @include fonts-loaded-KO;
+  @include display-sans(600);
   color: #222;
-  font-size: 2em;
-  line-height: 1.1;
+  font-size: 1.6em;
+  line-height: 1.2;
   margin: 0;
 
   @media (min-width: $cs-wide) {
-    font-size: #{"clamp(2.5rem, 4.2vw, 4.25rem)"};
+    font-size: #{"clamp(1.75rem, 3vw, 3rem)"};
   }
 }
 

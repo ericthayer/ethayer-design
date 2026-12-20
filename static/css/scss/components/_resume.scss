@@ -99,10 +99,9 @@
   }
 
   strong {
-    @include fonts-loaded-KO;
+    @include display-sans(700);
     display: block;
-    font-size: 2.4em;
-    font-weight: normal;
+    font-size: 2em;
     line-height: 1;
   }
 
@@ -130,8 +129,8 @@
 }
 
 .resume__role {
-  @include fonts-loaded-KO;
-  font-size: 1.6em;
+  @include display-sans;
+  font-size: 1.25em;
   line-height: 1.1;
   margin: 0;
 }
