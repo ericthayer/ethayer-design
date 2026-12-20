@@ -8,7 +8,7 @@
   --pl-held: #222;
 
   border-top: 1px solid #E5E5E5;
-  padding-top: 2em;
+  padding-top: 2.375em;
 
   // Wide screens: sticky title on the left, entries on the right
   @media (min-width: $break-992) {
@@ -46,7 +46,7 @@
 
 .process-log__list {
   list-style: none;
-  margin: 1.5em 0 0;
+  margin: 1.75em 0 0;
   padding: 0;
 
   @media (min-width: $break-992) {
@@ -59,7 +59,7 @@
   --pl-kind: var(--pl-iterated);
 
   border-left: 3px solid var(--pl-kind);
-  margin: 0 0 1.75em;
+  margin: 0 0 2.125em;
   padding: 0 0 0 1.25em;
 
   p { margin: 0; }

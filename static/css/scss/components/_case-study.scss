@@ -7,12 +7,12 @@ $cs-wide: $break-992;
 
 .case-study__grid {
   display: grid;
-  gap: 2em;
+  gap: 2.375em 2em;
 
   @media (min-width: $cs-wide) {
     column-gap: 2rem;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    row-gap: 4em;
+    row-gap: 4.75em;
 
     > * { grid-column: 1 / -1; }
   }
@@ -67,7 +67,7 @@ $cs-wide: $break-992;
   @media (min-width: $cs-wide) {
     align-items: start;
     display: grid;
-    gap: 2rem;
+    gap: 2.375rem 2rem;
     grid-column: 1 / 10 !important;
     grid-template-columns: minmax(0, 2fr) minmax(0, 7fr);
 
@@ -103,7 +103,7 @@ $cs-wide: $break-992;
 
 .case-study__facts {
   border-top: 4px solid var(--accent, #639);
-  padding-top: 1em;
+  padding-top: 1.25em;
 
   @media (min-width: $cs-wide) {
     grid-column: 10 / -1 !important;
@@ -127,7 +127,7 @@ $cs-wide: $break-992;
 
 .case-study__links {
   list-style: none;
-  margin: 1em 0 0;
+  margin: 1.25em 0 0;
   padding: 0;
 
   li { margin: 0 0 .5em; }
@@ -142,7 +142,7 @@ $cs-wide: $break-992;
 // Beats: three columns on wide screens, each under an accent rule
 .case-study__beats {
   display: grid;
-  gap: 2em;
+  gap: 2.375em 2em;
 
   @media (min-width: $break-768) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -151,7 +151,7 @@ $cs-wide: $break-992;
 
 .case-study__beat {
   border-top: 2px solid #222;
-  padding-top: .75em;
+  padding-top: .875em;
 
   h2 { margin: .25em 0 .5em; }
   p { margin: 0; }
@@ -185,7 +185,7 @@ $cs-wide: $break-992;
     color: #595959;
     font-size: .875em;
     line-height: 1.4;
-    margin-top: .75em;
+    margin-top: .875em;
     padding-top: .5em;
   }
 
@@ -216,7 +216,7 @@ $cs-wide: $break-992;
 // Pull quote: the takeaway, set large
 .case-study__pull {
   border-top: 6px solid var(--accent, #639);
-  padding-top: 1em;
+  padding-top: 1.25em;
 
   @media (min-width: $cs-wide) { grid-column: 2 / 12 !important; }
 }
@@ -246,8 +246,8 @@ $cs-wide: $break-992;
 .case-study__pager {
   border-top: 1px solid #E5E5E5;
   display: grid;
-  gap: .75em;
-  padding-top: 1em;
+  gap: .875em .75em;
+  padding-top: 1.25em;
 
   a { margin: 0; text-decoration: none; }
 }
@@ -371,7 +371,7 @@ $pager-ease: cubic-bezier(.2, .7, .2, 1);
 
 .case-study__pager-links {
   display: grid;
-  gap: 1em;
+  gap: 1.25em 1em;
   grid-template-columns: 1fr 1fr;
 }
 

@@ -8,8 +8,8 @@
 
 .deep-dive__intro {
   border-bottom: 2px solid #222;
-  margin-bottom: 1em;
-  padding-bottom: 2em;
+  margin-bottom: 1.25em;
+  padding-bottom: 2.375em;
 
   p { line-height: 1.6; }
 }
@@ -17,7 +17,7 @@
 .deep-dive__role {
   @include fonts-loaded-Roboto;
   font-size: 1.15em;
-  margin: 0 0 1em;
+  margin: 0 0 1.25em;
 }
 
 .deep-dive__dates {
@@ -38,12 +38,12 @@
   @include fonts-loaded-Roboto;
   font-size: .8em;
   letter-spacing: .1em;
-  margin: 2em 0 .75em;
+  margin: 2.375em 0 .875em;
   text-transform: uppercase;
 }
 
 .deep-dive__years {
-  margin-top: 2em;
+  margin-top: 2.375em;
 
   ul {
     display: flex;
@@ -73,7 +73,7 @@
 }
 
 .deep-dive__year {
-  padding-top: 3em;
+  padding-top: 3.625em;
   scroll-margin-top: 1em;
 
   @container (min-width: 46rem) {
@@ -109,8 +109,8 @@
 
 .deep-dive__section {
   border-top: 1px solid #DDD;
-  margin-top: 1.75em;
-  padding-top: 1.5em;
+  margin-top: 2.125em;
+  padding-top: 1.75em;
 
   p { line-height: 1.6; }
 }
@@ -122,7 +122,7 @@
 }
 
 .deep-dive__tags {
-  margin: .6em 0 1em;
+  margin: .6em 0 1.25em;
   padding: 0;
 }
 
@@ -134,9 +134,9 @@
 
 .deep-dive__media {
   display: grid;
-  gap: 1.25em;
+  gap: 1.5em 1.25em;
   grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 13rem)"}, 1fr));
-  margin-top: 1.25em;
+  margin-top: 1.5em;
 }
 
 .deep-dive__figure {
@@ -194,14 +194,14 @@
 
 .deep-dive__next {
   border-top: 2px solid #222;
-  margin-top: 3em !important;
-  padding-top: 2em;
+  margin-top: 3.625em !important;
+  padding-top: 2.375em;
 }
 
 .deep-dive__skills {
   color: #444;
   font-size: .95em;
-  margin-top: 1.5em;
+  margin-top: 1.75em;
 
   strong { @include fonts-loaded-Roboto; color: #222; }
 }

@@ -199,7 +199,7 @@
   max-width:none;
   padding-inline:#{"max(4%,calc((100% - 71rem) / 2))"};
   padding-block:calc(var(--edge) + #{"clamp(2rem,4vw,4rem)"});
-  margin-bottom:#{"clamp(4rem,8vw,8rem)"};
+  margin-bottom:#{"clamp(4.75rem,9.5vw,9.5rem)"};
 }
 .interests::before {
   --wave-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62C210 -52 368 96 575 51S862 3 1000 32V100H0Z'/%3E%3C/svg%3E");
@@ -216,8 +216,8 @@
 }
 .interests > p { max-width:none }
 .interests ul {
-  display:grid; list-style:none; margin:#{"clamp(2.5rem,5vw,5rem)"} 0 0; padding:0;
-  gap:#{"clamp(2.75rem,6vw,5.5rem)"} #{"clamp(3rem,7vw,7rem)"};
+  display:grid; list-style:none; margin:#{"clamp(3rem,6vw,6rem)"} 0 0; padding:0;
+  gap:#{"clamp(3.25rem,7vw,6.5rem)"} #{"clamp(3rem,7vw,7rem)"};
 }
 .interests li {
   display:grid; grid-template-columns:#{"clamp(2.5rem,4vw,3.5rem)"} minmax(0,1fr);
@@ -229,7 +229,7 @@
 .interests li:nth-child(4n + 3) svg { color:#007469 }
 .interests li:nth-child(4n) svg { color:#bd3941 }
 .interests strong { display:block; font-size:#{"clamp(1.125rem,1rem + .4vw,1.3125rem)"}; font-weight:650;
-  line-height:1.25; letter-spacing:-.01em; margin-bottom:.6rem; color:#182820; text-wrap:balance }
+  line-height:1.25; letter-spacing:-.01em; margin-bottom:.75rem; color:#182820; text-wrap:balance }
 @media (min-width:36em) {
   #contact-form.inquiry-form { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .inquiry-form button { justify-self:start }

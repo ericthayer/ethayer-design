@@ -7,7 +7,7 @@
   flex-wrap: wrap;
   gap: .5em 1.5em;
   justify-content: space-between;
-  margin-bottom: 1.5em;
+  margin-bottom: 1.75em;
   padding-inline: 1.5em;
 
   // Phones (portrait and landscape) and portrait tablets: line up with the intro text
@@ -128,7 +128,7 @@
 // Versions page: credits entry point (moved from the footer)
 .versions-credits {
   border-top: 4px solid #639;
-  padding-top: 1em;
+  padding-top: 1.25em;
 }
 
 // Versions archive
@@ -140,7 +140,7 @@
 
 .version-list__item {
   border-left: 4px solid #E5E5E5;
-  margin: 0 0 2em;
+  margin: 0 0 2.375em;
   padding-left: 1.25em;
 
   &:first-child { border-left-color: #639; }
@@ -169,11 +169,11 @@
 // Home intro ("Designer & Developer"): evens out the space above and below the heading.
 // Top is 10% more than the old 4em; the gap to Recent Work is 15% less than the old 4em.
 .home-intro {
-  padding-top: 4.4em;
+  padding-top: 5.25em;
 }
 
 .home-intro__text {
-  margin-bottom: 3.4em;
+  margin-bottom: 4.125em;
 }
 
 
@@ -181,7 +181,7 @@
 .recent-work__more {
   display: flex;
   justify-content: center;
-  margin: 2.5em 0 0;
+  margin: 3em 0 0;
   padding-inline: 1.5em;
 
   @media (max-width: $break-992 - .01) {
