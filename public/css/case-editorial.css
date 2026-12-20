@@ -158,3 +158,7 @@ body:has(> #site-header.pattern-routes) { --project-art:url(/images/hero-art/rou
 .media-lit-fiber .process-log--log .process-log__item:not(:last-child) {
   margin-bottom: calc(1.75em * 1.15);
 }
+
+.media-lit-fiber .case-study__plate {
+  margin-block: 1.125rem;
+}
