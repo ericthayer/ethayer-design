@@ -120,8 +120,8 @@
 .main-menu .menu-disclosure .nav-main__link { width:100%; padding:1rem; color:white }
 .main-menu .menu-toggle {
   display:flex; align-items:center; height:100%; min-height:3rem; color:white; list-style:none;
-  text-transform:uppercase; font-size:clamp(1rem,.85rem + .45vw,1.4rem);
-  gap:.625em; padding:0 clamp(.75rem,2vw,1.5rem);
+  text-transform:uppercase; font-size:#{"clamp(1rem,.85rem + .45vw,1.4rem)"};
+  gap:.625em; padding:0 #{"clamp(.75rem,2vw,1.5rem)"};
 }
 .main-menu .menu-toggle::-webkit-details-marker { display:none }
 @media(max-width:47.999em) {
@@ -164,22 +164,22 @@
   font-weight:700; font-stretch:100%; letter-spacing:-.02em;
   line-height:1.04; text-shadow:none; text-wrap:balance; overflow-wrap:anywhere;
 }
-#site-header .banner-headline h1 { font-size:clamp(2.125rem,1.25rem + 3.6vw,4.75rem); max-width:100% }
+#site-header .banner-headline h1 { font-size:#{"clamp(2.125rem,1.25rem + 3.6vw,4.75rem)"}; max-width:100% }
 #site-header .banner-headline .subtitle { text-shadow:none; text-wrap:pretty }
 .inquiry, .interests {
-  width:92%; max-width:71rem; margin-inline:auto; padding-block:clamp(3rem,7vw,7rem);
+  width:92%; max-width:71rem; margin-inline:auto; padding-block:#{"clamp(3rem,7vw,7rem)"};
   color:#182820; font-family:"Instrument Sans",system-ui,sans-serif; font-stretch:100%;
 }
-.inquiry { display:grid; align-items:start; gap:clamp(2rem,6vw,6rem) }
-.inquiry h2, .interests h2 { font-size:clamp(1.875rem,1.25rem + 1.8vw,2.875rem); margin:0 }
-.inquiry-intro p, .interests > p { margin:1rem 0; max-width:36ch; line-height:1.5; font-size:clamp(1.0625rem,1rem + .35vw,1.3rem) }
+.inquiry { display:grid; align-items:start; gap:#{"clamp(2rem,6vw,6rem)"} }
+.inquiry h2, .interests h2 { font-size:#{"clamp(1.875rem,1.25rem + 1.8vw,2.875rem)"}; margin:0 }
+.inquiry-intro p, .interests > p { margin:1rem 0; max-width:36ch; line-height:1.5; font-size:#{"clamp(1.0625rem,1rem + .35vw,1.3rem)"} }
 .inquiry-intro a { color:#195e43; font-weight:600; text-underline-offset:.23em; overflow-wrap:anywhere }
 .inquiry-avatar {
   display: block;
-  width: min(100%, clamp(112px, 20vw, 200px));
+  width: #{"min(100%, clamp(112px, 20vw, 200px))"};
   height: auto;
   border-radius: 50%;
-  margin-top: clamp(1.25rem, 3vw, 2rem);
+  margin-top: #{"clamp(1.25rem, 3vw, 2rem)"};
 }
 #contact-form.inquiry-form {
   display:grid; grid-template-columns:minmax(0,1fr);
@@ -198,18 +198,18 @@
 .inquiry-form :is(input,textarea):user-invalid { border:2px solid #a42729 }
 .inquiry :is(a,button,input,textarea):focus-visible { outline:3px solid #20694c; outline-offset:3px }
 .interests {
-  --edge:clamp(2.5rem,6vw,6rem);
+  --edge:#{"clamp(2.5rem,6vw,6rem)"};
   position:relative;
   isolation:isolate;
   width:100%;
   max-width:none;
-  padding-inline:max(4%,calc((100% - 71rem) / 2));
-  padding-block:calc(var(--edge) + clamp(2rem,4vw,4rem));
-  margin-bottom:clamp(4rem,8vw,8rem);
+  padding-inline:#{"max(4%,calc((100% - 71rem) / 2))"};
+  padding-block:calc(var(--edge) + #{"clamp(2rem,4vw,4rem)"});
+  margin-bottom:#{"clamp(4rem,8vw,8rem)"};
 }
 .interests::before {
-  --wave-top:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62C210 -52 368 96 575 51S862 3 1000 32V100H0Z'/%3E%3C/svg%3E");
-  --wave-bottom:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V33C890 20 804 91 663 87C445 81 292 1 0 67Z'/%3E%3C/svg%3E");
+  --wave-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62C210 -52 368 96 575 51S862 3 1000 32V100H0Z'/%3E%3C/svg%3E");
+  --wave-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V33C890 20 804 91 663 87C445 81 292 1 0 67Z'/%3E%3C/svg%3E");
   content:"";
   position:absolute;
   inset:0;
@@ -222,19 +222,19 @@
 }
 .interests > p { max-width:none }
 .interests ul {
-  display:grid; list-style:none; margin:clamp(2.5rem,5vw,5rem) 0 0; padding:0;
-  gap:clamp(2.75rem,6vw,5.5rem) clamp(3rem,7vw,7rem);
+  display:grid; list-style:none; margin:#{"clamp(2.5rem,5vw,5rem)"} 0 0; padding:0;
+  gap:#{"clamp(2.75rem,6vw,5.5rem)"} #{"clamp(3rem,7vw,7rem)"};
 }
 .interests li {
-  display:grid; grid-template-columns:clamp(2.5rem,4vw,3.5rem) minmax(0,1fr);
-  align-items:start; gap:clamp(1rem,2vw,1.8rem); padding:0; margin:0;
-  font-size:clamp(1rem,.95rem + .2vw,1.125rem); line-height:1.62; color:#38493f; text-wrap:pretty;
+  display:grid; grid-template-columns:#{"clamp(2.5rem,4vw,3.5rem)"} minmax(0,1fr);
+  align-items:start; gap:#{"clamp(1rem,2vw,1.8rem)"}; padding:0; margin:0;
+  font-size:#{"clamp(1rem,.95rem + .2vw,1.125rem)"}; line-height:1.62; color:#38493f; text-wrap:pretty;
 }
 .interests li svg { width:100%; height:auto; color:#2355bd }
 .interests li:nth-child(4n + 2) svg { color:#773cac }
 .interests li:nth-child(4n + 3) svg { color:#007469 }
 .interests li:nth-child(4n) svg { color:#bd3941 }
-.interests strong { display:block; font-size:clamp(1.125rem,1rem + .4vw,1.3125rem); font-weight:650;
+.interests strong { display:block; font-size:#{"clamp(1.125rem,1rem + .4vw,1.3125rem)"}; font-weight:650;
   line-height:1.25; letter-spacing:-.015em; margin-bottom:.75rem; color:#182820; text-wrap:balance }
 @media (min-width:36em) {
   #contact-form.inquiry-form { grid-template-columns:repeat(2,minmax(0,1fr)) }
@@ -249,11 +249,11 @@
   body:has(.inquiry, .home-intro) .site-footer .has-tooltip:last-child .icon-tooltip::before { left:auto; right:.75rem }
 }
 .home-intro .home-role {
-  color:#47545b; font-size:clamp(.9375rem,.825rem + .3vw,1.125rem); font-weight:550;
+  color:#47545b; font-size:#{"clamp(.9375rem,.825rem + .3vw,1.125rem)"}; font-weight:550;
   margin:0 auto 1.25rem; text-wrap:balance;
 }
 .home-intro #work {
-  font:700 clamp(2.125rem,1rem + 3.8vw,4.75rem)/1.04 "Instrument Sans",system-ui,sans-serif;
+  font:700 #{"clamp(2.125rem,1rem + 3.8vw,4.75rem)"}/1.04 "Instrument Sans",system-ui,sans-serif;
   letter-spacing:-.04em; max-width:24ch; margin:0 auto 1.5rem; text-wrap:balance;
 }
 .home-intro .home-intro__text {
@@ -291,7 +291,7 @@ a.cta-link,
 a.credits__link {
   text-decoration-line: underline;
   text-underline-offset: .18em;
-  text-decoration-thickness: max(1px, .065em);
+  text-decoration-thickness: #{"max(1px, .065em)"};
   text-decoration-skip-ink: auto;
 }
 body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
@@ -308,7 +308,7 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   content: "";
   position: absolute;
   inset: auto 0 -1px;
-  height: clamp(1.5rem, 4vw, 4rem);
+  height: #{"clamp(1.5rem, 4vw, 4rem)"};
   transform: rotateY(var(--swirl-turn, 0deg));
   pointer-events: none;
   background: #fcfcfc;
@@ -319,7 +319,7 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   position: relative;
   margin: 0;
   padding-left: 1.65em;
-  font-size: clamp(1.125rem, 1rem + .55vw, 1.55rem);
+  font-size: #{"clamp(1.125rem, 1rem + .55vw, 1.55rem)"};
   line-height: 1.4;
   letter-spacing: -.02em;
 }
@@ -333,7 +333,7 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
 }
 .about-quote p { margin: 0; font: inherit; text-wrap: pretty; }
 .about-page__section:has(> .about-quote) {
-  padding-block: clamp(1.5rem, 4vw, 3rem);
+  padding-block: #{"clamp(1.5rem, 4vw, 3rem)"};
   background: #f1edf7;
   box-shadow: 0 0 0 100vmax #f1edf7;
   clip-path: inset(0 -100vmax);
@@ -354,7 +354,7 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   display: grid;
   align-items: start;
   gap: 1rem;
-  padding-block: clamp(1.4rem, 3.2cqi, 2.5rem);
+  padding-block: #{"clamp(1.4rem, 3.2cqi, 2.5rem)"};
   border-top: 1px solid #d4d4d4;
   counter-increment: stack;
 }
@@ -363,7 +363,7 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   align-items: baseline;
   gap: .75rem;
   margin: 0;
-  font: 400 clamp(1.4rem, 2.35cqi, 1.75rem)/1.18 knockout-29, "Instrument Sans", sans-serif;
+  font: 400 #{"clamp(1.4rem, 2.35cqi, 1.75rem)"}/1.18 knockout-29, "Instrument Sans", sans-serif;
   text-wrap: balance;
 }
 .tools-stack__group h3::before {
