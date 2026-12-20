@@ -30,6 +30,7 @@ imageAlt = "Curiteva: the home page hero"
 
 [[gallery]]
   src = "/images/clients/curiteva-section.webp"
+  slice = "/images/clients/curiteva-surgeons.jpg"
   alt = "The product lineup on the home page"
   width = 1280
   height = 720

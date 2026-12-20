@@ -59,6 +59,7 @@ processIntro = "The calls that shaped a storefront for buyers who furnish whole 
 
 [[gallery]]
   src = "/images/clients/merchants-section.webp"
+  slice = "/images/clients/merchants-brands.webp"
   alt = "A featured project on the home page"
   width = 1280
   height = 720

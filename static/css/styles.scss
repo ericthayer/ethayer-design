@@ -196,7 +196,29 @@
 }
 .inquiry-form button:hover { background:#0f2a1d }
 .inquiry :is(a,button,input,textarea):focus-visible { outline:3px solid #20694c; outline-offset:3px }
-.interests { border-top:1px solid #c6d1cb }
+.interests {
+  --edge:clamp(2.5rem,6vw,6rem);
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  max-width:none;
+  padding-inline:max(4%,calc((100% - 71rem) / 2));
+  padding-block:calc(var(--edge) + clamp(2rem,4vw,4rem));
+  margin-bottom:clamp(4rem,8vw,8rem);
+}
+.interests::before {
+  --wave-top:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62C210 -52 368 96 575 51S862 3 1000 32V100H0Z'/%3E%3C/svg%3E");
+  --wave-bottom:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V33C890 20 804 91 663 87C445 81 292 1 0 67Z'/%3E%3C/svg%3E");
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:#e5f3ec;
+  mask:
+    var(--wave-top) center top / 100% var(--edge) no-repeat,
+    linear-gradient(black,black) center / 100% calc(100% - 2 * var(--edge) + 2px) no-repeat,
+    var(--wave-bottom) center bottom / 100% var(--edge) no-repeat;
+}
 .interests > p { max-width:none }
 .interests ul {
   display:grid; list-style:none; margin:clamp(2.5rem,5vw,5rem) 0 0; padding:0;
