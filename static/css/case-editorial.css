@@ -18,7 +18,7 @@
 .case-study { overflow-x:clip; container-type:inline-size }
 .case-study .case-study__grid {
   row-gap:clamp(2.75rem,7cqi,8rem);
-  --reading-size:clamp(1rem,.85rem + .36cqi,1.24rem);
+  --reading-size:clamp(1rem,.85rem + .2cqi,1.125rem);
 }
 .case-study .case-study__beat p,
 .case-study .process-log__body,
