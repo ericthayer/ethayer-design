@@ -103,45 +103,49 @@
 
 .media-univia .process-log--log::before { background:#e7f3f1 }
 
-/* Project artwork fades into the banner below the subtitle. */
-#site-header.hero-graphite.hero-pattern .banner-headline {
-  position:relative;
-  --art-height:5.5em;
-}
+/* Keep the artwork in the numeral column, cropped by the case study edge. */
 @media (min-width:62em) {
-  #site-header.hero-graphite.hero-pattern .banner-headline { --art-height:7em }
+  .case-study__intro:has(> .case-study__numeral) {
+    position:relative;
+    --number-size:clamp(7rem,11vw,11rem);
+  }
+  .case-study__intro .case-study__numeral { font-size:var(--number-size) }
+  .case-study__intro:has(> .case-study__numeral)::before,
+  .case-study__intro:has(> .case-study__numeral)::after {
+    content:"";
+    position:absolute;
+    grid-column:1 / 2;
+    right:0;
+    top:calc(.8 * var(--number-size) + 1.5rem);
+    width:min(31cqi,32rem);
+    height:clamp(0px,100% - .8 * var(--number-size) - 1.5rem,15rem);
+    pointer-events:none;
+  }
+  .case-study__intro::before {
+    --line:color-mix(in srgb,var(--accent) 15%,transparent);
+    background:
+      linear-gradient(90deg,var(--line) 1px,transparent 1px) center / 1.5rem 1.5rem,
+      linear-gradient(var(--line) 1px,transparent 1px) center / 1.5rem 1.5rem,
+      color-mix(in srgb,var(--accent) 7%,transparent);
+    mask-image:radial-gradient(ellipse 49% 50% at 51% 50%,black 8%,transparent);
+  }
+  .case-study__intro::after {
+    background:var(--accent);
+    opacity:.52;
+    mask:var(--project-art,linear-gradient(transparent,transparent)) center / auto min(100%,14cqi) no-repeat,
+      linear-gradient(90deg,transparent,black 30% 62%,transparent) center / 100% 100% no-repeat;
+    mask-composite:intersect;
+  }
 }
-.hero-graphite.hero-pattern .banner-headline::before,
-.hero-graphite.hero-pattern .banner-headline::after {
-  content:"";
-  pointer-events:none;
-  position:absolute;
-  inset:auto 0 -2em;
-  height:calc(var(--art-height) + 2em);
-}
-.hero-graphite.hero-pattern .banner-headline::before {
-  --line:rgb(var(--light) / .32);
-  background:
-    linear-gradient(90deg,var(--line) 1px,transparent 1px) center bottom / 1.35em 1.35em,
-    linear-gradient(var(--line) 1px,transparent 1px) center bottom / 1.35em 1.35em,
-    radial-gradient(ellipse closest-side at center, rgb(var(--light) / .4),transparent);
-  mask-image:radial-gradient(ellipse 49% 63% at 50% 70%,black 12%,transparent 100%);
-}
-.hero-graphite.hero-pattern .banner-headline::after {
-  background:linear-gradient(transparent 5%,rgb(var(--light) / .85) 32%,rgb(var(--light) / .4) 78%,transparent);
-  mask:var(--hero-art) center bottom / auto 100% no-repeat,
-    linear-gradient(90deg,transparent,black 28% 72%,transparent) center bottom / min(100%,calc((var(--art-height) + 2em) * 3.5)) 100% no-repeat;
-  mask-composite:intersect;
-}
-.hero-graphite.pattern-audit { --light:92 241 178; --hero-art:url(/images/hero-art/audit.svg) }
-.hero-graphite.pattern-orbit { --light:255 197 75; --hero-art:url(/images/hero-art/orbit.svg) }
-.hero-graphite.pattern-fields { --light:144 222 169; --hero-art:url(/images/hero-art/fields.svg) }
-.hero-graphite.pattern-flow { --light:107 197 255; --hero-art:url(/images/hero-art/flow.svg) }
-.hero-graphite.pattern-calendar { --light:177 147 255; --hero-art:url(/images/hero-art/calendar.svg) }
-.hero-graphite.pattern-modules { --light:100 193 255; --hero-art:url(/images/hero-art/modules.svg) }
-.hero-graphite.pattern-signal { --light:255 159 74; --hero-art:url(/images/hero-art/signal.svg) }
-.hero-graphite.pattern-frames { --light:87 215 255; --hero-art:url(/images/hero-art/frames.svg) }
-.hero-graphite.pattern-swatches { --light:255 153 101; --hero-art:url(/images/hero-art/swatches.svg) }
-.hero-graphite.pattern-board { --light:255 159 124; --hero-art:url(/images/hero-art/board.svg) }
-.hero-graphite.pattern-tides { --light:111 213 247; --hero-art:url(/images/hero-art/tides.svg) }
-.hero-graphite.pattern-routes { --light:138 179 255; --hero-art:url(/images/hero-art/routes.svg) }
+body:has(> #site-header.pattern-audit) { --project-art:url(/images/hero-art/audit.svg) }
+body:has(> #site-header.pattern-orbit) { --project-art:url(/images/hero-art/orbit.svg) }
+body:has(> #site-header.pattern-fields) { --project-art:url(/images/hero-art/fields.svg) }
+body:has(> #site-header.pattern-flow) { --project-art:url(/images/hero-art/flow.svg) }
+body:has(> #site-header.pattern-calendar) { --project-art:url(/images/hero-art/calendar.svg) }
+body:has(> #site-header.pattern-modules) { --project-art:url(/images/hero-art/modules.svg) }
+body:has(> #site-header.pattern-signal) { --project-art:url(/images/hero-art/signal.svg) }
+body:has(> #site-header.pattern-frames) { --project-art:url(/images/hero-art/frames.svg) }
+body:has(> #site-header.pattern-swatches) { --project-art:url(/images/hero-art/swatches.svg) }
+body:has(> #site-header.pattern-board) { --project-art:url(/images/hero-art/board.svg) }
+body:has(> #site-header.pattern-tides) { --project-art:url(/images/hero-art/tides.svg) }
+body:has(> #site-header.pattern-routes) { --project-art:url(/images/hero-art/routes.svg) }
