@@ -237,50 +237,6 @@ p ol {
   font-family: $sans-serif; //font-style: italic;
 }
 
-// List styles
-.content-list {
-  list-style-type: none;
-  line-height: 2;
-  padding-left: .5rem;
-}
-
-.feature-list {
-  @include fonts-loaded-Roboto;
-  color: #777;
-
-  abbr[title] {
-    text-decoration: inherit;
-  }
-
-  a {
-    color: $link;
-  }
-
-  .fonts-loaded & {
-    font-size: 1.25rem;
-  }
-
-  line-height: 1.4;
-  @include mb-0;
-  @include pl-0;
-
-  li {
-    @include mb-tiny;
-  }
-
-  &-inline {
-    li {
-      display: inline-block;
-      padding-right: .5rem;
-    }
-  }
-
-  a {
-    @include focus-pink;
-    @include focus-arrows;
-  }
-}
-
 // @mixin random-text-1 {
 
 //   @keyframes random-text-1 {

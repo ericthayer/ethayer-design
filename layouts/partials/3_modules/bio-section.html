@@ -1,48 +1,21 @@
-<!-- About -->
-<section id="about" class="pt-1">
-  <div class="container" style="max-width: 60rem;">
-    <div class="about-me">
-      <!-- About Me -->
-      <div class="info-block info-block-about">
-        <figure class="circle-mask mug hidden">
-          <img class="lazyload" data-src="../images/content-img/1x1/img-1x1-avatar.jpg" alt="Eric Thayer">
-        </figure>
-        <noscript>
-          <figure class="mug circle-mask">
-            <img src="../images/content-img/1x1/img-1x1-avatar.jpg" alt="Eric Thayer">
-          </figure>
-        </noscript>
-        <h2 id="my-background" class="mb-sm">Background</h2>
-        <p class="mb-0">I started out in San Diego as a <a href="demo/">post-production artist</a> but since moving to Denver I have worked with <a href="//www.linkedin.com/in/ethayerdesign/" title="view my LinkedIn profile">small and large companies</a> with a focus on UI/UX design and front-end development.</p>
-        
-        <!-- example links -->
-        <div class="example-links flex flex-wrap flex-grow-1 pt-sm text-md">
-          <!-- Contact -->
-          <div class="flex ai-center pt-pb-tiny">
-            <a href="{{ "contact/" | relURL }}" class="flex ai-center flex-grow-1">
-              <strong class="KO29 text-base">Connect With Me <span aria-hidden="true">→</span></strong>
-            </a>
-          </div>
-        </div>
+<!-- Background and Focus -->
+<section id="about" class="bio">
+  <div class="container-xl">
+    <div class="bio__layout">
+      <div class="bio__background">
+        <h2 id="my-background" class="h3 bio__title">Background</h2>
+        <p class="bio__lede">I started out in San Diego as a <a href="{{ "demo/" | relURL }}">post-production artist</a> but since moving to Denver I have worked with <a href="https://www.linkedin.com/in/ethayerdesign/" title="View my LinkedIn profile">small and large companies</a> with a focus on UI/UX design and front-end development.</p>
+        <a class="btn btn--lg btn--tertiary bio__cta" href="{{ "contact/" | relURL }}">Connect With Me</a>
       </div>
-      <!-- My Focus -->
-      <div class="info-block info-block-skills">
-        <h2 id="my-focus" class="mb-sm">Focus</h2>
-        <ul class="content-list feature-list">
-          <li><a href="https://ethayer.notion.site/ethayer/956ce45dea0d413d9e1a18466f4bc560?v=a07db1628f7945e38a98fab594e9a0a7"><abbr title="user interface and user experience design">UI/UX</abbr> Design</a></li>
-          <li><a href="https://codepen.io/collection/dbqbZz">Front-End Development</a></li>
-          <li><a href="https://concept-review.netlify.app/">Design Discovery</a></li>
-          <li><a href="https://dmns.netlify.app/pattern-library/">Inclusive Display Patterns</a></li>
-          <li><a href="https://state-of-agrikit.netlify.app/deck/">Design Systems</a></li>
+      <div class="bio__focus">
+        <h2 id="my-focus" class="h3 bio__title">Focus</h2>
+        <ul class="bio__links" role="list" aria-labelledby="my-focus">
+          <li><a href="https://ethayer.notion.site/ethayer/956ce45dea0d413d9e1a18466f4bc560?v=a07db1628f7945e38a98fab594e9a0a7"><span class="bio__name"><abbr title="user interface and user experience">UI/UX</abbr> Design</span><span class="bio__where">Notion workspace</span></a></li>
+          <li><a href="https://codepen.io/collection/dbqbZz"><span class="bio__name">Front-End Development</span><span class="bio__where">CodePen collection</span></a></li>
+          <li><a href="https://concept-review.netlify.app/"><span class="bio__name">Design Discovery</span><span class="bio__where">Concept review</span></a></li>
+          <li><a href="https://dmns.netlify.app/pattern-library/"><span class="bio__name">Inclusive Display Patterns</span><span class="bio__where">DMNS pattern library</span></a></li>
+          <li><a href="https://state-of-agrikit.netlify.app/deck/"><span class="bio__name">Design Systems</span><span class="bio__where">AgriKit slide deck</span></a></li>
         </ul>
-      </div>
-      <!-- My Status -->
-      <div class="info-block info-block-status hidden">
-        <h2 id="current-status" class="mb-sm">Current Status</h2>
-        <p class="mb-0">
-          <a href="{{ "contact/" | relURL }}" class="text-link text-md">I'm looking for a team to call my own.</a> Although I enjoy the freedom of freelancing, I want to be part of a product design or development team that cares deeply about <a href="//blog.producthive.org/design-is-a-team-sport-with-jared-spool-a32d73786412/">communication</a>,
-          <a href="http://www.standardista.com/standards/making-basic-web-pages-accessible/">accessibility</a> and <a href="//adactio.com/articles/9465/">performance</a> based solutions.
-        </p>
       </div>
     </div>
   </div>

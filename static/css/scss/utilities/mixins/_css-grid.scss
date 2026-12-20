@@ -98,40 +98,6 @@
   }
 }
 
-.about-me {
-  display: grid;
-  grid-gap: 4rem;
-
-  .info-block-about {
-    // grid-column: 1 / 1;
-    // grid-row: 2 / 2;
-  }
-
-  .info-block-skills {
-
-    // grid-column: 1 / 1;
-    // grid-row: 4 / 4;
-  }
-
-  @media (min-width: 46em) {
-    grid-template-columns: 2fr 1fr;
-    //grid-template-rows: auto 1fr auto;
-
-    .info-block-about {
-      p {
-        // font-size: 1.45em;
-        max-width: 49ch;
-      }
-    }
-
-    .info-block-skills {
-      justify-self: center;
-      // grid-column: 3 / 3;
-      // grid-row: 2 / 2;
-    }
-  }
-}
-
 .grid-set {
   @include grid-set;
 }
