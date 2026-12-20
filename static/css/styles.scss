@@ -124,21 +124,34 @@
   gap:.625em; padding:0 clamp(.75rem,2vw,1.5rem);
 }
 .main-menu .menu-toggle::-webkit-details-marker { display:none }
-.main-menu .menu-toggle__icon { width:1.3em; height:.72em }
 @media(max-width:47.999em) {
   .main-menu:has(site-menu) .site-title { flex:0 1 14em; padding-block:1em }
 }
 
-/* Four glyphs from the existing Knockout subset keep MENU stable before fonts-loaded. */
+/* Instrument Sans at width 75 and weight 475, embedded for a stable first paint. */
 @font-face {
   font-family:folio-menu-label;
-  src:url("data:font/woff2;base64,d09GMgABAAAAAAKIAA4AAAAABUwAAAI1AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbEBwaBmAARBEICoFQgTcBNgIkAxQLDAAEIAWDZAcgGzQEAI7CtrVzhCEoUxCuMs94/p8rdt+fmdaNA8yydcVlBQq04wtuQInknYCyrBMHOv+zv/d+qm1+8VuNg/TlNzNEsS4JbWenMyltkXg+3029CqgX8CdtCia07F4U9Q4sGwss8QgD3X561tZAg9SLj3tJmilmiVGCMUCJaBHHiDETgGDEggS4u0Y0BFQATYK4VyTqsaaANzy/R+mOOATvbaUNF66cNg64BwL5rmlgER6FBnMIEo8jWgKGDClsy1PaY8i5wrGDfrPfgANAegwKdGAELZaBAwBaQHRwjMecYDFJLBgxSnuSTiqpoFeVEeMso7K0vJrBMhR8i8BoHjibusD1BD/wNLYGtNPasquj2aLZ6yvgn1KS+qrGayvGk/soJdMjVQvW25L6K+ZHYMOyatGhu1XTuXOZavS4CtbnC101686awp/6n+qt6p86AAjC5/PPQT3H/DbEIDwAvv5PVgH4/pAtYs9YaTUTcMCQAqHZxRJB3Z8g3zJoSKH7qBPkgbZuQZs/mvxQw6FzjAQKEawBwKBLBGlpwDvAGrFiFWXCLxonHtFayQo6E+mhA3v7yVDCDpEtJKyZX1grFMIiLCJGCqFgYKAmoYMo4eGEyBDm5BLgFGusUwRqz8QnpEVMJzFEppBmUggPFCrCSEamXZkUev9fYW4xjSI8Okk1CwvWF1ZeVDKQyHptnFdYTA4vlFM7Jy833xdxcmsV0CiWTz9J0UhDQa5E2+VU5eSRlJhA3PpBEgAA") format("woff2");
-  font-weight:400;
+  src:url("data:font/woff2;base64,d09GMgABAAAAAAM0ABAAAAAABvgAAALbAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhobZhwqBmA/U1RBVEwARBEICoFkgUUBNgIkAxQLDAAEIAWFGgcgDAcbtQVAnoONs4gghBgXRyysilE//M9HRK3927PvXghYA6ACkmxJpb4O2GhAGYkyrD6pEKs44Ptr7fcWMd2EiH9RQc5k7vYjjUyI0Ipm5id8ungqvdb2P9N74b8/1bMtwOthwBdQDDfnYtktjwU+JkG1YBNLX7vAtoZCFdlEWN0mRihBx4o0cELHUy4FvQARlSAi6GGSOSUrre4wNBzdJTI0qKAmyBFKk6EKQVSKbqKbYpgyjIOVKNSnJgqPvNJPMUJ3bQNAVablRYNyuuwAsOE0S/bBUCaBDZ/fIucSLq0SaTytK2g8yz4AgfwvRYxTKqKbBgYpwSwlJw4Ii3px4gBLUG85RHZFNFiJSj8IMoALaChKhgAEFLJFpdLQyswDuummYBWvSM0wz8nqe/V1EIBITV9EE/RAVywGNgFQSUtEKqzt16ulZ3nPqkd62jWMSLC3Zn+0vTl4T499nWXCtJWbXjlydo96paWt9kyHHqXTUIwXh/x3/vOvf3e+LfjuZGg9vXF51vXLLa0xWb0Qo9s8VQZDK3+X+9/bPu83/7/vrzqelrINO3rXKydmVayPivfdm5YAcBJCODb/++r+xoXfupU2vsDrHn9PAT5vwgc26u+FLmlFFwWER/PK9XvG9BQg4Ec0yxXRXGAo1xnyjyHvLITQNEAZCGzq5bxSqbrjPh7EGLdQ9PEOGpb7g8qczEHT/OTFLmblXJJeeuQh9NYrrTBAS15hsLp8/UcOUZPfTBSqExoOg0Vgc2bMmYOFsSiYg0xHaAokFBmBheyS6TA/jYJH2UdgBgUES6HRYSNYBKHSrZk2jcEhWAV7puxTSKaZjLgWl0zS+ScZrQ8liMIoEO3SzJoys4pe5+XjZbGew9Uhk9IJ3zBsj0ZRNDqOQoYreO4YNEKhEOlSZkxZNWXOikxVXAznoMGKod7SN2GNDlC50CgHHIhdIs6+IIVUd2GlQJ0haL+Vejercw==") format("woff2");
+  font-weight:475;
   unicode-range:U+0045,U+004D-004E,U+0055;
 }
 .main-menu .menu-toggle__label {
-  font-family:folio-menu-label,knockout-29,sans-serif;
-  font-weight:400;
+  font-family:folio-menu-label,"Instrument Sans",sans-serif;
+  font-weight:475;
+  font-size:.9em;
+  letter-spacing:.035em;
+  line-height:1;
+}
+.main-menu .menu-toggle__icon { width:1.32em; height:.55em }
+.main-menu .menu-toggle__icon span { display:none }
+.main-menu .menu-toggle__icon::before,
+.main-menu .menu-toggle__icon::after {
+  width:82%; height:2px; border-radius:2px;
+}
+.main-menu .menu-toggle__icon::after { left:auto; right:0 }
+@media (prefers-reduced-motion:no-preference) {
+  .main-menu .menu-toggle:is(:hover,:focus-visible)[aria-expanded=false] .menu-toggle__icon::before { transform:translateX(22%) }
+  .main-menu .menu-toggle:is(:hover,:focus-visible)[aria-expanded=false] .menu-toggle__icon::after { transform:translateX(-22%) }
 }
 /* A cached pre-panel module appends a second button outside the nav. */
 .main-menu site-menu:has(.menu-disclosure) > button.folio-trigger { display:none }
