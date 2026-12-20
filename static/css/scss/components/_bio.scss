@@ -1,32 +1,4 @@
-// Home: Background and Focus (bio-section.html)
-// Sits on the Recent Work grid: same edges, gutters, column breakpoints and
-// heading size. Focus rows reuse the hairline row of the About career list
-// and Tools stack.
-
-.bio {
-  padding-top: #{"clamp(1.5rem, 3vw, 3rem)"};
-}
-
-.bio__layout {
-  @media (min-width: 62em) { padding-inline: 1.5em; }
-}
-
-.bio__title {
-  margin: 0 0 #{"clamp(.875rem, 1.6vw, 1.125rem)"};
-  text-wrap: balance;
-}
-
-.bio__lede {
-  color: #333;
-  font-size: #{"clamp(1.0625rem, 1rem + .25vw, 1.25rem)"};
-  letter-spacing: -.02em;
-  line-height: $leading;
-  margin: 0 0 #{"clamp(1.75rem, 3.6vw, 2.5rem)"};
-  max-width: 34ch;
-  text-wrap: pretty;
-
-  a { text-underline-offset: .18em; text-decoration-thickness: #{"max(1px, .065em)"}; }
-}
+// Home: Focus ticker (bio-section.html)
 
 // Focus ticker: a navy band the width of the page. The label and the pause
 // button stay put; the track drifts slowly between them.
@@ -39,7 +11,7 @@
   background: #171c29;
   color: var(--ink);
   display: flex;
-  margin-top: #{"clamp(3.625rem, 7vw, 6rem)"};
+  margin-top: #{"clamp(.5rem, 1.5vw, 1.5rem)"}; // Recent Work already ends in pb-4
 }
 
 .focus-ticker__label {
