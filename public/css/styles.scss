@@ -430,3 +430,8 @@ body:has(.home-intro, .resume) #site-header::after {
   bottom: calc(100% - 1px);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V58C164 6 352 92 540 50S842 4 1000 60V100Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
+
+/* Home: the Focus ticker is the last thing on the page and runs straight into
+   the footer; its bottom strip sits under the footer wave. */
+#main:has(.focus-ticker) { padding-bottom: 0 !important; margin-bottom: 0; }
+.focus-ticker { padding-bottom: var(--swirl); }
