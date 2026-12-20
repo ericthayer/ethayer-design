@@ -81,5 +81,5 @@ section.home-intro:has(+ .strengths) { padding-bottom: 0; }
 // The section's own bottom padding is the space above the Focus ticker.
 .strengths + .bio .focus-ticker { margin-top: 0; }
 
-// That gap: Recent Work's pb-4 (4em) plus 15%.
-section.home-intro:has(+ .strengths) > .recent-work { padding-bottom: 4.6em; }
+// That gap: Recent Work's pb-4 (4em) plus 15%, then 20% more.
+section.home-intro:has(+ .strengths) > .recent-work { padding-bottom: 5.52em; }
