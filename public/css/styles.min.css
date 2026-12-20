@@ -262,7 +262,14 @@
 .inquiry h2, .interests h2 { font-size:clamp(1.875rem,1.25rem + 1.8vw,2.875rem); margin:0 }
 .inquiry-intro p, .interests > p { margin:1rem 0; max-width:36ch; line-height:1.5; font-size:clamp(1.0625rem,1rem + .35vw,1.3rem) }
 .inquiry-intro a { color:#195e43; font-weight:600; text-underline-offset:.23em; overflow-wrap:anywhere }
-#contact-form.inquiry-form {
+#contact-form.inquiry-avatar {
+  display: block;
+  width: min(100%, clamp(112px, 20vw, 200px));
+  height: auto;
+  border-radius: 50%;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+.inquiry-form {
   display:grid; grid-template-columns:minmax(0,1fr);
   gap:1.4rem 1.25rem; min-width:0; margin:0; padding:0;
 }
@@ -277,12 +284,6 @@
 .inquiry-form textarea { resize:vertical; min-height:8rem }
 .inquiry-form :is(input,textarea):hover { border-color:#1b563e }
 .inquiry-form :is(input,textarea):user-invalid { border:2px solid #a42729 }
-.inquiry-form button {
-  display:flex; justify-content:space-between; align-items:center; gap:2rem; min-height:3.5rem;
-  padding:.9rem 1.35rem; border:0; border-radius:6px; background:#174c36; color:white;
-  font:600 1.0625rem/1.35 "Instrument Sans",system-ui,sans-serif; cursor:pointer;
-}
-.inquiry-form button:hover { background:#0f2a1d }
 .inquiry :is(a,button,input,textarea):focus-visible { outline:3px solid #20694c; outline-offset:3px }
 .interests {
   --edge:clamp(2.5rem,6vw,6rem);
@@ -301,7 +302,7 @@
   position:absolute;
   inset:0;
   z-index:-1;
-  background:#ffe5df;
+  background:#fff1ed;
   mask:
     var(--wave-top) center top / 100% var(--edge) no-repeat,
     linear-gradient(black,black) center / 100% calc(100% - 2 * var(--edge) + 2px) no-repeat,
