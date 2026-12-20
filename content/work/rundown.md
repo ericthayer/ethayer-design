@@ -5,6 +5,7 @@ tagline = "A Claude Code plugin that keeps every project's status on one board."
 summary = "Rundown is a Claude Code plugin and cross-project status board. One command publishes a private board to your Claude account, check-ins write each project's state, and a scheduled rundown keeps it current."
 when = "October 2026"
 role = "Design + build"
+topics = ["AI", "developer tools"]
 stack = ["Claude Code plugin", "Web Components", "TypeScript"]
 glyph = "RD"
 color = "#D97757"

@@ -5,6 +5,7 @@ tagline = "A field guide to the View Transitions API."
 summary = "VT/LAB, a field guide to the View Transitions API: ten interactive experiments with real browser transitions, accessible patterns and copyable code."
 when = "November 2026"
 role = "Design + build"
+topics = ["education", "animation"]
 stack = ["View Transitions", "Motion", "CSS"]
 glyph = "VT"
 color = "#3CBCFC"

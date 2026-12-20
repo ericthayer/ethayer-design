@@ -1,0 +1,11 @@
+{{- /* Fingerprint both resources because the service worker caches scripts and JSON. */ -}}
+{{- $catalog := partialCached "portfolio-data.html" site -}}
+{{- $data := resources.FromString "portfolio.json" ($catalog | jsonify) | fingerprint -}}
+{{- $module := resources.FromString "js/portfolio-tools.js" (readFile "scripts/portfolio-tools.mjs") | fingerprint -}}
+<script type="module">
+  const context = document.modelContext ?? navigator.modelContext;
+  if (typeof context?.registerTool === 'function') {
+    import({{ $module.RelPermalink }}).then(m => m.registerPortfolio(context, {{ $data.RelPermalink }}))
+      .catch(error => console.warn('Portfolio tools unavailable', error));
+  }
+</script>

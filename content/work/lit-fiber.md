@@ -5,6 +5,7 @@ tagline = "The motion-led concept, with a complete static fallback."
 summary = "The motion-led concept for Integrity Infrastructure: a three.js hero of glass fiber strands with light pulses, GSAP scroll scenes, and service tiles that morph into detail sheets with view transitions. Every effect falls back to a complete static page."
 when = "Fall 2026"
 role = "Concept, design + build"
+topics = ["telecommunications"]
 stack = ["three.js", "GSAP", "View Transitions"]
 glyph = "LF"
 color = "#F8B800"

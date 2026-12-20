@@ -5,6 +5,7 @@ tagline = "One shared design language for a farm credit bank."
 summary = "The CoBank design system site, with foundations, components and workflows, plus State of Agrikit, a talk on taking the component library to a delivery platform with an MCP toolkit."
 when = "November 2026"
 role = "Design systems lead"
+topics = ["agriculture", "banking", "finance"]
 stack = ["Design system", "MCP", "Documentation"]
 glyph = "CB"
 color = "#F83800"
