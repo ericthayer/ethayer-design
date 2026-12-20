@@ -1,6 +1,7 @@
 {{ partial "4_templates/header.html" . }}
 {{ partial "2_components/headlines/headline.html" (dict "Params" (dict "headline" .Params.headline "subtitle" .Params.tagline "bannerStyle" .Params.bannerStyle "subtitleStyle" "")) }}
 </header>
+<link rel="stylesheet" href="/css/case-editorial.css">
 <main id="main" class="main-content" role="main">
   <article class="case-study media-{{ .File.ContentBaseName | urlize }}" style="--accent: {{ .Params.color | default "#639" | safeCSS }}; --vt: shot-{{ .File.ContentBaseName | urlize }}">
     <div class="container case-study__grid pt-4 pb-4">
@@ -39,9 +40,8 @@
 
       {{ with .Params.story }}
       <div class="case-study__beats">
-        {{ range $i, $b := . }}
+        {{ range $b := . }}
         <section class="case-study__beat">
-          <p class="case-study__beat-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</p>
           <h2 class="h3">{{ $b.heading }}</h2>
           <p>{{ $b.body }}</p>
         </section>
@@ -62,7 +62,7 @@
         {{ else }}
         <img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" loading="lazy" decoding="async">
         {{ end }}
-        <figcaption>{{ .alt }}</figcaption>
+        <figcaption>{{ .alt }}{{ partial "2_components/plate-detail.html" (.slice | default $.Params.phone | default .src) }}</figcaption>
       </figure>
       {{ end }}{{ end }}
 
@@ -78,7 +78,7 @@
         {{ else }}
         <img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" loading="lazy" decoding="async">
         {{ end }}
-        <figcaption>{{ .alt }}</figcaption>
+        <figcaption>{{ .alt }}{{ partial "2_components/plate-detail.html" (.slice | default .src) }}</figcaption>
       </figure>
       {{ end }}{{ end }}
 

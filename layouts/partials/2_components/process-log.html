@@ -1,5 +1,5 @@
 {{/* Process section. Context: the page.
-     processStyle: log (timeline with kind chips), notes (numbered prose),
+     processStyle: log (timeline with kind chips), notes (illustrated prose),
      cards (two-up cards), decisions (rows: when | call | detail).
      processTitle / processIntro override the defaults. */}}
 {{ $labels := dict "failed" "Failed fast" "pivot" "Pivot" "iterated" "Iterated" "held" "Held the line" }}
@@ -11,11 +11,8 @@
     {{ with $.Params.processIntro }}<p class="process-log__intro">{{ . }}</p>{{ end }}
   </header>
   <ol class="process-log__list">
-    {{ range $i, $e := . }}
+    {{ range $e := . }}
     <li class="process-log__item process-log__item--{{ $e.kind }}">
-      {{ if eq $style "notes" }}
-        <span class="process-log__num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
-      {{ end }}
       {{ if eq $style "log" }}
         <p class="process-log__meta"><span class="process-log__kind">{{ index $labels $e.kind | default $e.kind }}</span>{{ with $e.when }} <span class="process-log__when">{{ . }}</span>{{ end }}</p>
       {{ else if eq $style "decisions" }}
