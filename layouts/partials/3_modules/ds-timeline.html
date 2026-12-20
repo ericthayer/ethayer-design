@@ -16,9 +16,14 @@
           <p class="ds-timeline__dates">{{ .dates }}</p>
           <p class="ds-timeline__summary">{{ .summary }}</p>
           <div class="ds-timeline__actions button-group">
-            {{ with .deepDive }}<a class="btn btn--secondary" href="{{ . | relURL }}" aria-label="Full Story: {{ $co.name }}">Full Story</a>{{ end }}
-            {{ if .caseStudy }}<a class="btn btn--tertiary" href="{{ .caseStudy | relURL }}">{{ .caseStudyLabel }}</a>{{ end }}
+            {{ with .deepDive }}<a class="btn" href="{{ . | relURL }}" aria-label="Full Story: {{ $co.name }}">Full Story</a>{{ end }}
+            {{ if .caseStudy }}<a class="btn btn--secondary" href="{{ .caseStudy | relURL }}">{{ .caseStudyLabel }}</a>{{ end }}
           </div>
+          {{ with .metrics }}
+          <ul class="resume__highlights" aria-label="Project metrics">
+            {{ range . }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span></li>{{ end }}
+          </ul>
+          {{ end }}
         </header>
         <ol class="ds-timeline__list">
           {{ range .entries }}

@@ -31,14 +31,20 @@ $cs-wide: $break-992;
 }
 
 .case-study__hero-shot {
-  box-shadow: 0 0 0 1px #E5E5E5, 0 1.5em 3em -1.5em rgba(0, 0, 0, .35);
+  box-shadow: 0 1.5em 3em -1.5em rgba(0, 0, 0, .35);
   display: block;
   height: auto;
   width: 100%;
 }
 
+// Only near-white screenshots need an edge against the page.
+.media-frontend-academy .case-study__hero-shot,
+.media-rundown .case-study__hero-shot {
+  box-shadow: 0 0 0 1px #E5E5E5, 0 1.5em 3em -1.5em rgba(0, 0, 0, .35);
+}
+
 .case-study__phone {
-  border: 6px solid #111;
+  border: clamp(2px, .65vw, 6px) solid #111;
   border-radius: 1.75em;
   bottom: -18%;
   box-shadow: 0 1.5em 3em -1em rgba(0, 0, 0, .45);

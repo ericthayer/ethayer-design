@@ -56,6 +56,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "CoBank"
+  aboutHighlight = "Cut release fixes caused by design drift by 33%"
   role = "Senior UX Engineer"
   location = "Greenwood Village, CO"
   dates = "Dec 2023 – Present"
@@ -70,6 +71,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "Health Scholars"
+  aboutHighlight = "Built a reusable component library with Vue and Storybook"
   role = "Lead Design Engineer"
   location = "Westminster, CO"
   dates = "Dec 2017 – Jul 2023"
@@ -82,6 +84,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "ethayer.design / KyaMedia"
+  aboutHighlight = "Designed custom CSS frameworks for 3 startups"
   role = "Product Designer"
   location = "Denver, CO"
   dates = "Jul 2015 – Dec 2017"
@@ -93,6 +96,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "The Navigators"
+  aboutHighlight = "40+ responsive web platforms delivered"
   role = "Web Designer"
   location = "Colorado Springs, CO"
   dates = "Jan 2011 – Jul 2015"
@@ -104,6 +108,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "Defense Language Institute Foreign Language Center (DOD)"
+  aboutHighlight = "Produced 100+ training media assets for military personnel"
   role = "Multimedia Specialist"
   location = "Monterey, CA"
   dates = "Jul 2010 – Sep 2013"

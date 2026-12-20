@@ -1,4 +1,8 @@
-// Upgrades every <site-menu> on the page.
-import { defineSiteMenu } from './element.js';
+import { mountPanelMenu } from './desktop.js';
 
-defineSiteMenu();
+// Leave the native disclosure intact if either asset fails to load.
+const sheet = document.createElement('link');
+sheet.rel = 'stylesheet';
+sheet.href = new URL('./desktop.css', import.meta.url).href;
+sheet.onload = () => document.querySelectorAll('site-menu').forEach(mountPanelMenu);
+document.head.append(sheet);

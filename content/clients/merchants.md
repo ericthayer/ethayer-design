@@ -11,7 +11,7 @@ workType = "Freelance"
 stack = ["Sketch", "Web design"]
 color = "#E07A1F"
 weight = 8
-headerStyle = "small bg-dark hero-graphite"
+headerStyle = "small bg-dark hero-graphite hero-pattern pattern-modules"
 image = "/images/clients/merchants-hero.webp"
 imageAlt = "Merchants: the home page hero"
 
@@ -59,6 +59,7 @@ processIntro = "The calls that shaped a storefront for buyers who furnish whole 
 
 [[gallery]]
   src = "/images/clients/merchants-section.webp"
+  slice = "/images/clients/merchants-brands.webp"
   alt = "A featured project on the home page"
   width = 1280
   height = 720

@@ -1,4 +1,6 @@
 +++
+walkthroughs = true
+topics = ["AI", "developer tools"]
 title = "Rundown · Case Study · Eric Thayer"
 headline = "Rundown"
 tagline = "A Claude Code plugin that keeps every project's status on one board."
@@ -10,8 +12,10 @@ glyph = "RD"
 color = "#D97757"
 tool = true
 weight = 10
-headerStyle = "small bg-dark hero-graphite"
+headerStyle = "small bg-dark hero-graphite hero-pattern pattern-board"
 image = "/images/projects/rundown.webp"
+phone = "/images/work/rundown-phone.webp"
+phoneAlt = "Rundown’s mobile Projects board in dark mode with status tabs and a filter button"
 imageAlt = "Rundown: the Projects board in light mode with the assistant rail open"
 link = "https://github.com/ericthayer/rundown-studio"
 linkLabel = "View on GitHub"
@@ -45,10 +49,14 @@ processTitle = "Notes from the releases"
   body = "v1.9.0 added a Sources section to every project: what the rundown last read from GitHub, Netlify, artifacts and Claude projects, plus a watch list and a way to log an update by hand."
 
 [[gallery]]
-  src = "/images/projects/rundown-2.webp"
-  alt = "Rundown in dark mode: projects with status, due dates and the Top Priorities rail"
+  src = "/images/work/rundown-1.webp"
+  slice = "/images/work/rundown-1-mobile.webp"
+  video = "/images/work/rundown-1.webm"
+  alt = "Filter the project board and open a project to see its next step."
 
 [[gallery]]
-  src = "/images/projects/rundown-3.webp"
-  alt = "Rundown: the Decisions view, listing open questions across projects"
+  src = "/images/work/rundown-2.webp"
+  slice = "/images/work/rundown-2-mobile.webp"
+  video = "/images/work/rundown-2.webm"
+  alt = "Explore the assistant panel and switch the board from dark to light."
 +++
