@@ -63,8 +63,8 @@
   transform:scale(1.025);
   mask-image:linear-gradient(black 62%,transparent 83%);
 }
-.project-card .print-series { --cells:4; background-image:url(/images/posters/series.webp) }
-.project-card .print-studio { --cells:2; background-image:url(/images/posters/studio.webp) }
+.project-card .print-series { --cells:4; background-image:url(/images/posters/series.svg) }
+.project-card .print-studio { --cells:2; background-image:url(/images/posters/studio.svg) }
 .project-card .project-card__body {
   display:flex; flex-direction:column; flex:0 0 auto; gap:.45rem;
   grid-area:1 / 1; align-self:end; padding:18cqi 6cqi 5cqi;
