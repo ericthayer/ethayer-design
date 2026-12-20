@@ -1,5 +1,5 @@
 .folio-trigger { display:none }
-@media (min-width:62em) {
+@media (min-width:48em) {
   site-menu.has-folio .nav-main { display:none }
   site-menu.has-folio { display:flex; align-items:center }
   .folio-trigger, .folio-menu button {
@@ -75,4 +75,11 @@
 }
 .folio-menu .folio-art::before {
   background:linear-gradient(115deg,#141622cd,#48496280),var(--image) left center / 140% 120%,#353849;
+}
+@media (min-width:48em) and (max-width:61.999em) {
+  .folio-index nav { margin-right:4.5rem }
+  .folio-menu .folio-close { font-size:0; gap:0 }
+  .folio-index nav button { font-size:1.42rem; padding:.65rem .8rem }
+  .folio-social { gap:.85rem; padding:.75rem .5rem }
+  .folio-panel .folio-tile { font-size:1.3rem; overflow-wrap:anywhere }
 }

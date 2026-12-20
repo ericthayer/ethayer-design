@@ -29,7 +29,7 @@ function tile([label, href, image]) {
  */
 export function mountDesktopMenu(menu) {
   const links = [...menu.querySelectorAll('.nav-main__link')];
-  const wide = matchMedia('(min-width: 62em)');
+  const wide = matchMedia('(min-width: 48em)');
   if (!links.length || !window.HTMLDialogElement) return;
   const trigger = document.createElement('button');
   trigger.className = 'folio-trigger';
