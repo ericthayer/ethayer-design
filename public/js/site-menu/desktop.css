@@ -21,6 +21,7 @@ dialog.folio-menu {
   /* Keep the 3px keyboard outline and its 2px offset inside the scroll area. */
   margin:-5px; padding:5px;
 }
+.folio-bar, .folio-footer { padding-inline:.5rem }
 .folio-bar {
   display:flex; align-items:center; justify-content:space-between; gap:.7rem;
   padding-block:clamp(.2rem,.6vh,.5rem);
@@ -76,7 +77,7 @@ dialog.folio-menu {
 .folio-tile:is(:hover,:focus-visible,:active) .folio-arrow { background:#171c29; color:white }
 .folio-footer {
   display:flex; align-items:center; justify-content:space-between; gap:.4rem;
-  padding-inline:.5rem; color:#171c29;
+  color:#171c29;
 }
 .folio-footer .nav-icons ul {
   display:flex; flex-wrap:wrap; gap:.15rem; padding:0; margin:0; list-style:none;
