@@ -15,7 +15,7 @@ image = "/images/advent/day-16.webp"
 imageAlt = "CoBank Design System: the cobank.design home page"
 phone = "/images/work/cobank-ds-phone.webp"
 phoneAlt = "The CoBank Design System home page on a phone"
-link = "https://cobank.design/"
+link = "https://cobank-component-library.netlify.app/"
 linkLabel = "Visit Live Site"
 
 [[links]]
