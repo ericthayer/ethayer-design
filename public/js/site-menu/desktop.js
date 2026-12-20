@@ -25,7 +25,7 @@ export function mountPanelMenu(menu, indexNumber = 0) {
     <div class="folio-index">
       <div class="folio-bar">
         <a href="/" aria-label="Eric Thayer home" class="folio-brand">Eric Thayer</a>
-        <button class="folio-close" autofocus><span aria-hidden="true">×</span> Close</button>
+        <button class="folio-close" autofocus><span aria-hidden="true">×</span><span class="folio-close-label">Close</span></button>
       </div>
       <nav class="folio-sections" aria-label="Main sections"></nav>
       <div class="folio-footer"></div>
@@ -55,6 +55,12 @@ export function mountPanelMenu(menu, indexNumber = 0) {
     const direct = link.cloneNode(false);
     direct.className = 'folio-tile';
     direct.textContent = link.textContent.trim();
+    direct.insertAdjacentHTML('beforeend', `
+      <span class="folio-arrow" aria-hidden="true">
+        <svg viewBox="0 0 32 16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 8h29m-6-6 6 6-6 6"/>
+        </svg>
+      </span>`);
     nav.append(direct);
   }
   const dismiss = () => {
