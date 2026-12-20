@@ -3,8 +3,11 @@
 # Conventional Commits (feat:, fix:, chore:, ...).
 name: PR title
 
+# pull_request, not pull_request_target: GitHub blocks pull_request_target on
+# public repos by default (every run was a "startup failure"), and this check
+# only reads the title, so it needs nothing the plain event can't give it.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, synchronize]
 
 permissions:
