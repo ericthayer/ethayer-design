@@ -7,7 +7,6 @@
   }
   #site-header:has(~ #main > .case-study .case-study__hero) {
     padding-bottom:var(--feature-overlap);
-    border-radius:0 0 clamp(40px,7vw,112px) clamp(40px,7vw,112px) / 0 0 clamp(8px,1.25vw,20px) clamp(8px,1.25vw,20px);
   }
   #site-header ~ #main:has(> .case-study .case-study__hero) {
     position:relative;
