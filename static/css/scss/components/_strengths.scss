@@ -1,0 +1,76 @@
+// Home: Core Strengths (strengths-section.html)
+// A white band after the case study grid. No cards: each strength is a
+// column led by a small Swiss-style composition, then title, copy and a
+// link to the case study that shows it. Same edges and gutters as the grid.
+
+.strengths {
+  background: #fff;
+  padding-block: #{"clamp(3.5rem, 7vw, 6.5rem)"};
+}
+
+.strengths__header {
+  margin-bottom: #{"clamp(2.5rem, 5vw, 4rem)"};
+  max-width: 44rem;
+
+  @media (min-width: 62em) { padding-inline: 1.5em; }
+
+  h2 { margin: 0 0 #{"clamp(.75rem, 1.4vw, 1rem)"}; }
+}
+
+.strengths__lede {
+  color: #474747;
+  font-size: #{"clamp(1.0625rem, 1rem + .25vw, 1.25rem)"};
+  line-height: $leading;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.strengths__list {
+  display: grid;
+  gap: #{"clamp(3rem, 6vw, 4rem)"} #{"clamp(1.5rem, 3vw, 3rem)"};
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @media (min-width: 48em) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 62em) { padding-inline: 1.5em; }
+  @media (min-width: 67em) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.strength {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+
+  p {
+    color: #474747;
+    line-height: $leading;
+    margin: 0 0 1.5rem;
+    max-width: 40ch;
+    text-wrap: pretty;
+  }
+}
+
+// The artwork: fixed height so the three titles line up whatever the shapes.
+.strength__art {
+  align-self: flex-start;
+  display: block;
+  height: #{"clamp(5.5rem, 4rem + 4vw, 8rem)"};
+  margin-bottom: #{"clamp(1.5rem, 3vw, 2.25rem)"};
+  width: auto;
+}
+
+.strength__title {
+  @include display-sans(650);
+  font-size: #{"clamp(1.25rem, 1.1rem + .5vw, 1.5rem)"};
+  line-height: 1.2;
+  margin: 0 0 .6rem;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.strength__link { align-self: flex-start; margin-top: auto; }
+
+// Ends in the Focus ticker: no strip of page colour between white and navy.
+.strengths + .bio .focus-ticker { margin-top: 0; }
