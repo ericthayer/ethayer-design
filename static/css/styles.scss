@@ -128,3 +128,17 @@
 @media(max-width:47.999em) {
   .main-menu:has(site-menu) .site-title { flex:0 1 14em; padding-block:1em }
 }
+
+/* Four glyphs from the existing Knockout subset keep MENU stable before fonts-loaded. */
+@font-face {
+  font-family:folio-menu-label;
+  src:url("data:font/woff2;base64,d09GMgABAAAAAAKIAA4AAAAABUwAAAI1AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbEBwaBmAARBEICoFQgTcBNgIkAxQLDAAEIAWDZAcgGzQEAI7CtrVzhCEoUxCuMs94/p8rdt+fmdaNA8yydcVlBQq04wtuQInknYCyrBMHOv+zv/d+qm1+8VuNg/TlNzNEsS4JbWenMyltkXg+3029CqgX8CdtCia07F4U9Q4sGwss8QgD3X561tZAg9SLj3tJmilmiVGCMUCJaBHHiDETgGDEggS4u0Y0BFQATYK4VyTqsaaANzy/R+mOOATvbaUNF66cNg64BwL5rmlgER6FBnMIEo8jWgKGDClsy1PaY8i5wrGDfrPfgANAegwKdGAELZaBAwBaQHRwjMecYDFJLBgxSnuSTiqpoFeVEeMso7K0vJrBMhR8i8BoHjibusD1BD/wNLYGtNPasquj2aLZ6yvgn1KS+qrGayvGk/soJdMjVQvW25L6K+ZHYMOyatGhu1XTuXOZavS4CtbnC101686awp/6n+qt6p86AAjC5/PPQT3H/DbEIDwAvv5PVgH4/pAtYs9YaTUTcMCQAqHZxRJB3Z8g3zJoSKH7qBPkgbZuQZs/mvxQw6FzjAQKEawBwKBLBGlpwDvAGrFiFWXCLxonHtFayQo6E+mhA3v7yVDCDpEtJKyZX1grFMIiLCJGCqFgYKAmoYMo4eGEyBDm5BLgFGusUwRqz8QnpEVMJzFEppBmUggPFCrCSEamXZkUev9fYW4xjSI8Okk1CwvWF1ZeVDKQyHptnFdYTA4vlFM7Jy833xdxcmsV0CiWTz9J0UhDQa5E2+VU5eSRlJhA3PpBEgAA") format("woff2");
+  font-weight:400;
+  unicode-range:U+0045,U+004D-004E,U+0055;
+}
+.main-menu .menu-toggle__label {
+  font-family:folio-menu-label,knockout-29,sans-serif;
+  font-weight:400;
+}
+/* A cached pre-panel module appends a second button outside the nav. */
+.main-menu site-menu:has(.menu-disclosure) > button.folio-trigger { display:none }
