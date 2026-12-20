@@ -1,3 +1,18 @@
+/* Reserve the overlap in the banner so the feature clears wrapped subtitles. */
+@supports selector(body:has(.case-study)) {
+  body:has(#main > .case-study .case-study__hero) {
+    --feature-overlap:clamp(3rem,12vw,12rem);
+  }
+  #site-header:has(+ #main > .case-study .case-study__hero) {
+    padding-bottom:var(--feature-overlap);
+  }
+  #site-header + #main:has(> .case-study .case-study__hero) {
+    position:relative;
+    margin-top:calc(-1 * var(--feature-overlap));
+  }
+  #site-header + #main .case-study__grid:has(> .case-study__hero) { padding-top:0 }
+}
+.case-study__plate :is(video,img), .case-study__detail { border-radius:10px }
 .case-study { overflow-x:clip; container-type:inline-size }
 .case-study .case-study__grid {
   row-gap:clamp(2.75rem,7cqi,8rem);
@@ -18,14 +33,15 @@
 }
 .case-study .case-study__pull-text { font-size:clamp(2rem,1.45rem + 2.25cqi,4.25rem); text-wrap:pretty }
 .case-study__detail { display:none }
+.case-study__detail img { object-fit:cover }
 @media (min-width:992px) {
   .case-study .case-study__plate { align-items:start }
   .case-study__plate figcaption { align-self:stretch; display:flex; flex-direction:column; gap:1.1rem }
   .case-study__detail { display:block; position:relative; flex:1; overflow:hidden }
-  .case-study__detail img { position:absolute; inset:0; height:100%; object-fit:cover; object-position:50% 0 }
+  .case-study__detail img { position:absolute; inset:0; height:100%; object-position:50% 0 }
   .case-study__plate--offset .case-study__detail img { object-position:68% center }
   .case-study__detail img[src^="/images/details/"] { width:100%; object-position:center }
-  .case-study__plate .case-study__detail img[src$="-mobile.webp"] { object-position:top center; object-fit:contain }
+  .case-study__plate .case-study__detail img[src$="-mobile.webp"] { object-position:top center }
 }
 .case-study .process-log {
   position:relative; isolation:isolate; border:none;
