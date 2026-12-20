@@ -154,3 +154,7 @@ body:has(> #site-header.pattern-swatches) { --project-art:url(/images/hero-art/s
 body:has(> #site-header.pattern-board) { --project-art:url(/images/hero-art/board.svg) }
 body:has(> #site-header.pattern-tides) { --project-art:url(/images/hero-art/tides.svg) }
 body:has(> #site-header.pattern-routes) { --project-art:url(/images/hero-art/routes.svg) }
+
+.media-lit-fiber .process-log--log .process-log__item:not(:last-child) {
+  margin-bottom: calc(1.75em * 1.15);
+}
