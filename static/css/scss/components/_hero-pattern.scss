@@ -2,7 +2,7 @@
 // Opt in with headerStyle "... hero-art-cobank" / "hero-art-health-scholars".
 @mixin hero-art($url) {
   background:
-    url($url) 0 0 / 240px 240px repeat,
+    url($url) center top / cover no-repeat,
     linear-gradient(270deg, var(--hero-2) 10%, var(--hero-1) 100%) !important;
 }
 
