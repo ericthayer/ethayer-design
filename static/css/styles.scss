@@ -82,3 +82,28 @@
 
 // Templates
 @import "scss/templates/portfolio";
+/* Keep section links readable over every header and mobile gradient. */
+#site-header .main-menu .nav-main__link:is(:hover,:focus,[aria-current]) {
+  color:#fff;
+  background:#171c29;
+  text-shadow:none;
+  transition:none;
+}
+#site-header .main-menu .nav-main__link:is(:hover,:focus,[aria-current])::after {
+  display:none;
+}
+#site-header .main-menu .nav-main__link[aria-current] span {
+  text-decoration:underline;
+  text-underline-offset:.25em;
+  text-decoration-thickness:2px;
+  background-image:none;
+}
+#site-header .main-menu .nav-main__link:active {
+  color:#171c29;
+  background:#f8b800;
+}
+#site-header .main-menu :is(.nav-main__link,.menu-toggle,.folio-trigger):focus-visible {
+  outline:3px solid white;
+  outline-offset:-5px;
+  box-shadow:inset 0 0 0 7px #171c29;
+}

@@ -66,6 +66,7 @@ export function mountDesktopMenu(menu) {
     }
     const button = document.createElement('button');
     button.textContent = link.textContent.trim();
+    if (link.hasAttribute("aria-current")) button.setAttribute("aria-current", "true");
     button.setAttribute('aria-controls', panel.id);
     button.setAttribute('aria-expanded', 'false');
     button.addEventListener('pointerenter', event => {
