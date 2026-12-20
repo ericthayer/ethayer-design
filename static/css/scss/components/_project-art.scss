@@ -7,7 +7,7 @@
   inset: 0 0 auto;
   height: 16rem;
   pointer-events: none;
-  background: var(--pattern) right center / 100% 100% no-repeat;
+  background: var(--pattern) right bottom / 140% 140% no-repeat;
   opacity: .33;
   mask-image: linear-gradient(to right, transparent 65%, black 97%), linear-gradient(black 45%, transparent);
   mask-composite: intersect;
@@ -17,17 +17,16 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: var(--pattern) center / 100% 100% no-repeat;
+  background: var(--pattern) right bottom / 140% 140% no-repeat;
   opacity: .33;
   mask-image: linear-gradient(to right, black 5%, transparent 32% 68%, black 95%), linear-gradient(transparent 14%, black 45%);
   mask-composite: intersect;
 }
-@media (max-width: 760px) {
+@media (min-width:761px){.hero-pattern.pattern-signal::before,.hero-pattern.pattern-tides::before{clip-path:inset(0 0 0 50%);}}@media (max-width: 760px) {
   .home-intro.hero-pattern:not(.reel-stage)::before { height: 18rem; opacity: .15; }
-  .reel-page .reel-stage.hero-pattern::after { background-size: 240% 100%; opacity: .24; }
+  .reel-page .reel-stage.hero-pattern::after { background-size: 336% 140%; opacity: .24; }
   .hero-pattern:not(.reel-stage)::before {
-    background-size: 300% 100%;
-    background-position: right center;
+    background-size: 420% 140%;
     opacity: .24;
     mask-image: linear-gradient(110deg, transparent 60%, black), linear-gradient(transparent 32%, black 90%);
   }
