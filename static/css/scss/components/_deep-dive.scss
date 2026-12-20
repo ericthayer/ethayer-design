@@ -192,10 +192,22 @@
   }
 }
 
+// End-of-story links: the way back sits on the left, the ways forward on the
+// right, with the primary (next story) last so it lands at the reading edge.
 .deep-dive__next {
-  border-top: 2px solid #222;
+  border-top: 1px solid #222;
   margin-top: 3.625em !important;
-  padding-top: 2.375em;
+  padding-top: clamp(1.75rem, 3vw, 2.375rem);
+
+  > .btn--back { margin-right: auto !important; }
+
+  // Narrow screens: full-width buttons, the next story first, and the way
+  // back last, under them.
+  @media (max-width: 39.999em) {
+    > .btn:not(.btn--back) { flex: 1 1 100%; justify-content: center; }
+    > .btn:not(.btn--secondary):not(.btn--back) { order: -1; }
+    > .btn--back { order: 1; margin-top: .25rem !important; }
+  }
 }
 
 .deep-dive__skills {

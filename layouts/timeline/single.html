@@ -33,9 +33,9 @@
     {{ end }}
 
     <nav class="deep-dive__next button-group" aria-label="More">
-      {{ with $.Params.other }}<a class="btn btn--lg" href="{{ . | relURL }}">{{ $.Params.otherLabel }}</a>{{ end }}
+      <a class="btn btn--lg btn--tertiary btn--back" href="{{ "about/#ds-timeline-title" | relURL }}">Back to About</a>
       {{ with $t.caseStudy }}<a class="btn btn--lg btn--secondary" href="{{ . | relURL }}">{{ $t.caseStudyLabel }}</a>{{ end }}
-      <a class="btn btn--lg btn--tertiary" href="{{ "about/#ds-timeline-title" | relURL }}">Back to About</a>
+      {{ with $.Params.other }}<a class="btn btn--lg" href="{{ . | relURL }}">{{ $.Params.otherLabel }}</a>{{ end }}
     </nav>
   </article>
 </main>
