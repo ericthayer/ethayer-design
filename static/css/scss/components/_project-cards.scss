@@ -168,8 +168,10 @@
 
 // Home intro ("Designer & Developer"): evens out the space above and below the heading.
 // Top is 10% more than the old 4em; the gap to Recent Work is 15% less than the old 4em.
-.home-intro {
-  padding-top: 5.25em;
+// section.* outranks the .pb-2 utility on the same element.
+section.home-intro {
+  padding-top: #{"clamp(4.5rem, 3rem + 7vw, 9.5rem)"};
+  padding-bottom: #{"clamp(2.5rem, 1.5rem + 4vw, 5.5rem)"};
 }
 
 .home-intro__text {
