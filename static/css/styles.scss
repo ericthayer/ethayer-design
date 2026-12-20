@@ -159,13 +159,9 @@
 /* A cached pre-panel module appends a second button outside the nav. */
 .main-menu site-menu:has(.menu-disclosure) > button.folio-trigger { display:none }
 
-/* Use the existing variable face for page titles, including before fonts-loaded. */
-#site-header .banner-headline h1, .inquiry h2, .interests h2 {
-  font-family:"Instrument Sans",system-ui,sans-serif;
-  font-weight:700; font-stretch:100%; letter-spacing:-.02em;
-  line-height:1.04; text-shadow:none; text-wrap:balance; overflow-wrap:anywhere;
-}
-#site-header .banner-headline h1 { font-size:#{"clamp(2.125rem,1.25rem + 3.6vw,4.75rem)"}; max-width:100% }
+/* Page titles keep Knockout from the headline mixin; only guard wrapping here. */
+#site-header .banner-headline h1, .inquiry h2, .interests h2 { text-wrap:balance; overflow-wrap:anywhere }
+#site-header .banner-headline h1 { max-width:100% }
 #site-header .banner-headline .subtitle { text-shadow:none; text-wrap:pretty }
 .inquiry, .interests {
   width:92%; max-width:71rem; margin-inline:auto; padding-block:#{"clamp(3rem,7vw,7rem)"};
