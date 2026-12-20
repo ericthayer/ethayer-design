@@ -18,10 +18,12 @@ dialog.folio-menu {
 }
 .folio-index {
   display:grid; gap:var(--gap); grid-template-rows:auto 1fr auto; overflow:auto;
+  /* Keep the 3px keyboard outline and its 2px offset inside the scroll area. */
+  margin:-5px; padding:5px;
 }
 .folio-bar {
   display:flex; align-items:center; justify-content:space-between; gap:.7rem;
-  padding:clamp(.5rem,1.6vh,1.5rem) clamp(.7rem,2vw,2rem);
+  padding-block:clamp(.2rem,.6vh,.5rem);
 }
 .folio-bar :is(.folio-brand,.folio-close) { color:var(--menu-ink); text-decoration:none }
 .folio-bar :is(.folio-brand,.folio-close):is(:hover,:focus-visible) { color:#171c29 }
