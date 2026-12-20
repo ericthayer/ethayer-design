@@ -1,6 +1,4 @@
 +++
-walkthroughs = true
-topics = ["education"]
 title = "Frontend Academy · Case Study · Eric Thayer"
 headline = "Frontend Academy"
 tagline = "Frontend fluency for product designers."
@@ -12,13 +10,13 @@ glyph = "FA"
 color = "#0058F8"
 adventDay = 19
 weight = 8
-headerStyle = "small bg-dark hero-graphite hero-pattern pattern-modules"
+headerStyle = "small bg-dark hero-graphite"
 image = "/images/advent/day-19.webp"
 imageAlt = "Frontend Academy: the masterd3v.netlify.app home page"
 phone = "/images/work/frontend-academy-phone.webp"
 phoneAlt = "The Frontend Academy home page on a phone"
 link = "https://masterd3v.netlify.app/"
-linkLabel = "Visit masterd3v.netlify.app"
+linkLabel = "Visit Live Site"
 
 [[story]]
   heading = "First sip"
@@ -33,14 +31,10 @@ linkLabel = "Visit masterd3v.netlify.app"
   body = "Every idea is mapped to something you already do in Figma."
 
 [[gallery]]
-  src = "/images/work/frontend-academy-1.webp"
-  slice = "/images/work/frontend-academy-1-mobile.webp"
-  video = "/images/work/frontend-academy-1.webm"
-  alt = "Search the lesson catalog for HTML."
+  src = "/images/advent/day-19-2.webp"
+  alt = "Frontend Academy: the Search lessons panel open on masterd3v.netlify.app"
 
 [[gallery]]
-  src = "/images/work/frontend-academy-2.webp"
-  slice = "/images/work/frontend-academy-2-mobile.webp"
-  video = "/images/work/frontend-academy-2.webm"
-  alt = "Open the first HTML lesson and switch to dark mode."
+  src = "/images/advent/day-19-3.webp"
+  alt = "Frontend Academy: the HTML is structure lesson"
 +++

@@ -1,6 +1,4 @@
 +++
-walkthroughs = true
-topics = ["telecommunications"]
 title = "Integrity Infrastructure · Case Study · Eric Thayer"
 headline = "Integrity Infrastructure"
 tagline = "The motion-led concept, with a complete static fallback."
@@ -12,14 +10,14 @@ glyph = "LF"
 color = "#F8B800"
 adventDay = 21
 weight = 7
-headerStyle = "small bg-dark hero-graphite hero-pattern pattern-signal"
+headerStyle = "small bg-dark hero-graphite"
 image = "/images/advent/day-21.webp"
 imageAlt = "Integrity Infrastructure: the integrity-infrastructure.netlify.app home page"
 client = true
 phone = "/images/work/lit-fiber-phone.webp"
 phoneAlt = "The Integrity Infrastructure home page on a phone"
 link = "https://integrity-infrastructure.netlify.app/"
-linkLabel = "Visit integrity-infrastructure.netlify.app"
+linkLabel = "Visit Live Site"
 
 processStyle = "log"
 processTitle = "How it went"
@@ -83,14 +81,10 @@ processIntro = "A first pass built to get straight answers, then a round of clie
   body = "Splitting one image's srcset across several lines broke the Netlify build. Vite writes every srcset on one line, so my production parity test saw a changed page. The test now compares srcset entries instead of whitespace, and a new test proves that real changes still fail."
 
 [[gallery]]
-  src = "/images/work/lit-fiber-1.webp"
-  slice = "/images/work/lit-fiber-1-mobile.webp"
-  video = "/images/work/lit-fiber-1.webm"
-  alt = "Switch between Oregon and Colorado on the service area map."
+  src = "/images/advent/day-21-2.webp"
+  alt = "Integrity Infrastructure: the Where we work footprint map with offices in Oregon and Colorado"
 
 [[gallery]]
-  src = "/images/work/lit-fiber-2.webp"
-  slice = "/images/work/lit-fiber-2-mobile.webp"
-  video = "/images/work/lit-fiber-2.webm"
-  alt = "Open the service FAQs to see where the contractor’s work ends."
+  src = "/images/advent/day-21-3.webp"
+  alt = "Integrity Infrastructure: the Where we build scope timeline from long-haul backbone to the home"
 +++

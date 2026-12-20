@@ -1,6 +1,4 @@
 +++
-walkthroughs = true
-topics = ["small business", "compliance"]
 title = "Univia · Case Study · Eric Thayer"
 headline = "Univia"
 tagline = "Web accessibility checks for small businesses."
@@ -12,13 +10,13 @@ glyph = "UV"
 color = "#F83800"
 adventDay = 1
 weight = 1
-headerStyle = "small bg-dark hero-graphite hero-pattern pattern-audit"
+headerStyle = "small bg-dark hero-graphite"
 image = "/images/advent/day-01.webp"
 imageAlt = "Univia: the audit performance dashboard"
 phone = "/images/work/univia-phone.webp"
 phoneAlt = "The Univia home page on a phone"
 link = "https://univia.help/"
-linkLabel = "Visit univia.help"
+linkLabel = "Visit Live Site"
 
 lesson = "Test with the messiest real input first. A clean sample PDF would have hidden the extractor bug for months."
 
@@ -78,14 +76,10 @@ processIntro = "Real documents and real bills found most of these."
   body = "On phones the dashboard cards ran about 1,100px wide. An audited URL set to never wrap was setting the grid column's minimum width. The fix was a minimum of zero on single-column grids."
 
 [[gallery]]
-  src = "/images/work/univia-1.webp"
-  slice = "/images/work/univia-1-mobile.webp"
-  video = "/images/work/univia-1.webm"
-  alt = "Review the demand letter upload screen in light and dark modes."
+  src = "/images/advent/day-01-2.webp"
+  alt = "Univia: the Analyze Demand Letters upload page"
 
 [[gallery]]
-  src = "/images/work/univia-2.webp"
-  slice = "/images/work/univia-2-mobile.webp"
-  video = "/images/work/univia-2.webm"
-  alt = "Explore the site audit form and the accessibility checks it covers."
+  src = "/images/advent/day-01-3.webp"
+  alt = "Univia: Lighthouse accessibility audit results for a site"
 +++

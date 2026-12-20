@@ -11,11 +11,11 @@ workType = "Freelance"
 stack = ["Web design", "Prototype"]
 color = "#C62828"
 weight = 3
-headerStyle = "small bg-dark hero-graphite hero-pattern pattern-frames"
+headerStyle = "small bg-dark hero-graphite"
 image = "/images/clients/madramps-hero.webp"
 imageAlt = "MAD-RAMPS: the home page hero for the pivoting ramp system"
 link = "https://madramps.com/"
-linkLabel = "Visit madramps.com"
+linkLabel = "Visit Live Site"
 
 processStyle = "decisions"
 processTitle = "How it went"
