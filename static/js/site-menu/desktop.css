@@ -1,19 +1,18 @@
-.folio-trigger { display:none }
+button.folio-trigger { display:none }
 @media (min-width:48em) {
   site-menu.has-folio .nav-main { display:none }
   site-menu.has-folio { display:flex; align-items:center }
-  .folio-trigger, .folio-menu button {
+  .folio-menu button {
     border:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0; text-transform:none; letter-spacing:normal;
   }
-  .folio-trigger, .folio-menu .folio-close {
+  .folio-menu .folio-close {
     display:flex; align-items:center; gap:1rem; font-size:1rem; font-weight:550;
   }
-  .folio-trigger { color:white; margin:.45rem 1rem .45rem 0; text-shadow:0 1px 4px #0008 }
-  .folio-trigger span, .folio-close span, .folio-tile::after {
+  button.folio-trigger { display:flex; align-items:center; align-self:stretch; gap:.625rem; color:white; text-transform:uppercase; padding:0 1.5rem; min-height:3rem; border:0; background:transparent; cursor:pointer; font:400 1.125rem/1 knockout-29, "Instrument Sans", sans-serif; letter-spacing:.05rem }
+  .folio-close span, .folio-tile::after {
     width:3.15rem; aspect-ratio:1; border-radius:100%; background:#f8b800; color:#18191e;
     display:grid; place-items:center; font:300 2rem/1 Arial,sans-serif; text-shadow:none;
   }
-  .folio-trigger span::before { content:""; width:1.35rem; height:.38rem; border-block:2px solid }
   .folio-open { overflow:hidden }
   dialog.folio-menu {
     --gap:clamp(.5rem,.7vw,.875rem);
@@ -108,5 +107,6 @@
   box-shadow:none;
 }
 .folio-menu .folio-social a:active { text-decoration:underline double }
-.folio-trigger:is(:hover,:active) span, .folio-menu .folio-close:active span { background:white }
-.folio-trigger:focus-visible { background:#171c29 }
+.folio-menu .folio-close:active span { background:white }
+button.folio-trigger:is(:hover,:focus-visible) { background:#171c29; color:white }
+button.folio-trigger:active { background:#f8b800; color:#171c29 }

@@ -34,7 +34,7 @@ export function mountDesktopMenu(menu) {
   const trigger = document.createElement('button');
   trigger.className = 'folio-trigger';
   trigger.setAttribute('aria-haspopup', 'dialog');
-  trigger.innerHTML = 'Menu <span aria-hidden="true"></span>';
+  trigger.innerHTML = '<span class="menu-toggle__icon" aria-hidden="true"><span></span></span><span class="menu-toggle__label">Menu</span>';
   const dialog = document.createElement('dialog');
   dialog.className = 'folio-menu';
   dialog.setAttribute('aria-label', 'Site navigation');
