@@ -91,6 +91,7 @@
 
       {{ partial "2_components/case-study-pager.html" . }}
     </div>
+    {{ if .Params.walkthroughs }}<script type="module" src="/js/case-demos.js"></script>{{ end }}
   </article>
 </main>
 {{ partial "4_templates/footer.html" . }}

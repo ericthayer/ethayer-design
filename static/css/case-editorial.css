@@ -24,7 +24,7 @@
   .case-study__detail { display:block; position:relative; flex:1; overflow:hidden }
   .case-study__detail img { position:absolute; inset:0; height:100%; object-fit:cover; object-position:50% 0 }
   .case-study__plate--offset .case-study__detail img { object-position:68% center }
-  .media-agentic-orchestrator .case-study__plate--offset .case-study__detail img { object-position:51% 82%; transform:scale(2.65); transform-origin:75% 91% }
+  .media-agentic-orchestrator .case-study__plate .case-study__detail img { object-position:top center; object-fit:contain }
 }
 .case-study .process-log {
   position:relative; isolation:isolate; border:none;
