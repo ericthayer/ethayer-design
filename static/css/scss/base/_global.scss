@@ -18,6 +18,8 @@ body {
   @include flex;
   @include flex-d-col;
   @include mh-100vh;
+  // Dynamic viewport: iOS 100vh includes the hidden toolbar and pushes the footer below the fold
+  min-height: 100dvh;
 
   // display: grid;
   // grid-template-rows: auto 1fr auto;
