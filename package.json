@@ -5,6 +5,11 @@
   "description": "The front-end development pipeline for https://ethayer.design/",
   "author": "Eric Thayer",
   "private": false,
+  "scripts": {
+    "hugo:install": "sh scripts/hugo.sh install",
+    "dev": "node scripts/dev.mjs",
+    "build": "sh scripts/hugo.sh --minify"
+  },
   "dependencies": {
     "autoprefixer": "^9.1.5",
     "postcss": "^8.3.6",

@@ -44,3 +44,10 @@ assetDir = "static"
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+
+# hugo server only (ignored by builds): stop the browser reusing stale CSS/JS.
+[server]
+  [[server.headers]]
+    for = "/**"
+    [server.headers.values]
+      Cache-Control = "no-store"
