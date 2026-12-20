@@ -399,12 +399,13 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
 }
 
 /* A soft wave edge above the footer on every page, and below the header on
-   the home page (inner pages already end their banner in a wave). Drawn on
+   the home and résumé pages, whose headers are a plain bar (other inner pages
+   already end their banner in a wave). Drawn on
    pseudo-elements so the header, the footer and the menu dialog inside the
    header are never masked. */
 :root { --swirl: #{"clamp(14px, 2.2vw, 30px)"}; }
 
-body:has(.home-intro) #site-header::after,
+body:has(.home-intro, .resume) #site-header::after,
 .site-footer::before {
   content: "";
   position: absolute;
@@ -414,7 +415,7 @@ body:has(.home-intro) #site-header::after,
   background: inherit;
   pointer-events: none;
 }
-body:has(.home-intro) #site-header::after {
+body:has(.home-intro, .resume) #site-header::after {
   top: calc(100% - 1px); // overlap a pixel so no seam shows
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V38C872 96 724 18 548 52S196 104 0 44Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
