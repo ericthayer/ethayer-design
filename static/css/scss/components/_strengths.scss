@@ -41,11 +41,22 @@ section.home-intro:has(+ .strengths) { padding-bottom: 0; }
   @media (min-width: 67em) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+// Each column opens with a thick rule in its own colour (amber, teal, coral
+// from the site palette), so the three read as separate pieces without
+// cards. The colour carries into the link's hover.
 .strength {
+  --tone: #1f6e80;
+  border-top: 5px solid var(--tone);
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: 0;
+  padding: #{"clamp(1.25rem, 2.4vw, 1.75rem)"} 0 0;
+
+  &:nth-child(3n+1) { --tone: #e0a100; }
+  &:nth-child(3n+2) { --tone: #1f6e80; }
+  &:nth-child(3n+3) { --tone: #e85853; }
+
+  .strength__link:is(:hover, :focus-visible) { --btn-ink: var(--tone); }
 
   p {
     color: #474747;
