@@ -1,0 +1,56 @@
+
+.site-header.hero-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--pattern) center / 100% 100% no-repeat;
+  opacity: .19;
+  mask-image: linear-gradient(to right, black 5%, transparent 32% 68%, black 95%), linear-gradient(transparent 14%, black 45%);
+  mask-composite: intersect;
+}
+@media (max-width: 760px) {
+  .site-header.hero-pattern::before {
+    background-size: 300% 100%;
+    background-position: right center;
+    opacity: .13;
+    mask-image: linear-gradient(110deg, transparent 60%, black), linear-gradient(transparent 32%, black 90%);
+  }
+}
+@media (forced-colors: active) {
+  .site-header.hero-pattern::before { display: none; }
+}
+.pattern-audit { --pattern: url("/images/patterns/audit.svg"); }
+.pattern-fields { --pattern: url("/images/patterns/fields.svg"); }
+.pattern-flow { --pattern: url("/images/patterns/flow.svg"); }
+.pattern-calendar { --pattern: url("/images/patterns/calendar.svg"); }
+.pattern-orbit { --pattern: url("/images/patterns/orbit.svg"); }
+.pattern-routes { --pattern: url("/images/patterns/routes.svg"); }
+.pattern-modules { --pattern: url("/images/patterns/modules.svg"); }
+.pattern-signal { --pattern: url("/images/patterns/signal.svg"); }
+.pattern-frames { --pattern: url("/images/patterns/frames.svg"); }
+.pattern-swatches { --pattern: url("/images/patterns/swatches.svg"); }
+.pattern-board { --pattern: url("/images/patterns/board.svg"); }
+.pattern-tides { --pattern: url("/images/patterns/tides.svg"); }
+
+.media-univia .project-card__img { transform: scale(1.58); transform-origin: 20% 41%; }
+.media-solving-ux .project-card__img { transform: scale(1.88); transform-origin: 37% 16%; }
+.media-frontend-academy .project-card__img { transform: scale(1.63); transform-origin: 51% 37%; }
+.media-lit-fiber .project-card__img { transform: scale(1.45); transform-origin: 18% 68%; }
+.media-motion-ui .project-card__img { transform: scale(1.47); transform-origin: 3% 26%; }
+.media-right-label .project-card__img { transform: scale(1.32); transform-origin: 5% 39%; }
+.media-rundown .project-card__img { transform: scale(1.55); transform-origin: 37% 0%; }
+.media-agents-config .project-card__img { transform: scale(1.43); transform-origin: 12% 24%; }
+.media-slack-water .project-card__img { transform: scale(1.68); transform-origin: 18% 90%; }
+.media-agentic-orchestrator .project-card__img { transform: scale(1.12); transform-origin: 49% 71%; }
+
+.media-advent-2026 .project-card__img { object-position: center; }
+
+@media (max-width: 991.98px) {
+  .media-cobank-ds .case-study__phone { left: 42%; right: auto; bottom: -31%; width: 24%; }
+  .media-cobank-ds .case-study__hero.has-phone { margin-bottom: 24%; }
+  .media-agentic-orchestrator .case-study__phone,
+  .media-slack-water .case-study__phone { bottom: -28%; width: 24%; }
+  .media-agentic-orchestrator .case-study__hero.has-phone,
+  .media-slack-water .case-study__hero.has-phone { margin-bottom: 23%; }
+}
