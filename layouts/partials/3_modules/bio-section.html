@@ -7,16 +7,44 @@
         <p class="bio__lede">I started out in San Diego as a <a href="{{ "demo/" | relURL }}">post-production artist</a> but since moving to Denver I have worked with <a href="https://www.linkedin.com/in/ethayerdesign/" title="View my LinkedIn profile">small and large companies</a> with a focus on UI/UX design and front-end development.</p>
         <a class="btn btn--lg btn--tertiary bio__cta" href="{{ "contact/" | relURL }}">Connect With Me</a>
       </div>
-      <div class="bio__focus">
-        <h2 id="my-focus" class="h3 bio__title">Focus</h2>
-        <ul class="bio__links" role="list" aria-labelledby="my-focus">
-          <li><a href="https://ethayer.notion.site/ethayer/956ce45dea0d413d9e1a18466f4bc560?v=a07db1628f7945e38a98fab594e9a0a7"><span class="bio__name"><abbr title="user interface and user experience">UI/UX</abbr> Design</span><span class="bio__where">Notion workspace</span></a></li>
-          <li><a href="https://codepen.io/collection/dbqbZz"><span class="bio__name">Front-End Development</span><span class="bio__where">CodePen collection</span></a></li>
-          <li><a href="https://concept-review.netlify.app/"><span class="bio__name">Design Discovery</span><span class="bio__where">Concept review</span></a></li>
-          <li><a href="https://dmns.netlify.app/pattern-library/"><span class="bio__name">Inclusive Display Patterns</span><span class="bio__where">DMNS pattern library</span></a></li>
-          <li><a href="https://state-of-agrikit.netlify.app/deck/"><span class="bio__name">Design Systems</span><span class="bio__where">AgriKit slide deck</span></a></li>
-        </ul>
-      </div>
     </div>
   </div>
+
+  {{/* Focus: a slow, full-bleed ticker. The first list is the real one; the
+       second is a visual copy (hidden and inert) so the loop has no seam.
+       Hover, keyboard focus or the button pauses it; reduced motion shows the
+       list as a static row. */}}
+  {{ $focus := slice
+    (dict "name" "<abbr title=\"user interface and user experience\">UI/UX</abbr> Design" "where" "Notion workspace" "url" "https://ethayer.notion.site/ethayer/956ce45dea0d413d9e1a18466f4bc560?v=a07db1628f7945e38a98fab594e9a0a7")
+    (dict "name" "Front-End Development" "where" "CodePen collection" "url" "https://codepen.io/collection/dbqbZz")
+    (dict "name" "Design Discovery" "where" "Concept review" "url" "https://concept-review.netlify.app/")
+    (dict "name" "Inclusive Display Patterns" "where" "DMNS pattern library" "url" "https://dmns.netlify.app/pattern-library/")
+    (dict "name" "Design Systems" "where" "AgriKit slide deck" "url" "https://state-of-agrikit.netlify.app/deck/")
+  }}
+  <div class="focus-ticker" role="region" aria-labelledby="my-focus">
+    <h2 id="my-focus" class="focus-ticker__label">Focus</h2>
+    <div class="focus-ticker__viewport">
+      {{ range $copy := slice 0 1 }}
+      <ul class="focus-ticker__track" role="list"{{ if $copy }} aria-hidden="true" inert{{ else }} aria-labelledby="my-focus"{{ end }}>
+        {{ range $focus }}
+        <li><a href="{{ .url }}"><span class="focus-ticker__name">{{ .name | safeHTML }}</span><span class="focus-ticker__where">{{ .where }}</span></a></li>
+        <li class="focus-ticker__sep" aria-hidden="true"></li>
+        {{ end }}
+      </ul>
+      {{ end }}
+    </div>
+    <button type="button" class="focus-ticker__ctl" aria-pressed="false">
+      <span class="sr-only">Pause the Focus ticker</span>
+    </button>
+  </div>
+  <script type="module">
+    const t = document.querySelector('.focus-ticker')
+    const b = t?.querySelector('.focus-ticker__ctl')
+    b?.addEventListener('click', () => {
+      const paused = b.getAttribute('aria-pressed') !== 'true'
+      b.setAttribute('aria-pressed', paused)
+      b.querySelector('.sr-only').textContent = (paused ? 'Play' : 'Pause') + ' the Focus ticker'
+      t.classList.toggle('is-paused', paused)
+    })
+  </script>
 </section>
