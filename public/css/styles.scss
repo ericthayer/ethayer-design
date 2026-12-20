@@ -137,7 +137,7 @@
   unicode-range:U+0045,U+004D-004E,U+0055;
 }
 .main-menu .menu-toggle__label {
-  font-family:folio-menu-label,"Instrument Sans",sans-serif;
+  font-family:folio-menu-label,"DM Sans",sans-serif;
   font-weight:475;
   font-size:.9em;
   letter-spacing:.035em;
@@ -159,13 +159,17 @@
 /* A cached pre-panel module appends a second button outside the nav. */
 .main-menu site-menu:has(.menu-disclosure) > button.folio-trigger { display:none }
 
-/* Page titles keep Knockout from the headline mixin; only guard wrapping here. */
+/* Hero titles (home headline above, inner-page banners here) use DM Sans 700;
+   other headings keep Knockout from the headline mixin. */
 #site-header .banner-headline h1, .inquiry h2, .interests h2 { text-wrap:balance; overflow-wrap:anywhere }
-#site-header .banner-headline h1 { max-width:100% }
+#site-header .banner-headline h1 {
+  font:700 #{"clamp(2.125rem,1.25rem + 3.6vw,4.75rem)"}/1.04 "DM Sans",system-ui,sans-serif;
+  letter-spacing:-.03em; text-shadow:none; max-width:100%;
+}
 #site-header .banner-headline .subtitle { text-shadow:none; text-wrap:pretty }
 .inquiry, .interests {
   width:92%; max-width:71rem; margin-inline:auto; padding-block:#{"clamp(3rem,7vw,7rem)"};
-  color:#182820; font-family:"Instrument Sans",system-ui,sans-serif; font-stretch:100%;
+  color:#182820; font-family:"DM Sans",system-ui,sans-serif; font-stretch:100%;
 }
 .inquiry { display:grid; align-items:start; gap:#{"clamp(2rem,6vw,6rem)"} }
 .inquiry h2, .interests h2 { font-size:#{"clamp(1.875rem,1.25rem + 1.8vw,2.875rem)"}; margin:0 }
@@ -183,12 +187,12 @@
   gap:1.4rem 1.25rem; min-width:0; margin:0; padding:0;
 }
 .inquiry-form .inquiry-wide { grid-column:1/-1 }
-.inquiry-form label { display:block; margin:0 0 .5rem; font:600 1rem/1.4 "Instrument Sans",system-ui,sans-serif }
-.inquiry-form label span { font-size:.9375rem; font-weight:400; color:#52625a }
+.inquiry-form label { display:block; margin:0 0 .5rem; font:600 1rem/1.4 "DM Sans",system-ui,sans-serif }
+.inquiry-form label span { font-size:.9375rem; font-weight:425; color:#52625a }
 .inquiry-form :is(input,textarea) {
   box-sizing:border-box; width:100%; display:block; margin:0; padding:.85rem 1rem;
   background:white; border:1px solid #7a8980; border-radius:6px;
-  font:400 1.0625rem/1.45 "Instrument Sans",system-ui,sans-serif; color:#17251e; box-shadow:none;
+  font:425 1.0625rem/1.45 "DM Sans",system-ui,sans-serif; color:#17251e; box-shadow:none;
 }
 .inquiry-form textarea { resize:vertical; min-height:8rem }
 .inquiry-form :is(input,textarea):hover { border-color:#1b563e }
@@ -250,8 +254,8 @@
   margin:0 auto 1.25rem; text-wrap:balance;
 }
 .home-intro #work {
-  font:700 #{"clamp(2.125rem,1rem + 3.8vw,4.75rem)"}/1.04 "Instrument Sans",system-ui,sans-serif;
-  letter-spacing:-.04em; max-width:24ch; margin:0 auto 1.5rem; text-wrap:balance;
+  font:700 #{"clamp(2.125rem,1rem + 3.8vw,4.75rem)"}/1.04 "DM Sans",system-ui,sans-serif;
+  letter-spacing:-.035em; max-width:24ch; margin:0 auto 1.5rem; text-wrap:balance;
 }
 .home-intro .home-intro__text {
   max-width:58ch; margin:0 auto 1.25rem; line-height:1.5; text-wrap:balance;
@@ -360,7 +364,7 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   align-items: baseline;
   gap: .75rem;
   margin: 0;
-  font: 400 #{"clamp(1.4rem, 2.35cqi, 1.75rem)"}/1.18 knockout-29, "Instrument Sans", sans-serif;
+  font: 400 #{"clamp(1.4rem, 2.35cqi, 1.75rem)"}/1.18 knockout-29, "DM Sans", sans-serif;
   text-wrap: balance;
 }
 .tools-stack__group h3::before {

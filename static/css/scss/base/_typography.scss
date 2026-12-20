@@ -25,17 +25,8 @@
   font-weight: normal;
 }
 
-// Instrument Sans (OFL-1.1) variable: wght 400–700, wdth 75–100.
-// One file replaces Roboto Condensed (UI) and the system stack (body).
-@font-face {
-  font-family: "Instrument Sans";
-  src: url("fonts/InstrumentSans-Variable-latin.woff2") format("woff2-variations"),
-    url("fonts/InstrumentSans-Variable-latin.woff2") format("woff2");
-  font-display: swap;
-  font-style: normal;
-  font-weight: 400 700;
-  font-stretch: 75% 100%;
-}
+// DM Sans (OFL-1.1) variable, wght 100–1000 and opsz 9–40, loads from
+// Google Fonts in head.html. It is the UI and body face.
 
 .KO29 { 
   @include fonts-loaded-KO;
@@ -66,6 +57,7 @@ body {
   color: #333;
   line-height: 1.47564;
   font-family: $sans-serif;
+  font-weight: 425;
   font-size-adjust: none;
   text-rendering: optimizeLegibility;
 }
@@ -201,7 +193,7 @@ p ol {
 .subtitle {
   //@include fonts-loaded-KO29;
   @include antialiased;
-  font-weight: normal;
+  font-weight: 425;
   //line-height: 1.467;
   letter-spacing: -.01em;
 

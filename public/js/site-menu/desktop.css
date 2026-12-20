@@ -4,7 +4,7 @@ button.folio-trigger:is(:hover,:focus-visible,:active) { background:#171c29; col
 dialog.folio-menu {
   --gap:clamp(.5rem,.72vw,.875rem);
   --ease:cubic-bezier(.2,.76,.22,1);
-  --display:knockout-29,"Instrument Sans",sans-serif;
+  --display:knockout-29,"DM Sans",sans-serif;
   --menu-ink:#1f6e80;
   box-sizing:border-box; position:fixed; inset:0; margin:auto; border:none;
   width:calc(100% - 2 * var(--gap)); height:calc(100dvh - 2 * var(--gap)); max-width:none; max-height:none; padding:var(--gap);
