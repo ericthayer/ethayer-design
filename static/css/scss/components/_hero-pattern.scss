@@ -1,20 +1,18 @@
-// Subtle hero textures, layered over the palette gradient (opt in with
-// headerStyle "... hero-pattern-grid" or "hero-pattern-dots"). Pure CSS, ~6% white.
-$hero-line: rgba(255, 255, 255, 0.04);
-
-.hero-pattern-grid {
-  // Design-system token grid: 32px cells with a stronger line every 4th cell
+// Subtle hero photo: a heavily blurred image under a mostly opaque palette
+// gradient (opt in with headerStyle "... hero-image-cobank" etc.).
+// Falls back to the plain gradient where color-mix() is unsupported.
+@mixin hero-image($url) {
   background:
-    linear-gradient(to right, $hero-line 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(to bottom, $hero-line 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 128px 128px,
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 128px 128px,
     linear-gradient(270deg, var(--hero-2) 10%, var(--hero-1) 100%) !important;
+  @supports (background: color-mix(in srgb, red 50%, transparent)) {
+    background:
+      linear-gradient(270deg,
+        color-mix(in srgb, var(--hero-2) 84%, transparent) 10%,
+        color-mix(in srgb, var(--hero-1) 90%, transparent) 100%),
+      url($url) center / cover no-repeat,
+      var(--hero-1) !important;
+  }
 }
 
-.hero-pattern-dots {
-  // Product-UI dot matrix: 20px pitch
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.16) 1.25px, transparent 1.5px) 0 0 / 20px 20px,
-    linear-gradient(270deg, var(--hero-2) 10%, var(--hero-1) 100%) !important;
-}
+.hero-image-cobank { @include hero-image("/images/hero/cobank.webp"); }
+.hero-image-health-scholars { @include hero-image("/images/hero/health-scholars.webp"); }
