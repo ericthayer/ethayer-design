@@ -8,16 +8,16 @@
 
 .deep-dive__intro {
   border-bottom: 2px solid #222;
-  margin-bottom: 1em;
-  padding-bottom: 2em;
+  margin-bottom: 1.25em;
+  padding-bottom: 2.375em;
 
-  p { line-height: 1.6; }
+  p { line-height: $leading; }
 }
 
 .deep-dive__role {
   @include fonts-loaded-Roboto;
   font-size: 1.15em;
-  margin: 0 0 1em;
+  margin: 0 0 1.25em;
 }
 
 .deep-dive__dates {
@@ -29,7 +29,7 @@
 
 .deep-dive__lead {
   font-size: 1.25em;
-  line-height: 1.5;
+  line-height: $leading;
 }
 
 .deep-dive__context { color: #444; }
@@ -38,12 +38,12 @@
   @include fonts-loaded-Roboto;
   font-size: .8em;
   letter-spacing: .1em;
-  margin: 2em 0 .75em;
+  margin: 2.375em 0 .875em;
   text-transform: uppercase;
 }
 
 .deep-dive__years {
-  margin-top: 2em;
+  margin-top: 2.375em;
 
   ul {
     display: flex;
@@ -57,7 +57,7 @@
   li { margin: 0; }
 
   a {
-    @include fonts-loaded-KO;
+    @include fonts-loaded-Roboto;
     border: 2px solid #222;
     border-radius: var(--radius-sm, 2px);
     display: inline-flex;
@@ -73,7 +73,7 @@
 }
 
 .deep-dive__year {
-  padding-top: 3em;
+  padding-top: 3.625em;
   scroll-margin-top: 1em;
 
   @container (min-width: 46rem) {
@@ -88,56 +88,55 @@
 }
 
 .deep-dive__year-num {
-  @include fonts-loaded-KO;
+  @include display-sans(700);
   color: #639;
-  font-size: 2.75em;
+  font-size: 2.25em;
   line-height: 1;
   margin: 0 0 .25em;
 }
 
 .deep-dive__year-title {
-  @include fonts-loaded-KO;
-  font-size: 2.2em;
+  @include display-sans;
+  font-size: 1.6em;
   line-height: 1.05;
   margin: 0 0 .5em;
 }
 
 .deep-dive__year-intro {
   font-size: 1.1em;
-  line-height: 1.6;
+  line-height: $leading;
 }
 
 .deep-dive__section {
   border-top: 1px solid #DDD;
-  margin-top: 1.75em;
-  padding-top: 1.5em;
+  margin-top: 2.125em;
+  padding-top: 1.75em;
 
-  p { line-height: 1.6; }
+  p { line-height: $leading; }
 }
 
 .deep-dive__heading {
-  @include fonts-loaded-KO;
-  font-size: 1.6em;
+  font-size: 1.25em;
   line-height: 1.1;
   margin: 0;
 }
 
 .deep-dive__tags {
-  margin: .6em 0 1em;
+  margin: .6em 0 1.25em;
   padding: 0;
 }
 
 .deep-dive__points {
   padding-left: 1.1em;
 
-  li { line-height: 1.5; margin-bottom: .4em; }
+  li { line-height: $leading; margin-bottom: .4em; }
 }
 
 .deep-dive__media {
   display: grid;
-  gap: 1.25em;
+  gap: 1.5em 1.25em;
   grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 13rem)"}, 1fr));
-  margin-top: 1.25em;
+  margin-top: 1.5em;
 }
 
 .deep-dive__figure {
@@ -155,7 +154,7 @@
   figcaption {
     color: #595959;
     font-size: .85em;
-    line-height: 1.45;
+    line-height: $leading;
     margin-top: .5em;
   }
 }
@@ -193,16 +192,28 @@
   }
 }
 
+// End-of-story links: the way back sits on the left, the ways forward on the
+// right, with the primary (next story) last so it lands at the reading edge.
 .deep-dive__next {
-  border-top: 2px solid #222;
-  margin-top: 3em !important;
-  padding-top: 2em;
+  border-top: 1px solid #222;
+  margin-top: 3.625em !important;
+  padding-top: clamp(1.75rem, 3vw, 2.375rem);
+
+  > .btn--back { margin-right: auto !important; }
+
+  // Narrow screens: full-width buttons, the next story first, and the way
+  // back last, under them.
+  @media (max-width: 39.999em) {
+    > .btn:not(.btn--back) { flex: 1 1 100%; justify-content: center; }
+    > .btn:not(.btn--secondary):not(.btn--back) { order: -1; }
+    > .btn--back { order: 1; margin-top: .25rem !important; }
+  }
 }
 
 .deep-dive__skills {
   color: #444;
   font-size: .95em;
-  margin-top: 1.5em;
+  margin-top: 1.75em;
 
   strong { @include fonts-loaded-Roboto; color: #222; }
 }

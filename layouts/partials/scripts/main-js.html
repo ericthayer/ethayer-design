@@ -32,7 +32,7 @@
 
     script.onload = function() {
       var KO94 = new FontFaceObserver("Knockout-29");
-      var UISans = new FontFaceObserver("Instrument Sans", {});
+      var UISans = new FontFaceObserver("DM Sans", { weight: 425 });
 
       Promise.all([KO94.load(), UISans.load()]).then(function() {
         html.classList.add("fonts-loaded");

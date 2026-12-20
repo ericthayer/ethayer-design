@@ -8,7 +8,7 @@
 
 .about-page__section {
   display: grid;
-  gap: .75em 3rem;
+  gap: .875em 3rem;
 
   & + & { margin-top: 3em; }
 
@@ -30,7 +30,7 @@
 
 .about-page__lead {
   font-size: 1.2em;
-  line-height: 1.55;
+  line-height: $leading;
 }
 
 // "Where I Started": a tinted side note that follows Focus.
@@ -40,7 +40,7 @@
   container-type: inline-size;
   display: grid;
   gap: .35em 1.5em;
-  margin: 3em 0;
+  margin: 3.625em 0;
   padding: 1.1em 1.25em;
 
   p { margin: 0; }
@@ -70,7 +70,7 @@
 }
 
 .banner-headline .about-page__actions {
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
   max-width: 100%;
 }
 .about-page__actions .btn {
@@ -88,8 +88,8 @@
   outline-color: #fff;
 }
 .about-page__strength + .about-page__strength {
-  margin-top: 1.5em;
-  padding-top: 1.5em;
+  margin-top: 1.75em;
+  padding-top: 1.75em;
   border-top: 1px solid #ddd;
 }
 .about-page__strength h3 { margin: 0 0 .35em; }
@@ -107,9 +107,9 @@
   li { margin: 0; }
 
   a {
-    @include fonts-loaded-KO;
+    @include display-sans(600);
     display: inline-block;
-    font-size: 1.6em;
+    font-size: 1.25em;
     line-height: 1.2;
     min-height: 24px;
   }
@@ -146,8 +146,8 @@
 }
 
 .about-page__role {
-  @include fonts-loaded-KO;
-  font-size: 1.4em;
+  @include display-sans;
+  font-size: 1.125em;
   line-height: 1.15;
 }
 
@@ -170,7 +170,7 @@
 .tools-stack__groups {
   container-type: inline-size;
   display: grid;
-  gap: 2em;
+  gap: 2.375em 2em;
   grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 18rem)"}, 1fr));
   padding-inline: 1.5em;
 
@@ -193,7 +193,7 @@
 .tools-stack__list {
   columns: 2 10rem;
   column-gap: 1.5rem;
-  line-height: 1.5;
+  line-height: $leading;
   margin: 0;
   padding-left: 1.1em;
 
@@ -202,7 +202,7 @@
 
 // Design-systems timeline under Career: sits on the About column, not the wide grid.
 .about-page__timeline {
-  margin-top: 4.5em;
+  margin-top: 5.375em;
 
   .recent-work__header { margin-bottom: .5em; }
 

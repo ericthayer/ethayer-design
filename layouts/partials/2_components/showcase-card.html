@@ -1,0 +1,15 @@
+{{/* Showcase card: a pen from data/showcase.toml, styled as a project card.
+     Context: dict "pen" (the entry) and "i" (its index, for a unique id). */}}
+{{ $p := .pen }}
+{{ $id := printf "pen-%d" .i }}
+<article class="project-card showcase-card" style="--accent: #222" aria-labelledby="{{ $id }}">
+  <div class="project-card__poster" aria-hidden="true">
+    <img class="project-card__img" src="{{ $p.image }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+  </div>
+  <div class="project-card__body">
+    <p class="project-card__meta">CodePen · {{ $p.kind }}</p>
+    <h3 class="project-card__title" id="{{ $id }}">
+      <a class="project-card__link" href="{{ $p.url }}">{{ $p.title }}<span class="sr-only"> (on CodePen)</span></a>
+    </h3>
+  </div>
+</article>

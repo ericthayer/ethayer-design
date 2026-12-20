@@ -8,7 +8,7 @@
   --pl-held: #222;
 
   border-top: 1px solid #E5E5E5;
-  padding-top: 2em;
+  padding-top: 2.375em;
 
   // Wide screens: sticky title on the left, entries on the right
   @media (min-width: $break-992) {
@@ -28,13 +28,13 @@
 }
 
 .process-log__title {
-  @include fonts-loaded-KO;
-  font-size: 2.25em;
+  @include display-sans(700);
+  font-size: 1.75em;
   line-height: 1;
   margin: 0;
 
   @media (min-width: $break-992) {
-    font-size: #{"clamp(3rem, 5vw, 5rem)"};
+    font-size: #{"clamp(2.25rem, 4vw, 3.75rem)"};
     line-height: .95;
   }
 }
@@ -46,7 +46,7 @@
 
 .process-log__list {
   list-style: none;
-  margin: 1.5em 0 0;
+  margin: 1.75em 0 0;
   padding: 0;
 
   @media (min-width: $break-992) {
@@ -59,7 +59,7 @@
   --pl-kind: var(--pl-iterated);
 
   border-left: 3px solid var(--pl-kind);
-  margin: 0 0 1.75em;
+  margin: 0 0 2.125em;
   padding: 0 0 0 1.25em;
 
   p { margin: 0; }
@@ -85,7 +85,7 @@
   display: inline-block;
   font-size: .75em;
   letter-spacing: .06em;
-  line-height: 1.6;
+  line-height: $leading;
   padding: 0 .6em;
   text-transform: uppercase;
 }

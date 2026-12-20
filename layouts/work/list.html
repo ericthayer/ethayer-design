@@ -2,7 +2,7 @@
 {{ partial "2_components/headlines/headline.html" . }}
 </header>
 <main id="main" class="main-content" role="main">
-  {{/* Tabs: static/js/tab-set. Without JS both sets stack in this order. */}}
+  {{/* Tabs: static/js/tab-set. Without JS all sets stack in this order. */}}
   <tab-set class="tab-set work-tabs" label="Work">
     <div class="container-xl" data-tab-list-slot></div>
     <section id="recent" class="tab-set__panel" data-tab-label="Recent" aria-label="Recent work">
@@ -24,6 +24,18 @@
               {{ partial "2_components/project-card.html" . }}
             {{ end }}
           </div>
+        </div>
+      </div>
+    </section>
+    <section id="showcase" class="tab-set__panel" data-tab-label="Showcase" aria-label="Showcase: creative and experimental pens">
+      <div class="recent-work pt-4 pb-4">
+        <div class="container-xl">
+          <div class="project-grid">
+            {{ range $i, $pen := site.Data.showcase.pens }}
+              {{ partial "2_components/showcase-card.html" (dict "pen" $pen "i" $i) }}
+            {{ end }}
+          </div>
+          <p class="showcase__more"><a class="btn btn--lg btn--tertiary" href="https://codepen.io/collection/dbqbZz">See the full collection on CodePen</a></p>
         </div>
       </div>
     </section>

@@ -9,7 +9,7 @@
 
 .ds-timeline__intro {
   font-size: 1.15em;
-  margin: 0 0 2em;
+  margin: 0 0 2.375em;
   max-width: 40rem;
   padding-inline: 1.3em; // 1.5em of the body size, to line up with the heading
 
@@ -18,7 +18,7 @@
 
 .ds-timeline__companies {
   display: grid;
-  gap: 3.5em 3rem;
+  gap: 4.25em 3rem;
   padding-inline: 1.5em;
 
   @media (max-width: $break-992 - .01) { padding-inline: 0; }
@@ -27,7 +27,7 @@
 
 .ds-timeline__company {
   border-top: 2px solid #222;
-  padding-top: 1.25em;
+  padding-top: 1.5em;
 
   @container (min-width: 48rem) {
     align-items: start;
@@ -42,7 +42,7 @@
 }
 
 .ds-timeline__company-head {
-  padding-bottom: 1.5em;
+  padding-bottom: 1.75em;
 
   @container (min-width: 48rem) {
     padding-bottom: 0;
@@ -63,12 +63,12 @@
 }
 
 .ds-timeline__actions {
-  margin-top: 1.25em !important;
+  margin-top: 1.5em !important;
 }
 
 .ds-timeline__name {
-  @include fonts-loaded-KO;
-  font-size: 2.6em;
+  @include display-sans(700);
+  font-size: 2em;
   line-height: 1;
   margin: 0;
 }
@@ -81,11 +81,11 @@
 .ds-timeline__dates {
   color: #595959;
   font-size: .9em;
-  margin: .15em 0 .75em;
+  margin: .15em 0 .875em;
 }
 
 .ds-timeline__summary {
-  line-height: 1.5;
+  line-height: $leading;
   margin: 0;
 }
 
@@ -113,14 +113,14 @@
     width: .9em;
   }
 
-  p { line-height: 1.55; margin: 0 0 .6em; }
+  p { line-height: $leading; margin: 0 0 .6em; }
 
   ul {
-    margin: .5em 0 .75em;
+    margin: .5em 0 .875em;
     padding-left: 1.1em;
   }
 
-  li { line-height: 1.5; margin-bottom: .4em; }
+  li { line-height: $leading; margin-bottom: .4em; }
 }
 
 .ds-timeline__year {
@@ -132,16 +132,15 @@
 }
 
 .ds-timeline__heading {
-  @include fonts-loaded-KO;
-  font-size: 1.6em;
+  font-size: 1.25em;
   line-height: 1.1;
-  margin: 0 0 .5em;
+  margin: 0 0 .3em;
 }
 
 
 .ds-timeline__company-head .resume__highlights {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 1.5em;
+  margin-top: 1.75em;
 }
 .about-page__career-note {
   grid-column: 1 / -1;

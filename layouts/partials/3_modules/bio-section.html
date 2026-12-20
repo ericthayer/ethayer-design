@@ -1,49 +1,40 @@
-<!-- About -->
-<section id="about" class="pt-1">
-  <div class="container" style="max-width: 60rem;">
-    <div class="about-me">
-      <!-- About Me -->
-      <div class="info-block info-block-about">
-        <figure class="circle-mask mug hidden">
-          <img class="lazyload" data-src="../images/content-img/1x1/img-1x1-avatar.jpg" alt="Eric Thayer">
-        </figure>
-        <noscript>
-          <figure class="mug circle-mask">
-            <img src="../images/content-img/1x1/img-1x1-avatar.jpg" alt="Eric Thayer">
-          </figure>
-        </noscript>
-        <h2 id="my-background" class="mb-sm">Background</h2>
-        <p class="mb-0">I started out in San Diego as a <a href="demo/">post-production artist</a> but since moving to Denver I have worked with <a href="//www.linkedin.com/in/ethayerdesign/" title="view my LinkedIn profile">small and large companies</a> with a focus on UI/UX design and front-end development.</p>
-        
-        <!-- example links -->
-        <div class="example-links flex flex-wrap flex-grow-1 pt-sm text-md">
-          <!-- Contact -->
-          <div class="flex ai-center pt-pb-tiny">
-            <a href="{{ "contact/" | relURL }}" class="flex ai-center flex-grow-1">
-              <strong class="KO29 text-base">Connect With Me <span aria-hidden="true">→</span></strong>
-            </a>
-          </div>
-        </div>
-      </div>
-      <!-- My Focus -->
-      <div class="info-block info-block-skills">
-        <h2 id="my-focus" class="mb-sm">Focus</h2>
-        <ul class="content-list feature-list">
-          <li><a href="https://ethayer.notion.site/ethayer/956ce45dea0d413d9e1a18466f4bc560?v=a07db1628f7945e38a98fab594e9a0a7"><abbr title="user interface and user experience design">UI/UX</abbr> Design</a></li>
-          <li><a href="https://codepen.io/collection/dbqbZz">Front-End Development</a></li>
-          <li><a href="https://concept-review.netlify.app/">Design Discovery</a></li>
-          <li><a href="https://dmns.netlify.app/pattern-library/">Inclusive Display Patterns</a></li>
-          <li><a href="https://state-of-agrikit.netlify.app/deck/">Design Systems</a></li>
-        </ul>
-      </div>
-      <!-- My Status -->
-      <div class="info-block info-block-status hidden">
-        <h2 id="current-status" class="mb-sm">Current Status</h2>
-        <p class="mb-0">
-          <a href="{{ "contact/" | relURL }}" class="text-link text-md">I'm looking for a team to call my own.</a> Although I enjoy the freedom of freelancing, I want to be part of a product design or development team that cares deeply about <a href="//blog.producthive.org/design-is-a-team-sport-with-jared-spool-a32d73786412/">communication</a>,
-          <a href="http://www.standardista.com/standards/making-basic-web-pages-accessible/">accessibility</a> and <a href="//adactio.com/articles/9465/">performance</a> based solutions.
-        </p>
-      </div>
+<!-- Focus (the Background copy lives on About, "Where I Started") -->
+<section id="about" class="bio">
+  {{/* Focus: a slow, full-bleed ticker. The first list is the real one; the
+       second is a visual copy (hidden and inert) so the loop has no seam.
+       Hover, keyboard focus or the button pauses it; reduced motion shows the
+       list as a static row. */}}
+  {{ $focus := slice
+    (dict "name" "<abbr title=\"user interface and user experience\">UI/UX</abbr> Design" "where" "Notion workspace" "url" "https://ethayer.notion.site/ethayer/956ce45dea0d413d9e1a18466f4bc560?v=a07db1628f7945e38a98fab594e9a0a7")
+    (dict "name" "Front-End Development" "where" "CodePen collection" "url" "https://codepen.io/collection/dbqbZz")
+    (dict "name" "Design Discovery" "where" "Concept review" "url" "https://concept-review.netlify.app/")
+    (dict "name" "Inclusive Display Patterns" "where" "DMNS pattern library" "url" "https://dmns.netlify.app/pattern-library/")
+    (dict "name" "Design Systems" "where" "AgriKit slide deck" "url" "https://state-of-agrikit.netlify.app/deck/")
+  }}
+  <div class="focus-ticker" role="region" aria-labelledby="my-focus">
+    <h2 id="my-focus" class="focus-ticker__label">Focus</h2>
+    <div class="focus-ticker__viewport">
+      {{ range $copy := slice 0 1 }}
+      <ul class="focus-ticker__track" role="list"{{ if $copy }} aria-hidden="true" inert{{ else }} aria-labelledby="my-focus"{{ end }}>
+        {{ range $focus }}
+        <li><a href="{{ .url }}"><span class="focus-ticker__name">{{ .name | safeHTML }}</span><span class="focus-ticker__where">{{ .where }}</span></a></li>
+        <li class="focus-ticker__sep" aria-hidden="true"></li>
+        {{ end }}
+      </ul>
+      {{ end }}
     </div>
+    <button type="button" class="focus-ticker__ctl" aria-pressed="false">
+      <span class="sr-only">Pause the Focus ticker</span>
+    </button>
   </div>
+  <script type="module">
+    const t = document.querySelector('.focus-ticker')
+    const b = t?.querySelector('.focus-ticker__ctl')
+    b?.addEventListener('click', () => {
+      const paused = b.getAttribute('aria-pressed') !== 'true'
+      b.setAttribute('aria-pressed', paused)
+      b.querySelector('.sr-only').textContent = (paused ? 'Play' : 'Pause') + ' the Focus ticker'
+      t.classList.toggle('is-paused', paused)
+    })
+  </script>
 </section>

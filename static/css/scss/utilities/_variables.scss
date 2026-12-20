@@ -30,15 +30,15 @@ $break-2400: 150em; // 2400px
 
 // Default Font Stacks
 
-$sans-serif: "Instrument Sans", -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$sans-serif: "DM Sans", -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-$sans-serif-narrow: "Instrument Sans", "Roboto Condensed", $sans-serif;
+$sans-serif-narrow: "DM Sans", "Roboto Condensed", $sans-serif;
 
 $serif: "Garamond", "Cambria", Georgia, serif;
 
 $KO: "Knockout-29", $sans-serif-narrow;
 
-$Roboto: "Instrument Sans", $sans-serif-narrow;
+$Roboto: "DM Sans", $sans-serif-narrow;
 
 // Condensed width used for UI labels, links and nav
 $ui-stretch: 85%;
@@ -60,3 +60,7 @@ $wht-text-shadow: 0 1px 0 rgba(white, 0.35);
 $blk-text-shadow: 1px 1px 0 rgba(black, 0.15);
 
 $blk-text-shadow-neg: 0 -1px 1px rgba(black, 0.25);
+// Size-aware leading for running text: about 1.55 at 16px, 1.43 at 20px,
+// 1.35 at 24px and 1.25 at 32px, so larger text sets tighter. It resolves
+// to a length, so set it on the text element itself, not a wrapper.
+$leading: #{"calc(.95em + .6rem)"};

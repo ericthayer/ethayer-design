@@ -12,13 +12,8 @@ export function mountPanelMenu(menu, indexNumber = 0) {
   trigger.innerHTML = summary.innerHTML;
   trigger.setAttribute('aria-expanded','false');
   const header = menu.closest('header');
-  const theme = getComputedStyle(header);
   const dialog = document.createElement('dialog');
   dialog.id = 'folio-menu-' + indexNumber;
-  for (const prop of ['--hero-1', '--hero-2']) {
-    const value = theme.getPropertyValue(prop);
-    if (value) dialog.style.setProperty(prop, value);
-  }
   dialog.className = 'folio-menu';
   dialog.setAttribute('aria-label', 'Site navigation');
   dialog.innerHTML = `
@@ -27,11 +22,11 @@ export function mountPanelMenu(menu, indexNumber = 0) {
         <a href="/" aria-label="Eric Thayer home" class="folio-brand">Eric Thayer</a>
         <button class="folio-close" autofocus><span aria-hidden="true">×</span><span class="folio-close-label">Close</span></button>
       </div>
-      <nav class="folio-sections" aria-label="Main sections"></nav>
+      <nav class="folio-sections" aria-label="Main sections"><ul class="folio-list"></ul></nav>
       <div class="folio-footer"></div>
     </div>`;
   const index = dialog.querySelector('.folio-index');
-  const nav = index.querySelector('.folio-sections');
+  const list = index.querySelector('.folio-list');
   const footer = index.querySelector('.folio-footer');
   for (const source of document.querySelectorAll('.site-footer .contact-nav, .site-footer .copyrights')) {
     const copy = source.cloneNode(true);
@@ -53,15 +48,11 @@ export function mountPanelMenu(menu, indexNumber = 0) {
   // Use the same destinations and current-section semantics as the native menu.
   for (const link of links) {
     const direct = link.cloneNode(false);
-    direct.className = 'folio-tile';
+    direct.className = 'folio-link';
     direct.textContent = link.textContent.trim();
-    direct.insertAdjacentHTML('beforeend', `
-      <span class="folio-arrow" aria-hidden="true">
-        <svg viewBox="0 0 32 16" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M1 8h29m-6-6 6 6-6 6"/>
-        </svg>
-      </span>`);
-    nav.append(direct);
+    const item = document.createElement('li');
+    item.append(direct);
+    list.append(item);
   }
   const dismiss = () => {
     if (!dialog.open) return;

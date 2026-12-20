@@ -1,0 +1,52 @@
+# Showcase tab on /work/: creative and experimental pens, mostly from the
+# CodePen Showcase collection (https://codepen.io/collection/dbqbZz).
+# Leave out pens already shown as Product cards (content/clients), e.g. NYT UI.
+# image: the pen's CodePen screenshot. kind: the short label on the card.
+
+[[pens]]
+  title = "A Book Apart CSS Book Cover"
+  kind = "Book cover"
+  url = "https://codepen.io/ericthayer/pen/ZEbGKVo"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/ZEbGKVo.custom.png?version=1787277373"
+
+[[pens]]
+  title = "Horizontal Portfolio"
+  kind = "Layout"
+  url = "https://codepen.io/ericthayer/pen/XRxgZg"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/XRxgZg.custom.jpg?version=1572364766"
+
+[[pens]]
+  title = "Vue York"
+  kind = "Vue"
+  url = "https://codepen.io/ericthayer/pen/OJNBNmQ"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/OJNBNmQ.custom.png?version=1771693838"
+
+[[pens]]
+  title = "Otis Redding"
+  kind = "Album poster"
+  url = "https://codepen.io/ericthayer/pen/gmVRqd"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/gmVRqd.custom.jpg?version=1572362380"
+
+[[pens]]
+  title = "Instagram Gallery"
+  kind = "Gallery"
+  url = "https://codepen.io/ericthayer/pen/eRvPQx"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/eRvPQx.custom.jpg?version=1618759753"
+
+[[pens]]
+  title = "Slanted Banners"
+  kind = "CSS shapes"
+  url = "https://codepen.io/ericthayer/pen/xRgQWN"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/xRgQWN.custom.jpg?version=1714105873"
+
+[[pens]]
+  title = "Container Queries"
+  kind = "CSS demo"
+  url = "https://codepen.io/ericthayer/pen/dyjPNvB"
+  image = "https://shots.codepen.io/username/pen/dyjPNvB-512.jpg?version=1684559125"
+
+[[pens]]
+  title = "STRFKR Vault Vol. 1"
+  kind = "Album cover"
+  url = "https://codepen.io/ericthayer/pen/VWNxpV"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/VWNxpV.custom.jpg?version=1506986800"

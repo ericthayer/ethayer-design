@@ -472,6 +472,14 @@
   @include focus-pink;
 }
 
+// DM Sans for display text that used Knockout before it was limited to
+// project card titles and the case study pager.
+@mixin display-sans($weight: 650) {
+  font-family: $sans-serif;
+  font-weight: $weight;
+  letter-spacing: -.02em;
+}
+
 @mixin fonts-loaded-KO {
   font-family: $sans-serif-narrow;
 

@@ -48,6 +48,8 @@
 @import "scss/components/testimonials";
 @import "scss/components/features";
 @import "scss/components/project-cards";
+@import "scss/components/bio";
+@import "scss/components/strengths";
 @import "scss/components/credits";
 @import "scss/components/case-study";
 @import "scss/components/process-log";
@@ -128,16 +130,9 @@
   .main-menu:has(site-menu) .site-title { flex:0 1 14em; padding-block:1em }
 }
 
-/* Instrument Sans at width 75 and weight 475, embedded for a stable first paint. */
-@font-face {
-  font-family:folio-menu-label;
-  src:url("data:font/woff2;base64,d09GMgABAAAAAAM0ABAAAAAABvgAAALbAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhobZhwqBmA/U1RBVEwARBEICoFkgUUBNgIkAxQLDAAEIAWFGgcgDAcbtQVAnoONs4gghBgXRyysilE//M9HRK3927PvXghYA6ACkmxJpb4O2GhAGYkyrD6pEKs44Ptr7fcWMd2EiH9RQc5k7vYjjUyI0Ipm5id8ungqvdb2P9N74b8/1bMtwOthwBdQDDfnYtktjwU+JkG1YBNLX7vAtoZCFdlEWN0mRihBx4o0cELHUy4FvQARlSAi6GGSOSUrre4wNBzdJTI0qKAmyBFKk6EKQVSKbqKbYpgyjIOVKNSnJgqPvNJPMUJ3bQNAVablRYNyuuwAsOE0S/bBUCaBDZ/fIucSLq0SaTytK2g8yz4AgfwvRYxTKqKbBgYpwSwlJw4Ii3px4gBLUG85RHZFNFiJSj8IMoALaChKhgAEFLJFpdLQyswDuummYBWvSM0wz8nqe/V1EIBITV9EE/RAVywGNgFQSUtEKqzt16ulZ3nPqkd62jWMSLC3Zn+0vTl4T499nWXCtJWbXjlydo96paWt9kyHHqXTUIwXh/x3/vOvf3e+LfjuZGg9vXF51vXLLa0xWb0Qo9s8VQZDK3+X+9/bPu83/7/vrzqelrINO3rXKydmVayPivfdm5YAcBJCODb/++r+xoXfupU2vsDrHn9PAT5vwgc26u+FLmlFFwWER/PK9XvG9BQg4Ec0yxXRXGAo1xnyjyHvLITQNEAZCGzq5bxSqbrjPh7EGLdQ9PEOGpb7g8qczEHT/OTFLmblXJJeeuQh9NYrrTBAS15hsLp8/UcOUZPfTBSqExoOg0Vgc2bMmYOFsSiYg0xHaAokFBmBheyS6TA/jYJH2UdgBgUES6HRYSNYBKHSrZk2jcEhWAV7puxTSKaZjLgWl0zS+ScZrQ8liMIoEO3SzJoys4pe5+XjZbGew9Uhk9IJ3zBsj0ZRNDqOQoYreO4YNEKhEOlSZkxZNWXOikxVXAznoMGKod7SN2GNDlC50CgHHIhdIs6+IIVUd2GlQJ0haL+Vejercw==") format("woff2");
-  font-weight:475;
-  unicode-range:U+0045,U+004D-004E,U+0055;
-}
 .main-menu .menu-toggle__label {
-  font-family:folio-menu-label,"Instrument Sans",sans-serif;
-  font-weight:475;
+  font-family:"DM Sans",system-ui,sans-serif;
+  font-weight:500;
   font-size:.9em;
   letter-spacing:.035em;
   line-height:1;
@@ -158,21 +153,21 @@
 /* A cached pre-panel module appends a second button outside the nav. */
 .main-menu site-menu:has(.menu-disclosure) > button.folio-trigger { display:none }
 
-/* Use the existing variable face for page titles, including before fonts-loaded. */
-#site-header .banner-headline h1, .inquiry h2, .interests h2 {
-  font-family:"Instrument Sans",system-ui,sans-serif;
-  font-weight:700; font-stretch:100%; letter-spacing:-.02em;
-  line-height:1.04; text-shadow:none; text-wrap:balance; overflow-wrap:anywhere;
+/* Hero titles (home headline above, inner-page banners here) use DM Sans 700;
+   other headings keep Knockout from the headline mixin. */
+#site-header .banner-headline h1, .inquiry h2, .interests h2 { text-wrap:balance; overflow-wrap:anywhere }
+#site-header .banner-headline h1 {
+  font:700 #{"clamp(2.125rem,1.25rem + 3.6vw,4.75rem)"}/1.04 "DM Sans",system-ui,sans-serif;
+  letter-spacing:-.03em; text-shadow:none; max-width:100%;
 }
-#site-header .banner-headline h1 { font-size:#{"clamp(2.125rem,1.25rem + 3.6vw,4.75rem)"}; max-width:100% }
 #site-header .banner-headline .subtitle { text-shadow:none; text-wrap:pretty }
 .inquiry, .interests {
   width:92%; max-width:71rem; margin-inline:auto; padding-block:#{"clamp(3rem,7vw,7rem)"};
-  color:#182820; font-family:"Instrument Sans",system-ui,sans-serif; font-stretch:100%;
+  color:#182820; font-family:"DM Sans",system-ui,sans-serif; font-stretch:100%;
 }
 .inquiry { display:grid; align-items:start; gap:#{"clamp(2rem,6vw,6rem)"} }
-.inquiry h2, .interests h2 { font-size:#{"clamp(1.875rem,1.25rem + 1.8vw,2.875rem)"}; margin:0 }
-.inquiry-intro p, .interests > p { margin:1rem 0; max-width:36ch; line-height:1.5; font-size:#{"clamp(1.0625rem,1rem + .35vw,1.3rem)"} }
+.inquiry h2, .interests h2 { font-size:1.625em; margin:0 } // same step as other section headings (.h3)
+.inquiry-intro p, .interests > p { margin:1rem 0; max-width:36ch; line-height: $leading; font-size:#{"clamp(1.0625rem,1rem + .35vw,1.3rem)"} }
 .inquiry-intro a { color:#195e43; font-weight:600; text-underline-offset:.23em; overflow-wrap:anywhere }
 .inquiry-avatar {
   display: block;
@@ -186,12 +181,12 @@
   gap:1.4rem 1.25rem; min-width:0; margin:0; padding:0;
 }
 .inquiry-form .inquiry-wide { grid-column:1/-1 }
-.inquiry-form label { display:block; margin:0 0 .5rem; font:600 1rem/1.4 "Instrument Sans",system-ui,sans-serif }
-.inquiry-form label span { font-size:.9375rem; font-weight:400; color:#52625a }
+.inquiry-form label { display:block; margin:0 0 .5rem; font:600 1rem/1.4 "DM Sans",system-ui,sans-serif }
+.inquiry-form label span { font-size:.9375rem; font-weight:425; color:#52625a }
 .inquiry-form :is(input,textarea) {
   box-sizing:border-box; width:100%; display:block; margin:0; padding:.85rem 1rem;
   background:white; border:1px solid #7a8980; border-radius:6px;
-  font:400 1.0625rem/1.45 "Instrument Sans",system-ui,sans-serif; color:#17251e; box-shadow:none;
+  font:425 1.0625rem/1.45 "DM Sans",system-ui,sans-serif; color:#17251e; box-shadow:none;
 }
 .inquiry-form textarea { resize:vertical; min-height:8rem }
 .inquiry-form :is(input,textarea):hover { border-color:#1b563e }
@@ -205,7 +200,7 @@
   max-width:none;
   padding-inline:#{"max(4%,calc((100% - 71rem) / 2))"};
   padding-block:calc(var(--edge) + #{"clamp(2rem,4vw,4rem)"});
-  margin-bottom:#{"clamp(4rem,8vw,8rem)"};
+  margin-bottom:#{"clamp(4.75rem,9.5vw,9.5rem)"};
 }
 .interests::before {
   --wave-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62C210 -52 368 96 575 51S862 3 1000 32V100H0Z'/%3E%3C/svg%3E");
@@ -220,22 +215,31 @@
     linear-gradient(black,black) center / 100% calc(100% - 2 * var(--edge) + 2px) no-repeat,
     var(--wave-bottom) center bottom / 100% var(--edge) no-repeat;
 }
+/* When this section ends the page it runs straight into the footer: no
+   bottom wave or margin, so the footer's own wave meets the pink. */
+.interests:last-child { margin-bottom:0; padding-bottom:calc(1.4 * (var(--swirl) + #{"clamp(2rem,4vw,4rem)"}) + 50px) }
+.interests:last-child::before {
+  mask:
+    var(--wave-top) center top / 100% var(--edge) no-repeat,
+    linear-gradient(black,black) center bottom / 100% calc(100% - var(--edge) + 1px) no-repeat;
+}
+#main:has(> .interests:last-child) { margin-bottom:0 }
 .interests > p { max-width:none }
 .interests ul {
-  display:grid; list-style:none; margin:#{"clamp(2.5rem,5vw,5rem)"} 0 0; padding:0;
-  gap:#{"clamp(2.75rem,6vw,5.5rem)"} #{"clamp(3rem,7vw,7rem)"};
+  display:grid; list-style:none; margin:#{"clamp(3rem,6vw,6rem)"} 0 0; padding:0;
+  gap:#{"clamp(3.25rem,7vw,6.5rem)"} #{"clamp(3rem,7vw,7rem)"};
 }
 .interests li {
   display:grid; grid-template-columns:#{"clamp(2.5rem,4vw,3.5rem)"} minmax(0,1fr);
   align-items:start; gap:#{"clamp(1rem,2vw,1.8rem)"}; padding:0; margin:0;
-  font-size:#{"clamp(1rem,.95rem + .2vw,1.125rem)"}; line-height:1.62; color:#38493f; text-wrap:pretty;
+  font-size:#{"clamp(1rem,.95rem + .2vw,1.125rem)"}; line-height: $leading; color:#38493f; text-wrap:pretty;
 }
 .interests li svg { width:100%; height:auto; color:#2355bd }
 .interests li:nth-child(4n + 2) svg { color:#773cac }
 .interests li:nth-child(4n + 3) svg { color:#007469 }
 .interests li:nth-child(4n) svg { color:#bd3941 }
 .interests strong { display:block; font-size:#{"clamp(1.125rem,1rem + .4vw,1.3125rem)"}; font-weight:650;
-  line-height:1.25; letter-spacing:-.015em; margin-bottom:.75rem; color:#182820; text-wrap:balance }
+  line-height:1.25; letter-spacing:-.01em; margin-bottom:.75rem; color:#182820; text-wrap:balance }
 @media (min-width:36em) {
   #contact-form.inquiry-form { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .inquiry-form button { justify-self:start }
@@ -253,11 +257,11 @@
   margin:0 auto 1.25rem; text-wrap:balance;
 }
 .home-intro #work {
-  font:700 #{"clamp(2.125rem,1rem + 3.8vw,4.75rem)"}/1.04 "Instrument Sans",system-ui,sans-serif;
-  letter-spacing:-.04em; max-width:24ch; margin:0 auto 1.5rem; text-wrap:balance;
+  font:700 #{"clamp(2.4375rem,1.15rem + 4.37vw,5.4375rem)"}/1.04 "DM Sans",system-ui,sans-serif;
+  letter-spacing:-.035em; max-width:24ch; margin:0 auto 1.5rem; text-wrap:balance;
 }
 .home-intro .home-intro__text {
-  max-width:58ch; margin:0 auto 1.25rem; line-height:1.5; text-wrap:balance;
+  max-width:58ch; margin:0 auto 1.25rem; line-height: $leading; text-wrap:balance;
 }
 @media (max-width: 61.99em) {
   .home-intro :is(.home-role, #work, .home-intro__text) { margin-inline: 0; }
@@ -274,13 +278,18 @@ body > a.skip-link:any-link:is(:focus, :hover, :active) {
 /* Isolate decorative arrows from text underlines. */
 a span[aria-hidden="true"]:not([class],[hidden]),
 button span[aria-hidden="true"]:not([class],[hidden]) { display: inline-block; }
-.btn--tertiary::after {
+.btn--tertiary::after,
+.btn--tertiary.btn--back::before {
   content: "";
   width: 1em;
   height: 1em;
   background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 10h16m-6-6 6 6-6 6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+/* The back arrow is the same icon, mirrored. A mask, not a text glyph, so
+   the link's underline never runs under it. */
+.btn--tertiary.btn--back::before { scale: -1 1; }
+.btn--tertiary.btn--back:hover::before { transform: translateX(.2em); }
 
 /* Standalone text links outside running copy. */
 .case-study__pager .case-study__pager-all,
@@ -320,7 +329,7 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   margin: 0;
   padding-left: 1.65em;
   font-size: #{"clamp(1.125rem, 1rem + .55vw, 1.55rem)"};
-  line-height: 1.4;
+  line-height: $leading;
   letter-spacing: -.02em;
 }
 .about-quote::before {
@@ -363,7 +372,8 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   align-items: baseline;
   gap: .75rem;
   margin: 0;
-  font: 400 #{"clamp(1.4rem, 2.35cqi, 1.75rem)"}/1.18 knockout-29, "Instrument Sans", sans-serif;
+  font: 650 #{"clamp(1.125rem, 1.9cqi, 1.375rem)"}/1.25 "DM Sans", system-ui, sans-serif;
+  letter-spacing: -.01em;
   text-wrap: balance;
 }
 .tools-stack__group h3::before {
@@ -378,7 +388,7 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   padding: 0 0 0 1em;
   columns: auto;
   font-size: 1rem;
-  line-height: 1.45;
+  line-height: $leading;
 }
 .tools-stack__group .tools-stack__list li {
   margin: 0;
@@ -393,3 +403,36 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
 @container (min-width: 42rem) {
   .tools-stack__group { grid-template-columns: 31% minmax(0, 1fr); }
 }
+
+/* A soft wave edge above the footer on every page, and below the header on
+   the home and résumé pages, whose headers are a plain bar (other inner pages
+   already end their banner in a wave). Drawn on
+   pseudo-elements so the header, the footer and the menu dialog inside the
+   header are never masked. */
+:root { --swirl: #{"clamp(14px, 2.2vw, 30px)"}; }
+
+body:has(.home-intro, .resume) #site-header::after,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--swirl);
+  background: inherit;
+  pointer-events: none;
+}
+body:has(.home-intro, .resume) #site-header::after {
+  top: calc(100% - 1px); // overlap a pixel so no seam shows
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V38C872 96 724 18 548 52S196 104 0 44Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.site-footer { position: relative; }
+#main { margin-bottom: var(--swirl); } // the wave never eats into the space above it
+.site-footer::before {
+  bottom: calc(100% - 1px);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V58C164 6 352 92 540 50S842 4 1000 60V100Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Home: the Focus ticker is the last thing on the page and runs straight into
+   the footer; its bottom strip sits under the footer wave. */
+#main:has(.focus-ticker) { padding-bottom: 0 !important; margin-bottom: 0; }
+.focus-ticker { padding-bottom: var(--swirl); }

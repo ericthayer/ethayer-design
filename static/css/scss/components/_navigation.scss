@@ -15,7 +15,7 @@ nav {
   background: none;
   color: $link;
   @include block;
-  @include fonts-loaded-KO;
+  @include fonts-loaded-Roboto;
   @include text-lg;
   @include text-center;
   text-shadow: none;
@@ -51,28 +51,5 @@ nav {
 
   .icon {
     fill: $link;
-  }
-}
-
-// icon nav
-.example-links {
-  a {
-    color: $link;
-    @include flex;
-    text-align: center;
-    // width: 2em;
-    &:hover,
-    &:focus {
-      color: #639;
-    }
-  }
-  strong {
-    font-weight: normal;
-    position: relative;
-    top: 0px;
-  }
-  .icon {
-    top: 0px;
-    //display: none;  
   }
 }

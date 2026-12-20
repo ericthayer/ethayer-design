@@ -138,7 +138,14 @@ button {
 
   &:hover::after { transform: translateX(.2em); }
 
-  @media (prefers-reduced-motion: reduce) { &::after { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { &::after, &::before { transition: none; } }
+}
+
+// A tertiary link that returns somewhere: the arrow leads and points back.
+.btn--tertiary.btn--back {
+  &::after { content: none; }
+  &::before { content: "\2190"; text-decoration: none; transition: transform .15s ease; }
+  &:hover::before { transform: translateX(-.2em); }
 }
 
 .btn--lg {

@@ -7,7 +7,7 @@
   flex-wrap: wrap;
   gap: .5em 1.5em;
   justify-content: space-between;
-  margin-bottom: 1.5em;
+  margin-bottom: 1.75em;
   padding-inline: 1.5em;
 
   // Phones (portrait and landscape) and portrait tablets: line up with the intro text
@@ -38,6 +38,18 @@
 @media (min-width:67em) {
   .project-grid:not(.project-grid--tools) { grid-template-columns:repeat(3,minmax(0,1fr)) }
   #product .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+
+  // Three-up grids on a six-track grid, so a last row of two can split the
+  // width in half instead of leaving a gap. The wide pair keeps the row
+  // height of the square cards (rows are 1fr) rather than growing taller.
+  .project-grid:not(.project-grid--tools) { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .project-grid:not(.project-grid--tools) > * { grid-column:span 2 }
+  .project-grid:not(.project-grid--tools) > :nth-child(3n+1):nth-last-child(2),
+  .project-grid:not(.project-grid--tools) > :nth-child(3n+2):last-child { grid-column:span 3 }
+  .project-grid:not(.project-grid--tools) > :nth-child(3n+1):nth-last-child(2)::before,
+  .project-grid:not(.project-grid--tools) > :nth-child(3n+2):last-child::before { padding-top:0 }
+  #product .project-grid > * { grid-column:auto }
+  #product .project-grid > *::before { padding-top:100% }
 }
 @media (min-width:88em) {
   #product .project-grid, .project-grid.project-grid--tools { grid-template-columns:repeat(4,minmax(0,1fr)) }
@@ -75,6 +87,7 @@
   line-height:1.3; margin:0; letter-spacing:.015em;
 }
 .project-card .project-card__title {
+  @include fonts-loaded-KO;
   color:inherit; font-size:clamp(2rem,11.3cqi,4rem); line-height:1.02;
   margin:0; text-wrap:balance; overflow-wrap:anywhere;
 }
@@ -127,7 +140,7 @@
 // Versions page: credits entry point (moved from the footer)
 .versions-credits {
   border-top: 4px solid #639;
-  padding-top: 1em;
+  padding-top: 1.25em;
 }
 
 // Versions archive
@@ -139,7 +152,7 @@
 
 .version-list__item {
   border-left: 4px solid #E5E5E5;
-  margin: 0 0 2em;
+  margin: 0 0 2.375em;
   padding-left: 1.25em;
 
   &:first-child { border-left-color: #639; }
@@ -167,12 +180,14 @@
 
 // Home intro ("Designer & Developer"): evens out the space above and below the heading.
 // Top is 10% more than the old 4em; the gap to Recent Work is 15% less than the old 4em.
-.home-intro {
-  padding-top: 4.4em;
+// section.* outranks the .pb-2 utility on the same element.
+section.home-intro {
+  padding-top: #{"clamp(4.5rem, 3rem + 7vw, 9.5rem)"};
+  padding-bottom: #{"clamp(2.5rem, 1.5rem + 4vw, 5.5rem)"};
 }
 
 .home-intro__text {
-  margin-bottom: 3.4em;
+  margin-bottom: 4.125em;
 }
 
 
@@ -180,10 +195,20 @@
 .recent-work__more {
   display: flex;
   justify-content: center;
-  margin: 2.5em 0 0;
+  margin: 3em 0 0;
   padding-inline: 1.5em;
 
   @media (max-width: $break-992 - .01) {
     padding-inline: 0;
   }
+}
+
+// Showcase tab: pens link out to CodePen; the screenshots are not artwork,
+// so keep them centered and let the dark scrim carry the title.
+.showcase-card .project-card__img { object-position: center top; }
+.showcase__more {
+  display: flex;
+  justify-content: center;
+  margin: #{"clamp(2rem, 4vw, 3rem)"} 0 0;
+  max-width: none;
 }

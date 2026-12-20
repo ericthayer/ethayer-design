@@ -15,7 +15,7 @@
   @media (min-width: $break-992) {
     .process-log__header {
       grid-column: 1 / -1;
-      margin-bottom: 2em;
+      margin-bottom: 2.375em;
       position: static;
     }
   }
@@ -36,15 +36,15 @@
     column-gap: 1.25em;
     display: grid;
     grid-template-columns: 3.5rem minmax(0, 1fr);
-    margin-bottom: 2.25em;
+    margin-bottom: 2.75em;
 
     > :not(.process-log__num) { grid-column: 2; }
   }
 
   .process-log__num {
-    @include fonts-loaded-KO;
+    @include display-sans(700);
     color: var(--accent, #639);
-    font-size: 3em;
+    font-size: 2.5em;
     grid-row: 1 / span 2;
     line-height: .85;
   }
@@ -53,7 +53,7 @@
 
   .process-log__body {
     font-size: 1.15em;
-    line-height: 1.55;
+    line-height: $leading;
   }
 }
 
@@ -61,7 +61,7 @@
 .process-log--cards {
   .process-log__list {
     display: grid;
-    gap: 1.5em;
+    gap: 1.75em 1.5em;
     grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 18rem)"}, 1fr));
 
     @media (min-width: $break-992) { grid-column: 1 / -1; }
@@ -78,7 +78,7 @@
 
   .process-log__body {
     font-size: .95em;
-    line-height: 1.5;
+    line-height: $leading;
   }
 }
 
