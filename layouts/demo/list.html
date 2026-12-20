@@ -12,17 +12,6 @@
       {{ partial "2_components/media-video-motion-demo.html" . }}
     </div>
   </section>
-  <section class="reel-meta" aria-label="Reel details">
-    <dl class="reel-wrap">
-      <div><dt>Runtime</dt><dd>0:53</dd></div>
-      <div><dt>Role</dt><dd>Editor &amp; Motion Designer</dd></div>
-      <div><dt>Format</dt><dd>HD on Vimeo</dd></div>
-    </dl>
-  </section>
-  <nav class="reel-wrap button-group reel-cta" aria-label="Next steps">
-    <a class="btn btn--lg" href="{{ "contact/" | relURL }}">Hire Me</a>
-    <a class="btn btn--lg btn--secondary" href="{{ "work/" | relURL }}">See Design Work</a>
-  </nav>
   {{ .Content }}
 </main>
 {{ partial "4_templates/footer.html" . }}
