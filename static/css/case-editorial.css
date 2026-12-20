@@ -7,21 +7,11 @@
   }
   #site-header:has(~ #main > .case-study .case-study__hero) {
     padding-bottom:var(--feature-overlap);
+    border-radius:0 0 clamp(40px,7vw,112px) clamp(40px,7vw,112px) / 0 0 clamp(8px,1.25vw,20px) clamp(8px,1.25vw,20px);
   }
   #site-header ~ #main:has(> .case-study .case-study__hero) {
     position:relative;
     margin-top:calc(-1 * var(--feature-overlap));
-  }
-  #site-header ~ #main:has(> .case-study .case-study__hero)::before {
-    content:"";
-    position:absolute;
-    pointer-events:none;
-    inset-inline:0;
-    top:var(--feature-overlap);
-    height:clamp(18px,3vw,48px);
-    transform:translateY(calc(1px - 100%));
-    border-radius:clamp(32px,6vw,96px) clamp(32px,6vw,96px) 0 0 / 100% 100% 0 0;
-    background:var(--case-surface);
   }
   #site-header ~ #main .case-study__grid:has(> .case-study__hero) { padding-top:0 }
 }
