@@ -22,3 +22,10 @@
 // Brand palettes, sampled from each company's own product UI.
 .hero-brand-cobank        { @include hero-palette(#041D39, #1F6A94); }  // cobank.design navy + blue
 .hero-brand-healthscholars { @include hero-palette(#0A2F31, #237071); } // healthscholars.com teal
+
+// Original site gradient (home), blue on the left.
+.hero-original {
+  --hero-1: #{$purple};
+  --hero-2: #{$blue};
+  background: linear-gradient(90deg, $blue 0%, $purple 90%) !important;
+}
