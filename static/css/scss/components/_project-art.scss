@@ -1,34 +1,89 @@
-
 .home-intro.hero-pattern { position: relative; }
-.home-intro.hero-pattern:not(.reel-stage)::before { height: 15rem; filter: invert(1); opacity: .21; }
+.home-intro.hero-pattern::before { height: 15rem; filter: invert(1); opacity: .21; }
 .reel-page .reel-stage.hero-pattern::after {
   content: "";
   position: absolute;
   inset: 0 0 auto;
   height: 16rem;
   pointer-events: none;
-  background: var(--pattern) right bottom / 140% 140% no-repeat;
+  background: var(--pattern) right 44% / 166% 155% no-repeat;
   opacity: .33;
-  mask-image: linear-gradient(to right, transparent 65%, black 97%), linear-gradient(black 45%, transparent);
+  mask-image: linear-gradient(to right, transparent 62%, black 97%), linear-gradient(black 45%, transparent);
   mask-composite: intersect;
 }
-.hero-pattern:not(.reel-stage)::before {
+
+// Anchor the artwork independently of the text and menu.
+.site-header.hero-pattern::before,
+.home-intro.hero-pattern::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: var(--pattern) right bottom / 140% 140% no-repeat;
-  opacity: .33;
-  mask-image: linear-gradient(to right, black 5%, transparent 32% 68%, black 95%), linear-gradient(transparent 14%, black 45%);
+  background: var(--pattern) var(--art-position, right bottom) / var(--art-size, 140% 140%) no-repeat;
+  mask-image: linear-gradient(var(--art-edge, to left), black 4%, transparent var(--art-reach, 40%)), linear-gradient(transparent 12%, black 44%);
   mask-composite: intersect;
 }
-@media (min-width:761px){.hero-pattern.pattern-signal::before,.hero-pattern.pattern-tides::before{clip-path:inset(0 0 0 50%);}}@media (max-width: 760px) {
-  .home-intro.hero-pattern:not(.reel-stage)::before { height: 18rem; opacity: .15; }
-  .reel-page .reel-stage.hero-pattern::after { background-size: 336% 140%; opacity: .24; }
-  .hero-pattern:not(.reel-stage)::before {
-    background-size: 420% 140%;
-    opacity: .24;
-    mask-image: linear-gradient(110deg, transparent 60%, black), linear-gradient(transparent 32%, black 90%);
+.site-header.hero-pattern::before { opacity: .33; }
+
+.pattern-audit { --art-position: left 58%; --art-size: 158% 158%; --art-edge: to right; }
+.pattern-fields { --art-position: center 68%; --art-size: 115% 135%; }
+.pattern-flow { --art-position: right 35%; --art-size: 165% 145%; }
+.pattern-calendar { --art-position: left 80%; --art-size: 132% 132%; --art-edge: to right; }
+.pattern-orbit { --art-position: right 72%; --art-size: 155% 155%; }
+.pattern-routes { --art-position: left 10%; --art-size: 171% 152%; --art-edge: to right; }
+.pattern-modules { --art-position: right 90%; --art-size: 134% 134%; }
+.pattern-signal { --art-position: left 52%; --art-edge: to right; --art-size: 155% 148%; }
+.pattern-frames { --art-position: left 95%; --art-edge: to right; --art-size: 172% 150%; }
+.pattern-swatches { --art-position: right 78%; --art-size: 164% 152%; }
+.pattern-board { --art-position: right 28%; --art-size: 126% 140%; }
+.pattern-tides { --art-position: left bottom; --art-size: 158% 125%; --art-edge: to right; }
+
+// Section heroes use their own framing even when they share a motif.
+.home-intro.pattern-signal { --art-position: right 80%; --art-edge: to left; --art-size: 148% 142%; }
+.hero-cobalt.pattern-routes { --art-position: right 61%; --art-edge: to left; --art-size: 154% 145%; }
+.hero-ember.pattern-frames { --art-position: left 65%; --art-size: 185% 166%; }
+.hero-teal.pattern-modules { --art-position: right 12%; --art-size: 162% 161%; }
+.hero-forest.pattern-tides { --art-position: left 30%; --art-size: 155% 158%; }
+.hero-brand-healthscholars.pattern-modules,
+.bg-blue.pattern-board { --art-position: left 48%; --art-edge: to right; }
+.hero-brand-cobank.pattern-fields { --art-position: left bottom; --art-edge: to right; --art-size: 136% 146%; }
+.bg-teal.pattern-flow { --art-position: left 70%; --art-edge: to right; }
+.gradient-change.pattern-tides { --art-position: right 85%; --art-edge: to left; }
+.site-header.pattern-fields::before,
+.hero-graphite.pattern-frames::before,
+.hero-graphite.pattern-board::before {
+  mask-image: linear-gradient(to right, black, transparent 31% 69%, black), linear-gradient(transparent 12%, black 44%);
+}
+.hero-graphite.pattern-frames,
+.hero-graphite.pattern-board { --art-position: center 65%; --art-size: 112% 122%; }
+
+@media (max-width: 760px) {
+  .home-intro.hero-pattern::before { height: 18rem; opacity: .15; }
+  .reel-page .reel-stage.hero-pattern::after { background-size: 310% 146%; opacity: .24; }
+  .site-header.hero-pattern::before { opacity: .24; }
+  .site-header.hero-pattern::before,
+  .home-intro.hero-pattern::before {
+    background-position: var(--phone-art, right bottom);
+    background-size: var(--phone-size, 390% 135%);
+    mask-image: linear-gradient(108deg, transparent 52%, black), linear-gradient(transparent 26%, black 90%);
+  }
+  .pattern-audit { --phone-art: right 44%; --phone-size: 335% 124%; }
+  .pattern-fields { --phone-art: left bottom; --phone-size: 255% 126%; }
+  .pattern-flow { --phone-art: right 22%; --phone-size: 320% 137%; }
+  .pattern-orbit { --phone-size: 420% 140%; }
+  .hero-cobalt.pattern-routes { --phone-art: right 18%; --phone-size: 310% 126%; }
+  .hero-teal.pattern-modules { --phone-art: right 44%; --phone-size: 270% 123%; }
+  .home-intro.pattern-signal { --phone-art: right 64%; --phone-size: 340% 132%; }
+  .pattern-routes, .pattern-frames { --phone-art: right 73%; --phone-size: 355% 154%; }
+  .pattern-tides, .pattern-signal { --phone-art: right 24%; --phone-size: 300% 128%; }
+  .pattern-board, .pattern-calendar { --phone-art: right 55%; --phone-size: 260% 120%; }
+  .pattern-modules, .pattern-swatches { --phone-art: right 80%; --phone-size: 310% 148%; }
+  .hero-ember.pattern-frames, .hero-forest.pattern-tides, .pattern-calendar {
+    --phone-art: left bottom;
+  }
+  .hero-ember.pattern-frames::before, .hero-forest.pattern-tides::before,
+  .site-header.pattern-calendar::before, .site-header.pattern-fields::before {
+    mask-image: linear-gradient(230deg, transparent 53%, black), linear-gradient(transparent 54%, black);
   }
 }
 @media (forced-colors: active) {
@@ -61,11 +116,68 @@
 
 .media-advent-2026 .project-card__img { object-position: center; }
 
+// Keep the phone at the same right inset and size for all projects.
+.case-study .case-study__hero-shot { border-radius: 10px; }
 @media (max-width: 991.98px) {
-  .media-cobank-ds .case-study__phone { left: 42%; right: auto; bottom: -31%; width: 24%; }
-  .media-cobank-ds .case-study__hero.has-phone { margin-bottom: 24%; }
-  .media-agentic-orchestrator .case-study__phone,
-  .media-slack-water .case-study__phone { bottom: -28%; width: 24%; }
-  .media-agentic-orchestrator .case-study__hero.has-phone,
-  .media-slack-water .case-study__hero.has-phone { margin-bottom: 23%; }
+  .case-study .case-study__phone { right: 4%; bottom: -28%; width: 24%; }
+  .case-study .case-study__hero.has-phone { margin-bottom: 23%; }
+}
+@media (min-width: 1200px) {
+  .media-univia .case-study__hero-shot,
+  .media-lit-fiber .case-study__hero-shot,
+  .media-right-label .case-study__hero-shot {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: left center;
+  }
+  .media-advent-2026 .case-study__hero-shot,
+  .media-motion-ui .case-study__hero-shot {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: left center;
+  }
+  .media-advent-2026 .case-study__hero-shot { object-position: center; }
+}
+
+// Keep source order. The fourth tile spans two rows beside a stacked pair.
+@media (min-width: 1401px) {
+  .recent-work .project-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+  .recent-work .project-card { grid-column: span 4; }
+  .recent-work .project-card:nth-child(6n+2) { grid-column: span 5; }
+  .recent-work .project-card:nth-child(6n+3) { grid-column: span 3; }
+  .recent-work .project-card:nth-child(12n+4) { grid-column: span 6; grid-row: span 2; }
+  .recent-work .project-card:nth-child(12n+5),
+  .recent-work .project-card:nth-child(12n+6) {
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+    grid-column: span 6;
+  }
+  .recent-work .project-card:nth-child(12n+5) .project-card__poster,
+  .recent-work .project-card:nth-child(12n+6) .project-card__poster { aspect-ratio: auto; }
+  .recent-work .project-card:nth-child(6n+1):nth-last-child(2),
+  .recent-work .project-card:nth-child(6n+2):last-child { grid-column: span 6; }
+  .recent-work .project-card:nth-child(6n+3) .project-card__poster { aspect-ratio: 4 / 3; }
+  .recent-work .project-card:nth-child(6n+1) .project-card__poster { aspect-ratio: 3 / 2; }
+  .recent-work .media-slack-water .project-card__img { transform: none; object-position: 13% center; }
+
+  .recent-work .media-univia .project-card__img,
+  .recent-work .media-lit-fiber .project-card__img { object-position: left center; }
+  .recent-work .media-solving-ux .project-card__img {
+    transform: scale(1.48);
+    transform-origin: 32% 18%;
+    object-position: 39% center;
+  }
+  .recent-work .media-motion-ui .project-card__poster { background: #0d1712; }
+  .recent-work .media-motion-ui .project-card__img { transform: none; object-fit: contain; object-position: center; }
+  .recent-work .project-card:nth-child(12n+10) { grid-column: span 5; }
+  .recent-work .project-card:nth-child(12n+12) { grid-column: span 3; }
+  .recent-work .project-card:nth-child(12n+11) .project-card__poster { aspect-ratio: 3 / 2; }
+  .recent-work .project-card:nth-child(12n+12) .project-card__poster { aspect-ratio: 4 / 3; }
+  .recent-work .media-right-label .project-card__img { object-position: left center; transform: scale(1.21); }
+  .recent-work .media-agents-config .project-card__img { object-position: left center; transform: scale(1.16); }
+  .work-tabs .project-card:nth-child(6n+1):nth-last-child(2) .project-card__poster { aspect-ratio: 16 / 9; }
+  #product .project-card:nth-child(12n+5) .project-card__img { object-position: left center; }
 }
