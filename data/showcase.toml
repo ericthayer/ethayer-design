@@ -1,0 +1,51 @@
+# Showcase tab on /work/: creative and experimental pens, in the order of
+# the CodePen Showcase collection (https://codepen.io/collection/dbqbZz).
+# image: the pen's CodePen screenshot. kind: the short label on the card.
+
+[[pens]]
+  title = "A Book Apart CSS Book Cover"
+  kind = "Book cover"
+  url = "https://codepen.io/ericthayer/pen/ZEbGKVo"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/ZEbGKVo.custom.png?version=1787277373"
+
+[[pens]]
+  title = "Horizontal Portfolio"
+  kind = "Layout"
+  url = "https://codepen.io/ericthayer/pen/XRxgZg"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/XRxgZg.custom.jpg?version=1572364766"
+
+[[pens]]
+  title = "Vue York"
+  kind = "Vue"
+  url = "https://codepen.io/ericthayer/pen/OJNBNmQ"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/OJNBNmQ.custom.png?version=1771693838"
+
+[[pens]]
+  title = "Interpol: Swiss Ritual"
+  kind = "Album poster"
+  url = "https://codepen.io/ericthayer/pen/BRpLrb"
+  image = "https://shots.codepen.io/username/pen/BRpLrb-512.jpg?version=1794689238"
+
+[[pens]]
+  title = "Instagram Gallery"
+  kind = "Gallery"
+  url = "https://codepen.io/ericthayer/pen/eRvPQx"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/eRvPQx.custom.jpg?version=1618759753"
+
+[[pens]]
+  title = "Ivy Sole"
+  kind = "Album cover"
+  url = "https://codepen.io/ericthayer/pen/BZroBq"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/BZroBq.custom.jpg?version=1572363789"
+
+[[pens]]
+  title = "STRFKR Vault Vol. 2"
+  kind = "Album cover"
+  url = "https://codepen.io/ericthayer/pen/xreGqv"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/xreGqv.custom.jpg?version=1506986815"
+
+[[pens]]
+  title = "STRFKR Vault Vol. 1"
+  kind = "Album cover"
+  url = "https://codepen.io/ericthayer/pen/VWNxpV"
+  image = "https://assets.codepen.io/97621/internal/screenshots/pens/VWNxpV.custom.jpg?version=1506986800"

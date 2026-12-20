@@ -190,3 +190,13 @@ section.home-intro {
     padding-inline: 0;
   }
 }
+
+// Showcase tab: pens link out to CodePen; the screenshots are not artwork,
+// so keep them centered and let the dark scrim carry the title.
+.showcase-card .project-card__img { object-position: center top; }
+.showcase__more {
+  display: flex;
+  justify-content: center;
+  margin: #{"clamp(2rem, 4vw, 3rem)"} 0 0;
+  max-width: none;
+}
