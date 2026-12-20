@@ -98,3 +98,15 @@
     padding-bottom: 7em;
   }
 }
+
+// Text-only heroes (no case study screenshot overlapping the banner): the
+// wave at the bottom eats into the space under the text, so it read as
+// tighter than the space above. 15% more below evens it out optically.
+body:not(:has(.case-study__hero)) {
+  .banner-headline.pt-pb-4,
+  .banner-headline .pt-pb-4 {
+    padding-bottom: 6.325em;
+
+    @media (min-width: $break-992) { padding-bottom: 8.05em; }
+  }
+}
