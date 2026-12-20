@@ -389,29 +389,29 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   .tools-stack__group { grid-template-columns: 31% minmax(0, 1fr); }
 }
 
-/* Home only: a soft wave edge below the header and above the footer.
-   Drawn on pseudo-elements so the header and footer (and the menu dialog
-   inside the header) are never masked. */
-body:has(.home-intro) {
-  --swirl: #{"clamp(14px, 2.2vw, 30px)"};
+/* A soft wave edge above the footer on every page, and below the header on
+   the home page (inner pages already end their banner in a wave). Drawn on
+   pseudo-elements so the header, the footer and the menu dialog inside the
+   header are never masked. */
+:root { --swirl: #{"clamp(14px, 2.2vw, 30px)"}; }
 
-  #site-header::after,
-  .site-footer::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: var(--swirl);
-    background: inherit;
-    pointer-events: none;
-  }
-  #site-header::after {
-    top: calc(100% - 1px); // overlap a pixel so no seam shows
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V38C872 96 724 18 548 52S196 104 0 44Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  }
-  .site-footer { position: relative; }
-  .site-footer::before {
-    bottom: calc(100% - 1px);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V58C164 6 352 92 540 50S842 4 1000 60V100Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  }
+body:has(.home-intro) #site-header::after,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--swirl);
+  background: inherit;
+  pointer-events: none;
+}
+body:has(.home-intro) #site-header::after {
+  top: calc(100% - 1px); // overlap a pixel so no seam shows
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V38C872 96 724 18 548 52S196 104 0 44Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.site-footer { position: relative; }
+#main { margin-bottom: var(--swirl); } // the wave never eats into the space above it
+.site-footer::before {
+  bottom: calc(100% - 1px);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V58C164 6 352 92 540 50S842 4 1000 60V100Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
