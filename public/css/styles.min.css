@@ -368,4 +368,17 @@ button span[aria-hidden="true"]:not([class],[hidden]) { display: inline-block; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 10h16m-6-6 6 6-6 6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.media-univia .case-study__phone,.media-agentic-orchestrator .case-study__phone,.media-right-label .case-study__phone,.media-solving-ux .case-study__phone,.media-motion-ui .case-study__phone,.media-lit-fiber .case-study__phone {border-color: #fff;}
+.media-univia .case-study__phone,.media-agentic-orchestrator .case-study__phone,.media-right-label .case-study__phone,.media-solving-ux .case-study__phone,.media-motion-ui .case-study__phone,.media-lit-fiber .case-study__phone {border-color: var(--case-surface, #fcfcfc);}
+
+/* Keep text actions identifiable without hover. */
+body a[href]:not(.btn, .site-title, .home-link, .folio-brand, .icon-link, .media-wrap, .corner-ribbon, .project-card__link, .folio-tile, .case-study__pager-steps a),
+body :is(.project-card__link, .folio-tile, button.text-link, button.folio-close, button.folio-trigger, button.menu-toggle, button.credits__btn) {
+  text-decoration-line: underline;
+  text-underline-offset: .18em;
+  text-decoration-thickness: max(1px, .065em);
+  text-decoration-skip-ink: auto;
+}
+body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
+  display: inline-block;
+  text-decoration: none;
+}

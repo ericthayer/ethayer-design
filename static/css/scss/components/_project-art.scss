@@ -12,5 +12,5 @@
 .media-solving-ux .case-study__phone,
 .media-motion-ui .case-study__phone,
 .media-lit-fiber .case-study__phone {
-  border-color: #fff;
+  border-color: var(--case-surface, #fcfcfc);
 }

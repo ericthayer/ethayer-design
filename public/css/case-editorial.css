@@ -1,6 +1,8 @@
 /* Reserve the overlap in the banner so the feature clears wrapped subtitles. */
 @supports selector(body:has(.case-study)) {
   body:has(#main > .case-study .case-study__hero) {
+    --case-surface:#fcfcfc;
+    background-color:var(--case-surface);
     --feature-overlap:clamp(3rem,12vw,12rem);
   }
   #site-header:has(~ #main > .case-study .case-study__hero) {
@@ -9,6 +11,17 @@
   #site-header ~ #main:has(> .case-study .case-study__hero) {
     position:relative;
     margin-top:calc(-1 * var(--feature-overlap));
+  }
+  #site-header ~ #main:has(> .case-study .case-study__hero)::before {
+    content:"";
+    position:absolute;
+    pointer-events:none;
+    inset-inline:0;
+    top:var(--feature-overlap);
+    height:clamp(18px,3vw,48px);
+    transform:translateY(calc(1px - 100%));
+    border-radius:clamp(32px,6vw,96px) clamp(32px,6vw,96px) 0 0 / 100% 100% 0 0;
+    background:var(--case-surface);
   }
   #site-header ~ #main .case-study__grid:has(> .case-study__hero) { padding-top:0 }
 }
@@ -98,3 +111,5 @@
     @keyframes trace-motif { from { opacity:.4; transform:translateX(-4%) } }
   }
 }
+
+.media-univia .process-log--log::before { background:#e7f3f1 }
