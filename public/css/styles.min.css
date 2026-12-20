@@ -370,9 +370,13 @@ button span[aria-hidden="true"]:not([class],[hidden]) { display: inline-block; }
 
 .media-univia .case-study__phone,.media-agentic-orchestrator .case-study__phone,.media-right-label .case-study__phone,.media-solving-ux .case-study__phone,.media-motion-ui .case-study__phone,.media-lit-fiber .case-study__phone {border-color: var(--case-surface, #fcfcfc);}
 
-/* Keep text actions identifiable without hover. */
-body a[href]:not(.btn, .site-title, .home-link, .folio-brand, .icon-link, .media-wrap, .corner-ribbon, .project-card__link, .folio-tile, .case-study__pager-steps a),
-body :is(.project-card__link, button.text-link, button.credits__btn) {
+/* Standalone text links outside running copy. */
+.case-study__pager .case-study__pager-all,
+.case-study__links a:not(.btn),
+.home-intro .home-resume,
+a.text-link,
+a.cta-link,
+a.credits__link {
   text-decoration-line: underline;
   text-underline-offset: .18em;
   text-decoration-thickness: max(1px, .065em);
