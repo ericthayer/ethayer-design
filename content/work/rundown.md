@@ -1,4 +1,5 @@
 +++
+walkthroughs = true
 topics = ["AI", "developer tools"]
 title = "Rundown · Case Study · Eric Thayer"
 headline = "Rundown"
@@ -46,10 +47,14 @@ processTitle = "Notes from the releases"
   body = "v1.9.0 added a Sources section to every project: what the rundown last read from GitHub, Netlify, artifacts and Claude projects, plus a watch list and a way to log an update by hand."
 
 [[gallery]]
-  src = "/images/projects/rundown-2.webp"
-  alt = "Rundown in dark mode: projects with status, due dates and the Top Priorities rail"
+  src = "/images/work/rundown-1.webp"
+  slice = "/images/work/rundown-1-mobile.webp"
+  video = "/images/work/rundown-1.webm"
+  alt = "Filter the project board and open a project to see its next step."
 
 [[gallery]]
-  src = "/images/projects/rundown-3.webp"
-  alt = "Rundown: the Decisions view, listing open questions across projects"
+  src = "/images/work/rundown-2.webp"
+  slice = "/images/work/rundown-2-mobile.webp"
+  video = "/images/work/rundown-2.webm"
+  alt = "Explore the assistant panel and switch the board from dark to light."
 +++

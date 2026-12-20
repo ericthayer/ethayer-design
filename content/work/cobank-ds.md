@@ -1,4 +1,5 @@
 +++
+walkthroughs = true
 topics = ["agriculture", "banking", "finance"]
 title = "CoBank Design System · Case Study · Eric Thayer"
 headline = "CoBank Design System"
@@ -36,10 +37,14 @@ linkLabel = "Visit cobank.design"
   body = "State of Agrikit: 72 components, 325 releases and 10 MCP tools."
 
 [[gallery]]
-  src = "/images/advent/day-16-2.webp"
-  alt = "CoBank Design System: the Agrikit toolkit card and the “Real people. Shared purpose.” section"
+  src = "/images/work/cobank-ds-1.webp"
+  slice = "/images/work/cobank-ds-1-mobile.webp"
+  video = "/images/work/cobank-ds-1.webm"
+  alt = "Find button guidance using the design system search."
 
 [[gallery]]
-  src = "/images/advent/day-16-3.webp"
-  alt = "CoBank Design System: the “Great work. Shared direction.” section with Design, Develop and Content tabs"
+  src = "/images/work/cobank-ds-2.webp"
+  slice = "/images/work/cobank-ds-2-mobile.webp"
+  video = "/images/work/cobank-ds-2.webm"
+  alt = "Switch between guidance for design, development and content teams."
 +++

@@ -1,4 +1,5 @@
 +++
+walkthroughs = true
 topics = ["marine", "recreation"]
 title = "Slack Water · Case Study · Eric Thayer"
 headline = "Slack Water"
@@ -68,10 +69,14 @@ processTitle = "The calls that shaped it"
   body = "A deploy that only changed station data or icons did not refresh the service worker. The cache version now hashes every built file."
 
 [[gallery]]
-  src = "/images/advent/day-15-2.webp"
-  alt = "Slack Water: the Slack Water app"
+  src = "/images/work/slack-water-1.webp"
+  slice = "/images/work/slack-water-1-mobile.webp"
+  video = "/images/work/slack-water-1.webm"
+  alt = "Search for a tide station by name in San Francisco Bay."
 
 [[gallery]]
-  src = "/images/advent/day-15-3.webp"
-  alt = "Slack Water: the app-slack-water.netlify.app home page, scrolled one screen down"
+  src = "/images/work/slack-water-2.webp"
+  slice = "/images/work/slack-water-2-mobile.webp"
+  video = "/images/work/slack-water-2.webm"
+  alt = "Scroll through the tide charts, colors and typography in the brand guide."
 +++

@@ -25,11 +25,11 @@
   .case-study__detail img { position:absolute; inset:0; height:100%; object-fit:cover; object-position:50% 0 }
   .case-study__plate--offset .case-study__detail img { object-position:68% center }
   .case-study__detail img[src^="/images/details/"] { width:100%; object-position:center }
-  .media-agentic-orchestrator .case-study__plate .case-study__detail img { object-position:top center; object-fit:contain }
+  .case-study__plate .case-study__detail img[src$="-mobile.webp"] { object-position:top center; object-fit:contain }
 }
 .case-study .process-log {
   position:relative; isolation:isolate; border:none;
-  padding-block:clamp(4rem,8cqi,10rem);
+  padding-block:clamp(5.5rem,11cqi,13rem);
 }
 .case-study .process-log::before {
   content:""; position:absolute; z-index:-1; inset:0 auto 0 50%; width:101cqi; transform:translateX(-50%);

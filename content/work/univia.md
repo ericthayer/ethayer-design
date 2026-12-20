@@ -1,4 +1,5 @@
 +++
+walkthroughs = true
 topics = ["small business", "compliance"]
 title = "Univia · Case Study · Eric Thayer"
 headline = "Univia"
@@ -77,10 +78,14 @@ processIntro = "Real documents and real bills found most of these."
   body = "On phones the dashboard cards ran about 1,100px wide. An audited URL set to never wrap was setting the grid column's minimum width. The fix was a minimum of zero on single-column grids."
 
 [[gallery]]
-  src = "/images/advent/day-01-2.webp"
-  alt = "Univia: the Analyze Demand Letters upload page"
+  src = "/images/work/univia-1.webp"
+  slice = "/images/work/univia-1-mobile.webp"
+  video = "/images/work/univia-1.webm"
+  alt = "Review the demand letter upload screen in light and dark modes."
 
 [[gallery]]
-  src = "/images/advent/day-01-3.webp"
-  alt = "Univia: Lighthouse accessibility audit results for a site"
+  src = "/images/work/univia-2.webp"
+  slice = "/images/work/univia-2-mobile.webp"
+  video = "/images/work/univia-2.webm"
+  alt = "Explore the site audit form and the accessibility checks it covers."
 +++

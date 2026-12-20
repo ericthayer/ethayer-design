@@ -1,4 +1,5 @@
 +++
+walkthroughs = true
 topics = ["enterprise software"]
 title = "Solving UX · Case Study · Eric Thayer"
 headline = "Solving UX"
@@ -58,10 +59,14 @@ processTitle = "How the library changed"
   body = "The file upload pattern makes the native file input the main path and treats dropping files as an enhancement, which covers WCAG 2.5.7 Dragging Movements."
 
 [[gallery]]
-  src = "/images/advent/day-03-2.webp"
-  alt = "Solving UX: the Audit worksheet for logging findings by severity"
+  src = "/images/work/solving-ux-1.webp"
+  slice = "/images/work/solving-ux-1-mobile.webp"
+  video = "/images/work/solving-ux-1.webm"
+  alt = "Review the fields for logging a finding in the audit worksheet."
 
 [[gallery]]
-  src = "/images/advent/day-03-3.webp"
-  alt = "Solving UX: the annotated code walkthrough for the approval workflow pattern"
+  src = "/images/work/solving-ux-2.webp"
+  slice = "/images/work/solving-ux-2-mobile.webp"
+  video = "/images/work/solving-ux-2.webm"
+  alt = "Compare code, walkthrough and accessibility tabs for an approval workflow."
 +++

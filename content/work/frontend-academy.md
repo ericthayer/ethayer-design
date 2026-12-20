@@ -1,4 +1,5 @@
 +++
+walkthroughs = true
 topics = ["education"]
 title = "Frontend Academy · Case Study · Eric Thayer"
 headline = "Frontend Academy"
@@ -32,10 +33,14 @@ linkLabel = "Visit masterd3v.netlify.app"
   body = "Every idea is mapped to something you already do in Figma."
 
 [[gallery]]
-  src = "/images/advent/day-19-2.webp"
-  alt = "Frontend Academy: the Search lessons panel open on masterd3v.netlify.app"
+  src = "/images/work/frontend-academy-1.webp"
+  slice = "/images/work/frontend-academy-1-mobile.webp"
+  video = "/images/work/frontend-academy-1.webm"
+  alt = "Search the lesson catalog for HTML."
 
 [[gallery]]
-  src = "/images/advent/day-19-3.webp"
-  alt = "Frontend Academy: the HTML is structure lesson"
+  src = "/images/work/frontend-academy-2.webp"
+  slice = "/images/work/frontend-academy-2-mobile.webp"
+  video = "/images/work/frontend-academy-2.webm"
+  alt = "Open the first HTML lesson and switch to dark mode."
 +++

@@ -1,4 +1,5 @@
 +++
+walkthroughs = true
 topics = ["games", "entertainment"]
 title = "Advent 2026 · Case Study · Eric Thayer"
 headline = "Advent 2026"
@@ -73,10 +74,14 @@ processIntro = "Most of the work was keeping three calendars in step."
   body = "Atlas did not open past days on load the way Tower and Boardwalk did, and Boardwalk cropped 16:9 screenshots on phones. Sound effects ship off by default."
 
 [[gallery]]
-  src = "/images/advent/advent-tower.webp"
-  alt = "The Tower: a black and white Escher-style tower over a checkered floor"
+  src = "/images/work/advent-2026-1.webp"
+  slice = "/images/work/advent-2026-1-mobile.webp"
+  video = "/images/work/advent-2026-1.webm"
+  alt = "Open the story behind the tower and its winding staircase."
 
 [[gallery]]
-  src = "/images/advent/advent-atlas.webp"
-  alt = "The bento calendar: a wall of colored project tiles, one door per day"
+  src = "/images/work/advent-2026-2.webp"
+  slice = "/images/work/advent-2026-2-mobile.webp"
+  video = "/images/work/advent-2026-2.webm"
+  alt = "Open the first calendar door to explore Univia, then return to the grid."
 +++

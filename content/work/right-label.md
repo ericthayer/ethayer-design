@@ -1,4 +1,5 @@
 +++
+walkthroughs = true
 topics = ["branding", "SaaS"]
 title = "Right Label · Case Study · Eric Thayer"
 headline = "Right Label"
@@ -35,10 +36,14 @@ linkLabel = "Visit rightlabel.netlify.app"
   body = "Core, detect, runtime, studio, server and CLI packages plus a Chrome extension, with server first paint, pinned token maps checked in CI and a strict CSP guide. The MVP is feature-complete and not yet validated against production apps."
 
 [[gallery]]
-  src = "/images/projects/right-label-2.webp"
-  alt = "Right Label demo: a sample CRM themed for the Kestrel Freight customer"
+  src = "/images/work/right-label-1.webp"
+  slice = "/images/work/right-label-1-mobile.webp"
+  video = "/images/work/right-label-1.webm"
+  alt = "Switch customers to see the same CRM take on three brand identities."
 
 [[gallery]]
-  src = "/images/projects/right-label-3.webp"
-  alt = "Right Label: How it works, from detect to apply, with the install snippet and a customer theme"
+  src = "/images/work/right-label-2.webp"
+  slice = "/images/work/right-label-2-mobile.webp"
+  video = "/images/work/right-label-2.webm"
+  alt = "Open the custom theme editor beside the live CRM preview."
 +++
