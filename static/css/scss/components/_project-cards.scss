@@ -38,6 +38,18 @@
 @media (min-width:67em) {
   .project-grid:not(.project-grid--tools) { grid-template-columns:repeat(3,minmax(0,1fr)) }
   #product .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+
+  // Three-up grids on a six-track grid, so a last row of two can split the
+  // width in half instead of leaving a gap. The wide pair keeps the row
+  // height of the square cards (rows are 1fr) rather than growing taller.
+  .project-grid:not(.project-grid--tools) { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .project-grid:not(.project-grid--tools) > * { grid-column:span 2 }
+  .project-grid:not(.project-grid--tools) > :nth-child(3n+1):nth-last-child(2),
+  .project-grid:not(.project-grid--tools) > :nth-child(3n+2):last-child { grid-column:span 3 }
+  .project-grid:not(.project-grid--tools) > :nth-child(3n+1):nth-last-child(2)::before,
+  .project-grid:not(.project-grid--tools) > :nth-child(3n+2):last-child::before { padding-top:0 }
+  #product .project-grid > * { grid-column:auto }
+  #product .project-grid > *::before { padding-top:100% }
 }
 @media (min-width:88em) {
   #product .project-grid, .project-grid.project-grid--tools { grid-template-columns:repeat(4,minmax(0,1fr)) }
