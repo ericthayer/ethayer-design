@@ -27,7 +27,7 @@
 
 .bio__lede {
   color: #333;
-  font-size: #{"clamp(1.1875rem, 1.05rem + .5vw, 1.5rem)"};
+  font-size: #{"clamp(1.0625rem, 1rem + .25vw, 1.25rem)"};
   letter-spacing: -.02em;
   line-height: $leading;
   margin: 0 0 #{"clamp(1.75rem, 3.6vw, 2.5rem)"};
@@ -47,7 +47,7 @@
 
   a {
     align-items: center;
-    color: #333;
+    color: #474747; // softer than the section title, so rows read as a list under it
     column-gap: 1rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -77,8 +77,8 @@
 }
 
 .bio__name {
-  @include display-sans;
-  font-size: #{"clamp(1.125rem, 1rem + .4vw, 1.3125rem)"};
+  @include display-sans(600);
+  font-size: #{"clamp(1rem, .95rem + .2vw, 1.125rem)"};
   line-height: 1.25;
   text-wrap: balance;
 
