@@ -49,6 +49,7 @@ export function mountDesktopMenu(menu) {
   const nav = index.querySelector('nav');
   const panel = dialog.querySelector('.folio-panel');
   let active;
+  let initial, current;
   function select(button, items) {
     if (active === button) return;
     active?.setAttribute('aria-expanded', 'false');
@@ -69,14 +70,11 @@ export function mountDesktopMenu(menu) {
     if (link.hasAttribute("aria-current")) button.setAttribute("aria-current", "true");
     button.setAttribute('aria-controls', panel.id);
     button.setAttribute('aria-expanded', 'false');
-    button.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'mouse') return;
-      if (panel.contains(document.activeElement)) button.focus({preventScroll:true});
+    if (!initial || link.pathname === '/work/') initial = {button, items};
+    if (link.hasAttribute('aria-current')) current = {button, items};
+    button.onclick = event => {
       select(button, items);
-    });
-    button.onclick = () => {
-      select(button, items);
-      panel.firstElementChild.focus({preventScroll:true});
+      if (event.detail === 0) panel.firstElementChild.focus({preventScroll:true});
     };
     nav.append(button);
   }
@@ -91,6 +89,8 @@ export function mountDesktopMenu(menu) {
   };
   trigger.onclick = () => {
     if (!index.querySelector('.folio-tile')) index.append(tile(['Contact', '/contact/', art.coast]));
+    const start = current || initial;
+    if (start) select(start.button, start.items);
     dialog.showModal();
     document.documentElement.classList.add('folio-open');
   };
