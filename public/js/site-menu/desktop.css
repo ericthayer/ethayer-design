@@ -49,8 +49,9 @@ dialog.folio-menu {
 .folio-tile[href="/work/"] {
   --hero-1:#4a1111; --hero-2:#c8420f; --art:url(/images/patterns/frames.svg);
 }
-.folio-tile[href="/tools/"] {
-  --hero-1:#06323d; --hero-2:#12807a; --art:url(/images/patterns/modules.svg);
+.folio-menu .folio-tile[href="/tools/"] {
+  --hero-1:#30133e; --hero-2:#7341b9; --art:url(/images/patterns/modules.svg);
+  background:linear-gradient(110deg,var(--hero-1),#50226f 48%,var(--hero-2));
 }
 .folio-tile[href="/contact/"] {
   --hero-1:#0f2a1d; --hero-2:#2e7d4f; --art:url(/images/patterns/tides.svg);
