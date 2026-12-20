@@ -33,7 +33,7 @@
   line-height: 1.55;
 }
 
-// "Where I Started": a tinted side note that breaks the summary from the highlights.
+// "Where I Started": a tinted side note that follows the summary.
 // Label column beside the text when wide, stacked when narrow.
 .about-page__origin {
   background: #F1EDF6;
@@ -60,9 +60,9 @@
   text-transform: uppercase;
 }
 
-// View Resume / Contact, between the lead and the "I started out" paragraph.
+// View Resume / Contact below the origin story.
 .about-page__actions {
-  margin: 1.25em 0 1.5em !important;
+  margin: 1.25em 0 0 !important;
 }
 
 .about-page__focus {
@@ -156,7 +156,9 @@
 
 // Design-systems timeline under Career: sits on the About column, not the wide grid.
 .about-page__timeline {
-  margin-top: 3em;
+  margin-top: 4.5em;
+
+  .recent-work__header { margin-bottom: .5em; }
 
   .ds-timeline { padding-top: 0 !important; padding-bottom: 0 !important; }
   .container-xl { padding-inline: 0; }

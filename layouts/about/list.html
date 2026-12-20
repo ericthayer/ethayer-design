@@ -9,17 +9,14 @@
       <h2 id="about-summary" class="about-page__label">Summary</h2>
       <div>
         <p class="about-page__lead">{{ $r.summary }}</p>
-        <nav class="about-page__actions button-group" aria-label="Next steps">
-          <a class="btn" href="{{ "resume/" | relURL }}">View Resume</a>
-          <a class="btn btn--secondary" href="{{ "contact/" | relURL }}">Contact</a>
-        </nav>
         <aside class="about-page__origin" aria-labelledby="about-origin">
           <h3 id="about-origin" class="about-page__origin-label">Where I Started</h3>
           <p>I started out in San Diego as a <a href="{{ "demo/" | relURL }}">post-production artist</a>. Since moving to Denver I have worked with <a href="https://www.linkedin.com/in/ethayerdesign/">small and large companies</a>, with a focus on UI/UX design and front-end development.</p>
         </aside>
-        <ul class="resume__highlights" aria-label="Highlights">
-          {{ range $r.highlights }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span>{{ with .company }} <span class="resume__highlight-company">{{ . }}</span>{{ end }}</li>{{ end }}
-        </ul>
+        <nav class="about-page__actions button-group" aria-label="Next steps">
+          <a class="btn" href="{{ "resume/" | relURL }}">View Resume</a>
+          <a class="btn btn--secondary" href="{{ "contact/" | relURL }}">Contact</a>
+        </nav>
       </div>
     </section>
 
@@ -36,15 +33,20 @@
 
     <section class="about-page__section" aria-labelledby="about-career">
       <h2 id="about-career" class="about-page__label">Career</h2>
-      <ol class="about-page__career" reversed>
-        {{ range where $r.experience "aboutHide" "!=" true }}
-        <li>
-          <span class="about-page__role">{{ .aboutRole | default .role }}</span>
-          <span class="about-page__company">{{ .company }}</span>
-          <span class="about-page__dates">{{ .dates }}</span>
-        </li>
-        {{ end }}
-      </ol>
+      <div>
+        <ol class="about-page__career" reversed>
+          {{ range where $r.experience "aboutHide" "!=" true }}
+          <li>
+            <span class="about-page__role">{{ .aboutRole | default .role }}</span>
+            <span class="about-page__company">{{ .company }}</span>
+            <span class="about-page__dates">{{ .dates }}</span>
+          </li>
+          {{ end }}
+        </ol>
+        <ul class="resume__highlights" aria-label="Highlights">
+          {{ range $r.highlights }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span>{{ with .company }} <span class="resume__highlight-company">{{ . }}</span>{{ end }}</li>{{ end }}
+        </ul>
+      </div>
     </section>
 
     <div class="about-page__timeline">
