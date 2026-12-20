@@ -40,7 +40,7 @@ footer = "Built with Hugo on Netlify."
     detail = "Knockout by Jonathan Hoefler, Hoefler&Co."
   [[sections.items]]
     term = "Text"
-    detail = "Instrument Sans by Rodrigo Fuenzalida and Jordan Egstad"
+    detail = "DM Sans by Colophon Foundry"
 
 [[sections]]
   kind = "pairs"
