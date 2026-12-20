@@ -53,7 +53,7 @@
 
   .process-log__body {
     font-size: 1.15em;
-    line-height: 1.55;
+    line-height: $leading;
   }
 }
 
@@ -78,7 +78,7 @@
 
   .process-log__body {
     font-size: .95em;
-    line-height: 1.5;
+    line-height: $leading;
   }
 }
 

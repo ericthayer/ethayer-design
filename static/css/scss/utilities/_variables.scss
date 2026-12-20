@@ -60,3 +60,7 @@ $wht-text-shadow: 0 1px 0 rgba(white, 0.35);
 $blk-text-shadow: 1px 1px 0 rgba(black, 0.15);
 
 $blk-text-shadow-neg: 0 -1px 1px rgba(black, 0.25);
+// Size-aware leading for running text: about 1.55 at 16px, 1.43 at 20px,
+// 1.35 at 24px and 1.25 at 32px, so larger text sets tighter. It resolves
+// to a length, so set it on the text element itself, not a wrapper.
+$leading: #{"calc(.95em + .6rem)"};

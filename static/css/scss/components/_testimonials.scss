@@ -91,7 +91,7 @@
     @include block;
     @include italic;
     @include text-sm;
-    line-height: 1.4;
+    line-height: $leading;
     letter-spacing: .03rem;
     @include mb-tiny;
     //@include all-caps;

@@ -30,7 +30,7 @@
 
 .about-page__lead {
   font-size: 1.2em;
-  line-height: 1.55;
+  line-height: $leading;
 }
 
 // "Where I Started": a tinted side note that follows Focus.
@@ -193,7 +193,7 @@
 .tools-stack__list {
   columns: 2 10rem;
   column-gap: 1.5rem;
-  line-height: 1.5;
+  line-height: $leading;
   margin: 0;
   padding-left: 1.1em;
 

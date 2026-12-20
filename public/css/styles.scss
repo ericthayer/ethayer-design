@@ -166,7 +166,7 @@
 }
 .inquiry { display:grid; align-items:start; gap:#{"clamp(2rem,6vw,6rem)"} }
 .inquiry h2, .interests h2 { font-size:1.625em; margin:0 } // same step as other section headings (.h3)
-.inquiry-intro p, .interests > p { margin:1rem 0; max-width:36ch; line-height:1.5; font-size:#{"clamp(1.0625rem,1rem + .35vw,1.3rem)"} }
+.inquiry-intro p, .interests > p { margin:1rem 0; max-width:36ch; line-height: $leading; font-size:#{"clamp(1.0625rem,1rem + .35vw,1.3rem)"} }
 .inquiry-intro a { color:#195e43; font-weight:600; text-underline-offset:.23em; overflow-wrap:anywhere }
 .inquiry-avatar {
   display: block;
@@ -222,7 +222,7 @@
 .interests li {
   display:grid; grid-template-columns:#{"clamp(2.5rem,4vw,3.5rem)"} minmax(0,1fr);
   align-items:start; gap:#{"clamp(1rem,2vw,1.8rem)"}; padding:0; margin:0;
-  font-size:#{"clamp(1rem,.95rem + .2vw,1.125rem)"}; line-height:1.62; color:#38493f; text-wrap:pretty;
+  font-size:#{"clamp(1rem,.95rem + .2vw,1.125rem)"}; line-height: $leading; color:#38493f; text-wrap:pretty;
 }
 .interests li svg { width:100%; height:auto; color:#2355bd }
 .interests li:nth-child(4n + 2) svg { color:#773cac }
@@ -251,7 +251,7 @@
   letter-spacing:-.035em; max-width:24ch; margin:0 auto 1.5rem; text-wrap:balance;
 }
 .home-intro .home-intro__text {
-  max-width:58ch; margin:0 auto 1.25rem; line-height:1.5; text-wrap:balance;
+  max-width:58ch; margin:0 auto 1.25rem; line-height: $leading; text-wrap:balance;
 }
 @media (max-width: 61.99em) {
   .home-intro :is(.home-role, #work, .home-intro__text) { margin-inline: 0; }
@@ -314,7 +314,7 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   margin: 0;
   padding-left: 1.65em;
   font-size: #{"clamp(1.125rem, 1rem + .55vw, 1.55rem)"};
-  line-height: 1.4;
+  line-height: $leading;
   letter-spacing: -.02em;
 }
 .about-quote::before {
@@ -373,7 +373,7 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   padding: 0 0 0 1em;
   columns: auto;
   font-size: 1rem;
-  line-height: 1.45;
+  line-height: $leading;
 }
 .tools-stack__group .tools-stack__list li {
   margin: 0;

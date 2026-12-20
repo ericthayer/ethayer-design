@@ -70,7 +70,7 @@ body {
   font-weight: 650;
   line-height: 1.15;
   text-wrap: balance;
-  margin-bottom: 1.25rem;
+  margin-bottom: .5em; // close to the text it introduces
   transition: opacity .2s;
   -moz-osx-font-smoothing: greyscale;
   -webkit-font-smoothing: antialiased;
@@ -106,7 +106,7 @@ p {
   font-size: clamp(1em, 1.125em, 1.25em);
   // @include fonts-loaded-Roboto;
   letter-spacing: -0.03em;
-  line-height: 1.385;
+  line-height: $leading;
   margin-bottom: 1.25em;
   max-width: 72ch;
 

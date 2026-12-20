@@ -91,13 +91,13 @@ $cs-wide: $break-992;
 
 .case-study__lede {
   font-size: 1.25em;
-  line-height: 1.45;
+  line-height: $leading;
   margin: 0;
 
   @media (min-width: $cs-wide) {
     font-size: #{"clamp(1.4rem, 1.9vw, 1.85rem)"};
     grid-column: 2;
-    line-height: 1.35;
+    line-height: $leading;
   }
 }
 
@@ -153,7 +153,7 @@ $cs-wide: $break-992;
   border-top: 2px solid #222;
   padding-top: .875em;
 
-  h2 { margin: .25em 0 .5em; }
+  h2 { margin: .25em 0 .3em; }
   p { margin: 0; }
 }
 
@@ -184,7 +184,7 @@ $cs-wide: $break-992;
     border-top: 1px solid #222;
     color: #595959;
     font-size: .875em;
-    line-height: 1.4;
+    line-height: $leading;
     margin-top: .875em;
     padding-top: .5em;
   }

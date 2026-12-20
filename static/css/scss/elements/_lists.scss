@@ -1,6 +1,6 @@
 .grid-list {
   font-family: $sans-serif;
-  line-height: 1.765;
+  line-height: $leading;
   list-style-type: none; 
   @include grid-2-col; 
   @include mb-2;

@@ -85,7 +85,7 @@
 }
 
 .ds-timeline__summary {
-  line-height: 1.5;
+  line-height: $leading;
   margin: 0;
 }
 
@@ -113,14 +113,14 @@
     width: .9em;
   }
 
-  p { line-height: 1.55; margin: 0 0 .6em; }
+  p { line-height: $leading; margin: 0 0 .6em; }
 
   ul {
     margin: .5em 0 .875em;
     padding-left: 1.1em;
   }
 
-  li { line-height: 1.5; margin-bottom: .4em; }
+  li { line-height: $leading; margin-bottom: .4em; }
 }
 
 .ds-timeline__year {
@@ -134,7 +134,7 @@
 .ds-timeline__heading {
   font-size: 1.25em;
   line-height: 1.1;
-  margin: 0 0 .5em;
+  margin: 0 0 .3em;
 }
 
 

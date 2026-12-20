@@ -11,7 +11,7 @@
   margin-bottom: 1.25em;
   padding-bottom: 2.375em;
 
-  p { line-height: 1.6; }
+  p { line-height: $leading; }
 }
 
 .deep-dive__role {
@@ -29,7 +29,7 @@
 
 .deep-dive__lead {
   font-size: 1.25em;
-  line-height: 1.5;
+  line-height: $leading;
 }
 
 .deep-dive__context { color: #444; }
@@ -104,7 +104,7 @@
 
 .deep-dive__year-intro {
   font-size: 1.1em;
-  line-height: 1.6;
+  line-height: $leading;
 }
 
 .deep-dive__section {
@@ -112,7 +112,7 @@
   margin-top: 2.125em;
   padding-top: 1.75em;
 
-  p { line-height: 1.6; }
+  p { line-height: $leading; }
 }
 
 .deep-dive__heading {
@@ -129,7 +129,7 @@
 .deep-dive__points {
   padding-left: 1.1em;
 
-  li { line-height: 1.5; margin-bottom: .4em; }
+  li { line-height: $leading; margin-bottom: .4em; }
 }
 
 .deep-dive__media {
@@ -154,7 +154,7 @@
   figcaption {
     color: #595959;
     font-size: .85em;
-    line-height: 1.45;
+    line-height: $leading;
     margin-top: .5em;
   }
 }
