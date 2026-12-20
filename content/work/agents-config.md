@@ -5,6 +5,7 @@ tagline = "One source of truth for every AI coding assistant."
 summary = "agents-config is an npm package and CLI that keeps Copilot, Claude, Cursor, Gemini, Codex and Windsurf on the same standards. It generates each assistant's instruction files from one maintained set of rules, skills and guidelines."
 when = "January 2026"
 role = "Design + build"
+topics = ["AI", "developer tools"]
 stack = ["npm package", "CLI", "AI tooling"]
 glyph = "AC"
 color = "#7AA2FF"

@@ -39,3 +39,24 @@ Hugo extended 0.127.0 (0.128+ removed `resources.ToCSS`):
 npm ci
 hugo --minify   # writes public/, commit it with your change
 ```
+
+## Portfolio WebMCP tools
+
+Home, About, Contact, Résumé and Work pages register five read-only tools in
+supporting browsers. The first invocation loads a same-origin JSON file.
+No agent input goes to the server. Keep the field list in
+`layouts/partials/portfolio-data.html` limited to public résumé and project data.
+Add optional industry keywords in the project’s `topics` front matter.
+
+After changing the résumé, projects or tools, build with `hugo --minify`.
+Commit the generated HTML, module and JSON in public/. Remove superseded
+`public/portfolio.<hash>.json` and `public/js/portfolio-tools.<hash>.js`
+files after checking the new references in public/index.html.
+Run `node --test scripts/portfolio-tools.test.mjs` with Node 22 or newer.
+
+For a browser check, serve public/ on localhost with WebMCP enabled.
+Inspect get_profile, get_experience and get_contact_info with empty arguments.
+Call search_projects with `{"query":"banking"}`, then get_case_study with
+`{"slug":"cobank-ds"}`. Check that the page stays put and the Network panel
+shows no requests containing query text. With WebMCP disabled, neither
+the tool module nor its catalog should load.

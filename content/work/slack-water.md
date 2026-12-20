@@ -5,6 +5,7 @@ tagline = "A tide app that works offline."
 summary = "A tide app built on the Slack Water design system, with offline support and end-to-end and axe tests. Motion and water set the direction; performance and WCAG 2.2 AA come first."
 when = "October 2026"
 role = "Design + build"
+topics = ["marine", "recreation"]
 stack = ["PWA", "WCAG 2.2 AA", "Offline"]
 glyph = "SW"
 color = "#F878F8"

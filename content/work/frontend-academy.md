@@ -5,6 +5,7 @@ tagline = "Frontend fluency for product designers."
 summary = "A course that teaches product designers the code side of their work: eight modules and 32 short lessons, each idea mapped to something they already do in Figma."
 when = "November 2026"
 role = "Design + build"
+topics = ["education"]
 stack = ["Education", "Frontend", "Design"]
 glyph = "FA"
 color = "#0058F8"

@@ -5,6 +5,7 @@ tagline = "Enterprise UI problems, audited and solved."
 summary = "A pattern library of audited enterprise UI problems and their accessible, reusable React solutions, with an audit worksheet."
 when = "November 2026"
 role = "Design + build"
+topics = ["enterprise software"]
 stack = ["Accessibility", "React", "Patterns"]
 glyph = "UX"
 color = "#0058F8"

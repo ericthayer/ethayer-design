@@ -5,6 +5,7 @@ tagline = "A spec-driven starter for AI coding agents."
 summary = "A Vite and React 19 starter where nine rule files and a spec for every component tell your coding agent how to build, before it writes a line."
 when = "November 2026"
 role = "Design + build"
+topics = ["AI", "developer tools"]
 stack = ["AI tooling", "React 19", "Specs"]
 glyph = "AO"
 color = "#F8B800"

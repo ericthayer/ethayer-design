@@ -5,6 +5,7 @@ tagline = "White labeling for any web app, without a rebuild."
 summary = "Right Label puts each customer's logo and brand colors on a running web app, in any framework, while fonts, layout and behavior stay exactly as shipped. It's a set of framework-agnostic packages, a studio and a Chrome extension."
 when = "December 2026"
 role = "Design + build"
+topics = ["branding", "SaaS"]
 stack = ["Theming", "Web Components", "TypeScript"]
 glyph = "RL"
 color = "#E8590C"

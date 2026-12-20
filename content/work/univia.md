@@ -5,6 +5,7 @@ tagline = "Web accessibility checks for small businesses."
 summary = "A web accessibility app for small businesses: Lighthouse audits on desktop and mobile, a reader for ADA demand letters, and weekly monitoring with a fix tracker and a printable remediation record."
 when = "November 2026"
 role = "Product design + build"
+topics = ["small business", "compliance"]
 stack = ["Accessibility", "WCAG 2.2", "React + MUI"]
 glyph = "UV"
 color = "#F83800"

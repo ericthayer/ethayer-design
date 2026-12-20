@@ -5,6 +5,7 @@ tagline = "One year of work, three advent calendars, 24 doors each."
 summary = "Three calendars read one shared file of 24 projects: The Tower, an Escher-style tower drawn in code; Boardwalk ’26, an 8-bit side-scroller; and a calm bento wall of doors. Every door holds a project, and the Tower and Boardwalk ask a Laws of UX question to open early."
 when = "December 2026"
 role = "Concept, design + build"
+topics = ["games", "entertainment"]
 stack = ["TypeScript", "Web Components", "GSAP", "PWA"]
 glyph = "26"
 color = "#6844FC"
