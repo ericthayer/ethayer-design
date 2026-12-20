@@ -398,9 +398,9 @@
 @mixin focus-pink {
   &:hover,
   &:focus {
-    color: hotpink;
+    color: #639;
     .icon {
-      fill: hotpink;
+      fill: #639;
     }
   }
 }

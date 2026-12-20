@@ -1,5 +1,7 @@
-// Design-systems timeline on /work/. Two companies side by side when the section is wide,
-// stacked when it is narrow. Reuses the résumé button and Roboto/KO type patterns.
+// Design-systems timeline on /about/. One row per company: when the section is wide, the
+// company header (name, role, summary, actions) sits in a sticky left column beside its
+// entries; when narrow, it stacks above them. Rows never sit side by side, so companies with
+// different entry counts can't leave one column short or misalign their actions.
 
 .ds-timeline {
   container-type: inline-size;
@@ -21,14 +23,43 @@
 
   @media (max-width: $break-992 - .01) { padding-inline: 0; }
 
-  @container (min-width: 58rem) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ds-timeline__company {
+  border-top: 2px solid #222;
+  padding-top: 1.25em;
+
+  @container (min-width: 48rem) {
+    align-items: start;
+    column-gap: 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 }
 
 .ds-timeline__company-head {
-  border-bottom: 2px solid #222;
-  padding-bottom: 1em;
+  padding-bottom: 1.5em;
+
+  @container (min-width: 48rem) {
+    padding-bottom: 0;
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.ds-timeline__list {
+  // Wide rows: start the first entry level with the company name.
+  @container (min-width: 48rem) {
+    > .ds-timeline__entry:first-child {
+      padding-top: .4em;
+
+      &::before { top: .65em; }
+    }
+  }
+}
+
+.ds-timeline__actions {
+  margin-top: 1.25em !important;
 }
 
 .ds-timeline__name {
@@ -103,4 +134,3 @@
   margin: 0 0 .5em;
 }
 
-.ds-timeline__more { margin-top: 1.5em !important; }

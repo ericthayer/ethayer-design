@@ -1,11 +1,28 @@
 {{ partial "1_elements/head.html" . }}
 <!-- Header -->
-<header id="site-header" class="site-header {{ .Params.headerStyle }}" role="banner">      
+<header id="site-header" class="site-header {{ .Params.headerStyle }}" role="banner">
     {{ partial "2_components/menus/demo-menu.html" . }}
 </header>
-<main id="main" class="main-content main-content flex flex-grow-1 ai-center pt-pb-4 pr-pl-2" role="main">
-  {{ partial "2_components/media-video-motion-demo.html" . }}
+<main id="main" class="main-content reel-page" role="main">
+  <section class="reel-stage bg-dark hero-graphite" aria-labelledby="reel-title">
+    <div class="reel-wrap">
+      <p class="reel-kicker">Editing &amp; Motion</p>
+      <h1 id="reel-title" class="reel-title">{{ .Params.headline | default "Motion Reel" }}</h1>
+      <p class="reel-sub">{{ .Params.subtitle }}</p>
+      {{ partial "2_components/media-video-motion-demo.html" . }}
+    </div>
+  </section>
+  <section class="reel-meta" aria-label="Reel details">
+    <dl class="reel-wrap">
+      <div><dt>Runtime</dt><dd>0:53</dd></div>
+      <div><dt>Role</dt><dd>Editor &amp; Motion Designer</dd></div>
+      <div><dt>Format</dt><dd>HD on Vimeo</dd></div>
+    </dl>
+  </section>
+  <nav class="reel-wrap button-group reel-cta" aria-label="Next steps">
+    <a class="btn btn--lg" href="{{ "contact/" | relURL }}">Hire Me</a>
+    <a class="btn btn--lg btn--secondary" href="{{ "work/" | relURL }}">See Design Work</a>
+  </nav>
   {{ .Content }}
 </main>
-{{ partial "1_elements/wip-icon.html" . }}
 {{ partial "4_templates/footer.html" . }}

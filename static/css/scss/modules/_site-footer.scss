@@ -4,3 +4,23 @@
     @include mw-100p;
   }
 }
+
+// Under 600px: icons on top, copyright below, always one column.
+@media (max-width: 37.4375em) {
+  .site-footer .contact-banner > .flex {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 1.25em;
+
+    .contact-nav,
+    p.copyrights {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+
+    p.copyrights {
+      text-align: center;
+    }
+  }
+}

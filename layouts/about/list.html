@@ -9,7 +9,14 @@
       <h2 id="about-summary" class="about-page__label">Summary</h2>
       <div>
         <p class="about-page__lead">{{ $r.summary }}</p>
-        <p>I started out in San Diego as a <a href="{{ "demo/" | relURL }}">post-production artist</a>. Since moving to Denver I have worked with <a href="https://www.linkedin.com/in/ethayerdesign/">small and large companies</a>, with a focus on UI/UX design and front-end development.</p>
+        <nav class="about-page__actions button-group" aria-label="Next steps">
+          <a class="btn" href="{{ "resume/" | relURL }}">View Resume</a>
+          <a class="btn btn--secondary" href="{{ "contact/" | relURL }}">Contact</a>
+        </nav>
+        <aside class="about-page__origin" aria-labelledby="about-origin">
+          <h3 id="about-origin" class="about-page__origin-label">Where I Started</h3>
+          <p>I started out in San Diego as a <a href="{{ "demo/" | relURL }}">post-production artist</a>. Since moving to Denver I have worked with <a href="https://www.linkedin.com/in/ethayerdesign/">small and large companies</a>, with a focus on UI/UX design and front-end development.</p>
+        </aside>
         <ul class="resume__highlights" aria-label="Highlights">
           {{ range $r.highlights }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span>{{ with .company }} <span class="resume__highlight-company">{{ . }}</span>{{ end }}</li>{{ end }}
         </ul>
@@ -44,10 +51,6 @@
       {{ partial "3_modules/ds-timeline.html" . }}
     </div>
 
-    <nav class="about-page__actions button-group button-group--lg" aria-label="Next steps">
-      <a class="resume__button" href="{{ "resume/" | relURL }}">View Resume</a>
-      <a class="resume__button resume__button--ghost" href="{{ "contact/" | relURL }}">Contact</a>
-    </nav>
   </div>
   {{ .Content }}
 </main>

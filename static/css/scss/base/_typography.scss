@@ -137,9 +137,9 @@ p {
   // }
 }
 
-p a:hover,
+p a:not(.btn):hover,
 p:focus,
-a:focus {
+a:not(.btn):focus {
   @include focus-pink;
   text-shadow: none;
 }
@@ -232,7 +232,7 @@ p ol {
 }
 
 %disclaimer {
-  color: hotpink;
+  color: #639;
   font-size: 1rem;
   font-family: $sans-serif; //font-style: italic;
 }

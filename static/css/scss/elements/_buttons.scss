@@ -1,59 +1,11 @@
 button {
-  border-radius: .35rem;
+  border-radius: 0;
   border: none;
   line-height: normal;
   padding-top: .5em;
   @include pr-1;
   padding-bottom: .45em;
   @include pl-1;
-}
-
-.submit-button {
-  //@include bg-trans;
-  //background: linear-gradient(to bottom, #EEE 10%, #BBB 100%);
-  background: linear-gradient(to bottom, #EEE 0%, #DDD 100%);
-  color: #555;
-  overflow: hidden;
-  @include relative;
-  text-shadow: .05rem .05rem 0 #E3E3E3;
-  box-shadow: 0 .1rem .2rem 0 transparent;
-  //box-shadow: 0 .1rem .2rem 0 #AAA;
-  transition: background .4s ease, color .4s ease, box-shadow .4s ease, text-shadow .4s ease;
-
-  span {
-    color: currentColor;
-    position: relative;
-    z-index: 2;
-  }
-
-  &::after {
-    //border-radius: .35rem;
-    @include pseudo-bg;
-    background: linear-gradient(to bottom, #EEE 10%, #BBB 100%);
-    background: $link;
-    opacity: 0;
-    top: 100%;
-    left: 0;
-    z-index: 0;
-    transition: .4s ease;
-  }
-
-  &:hover,
-  &:focus {
-    //box-shadow: 0 .1rem .2rem 0 #EEE;
-    color: #FFF;
-    text-shadow: none;
-
-    &::after {
-      opacity: 1;
-      top: 0;
-    }
-  }
-
-  &:focus {
-    outline: -moz-focus-ring-color auto 5px;
-    outline: -webkit-focus-ring-color auto 5px;
-  }
 }
 
 .offline-btn {
@@ -97,4 +49,102 @@ button {
       bottom: 0;
     }
   }
+}
+// Buttons: one base, three emphasis levels, two sizes. See /mnt/project-files/button-audit/.
+// - Primary (.btn): the one next step in a region. Never two side by side.
+// - Secondary (.btn--secondary): alternatives beside a primary, or the main action inside content.
+// - Tertiary (.btn--tertiary): "read more" links inside content; text with an arrow, no box.
+// Sizes use rem so a button never grows with the section's type (.btn--lg for section-end groups).
+// Hover and focus always fill brand purple; 2px radius (--radius-sm); no shadows, no per-project accent
+// (half the project accents fail 4.5:1 under white text).
+
+:root { --radius-sm: 2px; } // buttons, form fields, button-like links
+
+.btn {
+  @include fonts-loaded-Roboto;
+  --btn-bg: #222;
+  --btn-edge: #222;
+  --btn-ink: #FFF;
+  align-items: center;
+  background: var(--btn-bg);
+  box-shadow: none;
+  color: var(--btn-ink);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 1rem;
+  gap: .45em;
+  justify-content: center;
+  line-height: 1.2;
+  min-height: unquote("max(44px, 2.75rem)");
+  padding: .5em 1.1em;
+  text-decoration: none;
+  text-shadow: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+
+  &:visited { color: var(--btn-ink); }
+
+  &:hover,
+  &:focus-visible {
+    --btn-bg: #639;
+    --btn-edge: #639;
+    --btn-ink: #FFF;
+    color: var(--btn-ink);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #639;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+
+  // Progressive enhancement: trim the font's built-in leading so the label sits optically
+  // centered (Chrome 133+, Safari 18.2+). Others keep line-height centering; min-height holds the size.
+  @supports (text-box: trim-both cap alphabetic) {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+// Ties normalize's `html [type="button"]` reset and wins by order, so <a> and <button> match.
+:is(a, button).btn {
+  border: 2px solid var(--btn-edge);
+  border-radius: var(--radius-sm, 2px);
+}
+
+.btn--secondary {
+  --btn-bg: transparent;
+  --btn-ink: #222;
+}
+
+.btn--tertiary {
+  --btn-bg: transparent;
+  --btn-edge: transparent;
+  --btn-ink: #222;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+
+  &::after { content: "\2192"; text-decoration: none; transition: transform .15s ease; }
+
+  &:hover,
+  &:focus-visible {
+    --btn-bg: transparent;
+    --btn-edge: transparent;
+    --btn-ink: #639;
+    text-decoration: underline;
+  }
+
+  &:hover::after { transform: translateX(.2em); }
+
+  @media (prefers-reduced-motion: reduce) { &::after { transition: none; } }
+}
+
+.btn--lg {
+  font-size: 1.2rem;
+  min-height: unquote("max(48px, 3.25rem)");
+  padding: .65em 1.5em;
+
+  &.btn--tertiary { padding-inline: 0; }
 }

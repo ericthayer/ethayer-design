@@ -1,0 +1,31 @@
+// Hero palettes. One class per palette goes in a page's headerStyle (with "small bg-dark").
+// --hero-1 is the dark end (left, behind the title); --hero-2 is the light end (right).
+// White text on --hero-2 is at least 4.5:1 for every palette. The mobile menu reuses the vars.
+// Progressive enhancement: oklab interpolation where supported, sRGB elsewhere.
+
+@mixin hero-palette($dark, $light) {
+  --hero-1: #{$dark};
+  --hero-2: #{$light};
+  background: linear-gradient(270deg, $light 10%, $dark 100%) !important;
+
+  @supports (background: linear-gradient(in oklab, red, blue)) {
+    background: linear-gradient(270deg in oklab, $light 10%, $dark 100%) !important;
+  }
+}
+
+.hero-cobalt   { @include hero-palette(#0B1F4B, #2F6FED); }
+.hero-ember    { @include hero-palette(#4A1111, #C8420F); }
+.hero-teal     { @include hero-palette(#06323D, #12807A); }
+.hero-forest   { @include hero-palette(#0F2A1D, #2E7D4F); }
+.hero-graphite { @include hero-palette(#17171C, #4B4B57); }
+
+// Brand palettes, sampled from each company's own product UI.
+.hero-brand-cobank        { @include hero-palette(#041D39, #1F6A94); }  // cobank.design navy + blue
+.hero-brand-healthscholars { @include hero-palette(#0A2F31, #237071); } // healthscholars.com teal
+
+// Original site gradient (home), blue on the left.
+.hero-original {
+  --hero-1: #{$purple};
+  --hero-2: #{$blue};
+  background: linear-gradient(90deg, $blue 0%, $purple 90%) !important;
+}

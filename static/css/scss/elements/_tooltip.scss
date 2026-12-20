@@ -13,7 +13,7 @@
 }
 
 @mixin tooltip {
-  background-color: hotpink;
+  background-color: #639;
   color: #FFF;
   //display: none;
   font-size: 1.25rem;
@@ -38,7 +38,7 @@
     display: inline-block;
     position: absolute;
     border: 8px solid transparent;
-    border-top-color: hotpink;
+    border-top-color: #639;
     bottom: -16px;
     left: calc(50% - 8px);
   }

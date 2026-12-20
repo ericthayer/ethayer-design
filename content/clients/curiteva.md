@@ -11,7 +11,7 @@ workType = "Freelance"
 stack = ["Front end"]
 color = "#1565C0"
 weight = 9
-headerStyle = "small bg-dark gradient-blue-purple-270"
+headerStyle = "small bg-dark hero-graphite"
 image = "/images/clients/curiteva-hero.webp"
 imageAlt = "Curiteva: the home page hero"
 

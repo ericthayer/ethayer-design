@@ -33,6 +33,7 @@
     font-size: 3.5rem;
     font-weight: 400;
     line-height: 1;
+    text-wrap: balance; // even lines, never a one-word last line (pretty still left orphans on 2-line titles)
 
     abbr[title] {
       text-decoration: none;
@@ -40,6 +41,8 @@
   }
 
   .subtitle {
+    max-width: unquote("min(34em, 40rem)"); // ~65 characters a line, also for larger subtitle sizes; centered from 992px
+    text-wrap: pretty;
 
     a {
       background-image: none;
@@ -84,11 +87,14 @@
   @media (min-width: $break-992) { text-align: center; }
 }
 
-// Larger screens: 25% more vertical padding in the heroes (4em -> 5em).
-@media (min-width: $break-992) {
-  .banner-headline.pt-pb-4,
-  .banner-headline .pt-pb-4 {
-    padding-top: 5em;
-    padding-bottom: 5em;
+// Hero vertical white space: 5.5em on phones and tablets, 7em from 992px (was 4em / 5em).
+.banner-headline.pt-pb-4,
+.banner-headline .pt-pb-4 {
+  padding-top: 5.5em;
+  padding-bottom: 5.5em;
+
+  @media (min-width: $break-992) {
+    padding-top: 7em;
+    padding-bottom: 7em;
   }
 }

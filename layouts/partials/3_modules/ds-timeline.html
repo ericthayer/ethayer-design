@@ -8,12 +8,17 @@
     <p class="ds-timeline__intro">{{ .intro }}</p>
     <div class="ds-timeline__companies">
       {{ range .companies }}
+      {{ $co := . }}
       <article class="ds-timeline__company" aria-labelledby="ds-{{ .id }}">
         <header class="ds-timeline__company-head">
           <h3 id="ds-{{ .id }}" class="ds-timeline__name">{{ .name }}</h3>
           <p class="ds-timeline__role">{{ .role }}</p>
           <p class="ds-timeline__dates">{{ .dates }}</p>
           <p class="ds-timeline__summary">{{ .summary }}</p>
+          <div class="ds-timeline__actions button-group">
+            {{ with .deepDive }}<a class="btn btn--secondary" href="{{ . | relURL }}" aria-label="Full Story: {{ $co.name }}">Full Story</a>{{ end }}
+            {{ if .caseStudy }}<a class="btn btn--tertiary" href="{{ .caseStudy | relURL }}">{{ .caseStudyLabel }}</a>{{ end }}
+          </div>
         </header>
         <ol class="ds-timeline__list">
           {{ range .entries }}
@@ -25,10 +30,6 @@
           </li>
           {{ end }}
         </ol>
-        <p class="ds-timeline__more button-group button-group--lg">
-          {{ with .deepDive }}<a class="resume__button" href="{{ . | relURL }}">Full Story</a>{{ end }}
-          {{ if .caseStudy }}<a class="resume__button resume__button--ghost" href="{{ .caseStudy | relURL }}">{{ .caseStudyLabel }}</a>{{ end }}
-        </p>
       </article>
       {{ end }}
     </div>
