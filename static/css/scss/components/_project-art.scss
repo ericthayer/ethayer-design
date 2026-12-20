@@ -103,19 +103,6 @@
 .pattern-board { --pattern: url("/images/patterns/board.svg"); }
 .pattern-tides { --pattern: url("/images/patterns/tides.svg"); }
 
-.media-univia .project-card__img { transform: scale(1.58); transform-origin: 20% 41%; }
-.media-solving-ux .project-card__img { transform: scale(1.88); transform-origin: 37% 16%; }
-.media-frontend-academy .project-card__img { transform: scale(1.63); transform-origin: 51% 37%; }
-.media-lit-fiber .project-card__img { transform: scale(1.45); transform-origin: 18% 68%; }
-.media-motion-ui .project-card__img { transform: scale(1.47); transform-origin: 3% 26%; }
-.media-right-label .project-card__img { transform: scale(1.32); transform-origin: 5% 39%; }
-.media-rundown .project-card__img { transform: scale(1.55); transform-origin: 37% 0%; }
-.media-agents-config .project-card__img { transform: scale(1.43); transform-origin: 12% 24%; }
-.media-slack-water .project-card__img { transform: scale(1.68); transform-origin: 18% 90%; }
-.media-agentic-orchestrator .project-card__img { transform: scale(1.12); transform-origin: 49% 71%; }
-
-.media-advent-2026 .project-card__img { object-position: center; }
-
 // Keep the phone at the same right inset and size for all projects.
 .case-study .case-study__hero-shot { border-radius: 10px; }
 @media (max-width: 991.98px) {
@@ -137,47 +124,4 @@
     object-position: left center;
   }
   .media-advent-2026 .case-study__hero-shot { object-position: center; }
-}
-
-// Keep source order. The fourth tile spans two rows beside a stacked pair.
-@media (min-width: 1401px) {
-  .recent-work .project-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-auto-flow: row;
-  }
-  .recent-work .project-card { grid-column: span 4; }
-  .recent-work .project-card:nth-child(6n+2) { grid-column: span 5; }
-  .recent-work .project-card:nth-child(6n+3) { grid-column: span 3; }
-  .recent-work .project-card:nth-child(12n+4) { grid-column: span 6; grid-row: span 2; }
-  .recent-work .project-card:nth-child(12n+5),
-  .recent-work .project-card:nth-child(12n+6) {
-    display: grid;
-    grid-template-columns: 42% minmax(0, 1fr);
-    grid-column: span 6;
-  }
-  .recent-work .project-card:nth-child(12n+5) .project-card__poster,
-  .recent-work .project-card:nth-child(12n+6) .project-card__poster { aspect-ratio: auto; }
-  .recent-work .project-card:nth-child(6n+1):nth-last-child(2),
-  .recent-work .project-card:nth-child(6n+2):last-child { grid-column: span 6; }
-  .recent-work .project-card:nth-child(6n+3) .project-card__poster { aspect-ratio: 4 / 3; }
-  .recent-work .project-card:nth-child(6n+1) .project-card__poster { aspect-ratio: 3 / 2; }
-  .recent-work .media-slack-water .project-card__img { transform: none; object-position: 13% center; }
-
-  .recent-work .media-univia .project-card__img,
-  .recent-work .media-lit-fiber .project-card__img { object-position: left center; }
-  .recent-work .media-solving-ux .project-card__img {
-    transform: scale(1.48);
-    transform-origin: 32% 18%;
-    object-position: 39% center;
-  }
-  .recent-work .media-motion-ui .project-card__poster { background: #0d1712; }
-  .recent-work .media-motion-ui .project-card__img { transform: none; object-fit: contain; object-position: center; }
-  .recent-work .project-card:nth-child(12n+10) { grid-column: span 5; }
-  .recent-work .project-card:nth-child(12n+12) { grid-column: span 3; }
-  .recent-work .project-card:nth-child(12n+11) .project-card__poster { aspect-ratio: 3 / 2; }
-  .recent-work .project-card:nth-child(12n+12) .project-card__poster { aspect-ratio: 4 / 3; }
-  .recent-work .media-right-label .project-card__img { object-position: left center; transform: scale(1.21); }
-  .recent-work .media-agents-config .project-card__img { object-position: left center; transform: scale(1.16); }
-  .work-tabs .project-card:nth-child(6n+1):nth-last-child(2) .project-card__poster { aspect-ratio: 16 / 9; }
-  #product .project-card:nth-child(12n+5) .project-card__img { object-position: left center; }
 }

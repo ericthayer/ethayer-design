@@ -1,11 +1,16 @@
 {{/* Project card. Context: a page in the "work" section. */}}
 {{ $id := printf "card-%s" (.File.ContentBaseName | urlize) }}
-<article class="project-card media-{{ .File.ContentBaseName | urlize }}" style="--accent: {{ .Params.color | default "#639" | safeCSS }}; --vt: shot-{{ .File.ContentBaseName | urlize }}" aria-labelledby="{{ $id }}">
+{{ $print := index site.Data.posters .File.ContentBaseName }}
+<article class="project-card media-{{ .File.ContentBaseName | urlize }}" style="--accent: {{ .Params.color | default "#639" | safeCSS }}; --vt: shot-{{ .File.ContentBaseName | urlize }}{{ with $print }}; --paper: {{ .paper | safeCSS }}; --ink: {{ .ink | safeCSS }}; --px: {{ .x | safeCSS }}; --py: {{ .y | safeCSS }}{{ end }}" aria-labelledby="{{ $id }}">
   <div class="project-card__poster" aria-hidden="true">
+    {{ with $print }}
+      <span class="project-card__img project-card__print print-{{ .sheet }}"></span>
+    {{ else }}
     {{ with .Params.cardImage | default .Params.image }}
       <img class="project-card__img" src="{{ . }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
     {{ else }}
       <span class="project-card__glyph">{{ .Params.glyph }}</span>
+    {{ end }}
     {{ end }}
   </div>
   <div class="project-card__body">
@@ -13,11 +18,13 @@
     <h3 class="project-card__title" id="{{ $id }}">
       <a class="project-card__link" href="{{ .RelPermalink }}">{{ .Params.headline }}</a>
     </h3>
+    <div class="project-card__details"><div>
     <p class="project-card__tagline">{{ .Params.tagline }}</p>
     {{ with .Params.stack }}
     <ul class="project-card__tags" aria-label="Tools and topics">
       {{ range . }}<li>{{ . }}</li>{{ end }}
     </ul>
     {{ end }}
+    </div></div>
   </div>
 </article>
