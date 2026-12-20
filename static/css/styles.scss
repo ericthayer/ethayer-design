@@ -295,12 +295,17 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   text-decoration: none;
 }
 
+/* Alternate in menu order (About, Work, Tools, Contact) and between timeline heroes. */
+#site-header:is(.pattern-frames, .pattern-tides, .pattern-fields, .pattern-board) {
+  --swirl-turn: 180deg;
+}
 /* Use the interests wave where no project image crosses the banner edge. */
 #site-header:has(> .banner-headline):not(:has(~ #main > .case-study .case-study__hero))::after {
   content: "";
   position: absolute;
   inset: auto 0 -1px;
   height: clamp(1.5rem, 4vw, 4rem);
+  transform: rotateY(var(--swirl-turn, 0deg));
   pointer-events: none;
   background: #fcfcfc;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62C210 -52 368 96 575 51S862 3 1000 32V100H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
