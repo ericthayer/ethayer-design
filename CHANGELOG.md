@@ -1,5 +1,26 @@
 # Changelog
 
+## [6.2.0](https://github.com/ericthayer/ethayer-design/compare/v6.1.0...v6.2.0) (2026-12-20)
+
+
+### Features
+
+* **home:** Focus ticker, Core Strengths section and a larger hero headline ([6b6f482](https://github.com/ericthayer/ethayer-design/commit/6b6f48255f8583016ead8facbfb9dd8cb71abc4e))
+* How it went on Integrity, DMNS, MAD-RAMPS, Merchants and HS library ([#7](https://github.com/ericthayer/ethayer-design/issues/7)) ([1e39f32](https://github.com/ericthayer/ethayer-design/commit/1e39f3246d7b4755e1a1f127b24b8f4c21bef2c1))
+* **menu:** side-panel site menu ([6b6f482](https://github.com/ericthayer/ethayer-design/commit/6b6f48255f8583016ead8facbfb9dd8cb71abc4e))
+* **portfolio:** expose five read-only WebMCP tools ([b795a4f](https://github.com/ericthayer/ethayer-design/commit/b795a4ff9ef48b54fb6741867c407b457816072e))
+* **theme:** DM Sans type, size-aware line-height and wave edges on header and footer ([6b6f482](https://github.com/ericthayer/ethayer-design/commit/6b6f48255f8583016ead8facbfb9dd8cb71abc4e))
+* unified button system, hero palettes and timeline redesign ([#10](https://github.com/ericthayer/ethayer-design/issues/10)) ([f8e1c14](https://github.com/ericthayer/ethayer-design/commit/f8e1c14238228bf4cfe4709eaae5d10602890794))
+* **work:** Showcase tab of creative CodePen projects ([6b6f482](https://github.com/ericthayer/ethayer-design/commit/6b6f48255f8583016ead8facbfb9dd8cb71abc4e))
+
+
+### Bug fixes
+
+* **css:** make styles.scss compile under Hugo 0.127 ([#15](https://github.com/ericthayer/ethayer-design/issues/15)) ([bd7c87f](https://github.com/ericthayer/ethayer-design/commit/bd7c87fd6014eec4b3a9cebeb7852c5d694a1c44))
+* generic Visit Live Site label on case-study CTAs ([#12](https://github.com/ericthayer/ethayer-design/issues/12)) ([b99ecde](https://github.com/ericthayer/ethayer-design/commit/b99ecdedd7fdb1d52abadb57daeaa98300d016a3))
+* point CoBank link to the component library site ([#14](https://github.com/ericthayer/ethayer-design/issues/14)) ([2aaa869](https://github.com/ericthayer/ethayer-design/commit/2aaa869ffa3ea1c5dc1f7da01ff430c554e71219))
+* **timeline:** split end-of-story links into back and forward ([6b6f482](https://github.com/ericthayer/ethayer-design/commit/6b6f48255f8583016ead8facbfb9dd8cb71abc4e))
+
 ## [6.1.0](https://github.com/ericthayer/ethayer-design/compare/v6.0.0...v6.1.0) (2026-12-19)
 
 
