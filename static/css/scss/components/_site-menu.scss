@@ -100,7 +100,7 @@ site-menu[collapsible] {
     @include gradient-purple-blue-45;
     background:
       linear-gradient(rgba(#1b1a1a, .35), rgba(#1b1a1a, .6)),
-      linear-gradient(160deg, $purple 10%, $blue 100%) !important;
+      linear-gradient(160deg, var(--hero-1, $purple) 10%, var(--hero-2, $blue) 100%) !important;
     align-items: stretch;
     clip-path: inset(0 0 100% 0);
     flex-direction: column;

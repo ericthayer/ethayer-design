@@ -11,7 +11,7 @@ workType = "Freelance"
 stack = ["Sketch", "Web design"]
 color = "#E07A1F"
 weight = 8
-headerStyle = "small bg-dark gradient-blue-purple-270"
+headerStyle = "small bg-dark hero-graphite"
 image = "/images/clients/merchants-hero.webp"
 imageAlt = "Merchants: the home page hero"
 
