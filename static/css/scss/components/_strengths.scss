@@ -5,8 +5,12 @@
 // its own bottom padding, so this adds little above itself.
 
 .strengths {
-  padding-block: #{"clamp(1rem, 2vw, 2rem)"} #{"clamp(3.5rem, 7vw, 6.5rem)"};
+  padding-block: 0 #{"clamp(5rem, 10vw, 9rem)"};
 }
+
+// Recent Work's own bottom padding is the gap above; the hero section that
+// wraps it drops its padding so the two don't stack.
+section.home-intro:has(+ .strengths) { padding-bottom: 0; }
 
 .strengths__header {
   margin-bottom: #{"clamp(2.5rem, 5vw, 4rem)"};
