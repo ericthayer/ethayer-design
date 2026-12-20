@@ -194,3 +194,80 @@
 }
 /* A cached pre-panel module appends a second button outside the nav. */
 .main-menu site-menu:has(.menu-disclosure) > button.folio-trigger { display:none }
+
+/* Use the existing variable face for page titles, including before fonts-loaded. */
+#site-header .banner-headline h1, .inquiry h2, .interests h2 {
+  font-family:"Instrument Sans",system-ui,sans-serif;
+  font-weight:700; font-stretch:100%; letter-spacing:-.035em;
+  line-height:1.04; text-shadow:none; text-wrap:balance; overflow-wrap:anywhere;
+}
+#site-header .banner-headline h1 { font-size:clamp(2.4rem,1.25rem + 4.6vw,6rem); max-width:100% }
+#site-header .banner-headline .subtitle { text-shadow:none; text-wrap:pretty }
+.inquiry, .interests {
+  width:92%; max-width:71rem; margin-inline:auto; padding-block:clamp(3rem,7vw,7rem);
+  color:#182820; font-family:"Instrument Sans",system-ui,sans-serif; font-stretch:100%;
+}
+.inquiry { display:grid; align-items:start; gap:clamp(2rem,6vw,6rem) }
+.inquiry h2, .interests h2 { font-size:clamp(2rem,1.35rem + 2.45vw,3.75rem); margin:0 }
+.inquiry-intro p, .interests > p { margin:1rem 0; max-width:36ch; line-height:1.5; font-size:clamp(1.0625rem,1rem + .35vw,1.3rem) }
+.inquiry-intro a { color:#195e43; font-weight:600; text-underline-offset:.23em; overflow-wrap:anywhere }
+#contact-form.inquiry-form {
+  display:grid; grid-template-columns:minmax(0,1fr);
+  gap:1.4rem 1.25rem; min-width:0; margin:0; padding:0;
+}
+.inquiry-form .inquiry-wide { grid-column:1/-1 }
+.inquiry-form label { display:block; margin:0 0 .5rem; font:600 1rem/1.4 "Instrument Sans",system-ui,sans-serif }
+.inquiry-form label span { font-size:.9375rem; font-weight:400; color:#52625a }
+.inquiry-form :is(input,textarea) {
+  box-sizing:border-box; width:100%; display:block; margin:0; padding:.85rem 1rem;
+  background:white; border:1px solid #7a8980; border-radius:6px;
+  font:400 1.0625rem/1.45 "Instrument Sans",system-ui,sans-serif; color:#17251e; box-shadow:none;
+}
+.inquiry-form textarea { resize:vertical; min-height:8rem }
+.inquiry-form :is(input,textarea):hover { border-color:#1b563e }
+.inquiry-form :is(input,textarea):user-invalid { border:2px solid #a42729 }
+.inquiry-form button {
+  display:flex; justify-content:space-between; align-items:center; gap:2rem; min-height:3.5rem;
+  padding:.9rem 1.35rem; border:0; border-radius:6px; background:#174c36; color:white;
+  font:600 1.0625rem/1.35 "Instrument Sans",system-ui,sans-serif; cursor:pointer;
+}
+.inquiry-form button:hover { background:#0f2a1d }
+.inquiry :is(a,button,input,textarea):focus-visible { outline:3px solid #20694c; outline-offset:3px }
+.interests { border-top:1px solid #c6d1cb }
+.interests > p { max-width:none }
+.interests ul {
+  display:grid; list-style:none; margin:clamp(2.5rem,5vw,5rem) 0 0; padding:0;
+  gap:clamp(2.75rem,6vw,5.5rem) clamp(3rem,7vw,7rem);
+}
+.interests li {
+  display:grid; grid-template-columns:clamp(2.5rem,4vw,3.5rem) minmax(0,1fr);
+  align-items:start; gap:clamp(1rem,2vw,1.8rem); padding:0; margin:0;
+  font-size:clamp(1rem,.95rem + .2vw,1.125rem); line-height:1.62; color:#38493f; text-wrap:pretty;
+}
+.interests li svg { width:100%; height:auto; color:#1b6347 }
+.interests strong { display:block; font-size:clamp(1.25rem,1rem + .65vw,1.5rem); font-weight:650;
+  line-height:1.2; letter-spacing:-.025em; margin-bottom:.75rem; color:#182820; text-wrap:balance }
+@media (min-width:36em) {
+  #contact-form.inquiry-form { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .inquiry-form button { justify-self:start }
+}
+@media (min-width:54em) {
+  .inquiry { grid-template-columns:minmax(0,2fr) minmax(0,3fr) }
+  .interests ul { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width:30em) {
+  body:has(.inquiry, .home-intro) .site-footer .has-tooltip:last-child .icon-tooltip { left:auto; right:-.5rem }
+  body:has(.inquiry, .home-intro) .site-footer .has-tooltip:last-child .icon-tooltip::before { left:auto; right:.75rem }
+}
+.home-intro .home-role {
+  color:#47545b; font-size:clamp(.9375rem,.825rem + .3vw,1.125rem); font-weight:550;
+  margin:0 0 1.25rem; text-wrap:balance;
+}
+.home-intro #work {
+  font:700 clamp(2.125rem,1rem + 3.8vw,4.75rem)/1.04 "Instrument Sans",system-ui,sans-serif;
+  letter-spacing:-.04em; max-width:24ch; margin:0 auto 1.5rem; text-wrap:balance;
+}
+.home-intro .home-intro__text {
+  max-width:58ch; margin:0 auto 1.25rem; line-height:1.5; text-wrap:pretty;
+}
+.home-intro .home-resume { display:inline-block; font-weight:600; text-underline-offset:.2em; margin-bottom:2rem }

@@ -1,0 +1,27 @@
+<section id="contact" class="inquiry" aria-labelledby="inquiry-heading">
+  <div class="inquiry-intro">
+    <h2 id="inquiry-heading">{{ .Params.contactHeading }}</h2>
+    <p>Tell me about the project, the role, or the problem you’re working on.</p>
+    <a href="mailto:ethayer.design@gmail.com">ethayer.design@gmail.com</a>
+  </div>
+  <form id="contact-form" class="inquiry-form is-open" name="contact" method="post" action="/thank-you/" netlify-honeypot="bot-field" netlify aria-labelledby="inquiry-heading">
+    <div>
+      <label for="Name">Your name</label>
+      <input id="Name" name="Name" type="text" autocomplete="name" required>
+    </div>
+    <div>
+      <label for="Email">Email address</label>
+      <input id="Email" name="Email" type="email" autocomplete="email" required>
+    </div>
+    <div class="inquiry-wide">
+      <label for="Phone">Phone <span>(optional)</span></label>
+      <input id="Phone" name="Phone" type="tel" autocomplete="tel">
+    </div>
+    <div class="inquiry-wide">
+      <label for="Message">Message <span>(optional)</span></label>
+      <textarea id="Message" name="Message" rows="5"></textarea>
+    </div>
+    <p hidden><label>Leave this blank <input name="bot-field" autocomplete="off" tabindex="-1"></label></p>
+    <button class="inquiry-wide" type="submit">Send message <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </form>
+</section>
