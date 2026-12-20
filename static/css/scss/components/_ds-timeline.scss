@@ -37,6 +37,10 @@
   }
 }
 
+.ds-timeline__company + .ds-timeline__company {
+  padding-top: calc(1.25em + 1rem);
+}
+
 .ds-timeline__company-head {
   padding-bottom: 1.5em;
 
@@ -134,3 +138,16 @@
   margin: 0 0 .5em;
 }
 
+
+.ds-timeline__company-head .resume__highlights {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.5em;
+}
+.about-page__career-note {
+  grid-column: 1 / -1;
+  margin-top: .3em;
+  font-size: .9em;
+}
+@media (max-height: 36em) {
+  .ds-timeline__company-head { position: static; }
+}

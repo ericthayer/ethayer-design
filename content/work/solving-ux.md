@@ -1,17 +1,18 @@
 +++
+walkthroughs = true
+topics = ["enterprise software"]
 title = "Solving UX · Case Study · Eric Thayer"
 headline = "Solving UX"
 tagline = "Enterprise UI problems, audited and solved."
 summary = "A pattern library of audited enterprise UI problems and their accessible, reusable React solutions, with an audit worksheet."
 when = "November 2026"
 role = "Design + build"
-topics = ["enterprise software"]
 stack = ["Accessibility", "React", "Patterns"]
 glyph = "UX"
 color = "#0058F8"
 adventDay = 3
 weight = 3
-headerStyle = "small bg-dark hero-graphite"
+headerStyle = "small bg-dark hero-graphite hero-pattern pattern-flow"
 image = "/images/advent/day-03.webp"
 imageAlt = "Solving UX: the pattern library home page with categories and pattern cards"
 phone = "/images/work/solving-ux-phone.webp"
@@ -58,10 +59,14 @@ processTitle = "How the library changed"
   body = "The file upload pattern makes the native file input the main path and treats dropping files as an enhancement, which covers WCAG 2.5.7 Dragging Movements."
 
 [[gallery]]
-  src = "/images/advent/day-03-2.webp"
-  alt = "Solving UX: the Audit worksheet for logging findings by severity"
+  src = "/images/work/solving-ux-1.webp"
+  slice = "/images/work/solving-ux-1-mobile.webp"
+  video = "/images/work/solving-ux-1.webm"
+  alt = "Review the fields for logging a finding in the audit worksheet."
 
 [[gallery]]
-  src = "/images/advent/day-03-3.webp"
-  alt = "Solving UX: the annotated code walkthrough for the approval workflow pattern"
+  src = "/images/work/solving-ux-2.webp"
+  slice = "/images/work/solving-ux-2-mobile.webp"
+  video = "/images/work/solving-ux-2.webm"
+  alt = "Compare code, walkthrough and accessibility tabs for an approval workflow."
 +++

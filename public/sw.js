@@ -21,7 +21,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(PRECACHE)
       .then(cache => cache.addAll(PRECACHE_URLS))
-      .then(self.skipWaiting())
+      .then(() => self.skipWaiting())
   )
 })
 
@@ -39,19 +39,19 @@ self.addEventListener('activate', event => {
   )
 })
 
-// The fetch handler: network-first for pages and styles so new deploys show up
-// on the next visit; cache-first for everything else (images, fonts, scripts).
-// Falls back to the cache when offline.
+// Menu modules have stable URLs and must track the deployed markup and styles.
+// Prefer fresh code online, keeping the last working copy available offline.
 self.addEventListener('fetch', event => {
   const { request } = event
   if (request.method !== 'GET' || !request.url.startsWith(self.location.origin)) return
 
-  const networkFirst = request.mode === 'navigate' || request.destination === 'style'
+  const networkFirst = request.mode === 'navigate' || request.destination === 'style' ||
+    new URL(request.url).pathname.startsWith('/js/site-menu/')
 
   const fromNetwork = () => fetch(request).then(response => {
     if (response.ok) {
       const copy = response.clone()
-      caches.open(RUNTIME).then(cache => cache.put(request, copy))
+      event.waitUntil(caches.open(RUNTIME).then(cache => cache.put(request, copy)))
     }
     return response
   })

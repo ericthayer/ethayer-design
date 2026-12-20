@@ -1,7 +1,25 @@
 .site-footer {
   margin-top: auto;
+  background-color: #1f6e7f;
+  color: #fff;
+
   .container {
     @include mw-100p;
+    padding-inline: 1em;
+  }
+
+  p.copyrights,
+  a {
+    color: inherit;
+  }
+
+  .nav-icons a .icon {
+    fill: currentColor;
+  }
+
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
 }
 
@@ -12,6 +30,16 @@
     flex-wrap: nowrap;
     align-items: stretch;
     gap: 1.25em;
+
+    .has-tooltip:last-child .icon-tooltip {
+      left: auto;
+      right: -.5rem;
+
+      &::before {
+        left: auto;
+        right: .75rem;
+      }
+    }
 
     .contact-nav,
     p.copyrights {

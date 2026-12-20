@@ -1,0 +1,16 @@
+// Keep the phone at the same right inset and size for all projects.
+.case-study .case-study__hero-shot { aspect-ratio: 16 / 9; object-fit: cover; object-position: center top; border-radius: 10px; }
+@media (max-width: 991.98px) {
+  .case-study .case-study__phone { right: 4%; bottom: -28%; width: 24%; }
+  .case-study .case-study__hero.has-phone { margin-bottom: 23%; }
+}
+
+// Light bezel for phones overlapping dark desktop screenshots.
+.media-univia .case-study__phone,
+.media-agentic-orchestrator .case-study__phone,
+.media-right-label .case-study__phone,
+.media-solving-ux .case-study__phone,
+.media-motion-ui .case-study__phone,
+.media-lit-fiber .case-study__phone {
+  border-color: var(--case-surface, #fcfcfc);
+}

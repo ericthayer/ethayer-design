@@ -1,18 +1,18 @@
 +++
+topics = ["AI", "developer tools"]
 title = "Agentic Orchestrator · Case Study · Eric Thayer"
 headline = "Agentic Orchestrator"
 tagline = "A spec-driven starter for AI coding agents."
 summary = "A Vite and React 19 starter where nine rule files and a spec for every component tell your coding agent how to build, before it writes a line."
 when = "November 2026"
 role = "Design + build"
-topics = ["AI", "developer tools"]
 stack = ["AI tooling", "React 19", "Specs"]
 glyph = "AO"
 color = "#F8B800"
 adventDay = 4
 tool = true
 weight = 4
-headerStyle = "small bg-dark hero-graphite"
+headerStyle = "small bg-dark hero-graphite hero-pattern pattern-orbit"
 image = "/images/advent/day-04.webp"
 imageAlt = "Agentic Orchestrator: the agentic-orchestrator.netlify.app home page"
 phone = "/images/work/agentic-orchestrator-phone.webp"
@@ -22,6 +22,7 @@ linkLabel = "Visit agentic-orchestrator.netlify.app"
 
 lesson = "Write down why, not just what. The reason for a change is the part an agent, or a teammate, needs most."
 
+walkthroughs = true
 processStyle = "notes"
 processTitle = "Two versions, one idea"
 processIntro = "What the January build taught the November one."
@@ -59,11 +60,16 @@ processIntro = "What the January build taught the November one."
   when = "November 2026"
   body = "The first version in January was a single landing page with a particle hero and 3D sections. In November I rebuilt it as a six-page site that teaches the workflow itself."
 
-[[gallery]]
-  src = "/images/advent/day-04-2.webp"
-  alt = "Agentic Orchestrator: the Method page on agentic-orchestrator.netlify.app"
 
 [[gallery]]
-  src = "/images/advent/day-04-3.webp"
-  alt = "Agentic Orchestrator: the Case study page on agentic-orchestrator.netlify.app"
+  src = "/images/work/ao-method.webp"
+  slice = "/images/work/ao-method-mobile.webp"
+  video = "/images/work/ao-method.webm"
+  alt = "The Method view shows which files define rules, component specs and agent skills."
+
+[[gallery]]
+  src = "/images/work/ao-case-study.webp"
+  slice = "/images/work/ao-case-study-mobile.webp"
+  video = "/images/work/ao-case-study.webm"
+  alt = "Follow four stages of the project, from loose prompts to reusable components."
 +++

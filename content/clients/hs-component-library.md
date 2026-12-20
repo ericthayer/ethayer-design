@@ -11,7 +11,7 @@ workType = "Full-time"
 stack = ["Vue.js", "Vuetify", "Storybook"]
 color = "#2E7D32"
 weight = 2
-headerStyle = "small bg-dark hero-graphite"
+headerStyle = "small bg-dark hero-graphite hero-pattern pattern-modules"
 image = "/images/clients/hs-hero.webp"
 imageAlt = "Health Scholars Component Library: the HSPagination docs page in Storybook"
 

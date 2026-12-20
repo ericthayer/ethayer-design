@@ -1,17 +1,18 @@
 +++
+walkthroughs = true
+topics = ["education", "animation"]
 title = "Motion UI · Case Study · Eric Thayer"
 headline = "Motion UI"
 tagline = "A field guide to the View Transitions API."
 summary = "VT/LAB, a field guide to the View Transitions API: ten interactive experiments with real browser transitions, accessible patterns and copyable code."
 when = "November 2026"
 role = "Design + build"
-topics = ["education", "animation"]
 stack = ["View Transitions", "Motion", "CSS"]
 glyph = "VT"
 color = "#3CBCFC"
 adventDay = 8
 weight = 6
-headerStyle = "small bg-dark hero-graphite"
+headerStyle = "small bg-dark hero-graphite hero-pattern pattern-frames"
 image = "/images/advent/day-08.webp"
 imageAlt = "Motion UI: the motion-ui.netlify.app home page"
 phone = "/images/work/motion-ui-phone.webp"
@@ -52,10 +53,14 @@ processTitle = "Notes from the lab"
   body = "Native transition snapshots and the pagination slide drew outside the preview frame, and the frame's border disappeared mid-transition. Both had to be contained."
 
 [[gallery]]
-  src = "/images/advent/day-08-2.webp"
-  alt = "Motion UI: the Mechanics section, one update in three moments"
+  src = "/images/work/motion-ui-1.webp"
+  slice = "/images/work/motion-ui-1-mobile.webp"
+  video = "/images/work/motion-ui-1.webm"
+  alt = "Compare list reordering, layout changes and filtering in the playground."
 
 [[gallery]]
-  src = "/images/advent/day-08-3.webp"
-  alt = "Motion UI: the Workbench with the Gallery swap experiment and its code"
+  src = "/images/work/motion-ui-2.webp"
+  slice = "/images/work/motion-ui-2-mobile.webp"
+  video = "/images/work/motion-ui-2.webm"
+  alt = "Explore the gallery swap example, its code and accessibility guidance."
 +++

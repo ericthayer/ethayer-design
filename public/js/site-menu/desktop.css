@@ -1,0 +1,133 @@
+/* Shared full-screen navigation */
+button.folio-trigger:is(:hover,:focus-visible,:active) { background:#171c29; color:white }
+.folio-open { overflow:hidden }
+dialog.folio-menu {
+  --gap:clamp(.5rem,.72vw,.875rem);
+  --ease:cubic-bezier(.2,.76,.22,1);
+  --display:knockout-29,"Instrument Sans",sans-serif;
+  --menu-ink:#1f6e80;
+  box-sizing:border-box; position:fixed; inset:0; margin:auto; border:none;
+  width:calc(100% - 2 * var(--gap)); height:calc(100dvh - 2 * var(--gap)); max-width:none; max-height:none; padding:var(--gap);
+  background:#eee; color:white; overflow:auto; overscroll-behavior:contain;
+}
+.folio-menu[open] { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) }
+.folio-menu::backdrop { background:rgb(0 0 0 / 70%) }
+.folio-menu a, .folio-menu button {
+  margin:0; padding:0; color:white; text-decoration:none; background:none; border:0;
+  border-radius:0; cursor:pointer; text-align:left; font:inherit; letter-spacing:normal;
+}
+.folio-index {
+  display:grid; gap:var(--gap); grid-template-rows:auto 1fr auto; overflow:auto;
+  /* Keep the 3px keyboard outline and its 2px offset inside the scroll area. */
+  margin:-5px; padding:5px;
+}
+.folio-bar, .folio-footer { padding-inline:.5rem }
+.folio-bar {
+  display:flex; align-items:center; justify-content:space-between; gap:.7rem;
+  padding-block:clamp(.2rem,.6vh,.5rem);
+}
+.folio-bar :is(.folio-brand,.folio-close) { color:var(--menu-ink); text-decoration:none }
+.folio-bar :is(.folio-brand,.folio-close):is(:hover,:focus-visible) { color:#171c29 }
+.folio-brand { display:grid; place-items:center; min-height:44px; width:min(52%,13rem) }
+.folio-brand .alt-logo { display:block; width:100%; height:auto; fill:currentColor }
+.folio-menu .folio-close {
+  display:flex; align-items:center; gap:.55rem; font:400 1.125rem/1 var(--display);
+  letter-spacing:.06em; text-transform:uppercase; min-height:44px;
+}
+.folio-close [aria-hidden] { font:300 1.9rem/1 Arial,sans-serif }
+.folio-sections {
+  margin:0; display:grid; gap:var(--gap);
+  grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(7rem,1fr);
+}
+.folio-menu .folio-tile {
+  position:relative; isolation:isolate; overflow:hidden; overflow-wrap:anywhere;
+  font:400 clamp(1.65rem,4vw,4.5rem)/1.05 var(--display);
+  padding:clamp(.8rem,2vw,2.25rem); padding-bottom:3.75rem;
+  color:white;
+}
+/* Carry the destination hero artwork into each link. */
+.folio-tile[href="/about/"] {
+  --hero-1:#0b1f4b; --hero-2:#2f6fed; --art:url(/images/patterns/routes.svg);
+}
+.folio-tile[href="/work/"] {
+  --hero-1:#4a1111; --hero-2:#c8420f; --art:url(/images/patterns/frames.svg);
+}
+.folio-menu .folio-tile[href="/tools/"] {
+  --hero-1:#30133e; --hero-2:#7341b9; --art:url(/images/patterns/modules.svg);
+  background:linear-gradient(110deg,var(--hero-1),#50226f 48%,var(--hero-2));
+}
+.folio-tile[href="/contact/"] {
+  --hero-1:#0f2a1d; --hero-2:#2e7d4f; --art:url(/images/patterns/tides.svg);
+}
+.folio-menu .folio-tile {
+  background:linear-gradient(115deg,var(--hero-1,#171c29),var(--hero-2,#12807a));
+}
+.folio-tile::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:var(--art) right center / 295% 115% no-repeat;
+  mask-image:linear-gradient(135deg,transparent 14%,black 70%); opacity:.56;
+}
+.folio-arrow {
+  position:absolute; bottom:clamp(.65rem,1.65vw,2rem); right:clamp(.65rem,1.65vw,2rem);
+  display:flex; align-items:center; justify-content:center; width:clamp(2.35rem,4vw,4rem); aspect-ratio:1;
+  background:white; color:#171c29; pointer-events:none;
+}
+.folio-arrow svg { display:block; width:62%; height:auto }
+.folio-tile[aria-current]:not([aria-current="false"]) .folio-arrow,
+.folio-tile:is(:hover,:focus-visible,:active) .folio-arrow { background:#171c29; color:white }
+.folio-footer {
+  display:flex; align-items:center; justify-content:space-between; gap:.4rem;
+  color:#171c29;
+}
+.folio-footer .nav-icons ul {
+  display:flex; flex-wrap:wrap; gap:.15rem; padding:0; margin:0; list-style:none;
+}
+.folio-footer .nav-icons li { margin:0; padding:0 }
+.folio-footer .icon-link {
+  display:grid; place-items:center; width:44px; height:44px; font-size:1.4rem; color:var(--menu-ink);
+}
+.folio-footer .icon-link .icon { fill:currentColor; width:1em; height:1em }
+.folio-footer .icon-link:is(:hover,:focus-visible) { color:white; background:#171c29 }
+.folio-footer .copyrights { margin:0; font-size:clamp(.875rem,1.1vw,1rem); color:#171c29 }
+.folio-footer .copyrights a {
+  color:var(--menu-ink); text-decoration:underline; text-underline-offset:.2em;
+}
+.folio-footer .copyrights a:hover { text-decoration-thickness:2px }
+.folio-menu :is(button,a):focus-visible {
+  outline:3px solid white; outline-offset:-5px; box-shadow:inset 0 0 0 7px #171c29;
+}
+.folio-menu :is(.copyrights a,.folio-close,.folio-brand):focus-visible { outline:3px solid #171c29; outline-offset:2px; box-shadow:none }
+@media (max-width:47.999em) {
+  dialog.folio-menu {
+    width:100%; height:100dvh;
+    padding:max(var(--gap),env(safe-area-inset-top)) max(var(--gap),env(safe-area-inset-right))
+            max(var(--gap),env(safe-area-inset-bottom)) max(var(--gap),env(safe-area-inset-left));
+  }
+  .folio-menu .folio-tile { font-size:clamp(1.65rem,6vw,2.5rem) }
+  .folio-tile::before { background-size:355% 86% }
+}
+@media (max-width:47.999em), (max-height:29em) {
+  .folio-index { grid-template-rows:auto 1fr }
+  .folio-footer { display:none }
+}
+@media (max-height:25em) {
+  .folio-bar { padding-block:0 }
+  .folio-sections { grid-auto-rows:minmax(5.5rem,1fr) }
+  .folio-menu .folio-tile { padding:.4rem .7rem 3rem; font-size:1.55rem }
+  .folio-arrow { bottom:.4rem; right:.5rem; width:2rem }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .folio-tile { animation:folio-in .46s var(--ease) both }
+  .folio-tile:nth-child(3) { animation-delay:75ms }
+  .folio-sections .folio-tile:nth-child(2) { animation-delay:55ms }
+  .folio-sections .folio-tile:last-child { animation-delay:95ms }
+  .folio-tile::before, .folio-close [aria-hidden] { transition:transform .55s var(--ease) }
+  .folio-tile:hover::before { transform:scale(1.045) }
+  .folio-close:hover [aria-hidden] { transform:rotate(90deg) }
+  .folio-menu, .folio-menu::backdrop { transition:opacity .24s, display .24s allow-discrete, overlay .24s allow-discrete }
+  .folio-menu:not([open]), .folio-menu:not([open])::backdrop { opacity:0 }
+}
+@keyframes folio-in {
+  from { opacity:0; transform:translateY(.65rem) }
+  to { opacity:1; transform:none }
+}

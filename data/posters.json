@@ -1,0 +1,142 @@
+{
+  "univia": {
+    "sheet": "series",
+    "x": "0.0%",
+    "y": "0.0%",
+    "paper": "#df9077",
+    "ink": "#14161b"
+  },
+  "cobank-ds": {
+    "sheet": "series",
+    "x": "33.33333%",
+    "y": "0.0%",
+    "paper": "#c0cfad",
+    "ink": "#14161b"
+  },
+  "solving-ux": {
+    "sheet": "series",
+    "x": "66.66667%",
+    "y": "0.0%",
+    "paper": "#b8accd",
+    "ink": "#14161b"
+  },
+  "agentic-orchestrator": {
+    "sheet": "series",
+    "x": "100.0%",
+    "y": "0.0%",
+    "paper": "#1c222e",
+    "ink": "#ffffff"
+  },
+  "slack-water": {
+    "sheet": "series",
+    "x": "0.0%",
+    "y": "33.33333%",
+    "paper": "#334e73",
+    "ink": "#ffffff"
+  },
+  "motion-ui": {
+    "sheet": "series",
+    "x": "33.33333%",
+    "y": "33.33333%",
+    "paper": "#ebdcc4",
+    "ink": "#14161b"
+  },
+  "lit-fiber": {
+    "sheet": "series",
+    "x": "66.66667%",
+    "y": "33.33333%",
+    "paper": "#212521",
+    "ink": "#ffffff"
+  },
+  "frontend-academy": {
+    "sheet": "series",
+    "x": "100.0%",
+    "y": "33.33333%",
+    "paper": "#e6c4bb",
+    "ink": "#14161b"
+  },
+  "advent-2026": {
+    "sheet": "series",
+    "x": "0.0%",
+    "y": "66.66667%",
+    "paper": "#eadfc9",
+    "ink": "#14161b"
+  },
+  "rundown": {
+    "sheet": "series",
+    "x": "33.33333%",
+    "y": "66.66667%",
+    "paper": "#9cbea3",
+    "ink": "#14161b"
+  },
+  "right-label": {
+    "sheet": "series",
+    "x": "66.66667%",
+    "y": "66.66667%",
+    "paper": "#a1c9ce",
+    "ink": "#14161b"
+  },
+  "agents-config": {
+    "sheet": "series",
+    "x": "100.0%",
+    "y": "66.66667%",
+    "paper": "#28212b",
+    "ink": "#ffffff"
+  },
+  "hs-component-library": {
+    "sheet": "series",
+    "x": "0.0%",
+    "y": "100.0%",
+    "paper": "#e8dfcb",
+    "ink": "#14161b"
+  },
+  "mad-ramps": {
+    "sheet": "series",
+    "x": "33.33333%",
+    "y": "100.0%",
+    "paper": "#d68570",
+    "ink": "#14161b"
+  },
+  "figma-design-template": {
+    "sheet": "series",
+    "x": "66.66667%",
+    "y": "100.0%",
+    "paper": "#cfbfda",
+    "ink": "#14161b"
+  },
+  "nyt-ui": {
+    "sheet": "series",
+    "x": "100.0%",
+    "y": "100.0%",
+    "paper": "#e6dfd1",
+    "ink": "#14161b"
+  },
+  "dmns": {
+    "sheet": "studio",
+    "x": "0.0%",
+    "y": "0.0%",
+    "paper": "#e8c583",
+    "ink": "#14161b"
+  },
+  "sublist": {
+    "sheet": "studio",
+    "x": "100.0%",
+    "y": "0.0%",
+    "paper": "#e4beb3",
+    "ink": "#14161b"
+  },
+  "merchants": {
+    "sheet": "studio",
+    "x": "0.0%",
+    "y": "100.0%",
+    "paper": "#b8cfd3",
+    "ink": "#14161b"
+  },
+  "curiteva": {
+    "sheet": "studio",
+    "x": "100.0%",
+    "y": "100.0%",
+    "paper": "#1b4545",
+    "ink": "#ffffff"
+  }
+}

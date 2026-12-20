@@ -1,16 +1,17 @@
 +++
+walkthroughs = true
+topics = ["games", "entertainment"]
 title = "Advent 2026 · Case Study · Eric Thayer"
 headline = "Advent 2026"
 tagline = "One year of work, three advent calendars, 24 doors each."
 summary = "Three calendars read one shared file of 24 projects: The Tower, an Escher-style tower drawn in code; Boardwalk ’26, an 8-bit side-scroller; and a calm bento wall of doors. Every door holds a project, and the Tower and Boardwalk ask a Laws of UX question to open early."
 when = "December 2026"
 role = "Concept, design + build"
-topics = ["games", "entertainment"]
 stack = ["TypeScript", "Web Components", "GSAP", "PWA"]
 glyph = "26"
 color = "#6844FC"
 weight = 9
-headerStyle = "small bg-dark hero-graphite"
+headerStyle = "small bg-dark hero-graphite hero-pattern pattern-calendar"
 image = "/images/advent/advent-boardwalk.webp"
 cardImage = "/images/advent/advent-atlas-grid.webp"
 imageAlt = "Boardwalk ’26: a pixel-art boardwalk at sunset with a skater at the start line"
@@ -73,10 +74,14 @@ processIntro = "Most of the work was keeping three calendars in step."
   body = "Atlas did not open past days on load the way Tower and Boardwalk did, and Boardwalk cropped 16:9 screenshots on phones. Sound effects ship off by default."
 
 [[gallery]]
-  src = "/images/advent/advent-tower.webp"
-  alt = "The Tower: a black and white Escher-style tower over a checkered floor"
+  src = "/images/work/advent-2026-1.webp"
+  slice = "/images/work/advent-2026-1-mobile.webp"
+  video = "/images/work/advent-2026-1.webm"
+  alt = "Open the story behind the tower and its winding staircase."
 
 [[gallery]]
-  src = "/images/advent/advent-atlas.webp"
-  alt = "The bento calendar: a wall of colored project tiles, one door per day"
+  src = "/images/work/advent-2026-2.webp"
+  slice = "/images/work/advent-2026-2-mobile.webp"
+  video = "/images/work/advent-2026-2.webm"
+  alt = "Open the first calendar door to explore Univia, then return to the grid."
 +++

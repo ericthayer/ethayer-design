@@ -1,0 +1,8 @@
+{{- $detail := .image -}}
+{{- $art := printf "/images/details/%s.svg" .slug -}}
+{{- if and (or (not $detail) (eq $detail .src)) (fileExists (printf "static%s" $art)) -}}
+  {{- $detail = $art -}}
+{{- end -}}
+{{- if and $detail (ne $detail .src) -}}
+<span class="case-study__detail" aria-hidden="true"><img src="{{ $detail }}" alt="" loading="lazy" decoding="async"></span>
+{{- end -}}
