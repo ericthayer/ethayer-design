@@ -146,17 +146,17 @@
 /* Use the existing variable face for page titles, including before fonts-loaded. */
 #site-header .banner-headline h1, .inquiry h2, .interests h2 {
   font-family:"Instrument Sans",system-ui,sans-serif;
-  font-weight:700; font-stretch:100%; letter-spacing:-.035em;
+  font-weight:700; font-stretch:100%; letter-spacing:-.02em;
   line-height:1.04; text-shadow:none; text-wrap:balance; overflow-wrap:anywhere;
 }
-#site-header .banner-headline h1 { font-size:clamp(2.4rem,1.25rem + 4.6vw,6rem); max-width:100% }
+#site-header .banner-headline h1 { font-size:clamp(2.125rem,1.25rem + 3.6vw,4.75rem); max-width:100% }
 #site-header .banner-headline .subtitle { text-shadow:none; text-wrap:pretty }
 .inquiry, .interests {
   width:92%; max-width:71rem; margin-inline:auto; padding-block:clamp(3rem,7vw,7rem);
   color:#182820; font-family:"Instrument Sans",system-ui,sans-serif; font-stretch:100%;
 }
 .inquiry { display:grid; align-items:start; gap:clamp(2rem,6vw,6rem) }
-.inquiry h2, .interests h2 { font-size:clamp(2rem,1.35rem + 2.45vw,3.75rem); margin:0 }
+.inquiry h2, .interests h2 { font-size:clamp(1.875rem,1.25rem + 1.8vw,2.875rem); margin:0 }
 .inquiry-intro p, .interests > p { margin:1rem 0; max-width:36ch; line-height:1.5; font-size:clamp(1.0625rem,1rem + .35vw,1.3rem) }
 .inquiry-intro a { color:#195e43; font-weight:600; text-underline-offset:.23em; overflow-wrap:anywhere }
 #contact-form.inquiry-form {
@@ -193,8 +193,8 @@
   font-size:clamp(1rem,.95rem + .2vw,1.125rem); line-height:1.62; color:#38493f; text-wrap:pretty;
 }
 .interests li svg { width:100%; height:auto; color:#1b6347 }
-.interests strong { display:block; font-size:clamp(1.25rem,1rem + .65vw,1.5rem); font-weight:650;
-  line-height:1.2; letter-spacing:-.025em; margin-bottom:.75rem; color:#182820; text-wrap:balance }
+.interests strong { display:block; font-size:clamp(1.125rem,1rem + .4vw,1.3125rem); font-weight:650;
+  line-height:1.25; letter-spacing:-.015em; margin-bottom:.75rem; color:#182820; text-wrap:balance }
 @media (min-width:36em) {
   #contact-form.inquiry-form { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .inquiry-form button { justify-self:start }
