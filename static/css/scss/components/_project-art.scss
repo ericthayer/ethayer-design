@@ -1,5 +1,5 @@
 // Keep the phone at the same right inset and size for all projects.
-.case-study .case-study__hero-shot { aspect-ratio: 16 / 9; object-fit: contain; border-radius: 10px; }
+.case-study .case-study__hero-shot { aspect-ratio: 16 / 9; object-fit: cover; object-position: center top; border-radius: 10px; }
 @media (max-width: 991.98px) {
   .case-study .case-study__phone { right: 4%; bottom: -28%; width: 24%; }
   .case-study .case-study__hero.has-phone { margin-bottom: 23%; }
