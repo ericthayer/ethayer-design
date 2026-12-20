@@ -24,6 +24,7 @@
   .case-study__detail { display:block; position:relative; flex:1; overflow:hidden }
   .case-study__detail img { position:absolute; inset:0; height:100%; object-fit:cover; object-position:50% 0 }
   .case-study__plate--offset .case-study__detail img { object-position:68% center }
+  .case-study__detail img[src^="/images/details/"] { width:100%; object-position:center }
   .media-agentic-orchestrator .case-study__plate .case-study__detail img { object-position:top center; object-fit:contain }
 }
 .case-study .process-log {
@@ -32,7 +33,11 @@
 }
 .case-study .process-log::before {
   content:""; position:absolute; z-index:-1; inset:0 auto 0 50%; width:101cqi; transform:translateX(-50%);
-  border-radius:58% 42% 63% 37% / 3.8% 2% 4% 2%;
+  --edge:clamp(3rem,6cqi,7rem);
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62C210 -52 368 96 575 51S862 3 1000 32V100H0Z'/%3E%3C/svg%3E") center top / 100% var(--edge) no-repeat,
+    linear-gradient(black,black) center / 100% calc(100% - 2 * var(--edge) + 2px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V42C817 175 589 -2 421 37S129 119 0 63Z'/%3E%3C/svg%3E") center bottom / 100% var(--edge) no-repeat;
   background:#f3f3f3; background:color-mix(in srgb,var(--accent) 6%,#f7f7f7);
 }
 .case-study .process-log--notes::before { background:#191b24 }

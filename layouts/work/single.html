@@ -62,7 +62,7 @@
         {{ else }}
         <img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" loading="lazy" decoding="async">
         {{ end }}
-        <figcaption>{{ .alt }}{{ partial "2_components/plate-detail.html" (.slice | default $.Params.phone | default .src) }}</figcaption>
+        <figcaption>{{ .alt }}{{ partial "2_components/plate-detail.html" (dict "image" (.slice | default $.Params.phone) "src" .src "slug" (printf "%s-primary" ($.File.ContentBaseName | urlize))) }}</figcaption>
       </figure>
       {{ end }}{{ end }}
 
@@ -78,7 +78,7 @@
         {{ else }}
         <img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" loading="lazy" decoding="async">
         {{ end }}
-        <figcaption>{{ .alt }}{{ partial "2_components/plate-detail.html" (.slice | default .src) }}</figcaption>
+        <figcaption>{{ .alt }}{{ partial "2_components/plate-detail.html" (dict "image" .slice "src" .src "slug" (printf "%s-secondary" ($.File.ContentBaseName | urlize))) }}</figcaption>
       </figure>
       {{ end }}{{ end }}
 
