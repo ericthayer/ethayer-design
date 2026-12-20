@@ -8,7 +8,7 @@
     <section class="about-page__section about-page__intro" aria-labelledby="about-summary">
       <h2 id="about-summary" class="about-page__label">Summary</h2>
       <div>
-        <p class="about-page__lead">{{ $r.summary }}</p>
+        <p class="about-page__lead">{{ .Params.intro }}</p>
       </div>
     </section>
 
@@ -40,11 +40,9 @@
         </li>
         {{ end }}
       </ol>
-      <nav class="about-page__actions button-group" aria-label="Next steps">
-        <a class="btn" href="{{ "resume/" | relURL }}">View Resume</a>
-        <a class="btn btn--secondary" href="{{ "contact/" | relURL }}">Contact</a>
-      </nav>
     </section>
+
+    {{ partial "3_modules/about-strengths.html" . }}
 
     <div class="about-page__timeline">
       {{ partial "3_modules/ds-timeline.html" . }}

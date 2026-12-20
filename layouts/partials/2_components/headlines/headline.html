@@ -3,5 +3,11 @@
   <div class="container flex-grow-1 flex flex-d-col ai-center jc-center pt-pb-4 md-pr-pl-2 lg-pr-pl-3">
     <h1 class="">{{ .Params.headline }}</h1>
     <p class="subtitle mb-0 {{ .Params.subtitleStyle }}">{{ .Params.subtitle }}</p>
+    {{ if .Params.aboutActions }}
+      <nav class="about-page__actions button-group" aria-label="Next steps">
+        <a class="btn" href="{{ "resume/" | relURL }}">View Resume</a>
+        <a class="btn btn--secondary" href="{{ "contact/" | relURL }}">Contact</a>
+      </nav>
+    {{ end }}
   </div>
 </section>
