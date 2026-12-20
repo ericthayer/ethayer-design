@@ -24,30 +24,53 @@ function tile([label, href, image]) {
   return link;
 }
 
-/** Enhance the existing links only on desktop. The mobile custom element owns smaller sizes.
+/** One dialog for every viewport, using the header's original button and links.
  * @param {HTMLElement} menu
  */
-export function mountDesktopMenu(menu) {
+export function mountPanelMenu(menu, indexNumber = 0) {
   const links = [...menu.querySelectorAll('.nav-main__link')];
-  const wide = matchMedia('(min-width: 48em)');
-  if (!links.length || !window.HTMLDialogElement) return;
+  const fallback = menu.querySelector('.menu-disclosure');
+  const summary = fallback?.querySelector('summary');
   const trigger = document.createElement('button');
-  trigger.className = 'folio-trigger';
-  trigger.setAttribute('aria-haspopup', 'dialog');
-  trigger.innerHTML = '<span class="menu-toggle__icon" aria-hidden="true"><span></span></span><span class="menu-toggle__label">Menu</span>';
+  if (!summary || !links.length || !window.HTMLDialogElement) return false;
+  trigger.type = 'button';
+  trigger.className = 'menu-toggle';
+  trigger.innerHTML = summary.innerHTML;
+  trigger.setAttribute('aria-expanded','false');
+  const header = menu.closest('header');
+  const theme = getComputedStyle(header);
   const dialog = document.createElement('dialog');
+  dialog.id = 'folio-menu-' + indexNumber;
+  for (const prop of ['--hero-1', '--hero-2', '--pattern']) {
+    const value = theme.getPropertyValue(prop);
+    if (value) dialog.style.setProperty(prop, value);
+  }
   dialog.className = 'folio-menu';
   dialog.setAttribute('aria-label', 'Site navigation');
   dialog.innerHTML = `
     <div class="folio-index">
-      <button class="folio-close" autofocus>Close <span aria-hidden="true">×</span></button>
+      <div class="folio-bar">
+        <a href="/" aria-label="Eric Thayer home" class="folio-brand">Eric Thayer</a>
+        <button class="folio-close" autofocus><span aria-hidden="true">×</span> Close</button>
+      </div>
       <nav aria-label="Main sections"></nav>
-      <div class="folio-social"><a href="/">Home</a><a href="${linkedin}">LinkedIn</a><a href="${github}">GitHub</a></div>
+      <div class="folio-social"><a href="${linkedin}">LinkedIn</a><a href="${github}">GitHub</a></div>
     </div>
-    <nav class="folio-panel" id="folio-panel" hidden></nav>`;
+    <nav class="folio-panel" id="folio-panel-${indexNumber}" hidden></nav>`;
   const index = dialog.querySelector('.folio-index');
   const nav = index.querySelector('nav');
   const panel = dialog.querySelector('.folio-panel');
+  const logo = header.querySelector('.site-title svg')?.cloneNode(true);
+  if (logo) {
+    logo.querySelectorAll('title,desc').forEach(node => node.remove());
+    logo.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+    logo.setAttribute('aria-hidden','true');
+    index.querySelector('.folio-brand').replaceChildren(logo);
+  }
+  function report(open) {
+    trigger.setAttribute('aria-expanded', String(open));
+    menu.dispatchEvent(new CustomEvent('site-menu:toggle', {detail:{open}, bubbles:true}));
+  }
   let active;
   let initial, current;
   function select(button, items) {
@@ -74,13 +97,14 @@ export function mountDesktopMenu(menu) {
     if (link.hasAttribute('aria-current')) current = {button, items};
     button.onclick = event => {
       select(button, items);
-      if (event.detail === 0) panel.firstElementChild.focus({preventScroll:true});
+      if (event.detail === 0) panel.firstElementChild.focus();
     };
     nav.append(button);
   }
   const dismiss = () => {
     if (!dialog.open) return;
     dialog.close();
+    report(false);
     active?.setAttribute('aria-expanded', 'false');
     active = undefined;
     panel.hidden = true;
@@ -92,6 +116,8 @@ export function mountDesktopMenu(menu) {
     const start = current || initial;
     if (start) select(start.button, start.items);
     dialog.showModal();
+    dialog.scrollTop = 0;
+    report(true);
     document.documentElement.classList.add('folio-open');
   };
   dialog.oncancel = event => { event.preventDefault(); dismiss(); };
@@ -105,9 +131,14 @@ export function mountDesktopMenu(menu) {
       if (event.key === 'Escape') dismiss();
     }
   };
-  wide.addEventListener('change', dismiss);
   window.addEventListener('pagehide', dismiss);
   document.body.append(dialog);
-  menu.append(trigger);
-  menu.classList.add('has-folio');
+  trigger.setAttribute('aria-controls', dialog.id);
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.classList.add('folio-trigger');
+  const focused = fallback.contains(document.activeElement);
+  fallback.replaceWith(trigger);
+  if (focused) trigger.focus({preventScroll:true});
+  if (fallback.open) trigger.click();
+  return true;
 }
