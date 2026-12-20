@@ -41,7 +41,7 @@ export function mountPanelMenu(menu, indexNumber = 0) {
   const theme = getComputedStyle(header);
   const dialog = document.createElement('dialog');
   dialog.id = 'folio-menu-' + indexNumber;
-  for (const prop of ['--hero-1', '--hero-2', '--pattern']) {
+  for (const prop of ['--hero-1', '--hero-2']) {
     const value = theme.getPropertyValue(prop);
     if (value) dialog.style.setProperty(prop, value);
   }
@@ -53,12 +53,21 @@ export function mountPanelMenu(menu, indexNumber = 0) {
         <a href="/" aria-label="Eric Thayer home" class="folio-brand">Eric Thayer</a>
         <button class="folio-close" autofocus><span aria-hidden="true">×</span> Close</button>
       </div>
-      <nav aria-label="Main sections"></nav>
-      <div class="folio-social"><a href="${linkedin}">LinkedIn</a><a href="${github}">GitHub</a></div>
+      <nav class="folio-sections" aria-label="Main sections"></nav>
+      <nav class="folio-mobile" aria-label="Main sections"></nav>
+      <div class="folio-footer"></div>
     </div>
     <nav class="folio-panel" id="folio-panel-${indexNumber}" hidden></nav>`;
   const index = dialog.querySelector('.folio-index');
-  const nav = index.querySelector('nav');
+  const nav = index.querySelector('.folio-sections');
+  const mobile = index.querySelector('.folio-mobile');
+  const footer = index.querySelector('.folio-footer');
+  for (const source of document.querySelectorAll('.site-footer .contact-nav, .site-footer .copyrights')) {
+    const copy = source.cloneNode(true);
+    copy.querySelector('nav')?.setAttribute('aria-label', 'Social and email links');
+    copy.querySelectorAll('.icon-tooltip').forEach(el => el.remove());
+    footer.append(copy);
+  }
   const panel = dialog.querySelector('.folio-panel');
   const logo = header.querySelector('.site-title svg')?.cloneNode(true);
   if (logo) {
@@ -83,6 +92,11 @@ export function mountPanelMenu(menu, indexNumber = 0) {
     panel.hidden = false;
   }
   for (const link of links) {
+    const direct = document.createElement('a');
+    direct.href = link.href;
+    direct.textContent = link.textContent.trim();
+    if (link.hasAttribute('aria-current')) direct.setAttribute('aria-current', 'page');
+    mobile.append(direct);
     const items = groups[link.pathname];
     if (!items) {
       nav.append(link.cloneNode(true));
@@ -112,7 +126,6 @@ export function mountPanelMenu(menu, indexNumber = 0) {
     document.documentElement.classList.remove('folio-open');
   };
   trigger.onclick = () => {
-    if (!index.querySelector('.folio-tile')) index.append(tile(['Contact', '/contact/', art.coast]));
     const start = current || initial;
     if (start) select(start.button, start.items);
     dialog.showModal();
@@ -131,6 +144,12 @@ export function mountPanelMenu(menu, indexNumber = 0) {
       if (event.key === 'Escape') dismiss();
     }
   };
+  // A rotation can hide the currently focused navigation group.
+  window.matchMedia('(max-width:47.999em)').addEventListener('change', () => {
+    if (dialog.open && !document.activeElement?.getClientRects().length) {
+      index.querySelector('.folio-close').focus();
+    }
+  });
   window.addEventListener('pagehide', dismiss);
   document.body.append(dialog);
   trigger.setAttribute('aria-controls', dialog.id);
