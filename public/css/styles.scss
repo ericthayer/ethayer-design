@@ -216,7 +216,7 @@
 }
 /* When this section ends the page it runs straight into the footer: no
    bottom wave or margin, so the footer's own wave meets the pink. */
-.interests:last-child { margin-bottom:0; padding-bottom:calc(var(--swirl) + #{"clamp(2rem,4vw,4rem)"}) }
+.interests:last-child { margin-bottom:0; padding-bottom:calc(1.4 * (var(--swirl) + #{"clamp(2rem,4vw,4rem)"})) }
 .interests:last-child::before {
   mask:
     var(--wave-top) center top / 100% var(--edge) no-repeat,
