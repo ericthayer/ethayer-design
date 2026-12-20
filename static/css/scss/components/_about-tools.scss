@@ -84,6 +84,21 @@
   }
 }
 
+.about-page__focus a {
+  color: #1f6e80;
+  text-decoration: underline;
+  text-decoration-thickness: .06em;
+  text-underline-offset: .15em;
+}
+.about-page__focus a:is(:hover, :focus-visible) {
+  color: #639;
+  text-decoration-thickness: .1em;
+}
+.about-page__focus a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 .about-page__career {
   list-style: none;
   margin: 0;

@@ -286,3 +286,24 @@
   max-width:58ch; margin:0 auto 1.25rem; line-height:1.5; text-wrap:balance;
 }
 .home-intro .home-resume { display:inline-block; font-weight:600; text-underline-offset:.2em; margin-bottom:2rem }
+
+/* Keep the skip link legible over its teal background during focus and hover. */
+body > a.skip-link:any-link:is(:focus, :hover, :active) {
+  color: #fff;
+  background-color: #1f6e80;
+  transition-property: max-height, padding;
+}
+.about-page__focus a {
+  color: #1f6e80;
+  text-decoration: underline;
+  text-decoration-thickness: .06em;
+  text-underline-offset: .15em;
+}
+.about-page__focus a:is(:hover, :focus-visible) {
+  color: #639;
+  text-decoration-thickness: .1em;
+}
+.about-page__focus a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

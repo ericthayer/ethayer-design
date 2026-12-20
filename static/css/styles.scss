@@ -234,3 +234,10 @@
   max-width:58ch; margin:0 auto 1.25rem; line-height:1.5; text-wrap:balance;
 }
 .home-intro .home-resume { display:inline-block; font-weight:600; text-underline-offset:.2em; margin-bottom:2rem }
+
+/* Keep the skip link legible over its teal background during focus and hover. */
+body > a.skip-link:any-link:is(:focus, :hover, :active) {
+  color: #fff;
+  background-color: #1f6e80;
+  transition-property: max-height, padding;
+}
