@@ -320,40 +320,9 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   font: bold 3em/1 Georgia, serif;
 }
 .about-quote p { margin: 0; font: inherit; text-wrap: pretty; }
-.about-reviews {
-  margin-top: 4em;
-  padding: clamp(1rem, 4vw, 4rem);
+.about-page__section:has(> .about-quote) {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
   background: #f1edf7;
-  border-top: .2rem solid #639;
+  box-shadow: 0 0 0 100vmax #f1edf7;
+  clip-path: inset(0 -100vmax);
 }
-.about-reviews__slides {
-  display: grid;
-  position: relative;
-  grid-template-columns: repeat(3, 2.875rem) 1fr;
-  gap: 1.25rem .5rem;
-  margin: 1.5rem 0;
-}
-.about-reviews__slides figure {
-  visibility: hidden;
-  grid-area: 1 / 1 / 2 / -1;
-  margin: 0;
-  min-width: 0;
-}
-.about-reviews__slides .about-quote { font-size: clamp(1.25rem, 1rem + 1.3vw, 2rem); }
-.about-reviews__slides figcaption { margin-top: 1rem; font-size: 1rem; color: #639; }
-.about-reviews__slides input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.about-reviews__slides label {
-  display: grid;
-  place-items: center;
-  grid-row: 2;
-  min-height: 2.875rem;
-  margin: 0;
-  border: 1px solid #639;
-  color: #639;
-  cursor: pointer;
-  font-size: 1rem;
-}
-.about-reviews__slides label:hover { background: #e4d8f0; }
-.about-reviews__slides input:checked + label { background: #639; color: white; font-weight: bold; }
-.about-reviews__slides input:checked + label + figure { visibility: visible; }
-.about-reviews__slides input:focus-visible + label { outline: 2px solid #222; outline-offset: 3px; }
