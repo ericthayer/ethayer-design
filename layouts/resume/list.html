@@ -1,5 +1,5 @@
 {{ partial "1_elements/head.html" . }}
-<header id="site-header" class="site-header small" role="banner">
+<header id="site-header" class="site-header {{ site.Home.Params.headerStyle }}" role="banner">
   {{ partial "2_components/menus/demo-menu.html" . }}
 </header>
 {{ $r := site.Data.resume }}
