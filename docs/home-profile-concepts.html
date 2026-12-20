@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eric Thayer — Homepage profile studies</title>
+<style>
+@font-face{font-family:Knockout;src:url(https://ethayer.design/css/fonts/Knockout-HTF29-JuniorLiteweight-subset.woff2);font-display:swap}
+@font-face{font-family:Instrument;src:url(https://ethayer.design/css/fonts/InstrumentSans-Variable-latin.woff2);font-display:swap}
+*{box-sizing:border-box}
+section{min-width:0;overflow-wrap:anywhere}
+body{--teal:#1c6e7b;--ink:#292e2e;--line:#bccdcd;margin:0;color:var(--ink);background:#fafafa;font:1.15rem/1.5 Instrument,Arial,sans-serif}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:12px;display:flex;justify-content:center;gap:4px}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label{cursor:pointer;font:bold 14px/24px Arial;padding:10px 16px;border-radius:4px}
+input:checked+label{color:white;background:var(--ink)}
+input:focus-visible+label,a:focus-visible{outline:3px solid #b34719;outline-offset:4px}
+main{width:min(90%,1120px);margin:clamp(32px,6vw,100px) auto;display:grid;grid-template-columns:1.3fr 1fr;gap:48px 7%;align-items:start}
+h1,h2,p,ul{margin:0}
+h1,h2,.links a,.action{font:400 clamp(42px,5vw,74px)/1.03 Knockout,"Avenir Next Condensed","Arial Narrow",sans-serif;letter-spacing:-.025em}
+h1 span{color:var(--teal);display:block}
+small{display:block;font:600 13px/1.4 Instrument,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+p{margin:22px 0;max-width:46ch}
+a{color:var(--teal);text-underline-offset:4px}
+a:hover{text-decoration-thickness:3px}
+.action{display:inline-flex;align-items:center;gap:.6em;min-height:44px;font-size:26px;text-decoration:none}
+.action::after,.links a::after{content:"↗";font:21px Arial;color:inherit}
+.action:hover,.links a:hover{text-decoration:underline}
+ul{list-style:none;padding:0;counter-reset:item}
+li{counter-increment:item;border-top:1px solid var(--line)}
+li:last-child{border-bottom:1px solid var(--line)}
+.links a{display:flex;align-items:center;gap:16px;font-size:clamp(24px,2.55vw,36px);min-height:64px;text-decoration:none;padding:12px 0}
+.links a::before{content:counter(item,decimal-leading-zero);font:13px monospace;color:var(--ink)}
+.links a::after{margin-left:auto}
+.contact{grid-column:1/-1;border-top:2px solid var(--ink);padding-top:28px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+h2{font-size:clamp(42px,4vw,60px);margin-right:auto}
+.art{display:block;width:100%;height:auto;margin-bottom:28px}
+body:has(#story:checked) .links{padding-top:6px}
+body:has(#index:checked) main{grid-template-columns:1.7fr 1fr;grid-template-rows:auto 1fr;gap:28px 7%}
+body:has(#index:checked) .links{grid-column:1;grid-row:1/3}
+body:has(#index:checked) .links a{font-size:clamp(30px,4.4vw,62px);padding:22px 0}
+body:has(#index:checked) .contact{grid-column:2;gap:12px 25px;padding-top:20px}
+body:has(#index:checked) h2{display:none}
+body:has(#index:checked) h1{font-size:42px}
+body:not(:has(#story:checked)) .art{display:none}
+body:has(#contact:checked) main{grid-template-columns:1fr 1fr;gap:48px 9%}
+body:has(#contact:checked) h1{font-size:44px}
+body:has(#contact:checked) .contact{background:var(--teal);color:white;border:0;padding:clamp(24px,4vw,64px);position:relative;overflow:hidden;isolation:isolate}
+body:has(#contact:checked) .contact::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 44% 140%,transparent 0 11px,#ffffff21 12px 13px);z-index:-1}
+body:has(#contact:checked) h2{font-size:clamp(58px,8vw,112px)}
+body:has(#contact:checked) .contact a{color:white;border-bottom:1px solid}
+@media(max-width:760px){
+  label{padding:10px 9px;font-size:13px}
+  body{font-size:1rem}
+  body main,body:has(#index:checked) main,body:has(#contact:checked) main{display:flex;flex-direction:column;gap:32px;align-items:stretch}
+  body:has(#index:checked) .links{order:-1}
+  .contact{gap:12px 22px}
+  h2{width:100%}
+  .links a,body:has(#index:checked) .links a{font-size:clamp(21px,6.4vw,30px);gap:10px;padding:14px 0;min-height:54px}
+  .action{font-size:23px}
+}
+</style>
+<fieldset aria-label="Compare homepage layouts">
+  <input id="story" name="layout" type="radio" checked><label for="story">A · Story</label>
+  <input id="index" name="layout" type="radio"><label for="index">B · Work index</label>
+  <input id="contact" name="layout" type="radio"><label for="contact">C · Contact</label>
+</fieldset>
+<main>
+  <section>
+    <svg class="art" viewBox="0 0 560 162" aria-hidden="true">
+      <defs>
+        <pattern id="waves" width="60" height="12" patternUnits="userSpaceOnUse">
+          <path d="M-15 6Q0 -2 15 6T45 6T75 6" fill="none" stroke="#fafafa" stroke-width="3"/>
+        </pattern>
+        <pattern id="ridge" width="10" height="10" patternTransform="rotate(40)" patternUnits="userSpaceOnUse">
+          <path d="M0 0V10" stroke="#fafafa" stroke-width="4"/>
+        </pattern>
+      </defs>
+      <path fill="#e2edeb" d="M0 0H560V162H0Z"/>
+      <circle cx="104" cy="86" r="65" fill="#e8693c"/>
+      <path fill="#1c6e7b" d="M0 90H226L295 34 430 162H0Z"/>
+      <path fill="url(#waves)" d="M0 90H226L300 162H0Z"/>
+      <path fill="#292e2e" d="M234 162 400 10 560 162Z"/>
+      <path fill="url(#ridge)" d="M400 10V162H234Z"/>
+      <path fill="#1c6e7b" d="M374 162 514 47 560 90V162Z"/>
+    </svg>
+    <small>Background</small>
+    <h1>From post-production <span>to design engineering.</span></h1>
+    <p>I started as a <a href="https://ethayer.design/demo/">post-production artist</a> in San Diego. Since moving to Denver, I’ve worked with <a href="https://www.linkedin.com/in/ethayerdesign/">teams large and small</a> to design interfaces and build the components behind them.</p>
+    <a class="action" href="https://ethayer.design/resume/">View resume</a>
+  </section>
+  <section class="links" aria-label="Focus areas">
+    <small>Explore my work by focus</small>
+    <ul>
+      <li><a href="https://ethayer.notion.site/ethayer/956ce45dea0d413d9e1a18466f4bc560?v=a07db1628f7945e38a98fab594e9a0a7">UI/UX Design</a></li>
+      <li><a href="https://codepen.io/collection/dbqbZz">Front-End Development</a></li>
+      <li><a href="https://concept-review.netlify.app/">Design Discovery</a></li>
+      <li><a href="https://dmns.netlify.app/pattern-library/">Inclusive Display Patterns</a></li>
+      <li><a href="https://state-of-agrikit.netlify.app/deck/">Design Systems</a></li>
+    </ul>
+  </section>
+  <section class="contact" aria-label="Contact">
+    <h2>Let’s talk.</h2>
+    <a class="action" href="mailto:ethayer.design@gmail.com?subject=Hi%20Eric.%20Let's%20talk%20about...%20&amp;body=(answering%20these%20items%20will%20help%20me%20better%20understand%20your%20goals)%0A%0AContact%20information%20(company%2C%20name%2C%20role%2C%20phone%20number%2C%20etc)%3A%0A%0AWhat%20can%20I%20help%20you%20with?%20(project%20type%2C%20concept %2C%20outline%2C%20etc)%3A%0A%0ATimeline%20(start%20date%2C%20end%20date)%3A%0A%0AProject%20budget%20(greater%20than%20%2450%2C000%20range%20%7C%20%2430%2C000%E2%80%93%2420%2C000%20range%20%7C%20%2420%2C000%E2%80%93%2410%2C000%20range%20%7C%20less%20than%20%245%2C000)%3A%0A%0ASincerely%2C">Email me</a>
+    <a class="action" href="https://ethayer.design/contact/">Contact form</a>
+  </section>
+</main>
+</html>
