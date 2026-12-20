@@ -2,7 +2,7 @@
 button.folio-trigger:is(:hover,:focus-visible,:active) { background:#171c29; color:white }
 .folio-open { overflow:hidden }
 dialog.folio-menu {
-  --gap:clamp(.5rem,.72vw,.875rem);
+  --gap:clamp(.75rem,1.5dvw,.875rem);
   --ease:cubic-bezier(.2,.76,.22,1);
   --display:knockout-29,"Instrument Sans",sans-serif;
   --menu-ink:#1f6e80;
@@ -21,10 +21,10 @@ dialog.folio-menu {
   /* Keep the 3px keyboard outline and its 2px offset inside the scroll area. */
   margin:-5px; padding:5px;
 }
-.folio-bar, .folio-footer { padding-inline:.5rem }
+.folio-bar, .folio-footer { padding-inline:0 }
 .folio-bar {
   display:flex; align-items:center; justify-content:space-between; gap:.7rem;
-  padding-block:clamp(.2rem,.6vh,.5rem);
+  padding-block:0;
 }
 .folio-bar :is(.folio-brand,.folio-close) { color:var(--menu-ink); text-decoration:none }
 .folio-bar :is(.folio-brand,.folio-close):is(:hover,:focus-visible) { color:#171c29 }
