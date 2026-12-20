@@ -41,7 +41,7 @@ whatever `hugo` is on your PATH:
 ```sh
 npm ci
 npm run hugo:install   # once: downloads Hugo extended 0.127.0
-npm run dev            # http://localhost:1313, live reload, leaves public/ alone
+npm run dev            # http://localhost:1313 with live reload; leaves public/ alone
 npm run build          # hugo --minify, writes public/: commit it with your change
 ```
 

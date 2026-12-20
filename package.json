@@ -7,7 +7,7 @@
   "private": false,
   "scripts": {
     "hugo:install": "sh scripts/hugo.sh install",
-    "dev": "sh scripts/hugo.sh server --renderToMemory",
+    "dev": "sh scripts/hugo.sh server --renderToMemory --disableLiveReload=false",
     "build": "sh scripts/hugo.sh --minify"
   },
   "dependencies": {
