@@ -45,6 +45,10 @@ npm run dev            # http://localhost:1313 with live reload; leaves public/ 
 npm run build          # hugo --minify, writes public/: commit it with your change
 ```
 
+Plain CSS, templates and content live-reload. Hugo doesn't recompile SCSS
+under `static/` in watch mode, so `npm run dev` restarts Hugo when an `.scss`
+file changes: refresh the browser once the restart finishes.
+
 ## Portfolio WebMCP tools
 
 Home, About, Contact, Résumé and Work pages register five read-only tools in
