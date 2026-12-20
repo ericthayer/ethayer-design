@@ -103,38 +103,43 @@
 
 .media-univia .process-log--log::before { background:#e7f3f1 }
 
-/* Keep the artwork in the numeral column, cropped by the case study edge. */
+/* Use the space below the intro copy without increasing the facts row height. */
 @media (min-width:62em) {
-  .case-study__intro:has(> .case-study__numeral) {
+  .case-study__intro {
     position:relative;
-    --number-size:clamp(7rem,11vw,11rem);
+    grid-template-rows:auto minmax(0,1fr);
+    row-gap:0;
+    --art-height:min(21cqi,13rem);
+    --art-center:11%;
   }
-  .case-study__intro .case-study__numeral { font-size:var(--number-size) }
-  .case-study__intro:has(> .case-study__numeral)::before,
-  .case-study__intro:has(> .case-study__numeral)::after {
+  .case-study__intro::before,
+  .case-study__intro::after {
     content:"";
     position:absolute;
-    grid-column:1 / 2;
-    right:0;
-    top:calc(.8 * var(--number-size) + 1.5rem);
-    width:min(31cqi,32rem);
-    height:clamp(0px,100% - .8 * var(--number-size) - 1.5rem,15rem);
+    grid-area:2 / 1 / 3 / -1;
+    left:var(--art-center);
+    transform:translateX(-50%);
     pointer-events:none;
   }
   .case-study__intro::before {
-    --line:color-mix(in srgb,var(--accent) 15%,transparent);
+    --line:color-mix(in srgb,var(--accent) 12%,transparent);
+    --cell:clamp(2rem,4cqi,3rem);
+    width:160%;
+    height:min(150%,calc(var(--art-height) * 1.55));
+    bottom:-3cqi;
     background:
-      linear-gradient(90deg,var(--line) 1px,transparent 1px) center / 1.5rem 1.5rem,
-      linear-gradient(var(--line) 1px,transparent 1px) center / 1.5rem 1.5rem,
-      color-mix(in srgb,var(--accent) 7%,transparent);
-    mask-image:radial-gradient(ellipse 49% 50% at 51% 50%,black 8%,transparent);
+      linear-gradient(90deg,var(--line) 1px,transparent 1px) center / var(--cell) var(--cell),
+      linear-gradient(var(--line) 1px,transparent 1px) center / var(--cell) var(--cell),
+      color-mix(in srgb,var(--accent) 6%,transparent);
+    mask-image:radial-gradient(ellipse closest-side,black 8%,transparent);
   }
   .case-study__intro::after {
+    bottom:0;
+    height:min(100%,var(--art-height));
+    aspect-ratio:3.5;
     background:var(--accent);
-    opacity:.52;
-    mask:var(--project-art,linear-gradient(transparent,transparent)) center / auto min(100%,14cqi) no-repeat,
-      linear-gradient(90deg,transparent,black 30% 62%,transparent) center / 100% 100% no-repeat;
-    mask-composite:intersect;
+    opacity:.42;
+    mask:var(--project-art,linear-gradient(transparent,transparent)) center / contain no-repeat;
   }
 }
 body:has(> #site-header.pattern-audit) { --project-art:url(/images/hero-art/audit.svg) }
