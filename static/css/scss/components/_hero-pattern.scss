@@ -1,18 +1,10 @@
-// Subtle hero photo: a heavily blurred image under a mostly opaque palette
-// gradient (opt in with headerStyle "... hero-image-cobank" etc.).
-// Falls back to the plain gradient where color-mix() is unsupported.
-@mixin hero-image($url) {
+// Line-art hero patterns: a tiled SVG over the palette gradient.
+// Opt in with headerStyle "... hero-art-cobank" / "hero-art-health-scholars".
+@mixin hero-art($url) {
   background:
+    url($url) 0 0 / 240px 240px repeat,
     linear-gradient(270deg, var(--hero-2) 10%, var(--hero-1) 100%) !important;
-  @supports (background: color-mix(in srgb, red 50%, transparent)) {
-    background:
-      linear-gradient(270deg,
-        color-mix(in srgb, var(--hero-2) 84%, transparent) 10%,
-        color-mix(in srgb, var(--hero-1) 90%, transparent) 100%),
-      url($url) center / cover no-repeat,
-      var(--hero-1) !important;
-  }
 }
 
-.hero-image-cobank { @include hero-image("/images/hero/cobank.webp"); }
-.hero-image-health-scholars { @include hero-image("/images/hero/health-scholars.webp"); }
+.hero-art-cobank { @include hero-art("/images/hero/pattern-cobank.svg"); }
+.hero-art-health-scholars { @include hero-art("/images/hero/pattern-health-scholars.svg"); }

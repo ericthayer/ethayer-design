@@ -107,11 +107,14 @@ site-menu[collapsible] {
     gap: #{"clamp(1rem, 4vh, 2rem)"};
     inset: 0;
     justify-content: center;
+    justify-content: safe center;
     margin: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 6rem 1.5rem 3rem;
     position: fixed;
+
+    @media (max-height: 30em) { gap: .25rem; padding-block: 4.25rem 1rem; }
     text-align: left;
     transition: clip-path .5s $site-menu-ease, visibility 0s linear .5s;
     visibility: hidden;
@@ -120,6 +123,7 @@ site-menu[collapsible] {
 
   .nav-main__item {
     flex-grow: 0;
+    flex-shrink: 0;
     justify-content: flex-start;
     opacity: 0;
     transform: translateY(1.25rem);
@@ -132,8 +136,8 @@ site-menu[collapsible] {
 
   .nav-main__link {
     color: #FFF;
-    font-size: #{"clamp(2.75rem, 15vw, 4.5rem)"};
-    line-height: 1;
+    font-size: #{"clamp(2rem, min(15vw, 10vh), 4.5rem)"};
+    line-height: 1.1;
 
     // The menu focuses the first link on open; beat the legacy global hot pink on :focus.
     &:is(:hover, :focus, :focus-visible) { color: #FFF; }
@@ -141,7 +145,7 @@ site-menu[collapsible] {
     text-align: left;
 
     .fonts-loaded & {
-      font-size: #{"clamp(2.75rem, 15vw, 4.5rem)"};
+      font-size: #{"clamp(2rem, min(15vw, 10vh), 4.5rem)"};
     }
 
     &::after {
