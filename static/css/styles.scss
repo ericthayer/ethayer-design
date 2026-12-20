@@ -241,3 +241,14 @@ body > a.skip-link:any-link:is(:focus, :hover, :active) {
   background-color: #1f6e80;
   transition-property: max-height, padding;
 }
+
+/* Isolate decorative arrows from text underlines. */
+a span[aria-hidden="true"]:not([class],[hidden]),
+button span[aria-hidden="true"]:not([class],[hidden]) { display: inline-block; }
+.btn--tertiary::after {
+  content: "";
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 10h16m-6-6 6 6-6 6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+}

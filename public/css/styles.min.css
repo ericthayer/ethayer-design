@@ -307,3 +307,27 @@ body > a.skip-link:any-link:is(:focus, :hover, :active) {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
+.ds-timeline__company-head .resume__highlights {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.5em;
+}
+.about-page__career-note {
+  grid-column: 1 / -1;
+  margin-top: .3em;
+  font-size: .9em;
+}
+@media (max-height: 36em) {
+  .ds-timeline__company-head { position: static; }
+}
+
+/* Isolate decorative arrows from text underlines. */
+a span[aria-hidden="true"]:not([class],[hidden]),
+button span[aria-hidden="true"]:not([class],[hidden]) { display: inline-block; }
+.btn--tertiary::after {
+  content: "";
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 10h16m-6-6 6 6-6 6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+}

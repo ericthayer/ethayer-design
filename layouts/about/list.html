@@ -40,12 +40,12 @@
             <span class="about-page__role">{{ .aboutRole | default .role }}</span>
             <span class="about-page__company">{{ .company }}</span>
             <span class="about-page__dates">{{ .dates }}</span>
+            {{ range where $r.highlights "company" .company }}
+              {{ if not (where site.Data.ds_timeline.companies "name" .company) }}<span class="about-page__career-note">{{ .value }} {{ .label }}</span>{{ end }}
+            {{ end }}
           </li>
           {{ end }}
         </ol>
-        <ul class="resume__highlights" aria-label="Highlights">
-          {{ range $r.highlights }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span>{{ with .company }} <span class="resume__highlight-company">{{ . }}</span>{{ end }}</li>{{ end }}
-        </ul>
       </div>
     </section>
 
