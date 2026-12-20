@@ -15,7 +15,7 @@ nav {
   background: none;
   color: $link;
   @include block;
-  @include fonts-loaded-KO;
+  @include fonts-loaded-Roboto;
   @include text-lg;
   @include text-center;
   text-shadow: none;

@@ -57,7 +57,7 @@
   li { margin: 0; }
 
   a {
-    @include fonts-loaded-KO;
+    @include fonts-loaded-Roboto;
     border: 2px solid #222;
     border-radius: var(--radius-sm, 2px);
     display: inline-flex;
@@ -116,8 +116,7 @@
 }
 
 .deep-dive__heading {
-  @include fonts-loaded-KO;
-  font-size: 1.6em;
+  font-size: 1.25em;
   line-height: 1.1;
   margin: 0;
 }

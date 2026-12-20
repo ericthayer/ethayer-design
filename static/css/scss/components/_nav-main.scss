@@ -81,7 +81,7 @@
 
   a {
     // color: #FFF;
-    @include fonts-loaded-KO;
+    @include fonts-loaded-Roboto;
     font-size: .875rem;
 
     .fonts-loaded & {

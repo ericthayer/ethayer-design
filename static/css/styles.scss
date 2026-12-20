@@ -165,7 +165,7 @@
   color:#182820; font-family:"DM Sans",system-ui,sans-serif; font-stretch:100%;
 }
 .inquiry { display:grid; align-items:start; gap:#{"clamp(2rem,6vw,6rem)"} }
-.inquiry h2, .interests h2 { font-size:#{"clamp(1.875rem,1.25rem + 1.8vw,2.875rem)"}; margin:0 }
+.inquiry h2, .interests h2 { font-size:1.625em; margin:0 } // same step as other section headings (.h3)
 .inquiry-intro p, .interests > p { margin:1rem 0; max-width:36ch; line-height:1.5; font-size:#{"clamp(1.0625rem,1rem + .35vw,1.3rem)"} }
 .inquiry-intro a { color:#195e43; font-weight:600; text-underline-offset:.23em; overflow-wrap:anywhere }
 .inquiry-avatar {

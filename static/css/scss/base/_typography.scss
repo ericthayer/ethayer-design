@@ -62,10 +62,14 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+// Headings use DM Sans. Knockout (fonts-loaded-KO) is reserved for project
+// card titles and callouts: list item names, numerals and pull quotes.
 @mixin headline {
   color: currentColor;
-  @include fonts-loaded-KO;
-  line-height: 1.1;
+  font-family: $sans-serif;
+  font-weight: 650;
+  line-height: 1.15;
+  text-wrap: balance;
   @include mb-1;
   transition: opacity .2s;
   -moz-osx-font-smoothing: greyscale;
@@ -160,33 +164,33 @@ p ol {
 
   h1,
   .h1 {
-    font-size: 3.5em;
+    font-size: 2.75em;
   }
 
   h2,
   .h2 {
-    font-size: 2.75em;
+    font-size: 2.125em;
   }
 
   h3,
   .h3 {
-    font-size: 2.125em;
+    font-size: 1.625em;
   }
 
   h4,
   .h4 {
-    font-size: 1.875em;
+    font-size: 1.375em;
   }
 
   h5,
   .h5,
   .small-header {
-    font-size: 1.65em;
+    font-size: 1.2em;
   }
 
   h6,
   .h6 {
-    font-size: 1.25em;
+    font-size: 1.05em;
   }
 }
 
