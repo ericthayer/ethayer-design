@@ -367,3 +367,5 @@ button span[aria-hidden="true"]:not([class],[hidden]) { display: inline-block; }
   background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 10h16m-6-6 6 6-6 6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+
+.media-univia .case-study__phone,.media-agentic-orchestrator .case-study__phone,.media-right-label .case-study__phone,.media-solving-ux .case-study__phone,.media-motion-ui .case-study__phone,.media-lit-fiber .case-study__phone {border-color: #fff;}
