@@ -1,4 +1,5 @@
 +++
+topics = ["AI", "developer tools"]
 title = "Agentic Orchestrator · Case Study · Eric Thayer"
 headline = "Agentic Orchestrator"
 tagline = "A spec-driven starter for AI coding agents."

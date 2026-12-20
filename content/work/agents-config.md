@@ -1,4 +1,5 @@
 +++
+topics = ["AI", "developer tools"]
 title = "Agents Config · Case Study · Eric Thayer"
 headline = "Agents Config"
 tagline = "One source of truth for every AI coding assistant."

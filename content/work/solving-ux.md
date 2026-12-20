@@ -1,4 +1,5 @@
 +++
+topics = ["enterprise software"]
 title = "Solving UX · Case Study · Eric Thayer"
 headline = "Solving UX"
 tagline = "Enterprise UI problems, audited and solved."

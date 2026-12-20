@@ -1,4 +1,5 @@
 +++
+topics = ["marine", "recreation"]
 title = "Slack Water · Case Study · Eric Thayer"
 headline = "Slack Water"
 tagline = "A tide app that works offline."

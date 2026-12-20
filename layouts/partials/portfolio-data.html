@@ -1,0 +1,42 @@
+{{- /* Only fields displayed on the public résumé and work pages belong here. */ -}}
+{{- $r := .Data.resume -}}
+{{- $links := slice -}}
+{{- range $r.links -}}
+  {{- if in (slice "LinkedIn" "GitHub" "CodePen") .label -}}
+    {{- $links = $links | append (dict "label" .label "url" .href) -}}
+  {{- end -}}
+{{- end -}}
+{{- $skills := slice -}}
+{{- range $r.competencies -}}
+  {{- $skills = $skills | append (dict "group" .group "items" .items) -}}
+{{- end -}}
+{{- $education := slice -}}
+{{- range $r.education -}}
+  {{- $education = $education | append (dict "degree" .degree "school" .school "year" .year) -}}
+{{- end -}}
+{{- $jobs := slice -}}
+{{- range $r.experience -}}
+  {{- $jobs = $jobs | append (dict "company" .company "role" .role "dates" .dates "location" .location "achievements" .bullets) -}}
+{{- end -}}
+{{- $projects := slice -}}
+{{- range (.GetPage "/work").RegularPages.ByWeight -}}
+  {{- $p := .Params -}}
+  {{- $story := slice -}}
+  {{- range $p.story -}}
+    {{- $story = $story | append (dict "heading" .heading "body" .body) -}}
+  {{- end -}}
+  {{- $process := slice -}}
+  {{- range $p.process -}}
+    {{- $process = $process | append (dict "heading" .heading "body" .body "when" .when) -}}
+  {{- end -}}
+  {{- $projects = $projects | append (dict
+    "slug" .File.ContentBaseName "url" .RelPermalink "title" $p.headline
+    "role" $p.role "when" $p.when "stack" (default slice $p.stack) "topics" (default slice $p.topics)
+    "tagline" $p.tagline "summary" $p.summary "story" $story "process" $process
+    "lesson" $p.lesson) -}}
+{{- end -}}
+{{- return (dict
+  "profile" (dict "name" $r.name "title" $r.title "location" $r.location "summary" $r.summary "skills" $skills "resume" "/resume/")
+  "experience" (dict "positions" $jobs "education" $education "resume" "/resume/")
+  "contact" (dict "email" $r.email "links" $links)
+  "projects" $projects) -}}

@@ -1,4 +1,5 @@
 +++
+topics = ["branding", "SaaS"]
 title = "Right Label · Case Study · Eric Thayer"
 headline = "Right Label"
 tagline = "White labeling for any web app, without a rebuild."

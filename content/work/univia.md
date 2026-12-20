@@ -1,4 +1,5 @@
 +++
+topics = ["small business", "compliance"]
 title = "Univia · Case Study · Eric Thayer"
 headline = "Univia"
 tagline = "Web accessibility checks for small businesses."

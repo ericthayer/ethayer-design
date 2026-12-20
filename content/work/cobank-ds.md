@@ -1,4 +1,5 @@
 +++
+topics = ["agriculture", "banking", "finance"]
 title = "CoBank Design System · Case Study · Eric Thayer"
 headline = "CoBank Design System"
 tagline = "One shared design language for a farm credit bank."

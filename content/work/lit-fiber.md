@@ -1,4 +1,5 @@
 +++
+topics = ["telecommunications"]
 title = "Integrity Infrastructure · Case Study · Eric Thayer"
 headline = "Integrity Infrastructure"
 tagline = "The motion-led concept, with a complete static fallback."

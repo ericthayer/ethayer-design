@@ -1,4 +1,5 @@
 +++
+topics = ["games", "entertainment"]
 title = "Advent 2026 · Case Study · Eric Thayer"
 headline = "Advent 2026"
 tagline = "One year of work, three advent calendars, 24 doors each."

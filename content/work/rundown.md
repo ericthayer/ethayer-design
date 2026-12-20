@@ -1,4 +1,5 @@
 +++
+topics = ["AI", "developer tools"]
 title = "Rundown · Case Study · Eric Thayer"
 headline = "Rundown"
 tagline = "A Claude Code plugin that keeps every project's status on one board."

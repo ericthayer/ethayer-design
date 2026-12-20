@@ -1,4 +1,5 @@
 +++
+topics = ["education", "animation"]
 title = "Motion UI · Case Study · Eric Thayer"
 headline = "Motion UI"
 tagline = "A field guide to the View Transitions API."

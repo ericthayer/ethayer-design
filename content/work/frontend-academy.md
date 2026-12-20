@@ -1,4 +1,5 @@
 +++
+topics = ["education"]
 title = "Frontend Academy · Case Study · Eric Thayer"
 headline = "Frontend Academy"
 tagline = "Frontend fluency for product designers."
