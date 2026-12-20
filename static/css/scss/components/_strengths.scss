@@ -1,11 +1,11 @@
 // Home: Core Strengths (strengths-section.html)
-// A white band after the case study grid. No cards: each strength is a
-// column led by a small Swiss-style composition, then title, copy and a
-// link to the case study that shows it. Same edges and gutters as the grid.
+// Three columns on the page background after the case study grid. No
+// cards: each strength is a title, copy and a link to the case study that
+// shows it. Same edges and gutters as the grid. Recent Work already ends in
+// its own bottom padding, so this adds little above itself.
 
 .strengths {
-  background: #fff;
-  padding-block: #{"clamp(3.5rem, 7vw, 6.5rem)"};
+  padding-block: #{"clamp(1rem, 2vw, 2rem)"} #{"clamp(3.5rem, 7vw, 6.5rem)"};
 }
 
 .strengths__header {
@@ -52,15 +52,6 @@
   }
 }
 
-// The artwork: fixed height so the three titles line up whatever the shapes.
-.strength__art {
-  align-self: flex-start;
-  display: block;
-  height: #{"clamp(5.5rem, 4rem + 4vw, 8rem)"};
-  margin-bottom: #{"clamp(1.5rem, 3vw, 2.25rem)"};
-  width: auto;
-}
-
 .strength__title {
   @include display-sans(650);
   font-size: #{"clamp(1.25rem, 1.1rem + .5vw, 1.5rem)"};
@@ -72,5 +63,5 @@
 
 .strength__link { align-self: flex-start; margin-top: auto; }
 
-// Ends in the Focus ticker: no strip of page colour between white and navy.
+// The section's own bottom padding is the space above the Focus ticker.
 .strengths + .bio .focus-ticker { margin-top: 0; }
