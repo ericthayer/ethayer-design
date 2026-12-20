@@ -453,7 +453,7 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   clip-path: inset(0 -100vmax);
 }
 
-/* Tools page — match the poster grid with three illustrated index rows. */
+/* Tools page */
 #site-header:has(~ main .tools-stack) {
   --hero-1: #30133e;
   --hero-2: #7341b9;
@@ -461,81 +461,49 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
 }
 .tools-stack .tools-stack__groups {
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
+  gap: 0;
   counter-reset: stack;
 }
 .tools-stack__group {
-  --ink: #50226f;
-  --paper: #ede6fa;
   display: grid;
+  align-items: start;
+  gap: 1rem;
+  padding-block: clamp(1.4rem, 3.2cqi, 2.5rem);
+  border-top: 1px solid #d4d4d4;
   counter-increment: stack;
-  background: var(--paper);
 }
-.tools-stack__group:nth-child(2) { --ink: #193f80; --paper: #e4eefc; }
-.tools-stack__group:nth-child(3) { --ink: #86332a; --paper: #fce8dd; }
 .tools-stack .tools-stack__group h3 {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin: 0;
-  padding: 1.25rem;
-  background: var(--ink);
-  color: white;
-  font: 400 clamp(1.75rem, 3.3cqi, 2.25rem)/1.13 knockout-29, "Instrument Sans", sans-serif;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
+  align-items: baseline;
+  gap: .75rem;
+  margin: 0;
+  font: 400 clamp(1.4rem, 2.35cqi, 1.75rem)/1.18 knockout-29, "Instrument Sans", sans-serif;
+  text-wrap: balance;
 }
 .tools-stack__group h3::before {
   content: counter(stack, decimal-leading-zero) / "";
-  font-size: 1.65em;
-  line-height: 1;
-  color: var(--paper);
-}
-.tools-stack__group h3::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: .55;
-  mask: linear-gradient(215deg, black 10%, transparent 65%);
-  background: repeating-linear-gradient(145deg, transparent 0 8px, var(--paper) 8px 11px);
-}
-.tools-stack__group:nth-child(2) h3::after {
-  background: repeating-radial-gradient(circle at 95% 5%, transparent 0 9px, var(--paper) 9px 12px);
-}
-.tools-stack__group:nth-child(3) h3::after {
-  background: radial-gradient(circle, var(--paper) 3px, transparent 3.5px) right top / 14px 14px;
+  color: #69458a;
+  font-size: 1.1rem;
+  letter-spacing: .04em;
 }
 .tools-stack__group .tools-stack__list {
   display: grid;
-  align-content: center;
-  gap: .65rem 1.5rem;
-  padding: 1.5rem;
+  gap: .55rem 2.5rem;
+  padding: 0 0 0 1em;
   columns: auto;
   font-size: 1rem;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 .tools-stack__group .tools-stack__list li {
-  display: grid;
-  grid-template-columns: .42rem minmax(0,1fr);
-  gap: .7rem;
   margin: 0;
   padding: 0;
+  list-style-position: outside;
   overflow-wrap: anywhere;
 }
-.tools-stack__list li::before {
-  content: "";
-  height: .42rem;
-  margin-top: .49em;
-  background: var(--ink);
-}
-@container (min-width: 34rem) {
+.tools-stack__list li::marker { color: #858585; font-size: .75em; }
+@container (min-width: 32rem) {
   .tools-stack__group .tools-stack__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@container (min-width: 47rem) {
-  .tools-stack__group { grid-template-columns: 32% minmax(0,1fr); }
-  .tools-stack__group h3 { padding: 1.65rem; }
-  .tools-stack__group .tools-stack__list { padding: 2rem; }
+@container (min-width: 42rem) {
+  .tools-stack__group { grid-template-columns: 31% minmax(0, 1fr); }
 }
