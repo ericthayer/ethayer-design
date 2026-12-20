@@ -37,6 +37,10 @@
   }
 }
 
+.ds-timeline__company + .ds-timeline__company {
+  padding-top: calc(1.25em + 1rem);
+}
+
 .ds-timeline__company-head {
   padding-bottom: 1.5em;
 

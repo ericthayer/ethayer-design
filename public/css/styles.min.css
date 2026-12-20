@@ -56,7 +56,11 @@
        -moz-column-gap: 3rem;
             column-gap: 3rem;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }.ds-timeline__company-head{padding-bottom:1.5em}@container(min-width:48rem){.ds-timeline__company-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }.ds-timeline__company + .ds-timeline__company {
+  padding-top: calc(1.25em + 1rem);
+}
+
+.ds-timeline__company-head{padding-bottom:1.5em}@container(min-width:48rem){.ds-timeline__company-head {
     padding-bottom: 0;
     position: sticky;
     top: 1.5rem; } }@container(min-width:48rem){.ds-timeline__list > .ds-timeline__entry:first-child {
