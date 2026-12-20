@@ -335,3 +335,90 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   box-shadow: 0 0 0 100vmax #f1edf7;
   clip-path: inset(0 -100vmax);
 }
+
+/* Tools page — match the poster grid with three illustrated index rows. */
+#site-header:has(~ main .tools-stack) {
+  --hero-1: #30133e;
+  --hero-2: #7341b9;
+  background: linear-gradient(110deg, var(--hero-1), #50226f 48%, var(--hero-2)) !important;
+}
+.tools-stack .tools-stack__groups {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  counter-reset: stack;
+}
+.tools-stack__group {
+  --ink: #50226f;
+  --paper: #ede6fa;
+  display: grid;
+  counter-increment: stack;
+  background: var(--paper);
+}
+.tools-stack__group:nth-child(2) { --ink: #193f80; --paper: #e4eefc; }
+.tools-stack__group:nth-child(3) { --ink: #86332a; --paper: #fce8dd; }
+.tools-stack .tools-stack__group h3 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0;
+  padding: 1.25rem;
+  background: var(--ink);
+  color: white;
+  font: 400 clamp(1.75rem, 3.3cqi, 2.25rem)/1.13 knockout-29, "Instrument Sans", sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.tools-stack__group h3::before {
+  content: counter(stack, decimal-leading-zero) / "";
+  font-size: 1.65em;
+  line-height: 1;
+  color: var(--paper);
+}
+.tools-stack__group h3::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .55;
+  mask: linear-gradient(215deg, black 10%, transparent 65%);
+  background: repeating-linear-gradient(145deg, transparent 0 8px, var(--paper) 8px 11px);
+}
+.tools-stack__group:nth-child(2) h3::after {
+  background: repeating-radial-gradient(circle at 95% 5%, transparent 0 9px, var(--paper) 9px 12px);
+}
+.tools-stack__group:nth-child(3) h3::after {
+  background: radial-gradient(circle, var(--paper) 3px, transparent 3.5px) right top / 14px 14px;
+}
+.tools-stack__group .tools-stack__list {
+  display: grid;
+  align-content: center;
+  gap: .65rem 1.5rem;
+  padding: 1.5rem;
+  columns: auto;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.tools-stack__group .tools-stack__list li {
+  display: grid;
+  grid-template-columns: .42rem minmax(0,1fr);
+  gap: .7rem;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.tools-stack__list li::before {
+  content: "";
+  height: .42rem;
+  margin-top: .49em;
+  background: var(--ink);
+}
+@container (min-width: 34rem) {
+  .tools-stack__group .tools-stack__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 47rem) {
+  .tools-stack__group { grid-template-columns: 32% minmax(0,1fr); }
+  .tools-stack__group h3 { padding: 1.65rem; }
+  .tools-stack__group .tools-stack__list { padding: 2rem; }
+}
