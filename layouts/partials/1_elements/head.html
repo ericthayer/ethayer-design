@@ -30,6 +30,14 @@
   <title>{{ .Title }}</title>
   {{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }} 
   {{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
+  {{ if .Params.noindex }}<meta name="robots" content="noindex">{{ end }}
+  {{ with .Params.share }}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ .title }}">
+  <meta property="og:description" content="{{ .description }}">
+  <meta property="og:image" content="{{ .image }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {{ end }}
   <meta name="msapplication-TileColor" content="#222222">
   <meta name="msapplication-TileImage" content="{{ .Site.BaseURL }}images/icons/icon-144.png">
   <link rel="manifest" href="{{ .Site.BaseURL }}manifest.json">
@@ -41,12 +49,15 @@
   {{ $styleAutoprefixed := $styleCSS | resources.PostCSS }}
   {{ $styleMinified := $styleAutoprefixed | resources.Minify }}
   {{ $style := resources.Get "css/styles.scss" | toCSS | postCSS | minify }}
+  {{/* The address changes whenever the styles do. Otherwise a browser can pair
+       its saved stylesheet with newer markup and scripts. */}}
+  {{ $styleURL := printf "%s?v=%s" $style.Permalink (substr (md5 $style.Content) 0 8) }}
   <link rel="preload" href="{{ .Site.BaseURL }}css/fonts/Knockout-HTF29-JuniorLiteweight-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap">
-  <link rel="preload" as="style" href="{{ $style.Permalink }}" crossorigin="anonymous">
-  <link rel="stylesheet" href="{{ $style.Permalink }}" crossorigin="anonymous">
+  <link rel="preload" as="style" href="{{ $styleURL }}" crossorigin="anonymous">
+  <link rel="stylesheet" href="{{ $styleURL }}" crossorigin="anonymous">
   {{ if or .IsHome (in (slice "work" "resume" "about" "contact") .Section) }}{{ partial "webmcp.html" . }}{{ end }}
 </head>
 <body{{ with .Params.bodyClass }} class="{{ . }}"{{ end }}>

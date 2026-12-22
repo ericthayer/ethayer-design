@@ -66,7 +66,7 @@ footer = "Built with Hugo on Netlify."
   items = [
     "Recent Work reads the same project data as my three 2026 advent calendars.",
     "The text font is one variable file that covers every weight and width on the page.",
-    "The version number in the footer opens the archive of every release.",
+    "The version number in the footer opens the archive of every major version.",
   ]
 
 [[sections]]
@@ -85,7 +85,7 @@ footer = "Built with Hugo on Netlify."
   [[sections.items]]
     label = "Play the Hidden Game"
     href = "/?play"
-    detail = "Catch design drift before it ships"
+    detail = "Shoot down design drift. Reach 25,000 for a victory page"
     game = true # opens over this page; the address is the fallback
 
 [[sections]]
@@ -95,7 +95,7 @@ footer = "Built with Hugo on Netlify."
   [[sections.items]]
     label = "All Versions"
     href = "/versions/"
-    detail = "Every release of this site"
+    detail = "Every major version of this site"
   [[sections.items]]
     label = "Advent 2026"
     href = "https://advent-design-boardwalk.netlify.app/"

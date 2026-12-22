@@ -45,9 +45,11 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || !request.url.startsWith(self.location.origin)) return
 
   const networkFirst = request.mode === 'navigate' || request.destination === 'style' ||
-    /^\/js\/(site-menu\/|photo-arc\/|credits\/|game\/|case-nav\.js)/.test(new URL(request.url).pathname)
+    /^\/js\/(site-menu\/|photo-arc\/|credits\/|game\/|tab-set\/|case-nav\.js)/.test(new URL(request.url).pathname)
 
-  const fromNetwork = () => fetch(request).then(response => {
+  // "no-cache" asks the server whether the browser's own saved copy is current.
+  const fresh = networkFirst && request.mode !== 'navigate' ? { cache: 'no-cache' } : undefined
+  const fromNetwork = () => fetch(request, fresh).then(response => {
     if (response.ok) {
       const copy = response.clone()
       event.waitUntil(caches.open(RUNTIME).then(cache => cache.put(request, copy)))
@@ -55,9 +57,14 @@ self.addEventListener('fetch', event => {
     return response
   })
 
+  // The stylesheet's address carries a version (?v=…) that the precached copy
+  // lacks, so offline a style may match on its path alone.
+  const fromCache = () => caches.match(request).then(cached =>
+    cached || caches.match(request, { ignoreSearch: request.destination === 'style' }))
+
   event.respondWith(
     networkFirst
-      ? fromNetwork().catch(() => caches.match(request))
+      ? fromNetwork().catch(() => fromCache())
       : caches.match(request).then(cached => cached || fromNetwork())
   )
 })

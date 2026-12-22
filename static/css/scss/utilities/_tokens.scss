@@ -28,7 +28,7 @@
   --color-cyan-300: #5FB8C9;
   --color-teal-700: #{$link};
   --color-coral-500: #{$orange-red};
-  --color-blush-50: #FFF1ED;
+  --color-yellow-100: #FFE9B0;
   --color-yellow-400: #F8B800;
   --color-amber-500: #E0A100;
   --color-forest-700: #195E43;
@@ -54,7 +54,7 @@
   --color-surface: var(--color-white);
   --color-surface-sunken: var(--color-gray-100);
   --color-surface-tint: var(--color-violet-50);   /* About quote */
-  --color-surface-warm: var(--color-blush-50);    /* Contact form */
+  --color-surface-warm: var(--color-yellow-100);  /* Contact form */
   --color-surface-dark: var(--color-navy-900);    /* menu panel, ticker, photo banner */
   --color-surface-brand: var(--color-teal-700);   /* footer, skip link */
 

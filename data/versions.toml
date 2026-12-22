@@ -1,32 +1,17 @@
-# Portfolio release archive. Newest first.
-# Each archived release lives on its own git branch (archive/vN) with a
+# Portfolio release archive: one entry per major version, newest first.
+# Each archived major lives on its own git branch (archive/vN) with a
 # Netlify branch deploy, so its URL never expires under deploy retention.
 #
 # Releases are automated: release-please bumps the version in config.toml
-# (footer) and scripts/sync-release.mjs adds the new entry here on the
-# release PR. "Current" is whichever entry matches params.versionTag.
+# (footer), and on the release PR scripts/sync-release.mjs updates the current
+# major's version and date here, or adds an entry when a new major starts.
+# Summaries describe the whole major version and are edited by hand.
+# "Current" is whichever entry matches params.versionTag.
 # `source` defaults to the release's git tag (repo/tree/vX.Y.Z).
 [[release]]
   version = "6.3.0"
   date = "2026-12-20"
-  summary = "Link the references line to email. No light strip below the footer on mobile. More space under text-only hero banners."
-
-[[release]]
-  version = "6.2.0"
-  date = "2026-12-20"
-  summary = "Focus ticker, Core Strengths section and a larger hero headline. How it went on Integrity, DMNS, MAD-RAMPS, Merchants and HS library. Side-panel site menu."
-
-[[release]]
-  version = "6.1.0"
-  date = "2026-12-19"
-  summary = "Main navigation, Work tabs, a new Contact page, an About timeline and next/previous paging between case studies."
-
-[[release]]
-  version = "6.0.0"
-  date = "2026-12-18"
-  summary = "Recent Work section and case studies, Instrument Sans for body and UI type, mobile layout fixes."
-  # No v6.0.0 tag exists; point at the last commit before automated releases.
-  source = "https://github.com/ericthayer/ethayer-design/tree/25387229e03b5d05ec1f13cf6d874cf07bafa92f"
+  summary = "Recent Work and case studies, a Showcase of CodePen projects, a new Contact page, an About timeline, a side-panel menu and DM Sans type."
 
 [[release]]
   version = "5.5.0"

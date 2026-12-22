@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Adds the release that release-please is preparing to data/versions.toml,
-// so /versions/ lists it. Runs on the release PR branch (see
+// Records the release that release-please is preparing in data/versions.toml.
+// /versions/ lists one entry per major version, so a minor or patch release
+// updates its major's entry and only a new major adds one. Runs on the release PR branch (see
 // .github/workflows/release.yml); the footer reads the version from
 // config.toml, which release-please bumps itself.
 //
 // Usage: node scripts/sync-release.mjs [--date YYYY-MM-DD]
-// Idempotent: an existing entry for the version keeps its summary and only
-// gets its date refreshed.
+// Idempotent. An existing entry keeps its summary, which is edited by hand.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const VERSIONS = 'data/versions.toml';
@@ -60,12 +60,15 @@ const firstEntry = toml.indexOf('[[release]]');
 if (firstEntry < 0) throw new Error(`${VERSIONS} has no [[release]] entries`);
 const header = toml.slice(0, firstEntry);
 const entries = toml.slice(firstEntry).split(/(?=^\[\[release\]\]\s*$)/m);
-const versionLine = new RegExp(`^\\s*version\\s*=\\s*"${version.replace(/\./g, '\\.')}"\\s*$`, 'm');
+const major = version.split('.')[0];
+const versionLine = new RegExp(`^(\\s*version\\s*=\\s*)"${major}\\.\\d+\\.\\d+"`, 'm');
 const existing = entries.findIndex((e) => versionLine.test(e));
 
 if (existing > -1) {
-  entries[existing] = entries[existing].replace(/^(\s*date\s*=\s*)"[^"]*"/m, `$1"${date}"`);
-  console.log(`v${version} already listed; date set to ${date}.`);
+  entries[existing] = entries[existing]
+    .replace(versionLine, `$1"${version}"`)
+    .replace(/^(\s*date\s*=\s*)"[^"]*"/m, `$1"${date}"`);
+  console.log(`v${major} is now v${version} (${date}).`);
 } else {
   entries.unshift(
     `[[release]]\n  version = "${version}"\n  date = "${date}"\n  summary = ${tomlString(summary)}\n\n`

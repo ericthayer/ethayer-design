@@ -1,0 +1,22 @@
+{{ partial "1_elements/head.html" . }}
+<link rel="stylesheet" href="{{ "css/drift-cleared.css" | relURL }}">
+<main id="main" class="cleared" role="main">
+  <canvas class="cleared__sky" aria-hidden="true"></canvas>
+  <a class="cleared__home" href="{{ "/" | relURL }}">Eric Thayer</a>
+  <div class="cleared__copy">
+    <p class="cleared__kicker">Drift Patrol</p>
+    {{/* js/game/cleared.js fills these in from the link. */}}
+    <h1><span class="cleared__name" data-name hidden></span> <span data-title>Production is clean</span></h1>
+    <p data-line>Beat the Legacy Modal and you get a page like this with your name on it.</p>
+    <div class="cleared__actions">
+      <button type="button" class="btn btn--lg" data-share hidden>Share This Page</button>
+      <a class="btn btn--lg btn--secondary" href="/?play" data-play>Play Drift Patrol</a>
+    </div>
+    <p class="cleared__status" role="status"></p>
+    <input class="cleared__link" type="text" readonly aria-label="Link to this page" hidden>
+  </div>
+</main>
+<script type="module" src="{{ "js/game/cleared.js" | relURL }}"></script>
+{{ partial "scripts/main-js.html" . }}
+</body>
+</html>

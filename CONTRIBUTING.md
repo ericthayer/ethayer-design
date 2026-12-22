@@ -23,9 +23,11 @@ What a release updates, without hand edits:
 
 - `package.json`, `.release-please-manifest.json`, `CHANGELOG.md`
 - `config.toml` `params.versionTag`, the version shown in the footer
-- `data/versions.toml`, a new entry on `/versions/` whose summary comes from
-  the first three changelog items (edit the summary on the release PR's
-  branch, or in a later PR, if you want different wording)
+- `data/versions.toml`, which lists one entry per major version on
+  `/versions/`. A minor or patch release updates that major's version and date
+  and keeps its summary. A new major adds an entry whose summary comes from the
+  first three changelog items (edit any summary on the release PR's branch, or
+  in a later PR)
 - `public/`, rebuilt with Hugo 0.127.0 (`hugo --minify`), since Netlify
   publishes it as committed
 

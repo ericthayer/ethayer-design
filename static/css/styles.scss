@@ -64,6 +64,7 @@
 @import "scss/components/about-tools";
 @import "scss/components/ds-timeline";
 @import "scss/components/deep-dive";
+@import "scss/components/postcard";
 @import "scss/components/resume-print";
 
 // Modules
@@ -188,32 +189,9 @@ body:has(.resume) .main-menu { flex-direction:row }
   padding-block:var(--space-section); padding-inline:var(--gutter-band);
   color:var(--color-forest-900); font-family:var(--font-sans); font-stretch:100%;
 }
-.inquiry { display:grid; align-items:start; gap:#{"clamp(2rem,6vw,6rem)"} }
 .inquiry h2, .interests h2 { font-size:var(--text-heading); margin:0 } // same step as other section headings (.h3)
 .inquiry-intro p, .interests > p { margin:1rem 0; max-width:36ch; line-height: $leading; font-size:var(--text-lead) }
 .inquiry-intro a { color:var(--color-forest-700); font-weight:600; text-underline-offset:.23em; overflow-wrap:anywhere }
-.inquiry-avatar {
-  display: block;
-  width: #{"min(100%, clamp(112px, 20vw, 200px))"};
-  height: auto;
-  border-radius: 50%;
-  margin-top: #{"clamp(1.25rem, 3vw, 2rem)"};
-}
-#contact-form.inquiry-form {
-  display:grid; grid-template-columns:minmax(0,1fr);
-  gap:1.4rem 1.25rem; min-width:0; margin:0; padding:0;
-}
-.inquiry-form .inquiry-wide { grid-column:1/-1 }
-.inquiry-form label { display:block; margin:0 0 .5rem; font:600 1rem/1.4 var(--font-sans) }
-.inquiry-form label span { font-size:.9375rem; font-weight:425; color:#52625a }
-.inquiry-form :is(input,textarea) {
-  box-sizing:border-box; width:100%; display:block; margin:0; padding:.85rem 1rem;
-  background:white; border:1px solid #7a8980; border-radius:var(--radius-md);
-  font:425 1.0625rem/1.45 var(--font-sans); color:#17251e; box-shadow:none;
-}
-.inquiry-form textarea { resize:vertical; min-height:8rem }
-.inquiry-form :is(input,textarea):hover { border-color:#1b563e }
-.inquiry-form :is(input,textarea):user-invalid { border:2px solid var(--color-danger) }
 .inquiry :is(a,button,input,textarea):focus-visible { outline:3px solid #20694c; outline-offset:3px }
 /* The form sits on a warm band with a wave on top. The section after it (the
    photo banner, or the footer) draws its own wave over the bottom. */
@@ -249,12 +227,7 @@ body:has(.resume) .main-menu { flex-direction:row }
 .interests li:nth-child(4n) svg { color:#bd3941 }
 .interests strong { display:block; font-size:#{"clamp(1.125rem,1rem + .4vw,1.3125rem)"}; font-weight:650;
   line-height:1.25; letter-spacing:-.01em; margin-bottom:.75rem; color:var(--color-forest-900); text-wrap:balance }
-@media (min-width:36em) {
-  #contact-form.inquiry-form { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .inquiry-form button { justify-self:start }
-}
 @media (min-width:54em) {
-  .inquiry { grid-template-columns:minmax(0,2fr) minmax(0,3fr) }
   .interests ul { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 @media (max-width:30em) {

@@ -1,50 +1,99 @@
 // <tab-set> (static/js/tab-set). Without JS the panels stack and none of this applies.
-tab-set {
-  display: block;
+// The tabs are one switch laid across the hero's wave. A fill in the hero's colors
+// slides to the selected tab: --tab and --tabs come from the script.
+tab-set { display: block; }
+
+.tab-set__slot {
+  --tab-height: 3.25rem;
+  --tab-inset: 6px;
+  display: grid;
+  justify-items: center;
+  margin-top: calc((var(--tab-height) + 2 * var(--tab-inset)) * -.6);
+  padding-inline: var(--space-4);
+  position: relative;
+  z-index: 1;
+
+  // Hold the space until the script adds the tabs, so nothing below them jumps.
+  @media (scripting: enabled) { min-height: calc(var(--tab-height) + 2 * var(--tab-inset)); }
+  @media (scripting: none) { display: none; }
 }
 
 .tab-set__list {
-  border-bottom: 1px solid var(--color-border);
-  display: flex;
-  gap: .25em 1.75em;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px rgba(23, 28, 41, .1), 0 1em 2em -.75em rgba(23, 28, 41, .45);
+  display: grid;
+  grid-template-columns: repeat(var(--tabs), minmax(0, 1fr));
   margin: 0;
-  overflow-x: auto;
-  padding: 2em 1.5em 0; // lines up with .recent-work__header
-  scrollbar-width: none;
+  max-width: 100%;
+  padding: var(--tab-inset);
+  position: relative;
+  width: #{"min(100%, 34rem)"};
 
-  &::-webkit-scrollbar { display: none; }
-
-  @media (max-width: $break-992 - .01) {
-    gap: .25em 1.25em;
-    padding-inline: 0;
+  &::before {
+    background: linear-gradient(90deg, #4A1111, #C8420F); // .hero-ember, the Work hero
+    border-radius: calc(var(--radius-md) - 2px);
+    content: "";
+    inset: var(--tab-inset) auto var(--tab-inset) var(--tab-inset);
+    position: absolute;
+    translate: calc(100% * var(--tab, 0)) 0;
+    width: calc((100% - 2 * var(--tab-inset)) / var(--tabs));
   }
 }
 
 // Nested to beat normalize's `html [type="button"]` border reset.
 .tab-set__list .tab-set__tab {
-  @include fonts-loaded-Roboto;
+  align-items: baseline;
+  align-content: center;
   background: none;
   border: 0;
-  border-bottom: 4px solid transparent;
-  border-radius: 0;
-  color: #555;
+  border-radius: calc(var(--radius-md) - 2px);
+  color: var(--color-ink);
   cursor: pointer;
-  flex: none;
-  font-size: 1.1em;
-  margin-bottom: -1px;
-  min-height: 44px;
-  padding: .5em 0 .4em;
+  display: flex;
+  flex-wrap: wrap;
+  font: var(--weight-semibold) #{"clamp(1rem, .9rem + .4vw, 1.1875rem)"} / 1.2 var(--font-sans);
+  gap: 0 .4em;
+  justify-content: center;
+  min-height: var(--tab-height);
+  padding: 0 .25em;
+  position: relative; // above the fill
   white-space: nowrap;
 
-  &:hover { color: var(--color-ink); border-bottom-color: var(--color-gray-400); }
+  // Phones: the count goes under every label, not only the long ones
+  @media (max-width: 29.99em) { align-items: center; flex-flow: column nowrap; }
 
-  &[aria-selected="true"] {
-    border-bottom-color: var(--color-accent);
-    color: var(--color-ink);
+  @media (hover: hover) {
+    &:hover:not([aria-selected="true"]) { background: var(--color-surface-tint); color: var(--color-accent); }
   }
 
-  &:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
+  &[aria-selected="true"] { color: var(--color-on-dark); }
+
+  &:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; z-index: 1; }
+
+  @media (forced-colors: active) {
+    &[aria-selected="true"] { outline: 3px solid Highlight; outline-offset: -3px; }
   }
+}
+
+.tab-set__count {
+  color: var(--color-text-muted);
+  font-size: .8em;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-medium);
+
+  [aria-selected="true"] > & { color: inherit; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tab-set__list::before { transition: translate var(--duration-slow) cubic-bezier(.16, 1, .3, 1); }
+  .tab-set__list .tab-set__tab,
+  .tab-set__count { transition: color var(--duration-fast) linear, background-color var(--duration-fast) linear; }
+
+  // The new set settles into place, only after someone switches.
+  tab-set[changed] > .tab-set__panel { animation: tab-panel-in var(--duration-slow) cubic-bezier(.16, 1, .3, 1); }
+}
+
+@keyframes tab-panel-in {
+  from { opacity: 0; translate: 0 1.25rem; }
 }

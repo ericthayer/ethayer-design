@@ -38,10 +38,10 @@
 html:has(.full-screen > .site-footer),
 body:has(.full-screen > .site-footer) { background: var(--color-surface-dark); }
 
-// 404: the number, as large as the screen allows.
+// 404: the number, sized to the window.
 #site-header .display-404 {
   color: var(--color-white);
-  font: 800 #{"clamp(7rem, min(46vw, 42vh), 24rem)"}/.8 var(--font-sans);
+  font: 800 #{"clamp(5.25rem, min(34.5vw, 31.5vh), 18rem)"}/.8 var(--font-sans);
   letter-spacing: -.05em;
   margin: 0 0 #{"clamp(1.25rem, 4vw, 2.5rem)"} -.04em; // the 4's own side space
   text-shadow: none;
