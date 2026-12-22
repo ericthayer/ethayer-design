@@ -1,0 +1,32 @@
+# Quotes in the banner at the end of the Contact page, in order.
+#
+#   quote  what they said, in their words. Up to about 160 characters reads best.
+#   name   who said it
+#   role   their job title and company
+#
+# These are placeholders (the first three from yofolio.design). Before showing
+# them, replace each with real quotes, names and roles, each with that person's permission.
+# `draft = true` keeps the banner off the published site; `npm run dev` still
+# shows it. Delete that line once every quote is real.
+draft = true
+heading = "Word on the Street"
+
+[[quotes]]
+quote = "They not only wanted to solve our users’ problems, but they wanted to improve the way our teams work together."
+name = "Prior Colleague"
+role = "Job title, at Company Name"
+
+[[quotes]]
+quote = "They provide such a wonderful experience and attention to detail that surpasses most designers we’ve worked with."
+name = "Another Reference"
+role = "Job title, at Company Name"
+
+[[quotes]]
+quote = "We had the pleasure of collaborating on several projects throughout the years and they always delivered on-time."
+name = "Final Testimonial"
+role = "Job title, at Company Name"
+
+[[quotes]]
+quote = "A fourth quote goes here, in the words of someone you have worked with, about what it was like."
+name = "Fourth Reference"
+role = "Job title, at Company Name"

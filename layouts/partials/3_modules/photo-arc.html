@@ -2,7 +2,7 @@
      scrolls sideways; <photo-arc> redraws it as a curving WebGL strip when it
      can, and leaves the list alone with reduced motion or without WebGL. */}}
 {{ with site.Data.life }}
-{{ if or hugo.IsServer (not .draft) }}
+{{ if not .draft }}
 <section class="photo-arc" aria-labelledby="life-heading">
   <photo-arc>
     <div class="photo-arc__bar">

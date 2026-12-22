@@ -11,8 +11,8 @@
 #   alt      what the picture shows, for people who can't see it
 #
 # These six are placeholders until the real photos and descriptions arrive.
-# `draft = true` keeps the banner off the published site; `npm run dev` still
-# shows it. Delete that line once the photos are real.
+# `draft = true` hides the banner everywhere, `npm run dev` included. Delete
+# that line to bring it back.
 draft = true
 heading = "A Little About Me"
 

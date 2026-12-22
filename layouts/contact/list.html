@@ -1,11 +1,12 @@
 {{ partial "4_templates/header.html" . }}
 {{ partial "2_components/headlines/headline.html" . }}
 </header>
-<!-- Main: my photo over the hero's edge, what I'm looking for, the contact form, then a few personal photos (data/life.toml). -->
+<!-- Main: my photo over the hero's edge, what I'm looking for, the contact form, then testimonials (data/testimonials.toml) or personal photos (data/life.toml), each hidden while its file says draft. -->
 <main id="main" class="main-content" role="main">
   <img class="contact-portrait" src="/images/eric-thayer.webp" width="399" height="399" alt="Eric Thayer">
   {{ .Content }}
   {{ partial "3_modules/contact-inquiry.html" . }}
+  {{ partial "3_modules/testimonial-arc.html" . }}
   {{ partial "3_modules/photo-arc.html" . }}
 </main>
 {{ partial "1_elements/wip-icon.html" . }}

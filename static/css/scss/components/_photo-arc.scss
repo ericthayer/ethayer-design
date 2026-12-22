@@ -1,4 +1,4 @@
-// Contact: personal photos (photo-arc.html, js/photo-arc/).
+// Contact: personal photos (photo-arc.html) or testimonials (testimonial-arc.html), js/photo-arc/.
 // Base state is a list that scrolls sideways. [data-live] means the canvas is
 // drawing the photos; the list stays in the page for screen readers.
 // The waves above and below come from the shared edge rules in styles.scss.
@@ -9,6 +9,10 @@
   color: var(--color-on-dark);
   font-family: var(--font-sans);
   padding-block: #{"clamp(2rem, 4vw, 4rem)"} calc(var(--swirl) + #{"clamp(1.5rem, 3vw, 3rem)"});
+
+  @media (max-width: 47.999em) { // phones: a fifth more room above and below
+    padding-block: calc(#{"clamp(2rem, 4vw, 4rem)"} * 1.2) calc((var(--swirl) + #{"clamp(1.5rem, 3vw, 3rem)"}) * 1.2);
+  }
 
   @media (max-width: 39.999em) { --arc-stage: 21rem; } // one photo, sized by the width
 }
@@ -116,6 +120,32 @@ button.photo-arc__button { // element + class: outranks normalize's `html [type=
     position: absolute;
     width: 1px;
   }
+}
+
+// Testimonials: quote cards in the flat colors of the project covers. The script
+// reads --card, --ring and the text color to paint the same cards on its canvas.
+.photo-arc--quotes .photo-arc__list {
+  li { --card: #EBDCC4; --ring: #BC5A40; color: var(--color-navy-900); }
+  li:nth-child(4n + 2) { --card: #C0CFAD; --ring: #385A49; }
+  li:nth-child(4n + 3) { --card: #B8ACCD; --ring: #5C4A7D; }
+  li:nth-child(4n) { --card: #A9CDD1; --ring: #2F5F73; }
+
+  figure {
+    align-content: space-between;
+    aspect-ratio: 3 / 2;
+    background:
+      radial-gradient(circle at 100% 100%, transparent 15%, var(--card) 15.2%),
+      repeating-radial-gradient(circle at 100% 100%, var(--ring) 0 2%, var(--card) 2.2% 4%);
+    border-radius: var(--radius-lg);
+    padding: 8%;
+
+    @media (max-width: 39.999em) { aspect-ratio: 1; }
+  }
+  blockquote { background: none; border: 0; margin: 0; padding: 0; }
+  blockquote p { color: inherit; font-size: #{"clamp(1.125rem, 1rem + .7vw, 1.5rem)"}; font-weight: var(--weight-medium); line-height: 1.25; margin: 0; text-indent: -.45em; text-wrap: pretty; }
+  figcaption { display: block; line-height: 1.35; max-width: 75%; } // clear of the rings
+  strong, span { color: inherit; display: block; line-height: inherit; }
+  @media (forced-colors: active) { figure { border: 1px solid CanvasText; } }
 }
 
 // The round "Drag" badge that follows a mouse over a photo.

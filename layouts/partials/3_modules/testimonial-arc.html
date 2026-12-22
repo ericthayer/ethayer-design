@@ -1,0 +1,32 @@
+{{/* Testimonials, from data/testimonials.toml, in the same moving strip as the
+     photos (photo-arc.html). The cards are real text; <photo-arc> repaints them
+     on its canvas when it can, and leaves this list for everyone else. */}}
+{{ with site.Data.testimonials }}
+{{ if or hugo.IsServer (not .draft) }}
+<section class="photo-arc photo-arc--quotes" aria-labelledby="testimonials-heading">
+  <photo-arc>
+    <div class="photo-arc__bar">
+      <h2 id="testimonials-heading">{{ .heading }}</h2>
+      <div class="photo-arc__controls" hidden>
+        <button type="button" class="photo-arc__button" data-step="-1"><span class="sr-only">Previous quote</span></button>
+        <button type="button" class="photo-arc__button" data-step="1"><span class="sr-only">Next quote</span></button>
+      </div>
+    </div>
+    <div class="photo-arc__stage">
+      <ul class="photo-arc__list" role="list" tabindex="0" aria-labelledby="testimonials-heading">
+        {{ range .quotes }}
+        <li>
+          <figure>
+            <blockquote><p>“{{ .quote }}”</p></blockquote>
+            <figcaption><strong>{{ .name }}</strong> <span>{{ .role }}</span></figcaption>
+          </figure>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+    <p class="sr-only" aria-live="polite" data-status></p>
+  </photo-arc>
+</section>
+<script type="module" src="{{ "js/photo-arc/main.js" | relURL }}"></script>
+{{ end }}
+{{ end }}
