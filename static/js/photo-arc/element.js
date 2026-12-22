@@ -1,4 +1,4 @@
-// <photo-arc>: an endless strip of photos that swells toward you as it moves.
+// <photo-arc>: an endless strip of photos, or of quote cards, that swells toward you as it moves.
 // Light DOM, framework-free. A native port of the "Arc Gallery" React component.
 //
 // It wraps a server-rendered list of <figure>s and draws them on a WebGL2 canvas.
@@ -9,6 +9,9 @@
 // The list stays as it is (a sideways scroller, with the same buttons) when the
 // visitor prefers reduced motion or WebGL2 is missing or lost.
 // Nothing is loaded or drawn until the strip is near the screen.
+//
+// An item with a <blockquote> in place of an <img> becomes a quote card, painted
+// from its text and the --card and --ring colours on its <li>.
 
 const RATIO = 1.5; // picture width / height
 const RADIUS = 10; // px, matches --radius-lg
@@ -45,7 +48,7 @@ precision highp float;
 uniform sampler2D uText, uPhoto;
 uniform vec2 uSize;
 uniform vec4 uImg;
-uniform float uRadius, uPhotoAspect, uPar, uSplit, uReveal;
+uniform float uRadius, uPhotoAspect, uZoom, uPar, uSplit, uReveal;
 in vec2 vUv;
 in float vBack;
 out vec4 o;
@@ -54,7 +57,7 @@ out vec4 o;
 vec2 photoUv(vec2 local) {
   float rect = uImg.z / uImg.w;
   vec2 fit = rect > uPhotoAspect ? vec2(1.0, uPhotoAspect / rect) : vec2(rect / uPhotoAspect, 1.0);
-  fit /= 1.1;
+  fit /= uZoom;
   return (local - 0.5) * fit + 0.5 + vec2(uPar * (1.0 - fit.x) * 0.5, 0.0);
 }
 
@@ -138,6 +141,20 @@ function fillTexture(gl, texture, source, { premultiply, mipmap }) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 }
 
+/** Breaks text into lines no wider than `width` in the context's current font. */
+function wrapText(g, text, width) {
+  const lines = [];
+  let line = '';
+  for (const word of text.split(/\s+/)) {
+    const next = line ? `${line} ${word}` : word;
+    if (line && g.measureText(next).width > width) {
+      lines.push(line);
+      line = word;
+    } else line = next;
+  }
+  return [...lines, line];
+}
+
 export class PhotoArc extends HTMLElement {
   /** @type {AbortController | null} */ #abort = null;
   /** Moves the strip by whole photos; replaced once the canvas is live. */
@@ -182,7 +199,9 @@ export class PhotoArc extends HTMLElement {
     const stage = this.querySelector('.photo-arc__stage');
     const status = this.querySelector('[data-status]');
     const items = [...this.querySelectorAll('.photo-arc__list li')].map((li) => ({
+      li,
       image: li.querySelector('img'),
+      quote: li.querySelector('blockquote')?.textContent.trim(),
       title: li.querySelector('strong').textContent,
       caption: li.querySelector('span').textContent,
     }));
@@ -197,17 +216,19 @@ export class PhotoArc extends HTMLElement {
     const ink = { title: style.getPropertyValue('--arc-title'), caption: style.getPropertyValue('--arc-caption') };
 
     // Swap over only once everything can be drawn, so nothing pops in half made.
-    items.forEach(({ image }) => { image.loading = 'eager'; });
+    items.forEach(({ image }) => { if (image) image.loading = 'eager'; });
     await Promise.all([
-      ...[600, 425].map((weight) => document.fonts.load(`${weight} 20px ${family}`).catch(() => {})),
-      ...items.map(({ image }) => image.decode().catch(() => {})),
+      ...[600, 500, 425].map((weight) => document.fonts.load(`${weight} 20px ${family}`).catch(() => {})),
+      ...items.map(({ image }) => image?.decode().catch(() => {})),
     ]);
     if (signal.aborted || gl.isContextLost()) return;
-    const shown = items.filter(({ image }) => image.naturalWidth);
+    const shown = items.filter(({ image, quote }) => quote || image?.naturalWidth);
     if (!shown.length) return;
+    const quotes = shown.every(({ quote }) => quote);
     for (const item of shown) {
       item.photo = gl.createTexture();
       item.text = gl.createTexture();
+      if (item.quote) continue; // painted to size in layout()
       item.aspect = item.image.naturalWidth / item.image.naturalHeight;
       fillTexture(gl, item.photo, item.image, { premultiply: false, mipmap: true });
     }
@@ -254,6 +275,51 @@ export class PhotoArc extends HTMLElement {
       fillTexture(gl, text, sheet, { premultiply: true, mipmap: false });
     };
 
+    // A quote card fills its panel, so it has no title or caption outside the frame.
+    const paintQuote = (item) => {
+      const { w, img: h } = size;
+      const sheet = document.createElement('canvas');
+      sheet.width = Math.round(w * dpr);
+      sheet.height = Math.round(h * dpr);
+      const g = sheet.getContext('2d');
+      const colors = getComputedStyle(item.li);
+      const pad = w * 0.08;
+      g.scale(dpr, dpr);
+      g.fillStyle = colors.getPropertyValue('--card');
+      g.fillRect(0, 0, w, h);
+      // Rings in the bottom corner, as on the project covers (and in _photo-arc.scss).
+      g.strokeStyle = colors.getPropertyValue('--ring');
+      g.lineWidth = w * 0.02;
+      for (let r = 0.03; r < 0.22; r += 0.04) {
+        g.beginPath();
+        g.arc(w, h, w * r, 0, Math.PI * 2);
+        g.stroke();
+      }
+      g.fillStyle = colors.color;
+      g.textBaseline = 'alphabetic';
+      const name = Math.max(w * 0.036, 16);
+      const role = Math.max(w * 0.03, 14);
+      g.font = `425 ${role}px ${family}`;
+      const roles = wrapText(g, item.caption, w * 0.63); // clear of the rings
+      const foot = roles.length * role * 1.35;
+      const room = h - pad * 2.4 - name - foot;
+      let type = Math.max(w * (h > w * 0.9 ? 0.078 : 0.062), 19);
+      let lines;
+      do { // a long quote steps down until it fits
+        g.font = `500 ${type}px ${family}`;
+        lines = wrapText(g, item.quote, w - pad * 2);
+      } while (lines.length * type * 1.25 > room && (type -= 1) > 14);
+      const hang = g.measureText('“').width; // the opening mark sits outside the text edge
+      lines.forEach((line, i) => g.fillText(line, i ? pad : pad - hang, pad + type * (0.8 + i * 1.25)));
+      g.font = `600 ${name}px ${family}`;
+      g.fillText(item.title, pad, h - pad - foot);
+      g.font = `425 ${role}px ${family}`;
+      roles.forEach((line, i) => g.fillText(line, pad, h - pad - (roles.length - 1 - i) * role * 1.35));
+      item.aspect = w / h;
+      fillTexture(gl, item.photo, sheet, { premultiply: false, mipmap: false });
+      fillTexture(gl, item.text, document.createElement('canvas'), { premultiply: true, mipmap: false });
+    };
+
     const layout = () => {
       width = stage.clientWidth;
       height = stage.clientHeight;
@@ -263,6 +329,14 @@ export class PhotoArc extends HTMLElement {
       canvas.height = Math.round(height * dpr);
       // One large photo on phones and upright tablets, a row on wider screens.
       const share = width < 640 ? 0.8 : width < 1024 && innerHeight > width ? 0.64 : 0.36;
+      if (quotes) {
+        const ratio = width < 640 ? 1 : RATIO;
+        const w = Math.round(Math.min(width * share, 620, height * 0.86 * ratio));
+        size = { w, h: w / ratio, img: w / ratio, top: 0, name: 0, cap: 0 };
+        gap = width < 640 ? 14 : 22;
+        shown.forEach(paintQuote);
+        return;
+      }
       // Photo, title above and up to two caption lines below, with room to swell.
       const tallest = (height * 0.86 - 60) * RATIO;
       const w = Math.round(Math.min(width * share, 620, tallest));
@@ -312,6 +386,7 @@ export class PhotoArc extends HTMLElement {
       gl.uniform1f(U.uSplit, clamp(pos.v * 0.0022, -0.008, 0.008) * SPLIT);
       gl.uniform4f(U.uImg, 0, size.top, size.w, size.img);
       gl.uniform1f(U.uRadius, RADIUS);
+      gl.uniform1f(U.uZoom, quotes ? 1 : 1.1); // spare photo for the parallax; a card shows whole
 
       // The strip loops: each photo is drawn wherever its turn falls on screen,
       // so even a short list fills the width.
@@ -366,7 +441,7 @@ export class PhotoArc extends HTMLElement {
       drag.throw = 0;
       drag.goal = Math.round(drag.goal) + direction;
       const item = shown[((drag.goal % shown.length) + shown.length) % shown.length];
-      status.textContent = `${item.title}. ${item.caption}`;
+      status.textContent = item.quote ? `${item.quote} ${item.title}, ${item.caption}` : `${item.title}. ${item.caption}`;
       wake();
     };
 
