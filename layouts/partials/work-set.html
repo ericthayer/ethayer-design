@@ -1,0 +1,3 @@
+{{/* Shared ordering for the grids and their previous/next links. */}}
+{{ $work := (site.GetPage "/work").RegularPages.ByWeight }}
+{{ return (where $work "Params.tool" (cond (eq . "tools") "eq" "ne") true) }}

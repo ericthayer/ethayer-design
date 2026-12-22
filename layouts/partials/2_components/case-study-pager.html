@@ -2,6 +2,9 @@
      wrapping from last to first. One segment per study: earlier ones filled,
      current one bold; hovering Previous/Next previews the landing segment. */}}
 {{ $pages := .CurrentSection.Pages.ByWeight }}
+{{ if eq .Section "work" }}
+  {{ $pages = partial "work-set.html" (cond (eq .Params.tool true) "tools" "recent") }}
+{{ end }}
 {{ $total := len $pages }}
 {{ $idx := 0 }}
 {{ range $i, $p := $pages }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end }}
@@ -11,9 +14,14 @@
 {{ $allURL := cond $isClient ("work/#product" | relURL) ("work/" | relURL) }}
 {{ $allLabel := cond $isClient "All Product Work" "All Case Studies" }}
 {{ $noun := cond $isClient "Product" "Case Study" }}
+{{ if .Params.tool }}
+  {{ $allURL = "tools/" | relURL }}
+  {{ $allLabel = "All Tools" }}
+  {{ $noun = "Tool" }}
+{{ end }}
 {{ $prevIdx := mod (add $idx (sub $total 1)) $total }}
 {{ $nextIdx := mod (add $idx 1) $total }}
-<nav class="case-study__pager" aria-label="{{ cond $isClient "Product work" "Case studies" }}">
+<nav class="case-study__pager" aria-label="{{ if .Params.tool }}Tools{{ else }}{{ cond $isClient "Product work" "Case studies" }}{{ end }}">
   <div class="case-study__pager-head">
     <p class="case-study__pager-count">{{ $noun }} <strong>{{ printf "%02d" (add $idx 1) }}</strong><span aria-hidden="true"> / </span><span class="sr-only"> of </span>{{ printf "%02d" $total }}</p>
     <a class="case-study__pager-all" href="{{ $allURL }}">{{ $allLabel }}</a>

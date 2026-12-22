@@ -1,5 +1,5 @@
 {{/* Recent Work: data-driven from content/work/*.md, ordered by weight. */}}
-{{ $projects := where site.RegularPages "Section" "work" }}
+{{ $projects := partial "work-set.html" "recent" }}
 {{ with $projects }}
 <section class="recent-work pt-2 pb-4" aria-labelledby="recent-work-title">
   <div class="container-xl">
