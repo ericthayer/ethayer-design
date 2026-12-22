@@ -4,7 +4,7 @@
      processTitle / processIntro override the defaults. */}}
 {{ $labels := dict "failed" "Failed fast" "pivot" "Pivot" "iterated" "Iterated" "held" "Held the line" }}
 {{ $style := .Params.processStyle | default "log" }}
-{{ with .Params.process }}
+{{ with partial "1_elements/published.html" .Params.process }}
 <section class="process-log process-log--{{ $style }}" aria-labelledby="process-log-title">
   <header class="process-log__header">
     <h2 id="process-log-title" class="process-log__title">{{ $.Params.processTitle | default "How it actually went" }}</h2>

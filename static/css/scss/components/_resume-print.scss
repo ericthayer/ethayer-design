@@ -13,8 +13,8 @@
     .resume__actions,
     .case-study::before { display: none !important; }
 
-    background: #FFF;
-    color: #111;
+    background: var(--color-surface);
+    color: var(--color-gray-950);
     font-size: 9.5pt;
 
     .main-content { padding: 0; }
@@ -28,13 +28,13 @@
     .resume__name { font-size: 30pt; }
     .resume__print-only { display: block; }
     .resume__title { font-size: 11pt; margin-bottom: .5em; }
-    .resume__head { padding-bottom: .9em; }
+    .resume__head { border-bottom: 2px solid var(--color-ink); padding-bottom: .9em; }
 
     .resume__contact {
       font-size: 9pt;
       gap: .15em 1.25em;
 
-      a { color: #111; min-height: 0; text-decoration: none; }
+      a { color: var(--color-gray-950); min-height: 0; text-decoration: none; }
     }
 
     .resume__contact-label { display: none; }

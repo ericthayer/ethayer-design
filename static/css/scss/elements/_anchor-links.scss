@@ -11,8 +11,8 @@ a.anchor-top-page {
   transition: .4s ease;
   &:hover,
   &:focus {
-    background-color: #639;
-    color: #FFF;
+    background-color: var(--color-accent);
+    color: var(--color-on-dark);
     padding: .1rem .25rem;
   }
   // 480

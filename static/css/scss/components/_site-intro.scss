@@ -1,0 +1,67 @@
+// Home page intro (partials/3_modules/site-intro.html), about 2.3 seconds:
+//   0    to 0.9s  the letters trace, one after another
+//   0.9  to 1.5s  light crosses them and leaves the logo gradient behind
+//   1.7  to 2.3s  the layer lifts away with the header's wave as its edge
+// <html class="intro"> is only set when motion is welcome.
+
+.intro .site-intro {
+  --intro-wave: var(--wave-edge);
+  animation: site-intro-leave .6s cubic-bezier(.65, 0, .35, 1) 1.7s both;
+  background: var(--color-surface-dark);
+  display: grid;
+  height: 100vh;
+  height: 100lvh; // behind a phone's toolbars too
+  inset: 0 0 auto;
+  place-items: center;
+  position: fixed;
+  z-index: 10000;
+
+  &::after {
+    background: inherit;
+    content: "";
+    height: var(--intro-wave);
+    inset: calc(100% - 1px) 0 auto;
+    mask: var(--wave-bottom) center / 100% 100% no-repeat;
+    position: absolute;
+  }
+}
+
+.site-intro__logo {
+  height: auto;
+  overflow: visible;
+  width: #{"min(78vw, 46rem)"};
+}
+
+.site-intro__from { stop-color: var(--color-sky-400); }
+.site-intro__to { stop-color: var(--color-magenta-700); }
+
+.site-intro__lines path {
+  animation: site-intro-trace .45s ease-in-out calc(var(--i) * 50ms) both;
+  fill: none;
+  stroke: var(--color-on-dark);
+  stroke-dasharray: 1;
+  stroke-width: 1.25;
+}
+
+.site-intro__fill { animation: site-intro-fill .6s ease-in-out .9s both; }
+.site-intro__light { animation: site-intro-light .6s ease-in-out .9s both; }
+
+@keyframes site-intro-trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes site-intro-fill {
+  from { transform: translateX(-497px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes site-intro-light {
+  from { transform: translateX(-120px); }
+  to { transform: translateX(497px); }
+}
+
+@keyframes site-intro-leave {
+  from { transform: translateY(0); visibility: visible; }
+  to { transform: translateY(calc(-100% - var(--intro-wave))); visibility: hidden; }
+}

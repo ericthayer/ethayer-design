@@ -27,6 +27,13 @@
   view-transition-name: var(--vt, none);
 }
 
+// The morphing screenshot is lifted above the rest of the page, so the phone in
+// front of it needs a layer of its own or it shows up behind. The name is per
+// project: a shared one would keep the old phone's place, under the new shot.
+// It goes on the wrapper, not the image: Safari places a layer without its
+// scroll-driven offset, so a drifting element would jump when the morph ends.
+.case-study__phone { view-transition-name: var(--vt-phone, none); }
+
 $client-slugs: qr-landing, hs-component-library, mad-ramps, figma-design-template,
   nyt-ui, dmns, sublist, merchants, curiteva;
 
@@ -35,9 +42,11 @@ $client-slugs: qr-landing, hs-component-library, mad-ramps, figma-design-templat
 }
 
 // 2. Scroll-driven animations
+// Movement only, no fade: a scroll-driven animation holds wherever the reader
+// stops, so fading would leave half-transparent, low-contrast text on screen.
 @keyframes motion-reveal {
-  from { opacity: 0; transform: translateY(2.5rem) scale(.97); }
-  to { opacity: 1; transform: none; }
+  from { transform: translateY(2.5rem) scale(.97); }
+  to { transform: none; }
 }
 
 @keyframes motion-float {
@@ -69,7 +78,7 @@ $client-slugs: qr-landing, hs-component-library, mad-ramps, figma-design-templat
       animation-timeline: view();
     }
 
-    .case-study__phone {
+    .case-study__phone img {
       animation: motion-float linear both;
       animation-range: cover 0% cover 100%;
       animation-timeline: view();
@@ -81,18 +90,21 @@ $client-slugs: qr-landing, hs-component-library, mad-ramps, figma-design-templat
       animation-timeline: view();
     }
 
-    // Reading progress on case studies, in the project's accent color
-    .case-study::before {
-      animation: motion-progress linear both;
-      animation-timeline: scroll(root);
-      background: var(--accent, #639);
-      content: "";
-      height: 4px;
-      inset: 0 0 auto;
-      pointer-events: none;
-      position: fixed;
-      transform-origin: 0 50%;
-      z-index: 1000;
+    // Reading progress on case studies, in the project's accent color. Not on
+    // phones: Safari lets the page show above the bar, so it cuts through text.
+    @media (min-width: $break-992) {
+      .case-study::before {
+        animation: motion-progress linear both;
+        animation-timeline: scroll(root);
+        background: var(--accent, var(--color-accent));
+        content: "";
+        height: 4px;
+        inset: 0 0 auto;
+        pointer-events: none;
+        position: fixed;
+        transform-origin: 0 50%;
+        z-index: 1000;
+      }
     }
   }
 }

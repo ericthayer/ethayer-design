@@ -1,4 +1,5 @@
 {{ partial "1_elements/head.html" . }}
+{{ if .IsHome }}{{ partial "3_modules/site-intro.html" . }}{{ end }}
 
   <!-- Header -->
   <header id="site-header" class="site-header {{ .Params.headerStyle }}" role="banner">

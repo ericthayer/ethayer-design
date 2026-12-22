@@ -8,19 +8,12 @@
   padding-right: 1.5em; 
   padding-bottom: 0;
   padding-left: 1.5em;
-  transition: background-color .4s ease;
-  &:hover,
-  &:focus {
-    background-color: rgba(black, .2);
-    // outline: -moz-focus-ring-color auto 5px;
-    // outline: -webkit-focus-ring-color auto 5px;
-  }
 
   @media (min-width: 400px) {
     flex-grow: 0;
     padding-top: 1em;
     padding-bottom: 1em;
-    width: 14em;
+    width: var(--header-logo-width);
   }
 }
 
@@ -51,12 +44,12 @@
 
 %logo-icon-left { 
   fill: $light-tan;
-  fill: #FFFFFF;
+  fill: var(--color-on-dark);
 }
 
 %logo-icon-right { 
   fill: $med-green;
-  fill: #DDD;
+  fill: var(--color-gray-300);
 }
 
 // Main logo
@@ -75,8 +68,7 @@
 // SVG path
 
 .svg-logo-path {
-  fill: #FFFFFF;
+  fill: var(--color-on-dark);
 }
 // The logo sits on the dark header: stay white on hover/focus (the global link focus color is #639).
-a.site-title.site-title:is(:hover, :focus, :focus-visible) { color: #FFF; } // doubled class beats the global a:not(.btn):focus
-a.site-title:focus-visible { outline: 2px solid #FFF; outline-offset: 2px; }
+a.site-title.site-title:is(:hover, :focus, :focus-visible) { color: var(--color-on-dark); } // doubled class beats the global a:not(.btn):focus

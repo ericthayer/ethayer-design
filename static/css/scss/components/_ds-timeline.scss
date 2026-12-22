@@ -26,7 +26,7 @@
 }
 
 .ds-timeline__company {
-  border-top: 2px solid #222;
+  border-top: 2px solid var(--color-ink);
   padding-top: 1.5em;
 
   @container (min-width: 48rem) {
@@ -39,6 +39,39 @@
 
 .ds-timeline__company + .ds-timeline__company {
   padding-top: calc(1.25em + 1rem);
+}
+
+// One large clip opens each company's row, at its own shape.
+.ds-timeline__media {
+  grid-column: 1 / -1;
+  margin: 0 0 2em;
+  max-width: 36rem;
+
+  video {
+    background: var(--color-surface-sunken);
+    border-radius: var(--radius-lg);
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  figcaption {
+    color: var(--color-text-muted);
+    font-size: .9em;
+    margin-top: .5em;
+  }
+}
+
+.ds-timeline__details {
+  summary {
+    color: var(--color-accent);
+    cursor: pointer;
+    font-weight: var(--weight-semibold);
+    min-height: var(--touch-target);
+    padding: .6em 0;
+  }
+
+  summary:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 }
 
 .ds-timeline__company-head {
@@ -79,7 +112,7 @@
 }
 
 .ds-timeline__dates {
-  color: #595959;
+  color: var(--color-text-muted);
   font-size: .9em;
   margin: .15em 0 .875em;
 }
@@ -96,14 +129,14 @@
 }
 
 .ds-timeline__entry {
-  border-left: 3px solid #639;
+  border-left: 3px solid var(--color-accent);
   margin: 0;
   padding: 1.5em 0 .5em 1.25em;
   position: relative;
 
   &::before {
-    background: #FFF;
-    border: 3px solid #639;
+    background: var(--color-surface);
+    border: 3px solid var(--color-accent);
     border-radius: 50%;
     content: "";
     height: .9em;
@@ -125,7 +158,7 @@
 
 .ds-timeline__year {
   @include fonts-loaded-Roboto;
-  color: #639;
+  color: var(--color-accent);
   font-size: .85em;
   letter-spacing: .1em;
   margin: 0 0 .2em;

@@ -10,6 +10,14 @@
       {{ range .companies }}
       {{ $co := . }}
       <article class="ds-timeline__company" aria-labelledby="ds-{{ .id }}">
+        {{ with .media }}
+        <figure class="ds-timeline__media">
+          <video controls muted playsinline preload="none" poster="{{ .poster | relURL }}" width="{{ .width }}" height="{{ .height }}" aria-label="{{ .caption }}">
+            <source src="{{ .src | relURL }}" type="video/mp4">
+          </video>
+          <figcaption>{{ .caption }}</figcaption>
+        </figure>
+        {{ end }}
         <header class="ds-timeline__company-head">
           <h3 id="ds-{{ .id }}" class="ds-timeline__name">{{ .name }}</h3>
           <p class="ds-timeline__role">{{ .role }}</p>
@@ -31,7 +39,13 @@
             <p class="ds-timeline__year">{{ .year }}</p>
             <h4 class="ds-timeline__heading">{{ .heading }}</h4>
             <p>{{ .body }}</p>
-            {{ with .points }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+            {{ $heading := .heading }}
+            {{ with .points }}
+            <details class="ds-timeline__details">
+              <summary>Show details<span class="sr-only">: {{ $heading }}</span></summary>
+              <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+            </details>
+            {{ end }}
           </li>
           {{ end }}
         </ol>
@@ -40,4 +54,15 @@
     </div>
   </div>
 </section>
+<script>
+  // Printing shows every detail, then puts the toggles back as they were.
+  (() => {
+    let opened = [];
+    addEventListener('beforeprint', () => {
+      opened = [...document.querySelectorAll('.ds-timeline__details:not([open])')];
+      opened.forEach((d) => { d.open = true; });
+    });
+    addEventListener('afterprint', () => opened.forEach((d) => { d.open = false; }));
+  })();
+</script>
 {{ end }}

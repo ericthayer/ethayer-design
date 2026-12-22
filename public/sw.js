@@ -45,7 +45,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || !request.url.startsWith(self.location.origin)) return
 
   const networkFirst = request.mode === 'navigate' || request.destination === 'style' ||
-    new URL(request.url).pathname.startsWith('/js/site-menu/')
+    /^\/js\/(site-menu\/|photo-arc\/|credits\/|game\/|case-nav\.js)/.test(new URL(request.url).pathname)
 
   const fromNetwork = () => fetch(request).then(response => {
     if (response.ok) {

@@ -5,6 +5,23 @@
   <script>
     // Set "enhanced" class for JS detection
     document.documentElement.className += "enhanced";
+    // The home page intro plays on someone's first visit to the site, whichever
+    // page that was. Decided here so the page never flashes first.
+    (() => {
+      let first = false;
+      try {
+        first = !localStorage.getItem("ethayer-visited");
+        localStorage.setItem("ethayer-visited", "1");
+        first = first && localStorage.getItem("ethayer-visited") === "1";
+      } catch { /* storage is blocked: skip it, or it would replay every time */ }
+      {{ if .IsHome }}
+      const query = new URLSearchParams(location.search);
+      const direct = location.hash || query.has("play") || query.has("credits"); // came for something specific
+      if (((first && !direct) || query.has("intro")) && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        document.documentElement.classList.add("intro");
+      }
+      {{ end }}
+    })();
   </script>
   <meta charset="utf-8">
   <meta http-equiv="x-ua-compatible" content="ie=edge">

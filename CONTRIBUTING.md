@@ -42,12 +42,31 @@ whatever `hugo` is on your PATH:
 npm ci
 npm run hugo:install   # once: downloads Hugo extended 0.127.0
 npm run dev            # http://localhost:1313 with live reload; leaves public/ alone
+npm run dev:phone      # same, for a phone on your Wi-Fi: open the address it prints
 npm run build          # hugo --minify, writes public/: commit it with your change
 ```
 
 Plain CSS, templates and content live-reload. Hugo doesn't recompile SCSS
 under `static/` in watch mode, so `npm run dev` restarts Hugo when an `.scss`
 file changes: refresh the browser once the restart finishes.
+
+## Design tokens
+
+Colors, type, spacing, radii, motion, wave edges and header sizes are CSS
+variables in `static/css/scss/utilities/_tokens.scss`. Use them in SCSS, plain
+CSS or inline styles instead of raw values:
+
+- Pick a theme token by role: `var(--color-accent)`, `var(--color-text-muted)`,
+  `var(--space-section)`.
+- Use a primitive (`--color-navy-900`) only when no role fits.
+- Need a new color? Add the primitive, then a theme token that names its job.
+- Sass variables stay for media queries, `mix()` and `rgba()`, which need the
+  value at build time.
+
+## Contact page photos
+
+The banner reads `data/life.toml`. Put pictures in `static/images/life/` and
+edit the entries there; the file explains each field.
 
 ## Portfolio WebMCP tools
 

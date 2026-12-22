@@ -8,6 +8,7 @@
   "scripts": {
     "hugo:install": "sh scripts/hugo.sh install",
     "dev": "node scripts/dev.mjs",
+    "dev:phone": "node scripts/dev.mjs --phone",
     "build": "sh scripts/hugo.sh --minify"
   },
   "dependencies": {

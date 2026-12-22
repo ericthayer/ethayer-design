@@ -1,0 +1,158 @@
+/* Drift Patrol, the hidden game. Loaded by static/js/game/element.js on opening. */
+
+dialog.drift {
+  --floor-edge:clamp(1rem, 3vw, 2.5rem);
+  width:100%; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0;
+  box-sizing:border-box; overflow:auto; overscroll-behavior:contain;
+  background:var(--color-surface-dark); color:var(--color-on-dark);
+  font-family:var(--font-sans); line-height:1.45;
+}
+dialog.drift[open] { display:flex; flex-direction:column }
+.drift [hidden] { display:none !important }
+/* No extra weight on the selector, so the classes below still win. */
+:where(.drift) p { margin:0; max-width:none; color:inherit; font-size:inherit; letter-spacing:inherit }
+.drift :is(h1,h2) { color:inherit; margin:0; font-family:var(--font-sans); font-weight:var(--weight-bold); letter-spacing:var(--tracking-tight) }
+@media (prefers-reduced-motion:no-preference) {
+  dialog.drift[open] { animation:drift-open var(--duration-slow) var(--ease-out) }
+  @keyframes drift-open { from { opacity:0; translate:0 2rem } }
+}
+
+/* ---------- Top bar ---------- */
+.drift__head {
+  display:flex; align-items:center; gap:clamp(.6rem,2.5vw,1.75rem); flex:none;
+  padding:max(.6rem,env(safe-area-inset-top)) max(clamp(.9rem,3vw,2rem),env(safe-area-inset-right)) .6rem max(clamp(.9rem,3vw,2rem),env(safe-area-inset-left));
+}
+.drift .drift__title { margin-right:auto; font-size:clamp(1.05rem,.9rem + .8vw,1.6rem); line-height:1.1 }
+.drift__stat { font-size:.875rem; line-height:1.15; color:var(--color-on-dark-muted) }
+.drift__stat b { display:block; color:var(--color-on-dark); font-size:1.25rem; font-variant-numeric:tabular-nums; white-space:nowrap }
+.drift .drift__tool {
+  min-height:var(--touch-target); padding:.4rem .85rem; border:1px solid var(--color-border-on-dark); border-radius:var(--radius-sm);
+  background:none; color:var(--color-on-dark); font:var(--weight-medium) .95rem/1.1 var(--font-sans); cursor:pointer;
+}
+.drift__tool:hover { background:var(--color-accent) }
+
+.drift .btn { --btn-bg:var(--color-white); --btn-edge:var(--color-white); --btn-ink:var(--color-ink); margin:0 }
+.drift .btn--secondary { --btn-bg:transparent; --btn-ink:var(--color-on-dark) }
+.drift .btn:is(:hover,:focus-visible) { --btn-bg:var(--color-accent); --btn-edge:var(--color-white); --btn-ink:var(--color-on-dark) }
+.drift :is(button,a):focus-visible { outline:3px solid var(--color-accent-on-dark); outline-offset:3px }
+.drift__actions { display:flex; flex-wrap:wrap; gap:.85rem; margin:0 }
+
+/* ---------- The buttons being shipped ---------- */
+.drift .drift-part {
+  display:inline-flex; align-items:center; box-sizing:border-box; height:3rem; margin:0; border:0; white-space:nowrap;
+  font-family:var(--font-sans); font-size:1.125rem; line-height:1; letter-spacing:0; text-transform:none; font-variation-settings:normal; -webkit-font-smoothing:antialiased; text-shadow:none;
+  background:var(--color-violet-600); color:var(--color-white);
+  border-radius:.7rem; padding:0 1.35rem; font-weight:600;
+}
+.drift .drift-part[data-color=amber] { background:var(--color-yellow-400); color:var(--color-gray-950) }
+.drift .drift-part[data-color=sky] { background:var(--color-sky-400); color:var(--color-gray-950) }
+.drift .drift-part[data-color=coral] { background:var(--color-coral-500); color:var(--color-gray-950) }
+.drift .drift-part[data-corners=square] { border-radius:0 }
+.drift .drift-part[data-corners=pill] { border-radius:9rem }
+.drift .drift-part[data-padding=tight] { padding-inline:.45rem }
+.drift .drift-part[data-padding=wide] { padding-inline:2.9rem }
+.drift .drift-part[data-weight=light] { font-weight:300 }
+.drift .drift-part[data-weight=black] { font-weight:1000 }
+
+/* ---------- Start and end ---------- */
+.drift__card {
+  display:grid; gap:clamp(1.1rem,3vh,1.75rem); justify-items:start; box-sizing:border-box;
+  width:100%; max-width:52rem; margin:auto; padding:1.25rem clamp(1.1rem,4vw,2rem) 2rem;
+  font-size:var(--text-lead);
+}
+.drift .drift__heading { font-size:clamp(2rem,1.4rem + 3.2vw,4rem); line-height:1.04; text-wrap:balance; outline:none }
+.drift__card > p { max-width:38em; text-wrap:pretty }
+.drift__keys { color:var(--color-on-dark-muted); font-size:.95rem }
+@media (hover:none) { .drift .drift__keys { display:none } }
+
+.drift__approved { display:flex; align-items:center; gap:.9rem }
+.drift__approved > span:first-child { font-size:.95rem; font-weight:var(--weight-medium) }
+.drift__lesson {
+  box-sizing:border-box; width:100%; padding:clamp(1rem,3vw,1.75rem); border-radius:var(--radius-lg);
+  background:var(--color-bg); color:var(--color-text);
+}
+.drift__lesson ul {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:1.1rem .75rem;
+  list-style:none; margin:1.25rem 0 0; padding:1.25rem 0 0; border-top:1px solid var(--color-border);
+}
+.drift__lesson li { display:grid; gap:.45rem; justify-items:start; margin:0; font-size:.95rem; line-height:1.2 }
+
+[data-last]:empty { display:none }
+.drift__final { font-size:1.15em }
+.drift__final b { display:block; font-size:clamp(1.75rem,1.4rem + 1.6vw,2.6rem); line-height:1.15; font-variant-numeric:tabular-nums }
+.drift__tally { display:flex; flex-wrap:wrap; gap:.75rem 2.5rem; margin:0; padding:0 }
+.drift__tally div { margin:0; padding:0 }
+.drift__tally dt { margin:0; font-size:.95rem; font-weight:400; color:var(--color-on-dark-muted) }
+.drift__tally dd { margin:0; font-size:1.75rem; font-weight:var(--weight-bold); line-height:1.15 }
+
+/* ---------- Play ---------- */
+.drift__spec { flex:none; display:flex; justify-content:center; padding:.35rem 1rem 1rem }
+.drift__spec .drift__approved { padding:.6rem .7rem .6rem 1.1rem; border-radius:1.2rem; background:var(--color-bg); color:var(--color-text) }
+
+/* The floor is a pale panel with the site's wave along its top. */
+.drift__floor {
+  position:relative; isolation:isolate; flex:1 0 auto; display:flex; flex-direction:column; min-height:15rem;
+  padding:calc(var(--floor-edge) + .5rem) 0 max(.75rem,env(safe-area-inset-bottom)); color:var(--color-text);
+}
+.drift__floor::before {
+  content:""; position:absolute; inset:0; z-index:-1; background:var(--color-bg);
+  mask:var(--wave-top) center top / 100% var(--floor-edge) no-repeat,
+    linear-gradient(black,black) center bottom / 100% calc(100% - var(--floor-edge) + 1px) no-repeat;
+}
+.drift__ends { display:flex; justify-content:space-between; padding-inline:clamp(.9rem,3vw,2rem); font-size:.95rem; color:var(--color-text-muted) }
+.drift__stage {
+  --lanes:3;
+  position:relative; flex:1; min-height:11.25rem; margin-top:.4rem; overflow:hidden; outline:none;
+  touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+  border-block:1px solid var(--color-border);
+  background:repeating-linear-gradient(transparent 0 calc(100% / 3 - 1px),var(--color-border) 0 calc(100% / 3));
+}
+.drift__floor:has(.drift__stage:focus-visible)::after {
+  content:""; position:absolute; inset:calc(var(--floor-edge) + .15rem) .25rem .25rem; pointer-events:none;
+  border:3px solid var(--color-focus); border-radius:var(--radius-md);
+}
+.drift__stage > * { position:absolute; left:0; top:calc(100% / 3 * (var(--lane) + .5) - 1.5rem) }
+.drift__stage .drift-part { cursor:pointer; will-change:translate; -webkit-tap-highlight-color:transparent }
+.drift__stage .drift-part::after { content:""; position:absolute; inset:-.75rem -.4rem } /* easier to hit while moving */
+.drift__stage .drift-part[data-chosen] { outline:4px solid var(--color-ink); outline-offset:4px }
+
+.drift__note {
+  display:flex; align-items:center; height:3rem; padding-inline:.9rem; border-radius:var(--radius-md); pointer-events:none;
+  font-size:1.15rem; font-weight:var(--weight-bold); white-space:nowrap; color:var(--color-white); background:var(--color-ink);
+}
+.drift__note[data-result=caught] { background:var(--color-forest-700) }
+.drift__note[data-result=shipped] { background:var(--color-red-700) }
+@media (prefers-reduced-motion:no-preference) {
+  .drift__note { animation:drift-note .9s var(--ease-out) both }
+  @keyframes drift-note { 0% { scale:.7 } 25% { scale:1; opacity:1 } 70% { opacity:1 } 100% { opacity:0 } }
+}
+
+.drift__paused {
+  position:absolute; inset:var(--floor-edge) 0 0; z-index:1; display:grid; align-content:center; justify-items:center; gap:1rem;
+  background:var(--color-surface-dark); color:var(--color-on-dark); font-size:1.75rem; font-weight:var(--weight-bold);
+}
+
+.drift__floor--single { align-items:center; justify-content:center; gap:clamp(1rem,4vh,2.25rem); padding-inline:1rem }
+.drift__bench { display:grid; place-items:center; min-height:5rem; scale:1.25 }
+.drift .drift__verdict { min-height:1.45em; font-weight:var(--weight-semibold); text-align:center }
+.drift__verdict:is([data-result=shipped],[data-result=false-alarm]) { color:var(--color-red-700) }
+.drift__verdict:is([data-result=caught],[data-result=correct]) { color:var(--color-forest-700) }
+.drift__floor--single .btn { --btn-bg:var(--color-ink); --btn-edge:var(--color-ink); --btn-ink:var(--color-on-dark); min-width:8.5rem }
+.drift__floor--single .btn--secondary { --btn-bg:transparent; --btn-ink:var(--color-ink) }
+.drift__floor--single .btn:is(:hover,:focus-visible) { --btn-bg:var(--color-accent); --btn-edge:var(--color-accent); --btn-ink:var(--color-on-dark) }
+.drift .drift__floor--single .btn:focus-visible { outline-color:var(--color-focus) }
+
+@media (max-width:30rem) {
+  .drift__card { gap:1rem; padding-block:.5rem 1.5rem }
+  .drift__lesson ul { margin-top:.9rem; padding-top:.9rem; gap:.8rem .5rem }
+  .drift__actions .btn { flex:1 1 auto }
+}
+
+/* Phones held sideways: everything on fewer rows. */
+@media (max-height:30rem) {
+  /* The approved button takes the title's place. */
+  .drift:is([data-view=timed],[data-view=untimed]) .drift__title { visibility:hidden }
+  .drift__spec { position:absolute; top:.35rem; left:max(.9rem,env(safe-area-inset-left)); padding:0 }
+  .drift__spec .drift__approved { padding:.2rem .3rem .2rem .8rem }
+  .drift__floor { min-height:13rem }
+}

@@ -18,7 +18,7 @@
 
 // Page Sidebar
 %page-sidebar {
-	background-color: #EEE;
+	background-color: var(--color-surface-sunken);
 	border-radius: 0.625em;	
 	padding: 0 0.75em 1em;	
 	&:empty {

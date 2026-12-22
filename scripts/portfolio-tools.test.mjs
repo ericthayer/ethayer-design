@@ -81,3 +81,10 @@ test('failed registration rolls back the partial set', async () => {
   }, dataUrl), /blocked/);
   assert.ok(signals.every(s => s.aborted));
 });
+
+test('the published motion reel has its video and no unfinished copy', () => {
+  const html = read('public/demo/index.html');
+  assert.match(html, /player\.vimeo\.com\/video\/143960525/);
+  assert.ok(html.includes('Hire Me'));
+  assert.doesNotMatch(html, /placeholder[:-]/i);
+});

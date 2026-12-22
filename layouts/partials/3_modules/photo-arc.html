@@ -1,0 +1,30 @@
+{{/* Personal photos, from data/life.toml. The markup is a plain list that
+     scrolls sideways; <photo-arc> redraws it as a curving WebGL strip when it
+     can, and leaves the list alone with reduced motion or without WebGL. */}}
+{{ with site.Data.life }}
+<section class="photo-arc" aria-labelledby="life-heading">
+  <photo-arc>
+    <div class="photo-arc__bar">
+      <h2 id="life-heading">{{ .heading }}</h2>
+      <div class="photo-arc__controls" hidden>
+        <button type="button" class="photo-arc__button" data-step="-1"><span class="sr-only">Previous photo</span></button>
+        <button type="button" class="photo-arc__button" data-step="1"><span class="sr-only">Next photo</span></button>
+      </div>
+    </div>
+    <div class="photo-arc__stage">
+      <ul class="photo-arc__list" role="list" tabindex="0" aria-labelledby="life-heading">
+        {{ range .photos }}
+        <li>
+          <figure>
+            <figcaption><strong>{{ .title }}</strong> <span>{{ .caption }}</span></figcaption>
+            <img src="{{ .image }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+          </figure>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+    <p class="sr-only" aria-live="polite" data-status></p>
+  </photo-arc>
+</section>
+<script type="module" src="{{ "js/photo-arc/main.js" | relURL }}"></script>
+{{ end }}

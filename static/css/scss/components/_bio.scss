@@ -3,12 +3,12 @@
 // Focus ticker: a navy band the width of the page. The label and the pause
 // button stay put; the track drifts slowly between them.
 .focus-ticker {
-  --ink: #fff;
+  --ink: var(--color-on-dark);
   --muted: rgba(255,255,255,0.66);
-  --accent: #5fb8c9;
+  --accent: var(--color-accent-on-dark);
   --speed: 78s; // one loop; about 15% quicker than the first 90s
   align-items: stretch;
-  background: #171c29;
+  background: var(--color-surface-dark);
   color: var(--ink);
   display: flex;
   margin-top: #{"clamp(.5rem, 1.5vw, 1.5rem)"}; // Recent Work already ends in pb-4

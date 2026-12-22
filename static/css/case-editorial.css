@@ -1,7 +1,7 @@
 /* Reserve the overlap in the banner so the feature clears wrapped subtitles. */
 @supports selector(body:has(.case-study)) {
   body:has(#main > .case-study .case-study__hero) {
-    --case-surface:#fcfcfc;
+    --case-surface:var(--color-bg);
     background-color:var(--case-surface);
     --feature-overlap:clamp(3rem,12vw,12rem);
   }
@@ -19,6 +19,12 @@
   #site-header ~ #main .case-study__grid:has(> .case-study__hero) { padding-top:0 }
 }
 .case-study__plate :is(video,img), .case-study__detail { border-radius:10px }
+.case-study__hero-video {
+  display:block; width:100%; aspect-ratio:16 / 9; border:0; border-radius:10px;
+  background:var(--color-gray-950); box-shadow:0 1.5em 3em -1.5em rgb(0 0 0 / 35%);
+}
+/* Closing buttons, for a page outside the pager (the motion reel). */
+.case-study .case-study__next { grid-column:1 / -1; justify-content:center; margin-top:clamp(1.25rem,2cqi,2rem) }
 .case-study { overflow-x:clip; container-type:inline-size }
 .case-study .case-study__grid {
   row-gap:clamp(2.75rem,7cqi,8rem);
@@ -51,11 +57,8 @@
 }
 .case-study .process-log {
   position:relative; isolation:isolate; border:none;
+  --edge:clamp(3rem,6cqi,7rem);
   padding-block:clamp(5.5rem,11cqi,13rem);
-}
-.process-log {
-  --wave-top:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62C210 -52 368 96 575 51S862 3 1000 32V100H0Z'/%3E%3C/svg%3E");
-  --wave-bottom:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V33C890 20 804 91 663 87C445 81 292 1 0 67Z'/%3E%3C/svg%3E");
 }
 .process-log--decisions, .process-log--cards {
   --wave-top:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 36C180 109 295 71 432 35S748 9 1000 83V100H0Z'/%3E%3C/svg%3E");
@@ -67,20 +70,29 @@
 }
 .case-study .process-log::before {
   content:""; position:absolute; z-index:-1; inset:0 auto 0 50%; width:101cqi; transform:translateX(-50%);
-  --edge:clamp(3rem,6cqi,7rem);
   mask:
     var(--wave-top) center top / 100% var(--edge) no-repeat,
     linear-gradient(black,black) center / 100% calc(100% - 2 * var(--edge) + 2px) no-repeat,
     var(--wave-bottom) center bottom / 100% var(--edge) no-repeat;
   background:#f3f3f3; background:color-mix(in srgb,var(--accent) 6%,#f7f7f7);
 }
-.case-study .process-log--notes::before { background:#191b24 }
+.process-log--notes { --panel:#191b24 }
 .case-study .process-log--notes :is(h2,h3) { color:white }
 .case-study .process-log--notes p { color:#d6d8e1 }
-.media-agentic-orchestrator { --motif:url(/images/patterns/orbit.svg) }
-.media-rundown { --motif:url(/images/patterns/board.svg) }
-.media-agents-config { --motif:url(/images/patterns/routes.svg) }
-.media-motion-ui { --motif:url(/images/patterns/frames.svg) }
+
+/* Line art for the dark notes panel, drawn as the panel's own background so the
+   panel's wave mask trims both. Each drawing is cropped for the bottom-left
+   corner: its left and bottom run off the edge, its top and right are complete.
+   preserveAspectRatio="xMinYMax meet" keeps it in the corner, unstretched.
+   The SVG strokes repeat each project's `color` from its front matter. Don't
+   tint them with a mask over a solid fill: when a browser gets that mask wrong
+   (Safari does), the fill covers the panel and the text is unreadable.
+   Shown from 992px, where the title's column has room for it. */
+.media-agentic-orchestrator { --motif:url(/images/patterns/corner/orbit.svg) }
+.media-rundown { --motif:url(/images/patterns/corner/board.svg) }
+.media-agents-config { --motif:url(/images/patterns/corner/routes.svg); --art-height:43% } /* a single note, so a short panel */
+.media-motion-ui, .media-demo { --motif:url(/images/patterns/corner/frames.svg) }
+.case-study .process-log--notes::before { background:var(--panel) }
 .case-study .process-log--notes .process-log__item {
   display:block; margin:0; padding:0; max-width:63ch;
 }
@@ -88,20 +100,23 @@
   margin-top:clamp(1.75rem,2.6cqi,3.5rem);
   padding-top:clamp(1.75rem,2.6cqi,3.5rem); border-top:1px solid #ffffff38;
 }
-.process-log--notes .process-log__header::after {
-  content:""; display:block; margin-top:2rem; height:clamp(7rem,18cqi,22rem);
-  background:var(--accent); mask:var(--motif) left center / 250% 100% no-repeat;
-}
 @media (min-width:992px) {
   .case-study .process-log--notes .process-log__header { grid-column:1/6; margin:0 }
   .case-study .process-log--notes .process-log__list { grid-column:7/-1 }
+  .case-study .process-log--notes::before {
+    background:var(--panel) var(--motif,none) left bottom / 45% var(--art-height,58%) no-repeat;
+  }
 }
-@media (prefers-reduced-motion:no-preference) {
+@media (min-width:992px) and (prefers-reduced-motion:no-preference) {
   @supports (animation-timeline:view()) {
-    .process-log--notes .process-log__header::after {
-      animation:trace-motif linear both; animation-timeline:view(); animation-range:entry 0% entry 100%;
+    /* Drifts in from the corner while the panel scrolls up. */
+    .process-log--notes::before {
+      animation:trace-motif linear both; animation-timeline:view(); animation-range:entry 25% cover 55%;
     }
-    @keyframes trace-motif { from { opacity:.4; transform:translateX(-4%) } }
+    @keyframes trace-motif {
+      from { background-position:-7cqi calc(100% + 5cqi) }
+      to { background-position:0 100% }
+    }
   }
 }
 

@@ -1,18 +1,17 @@
 /* Site menu: a navy side panel that pushes the page on desktop and fills the screen on mobile. */
-button.folio-trigger:is(:hover,:focus-visible,:active) { background:#171c29; color:white }
 .folio-open { overflow:hidden }
 :root { --folio-width:min(50vw,44rem); --folio-ease:cubic-bezier(.2,.76,.22,1) }
 
 dialog.folio-menu {
   --pad:clamp(1.25rem,3vw,3rem);
-  --display:"DM Sans",system-ui,sans-serif;
+  --display:var(--font-sans);
   --ink:white;
   --muted:rgb(255 255 255 / 70%);
-  --accent:#5fb8c9;
+  --accent:var(--color-accent-on-dark);
   box-sizing:border-box; position:fixed; inset:0 0 0 auto; margin:0; border:none;
   width:var(--folio-width); height:100dvh; max-width:none; max-height:none;
   padding:0;
-  background:#171c29; color:var(--ink); overflow:auto; overscroll-behavior:contain;
+  background:var(--color-surface-dark); color:var(--ink); overflow:auto; overscroll-behavior:contain;
   translate:100% 0;
 }
 .folio-menu[open] { display:grid; translate:0 0 }

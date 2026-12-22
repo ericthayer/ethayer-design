@@ -74,9 +74,19 @@ footer = "Built with Hugo on Netlify."
   id = "tips"
   heading = "Tips"
   items = [
-    "Add `?credits` to any address to open this dialog on load.",
+    "Add `?credits` to this page's address to open this dialog on load.",
     "Every case study links to the live project and, where it is public, its source.",
   ]
+
+[[sections]]
+  kind = "links"
+  id = "game"
+  heading = "Hidden game"
+  [[sections.items]]
+    label = "Play the Hidden Game"
+    href = "/?play"
+    detail = "Catch design drift before it ships"
+    game = true # opens over this page; the address is the fallback
 
 [[sections]]
   kind = "links"

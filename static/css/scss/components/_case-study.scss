@@ -40,25 +40,33 @@ $cs-wide: $break-992;
 // Only near-white screenshots need an edge against the page.
 .media-frontend-academy .case-study__hero-shot,
 .media-rundown .case-study__hero-shot {
-  box-shadow: 0 0 0 1px #E5E5E5, 0 1.5em 3em -1.5em rgba(0, 0, 0, .35);
+  box-shadow: 0 0 0 1px var(--color-border-subtle), 0 1.5em 3em -1.5em rgba(0, 0, 0, .35);
 }
 
 .case-study__phone {
-  border: clamp(2px, .65vw, 6px) solid #111;
-  border-radius: 1.75em;
   bottom: -18%;
-  box-shadow: 0 1.5em 3em -1em rgba(0, 0, 0, .45);
-  height: auto;
   position: absolute;
   right: 4%;
   width: 30%;
 
+  img {
+    border: clamp(2px, .65vw, 6px) solid var(--color-gray-950);
+    border-radius: 1.75em;
+    box-shadow: 0 1.5em 3em -1em rgba(0, 0, 0, .45);
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
   @media (min-width: $cs-wide) {
-    border-width: 8px;
-    border-radius: 2.25em;
     bottom: -4%;
     right: 0;
     width: 22%;
+
+    img {
+      border-width: 8px;
+      border-radius: 2.25em;
+    }
   }
 }
 
@@ -78,7 +86,7 @@ $cs-wide: $break-992;
 
 .case-study__numeral {
   @include display-sans(700);
-  color: var(--accent, #639);
+  color: var(--accent, var(--color-accent));
   display: block;
   font-size: 4em;
   letter-spacing: -.04em;
@@ -102,7 +110,7 @@ $cs-wide: $break-992;
 }
 
 .case-study__facts {
-  border-top: 4px solid var(--accent, #639);
+  border-top: 4px solid var(--accent, var(--color-accent));
   padding-top: 1.25em;
 
   @media (min-width: $cs-wide) {
@@ -116,7 +124,7 @@ $cs-wide: $break-992;
 
   dt {
     @include fonts-loaded-Roboto;
-    color: #595959;
+    color: var(--color-text-muted);
     font-size: .8em;
     letter-spacing: .06em;
     text-transform: uppercase;
@@ -150,7 +158,7 @@ $cs-wide: $break-992;
 }
 
 .case-study__beat {
-  border-top: 2px solid #222;
+  border-top: 2px solid var(--color-ink);
   padding-top: .875em;
 
   h2 { margin: .25em 0 .3em; }
@@ -159,7 +167,7 @@ $cs-wide: $break-992;
 
 .case-study__beat-num {
   @include display-sans(700);
-  color: var(--accent, #639);
+  color: var(--accent, var(--color-accent));
   font-size: 2em;
   line-height: 1;
 }
@@ -174,15 +182,15 @@ $cs-wide: $break-992;
 
   img,
   video {
-    box-shadow: 0 0 0 1px #E5E5E5;
+    box-shadow: 0 0 0 1px var(--color-border-subtle);
     display: block;
     height: auto;
     width: 100%;
   }
 
   figcaption {
-    border-top: 1px solid #222;
-    color: #595959;
+    border-top: 1px solid var(--color-ink);
+    color: var(--color-text-muted);
     font-size: .875em;
     line-height: $leading;
     margin-top: .875em;
@@ -215,7 +223,7 @@ $cs-wide: $break-992;
 
 // Pull quote: the takeaway, set large
 .case-study__pull {
-  border-top: 6px solid var(--accent, #639);
+  border-top: 6px solid var(--accent, var(--color-accent));
   padding-top: 1.25em;
 
   @media (min-width: $cs-wide) { grid-column: 2 / 12 !important; }
@@ -223,7 +231,7 @@ $cs-wide: $break-992;
 
 .case-study__pull-label {
   @include fonts-loaded-Roboto;
-  color: #595959;
+  color: var(--color-text-muted);
   font-size: .8em;
   letter-spacing: .08em;
   margin: 0 0 .5em;
@@ -232,7 +240,7 @@ $cs-wide: $break-992;
 
 .case-study__pull-text {
   @include display-sans(600);
-  color: #222;
+  color: var(--color-ink);
   font-size: 1.6em;
   line-height: 1.2;
   margin: 0;
@@ -244,7 +252,7 @@ $cs-wide: $break-992;
 
 // Pager: progress segments + Previous / Next, cycling through the section
 .case-study__pager {
-  border-top: 1px solid #E5E5E5;
+  border-top: 1px solid var(--color-border-subtle);
   display: grid;
   gap: .875em .75em;
   padding-top: 1.25em;
@@ -262,26 +270,26 @@ $cs-wide: $break-992;
 
 .case-study__pager-count {
   @include fonts-loaded-Roboto;
-  color: #595959;
+  color: var(--color-text-muted);
   font-size: .8em;
   letter-spacing: .08em;
   margin: 0;
   text-transform: uppercase;
 
-  strong { color: #222; }
+  strong { color: var(--color-ink); }
 }
 
 .case-study__pager-all {
   @include fonts-loaded-Roboto;
   align-items: center;
-  color: #222;
+  color: var(--color-ink);
   display: inline-flex;
   font-size: .8em;
   letter-spacing: .08em;
   min-height: 44px;
   text-transform: uppercase;
 
-  &:hover, &:focus-visible { color: #639; text-decoration: underline; }
+  &:hover, &:focus-visible { color: var(--color-accent); text-decoration: underline; }
 }
 
 // One segment per study. ::before is the track, ::after the accent fill.
@@ -311,7 +319,7 @@ $pager-ease: cubic-bezier(.2, .7, .2, 1);
     &::before { background: #D9D9D9; flex: 1; }
 
     &::after {
-      background: var(--accent, #639);
+      background: var(--accent, var(--color-accent));
       left: 0;
       position: absolute;
       top: 50%;
@@ -345,9 +353,9 @@ $pager-ease: cubic-bezier(.2, .7, .2, 1);
 // Title tooltip on segment hover / focus (pointer devices)
 .case-study__pager-tip {
   @include fonts-loaded-Roboto;
-  background: #222;
+  background: var(--color-ink);
   bottom: 100%;
-  color: #FFF;
+  color: var(--color-on-dark);
   font-size: .75em;
   left: 50%;
   opacity: 0;
@@ -376,7 +384,7 @@ $pager-ease: cubic-bezier(.2, .7, .2, 1);
 }
 
 .case-study__pager-link {
-  color: #222;
+  color: var(--color-ink);
   display: flex;
   flex-direction: column;
   gap: .35em;
@@ -385,20 +393,20 @@ $pager-ease: cubic-bezier(.2, .7, .2, 1);
   &--next { align-items: flex-end; text-align: right; }
 
   &:hover, &:focus-visible {
-    .case-study__pager-title { color: #639; }
+    .case-study__pager-title { color: var(--color-accent); }
   }
 }
 
 .case-study__pager-dir {
   @include fonts-loaded-Roboto;
-  color: #595959;
+  color: var(--color-text-muted);
   font-size: .8em;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
 
 .case-study__pager-title {
-  @include fonts-loaded-KO;
+  font-weight: 600;
   font-size: 1.5em;
   line-height: 1.1;
   transition: color .2s;

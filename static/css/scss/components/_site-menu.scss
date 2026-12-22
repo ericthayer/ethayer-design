@@ -30,20 +30,9 @@ site-menu,
   padding: 1rem 1.5rem;
   position: relative;
   text-transform: uppercase;
-  transition: background-color .3s ease;
   z-index: 2;
 
   &[hidden] { display: none; }
-
-  &:hover,
-  &:focus-visible {
-    background-color: rgba(black, .2);
-  }
-
-  &:focus-visible {
-    outline: 2px solid #FFF;
-    outline-offset: -4px;
-  }
 }
 
 .menu-toggle__icon {
@@ -135,12 +124,12 @@ site-menu[collapsible] {
   }
 
   .nav-main__link {
-    color: #FFF;
+    color: var(--color-on-dark);
     font-size: #{"clamp(2rem, min(15vw, 10vh), 4.5rem)"};
     line-height: 1.1;
 
     // The menu focuses the first link on open; beat the legacy global hot pink on :focus.
-    &:is(:hover, :focus, :focus-visible) { color: #FFF; }
+    &:is(:hover, :focus, :focus-visible) { color: var(--color-on-dark); }
     padding: .5rem .25rem;
     text-align: left;
 
@@ -168,7 +157,7 @@ site-menu[collapsible] {
     }
 
     &:focus-visible {
-      outline: 2px solid #FFF;
+      outline: 2px solid var(--color-on-dark);
       outline-offset: 2px;
     }
   }

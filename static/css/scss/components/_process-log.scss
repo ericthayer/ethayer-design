@@ -5,9 +5,9 @@
   --pl-failed: #B3261E;
   --pl-pivot: #5B2A9A;
   --pl-iterated: #1F5F7A;
-  --pl-held: #222;
+  --pl-held: var(--color-ink);
 
-  border-top: 1px solid #E5E5E5;
+  border-top: 1px solid var(--color-border-subtle);
   padding-top: 2.375em;
 
   // Wide screens: sticky title on the left, entries on the right
@@ -40,7 +40,7 @@
 }
 
 .process-log__intro {
-  color: #595959;
+  color: var(--color-text-muted);
   margin-top: .25em;
 }
 
@@ -81,7 +81,7 @@
 .process-log__kind {
   @include fonts-loaded-Roboto;
   background: var(--pl-kind);
-  color: #FFF;
+  color: var(--color-on-dark);
   display: inline-block;
   font-size: .75em;
   letter-spacing: .06em;
@@ -91,7 +91,7 @@
 }
 
 .process-log__when {
-  color: #595959;
+  color: var(--color-text-muted);
   font-size: .875em;
 }
 

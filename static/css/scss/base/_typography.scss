@@ -54,7 +54,7 @@
 }
 
 body {
-  color: #333;
+  color: var(--color-text);
   line-height: 1.47564;
   font-family: $sans-serif;
   font-weight: 425;
@@ -102,7 +102,7 @@ a {
 p {
   -moz-osx-font-smoothing: greyscale;
   -webkit-font-smoothing: antialiased;
-  color: #444;
+  color: var(--color-gray-800);
   font-size: clamp(1em, 1.125em, 1.25em);
   // @include fonts-loaded-Roboto;
   letter-spacing: -0.03em;
@@ -229,7 +229,7 @@ p ol {
 }
 
 %disclaimer {
-  color: #639;
+  color: var(--color-accent);
   font-size: 1rem;
   font-family: $sans-serif; //font-style: italic;
 }

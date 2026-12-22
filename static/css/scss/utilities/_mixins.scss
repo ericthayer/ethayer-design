@@ -145,7 +145,7 @@
   display: inline-block;
   background-color: darkred;
   font-size: 0.875em;
-  color: #fff;
+  color: var(--color-on-dark);
   margin: 0;
   padding: 0.25em 1em;
   text-shadow: $blk-text-shadow-neg;
@@ -158,11 +158,11 @@
 // Box Styles
 @mixin card-white {
   background: white;
-  border: 1px solid #ddd;
+  border: 1px solid var(--color-border);
 }
 
 @mixin card-media {
-  background: #eee;
+  background: var(--color-surface-sunken);
   padding: 0.5em;
   .sidebar-main &,
   .media-viewer & {
@@ -171,8 +171,8 @@
 }
 
 @mixin card-grey {
-  background: #eee;
-  border: 1px solid #ddd;
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border);
 }
 
 @mixin card-reset {
@@ -186,7 +186,7 @@
   &:before {
     background-color: $orange-red;
     border-radius: 50%;
-    color: #fff;
+    color: var(--color-on-dark);
     content: counter(sequential);
     font-size: 0.875rem;
     line-height: 0.5;
@@ -304,7 +304,7 @@
 // http://codepen.io/eode9/pen/twkKm?editors=110
 @mixin corner-ribbon {
   width: 200px;
-  background: #ccc;
+  background: var(--color-gray-400);
   position: absolute;
   top: 15px;
   left: -60px;
@@ -315,7 +315,7 @@
     size: 0.65em;
     weight: 700;
   }
-  color: #fff;
+  color: var(--color-on-dark);
   cursor: default;
   text-transform: uppercase;
   transform: rotate(-45deg);
@@ -398,9 +398,9 @@
 @mixin focus-pink {
   &:hover,
   &:focus {
-    color: #639;
+    color: var(--color-accent);
     .icon {
-      fill: #639;
+      fill: var(--color-accent);
     }
   }
 }
