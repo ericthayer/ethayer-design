@@ -11,8 +11,7 @@
 // shows one panel at a time (panels hold links, so they get no tabindex of their own) and follows the WAI-ARIA tabs pattern: roving tabindex,
 // Left/Right arrows (wrapping), Home and End, automatic activation.
 // A panel's optional data-tab-count adds "12 projects" to its tab.
-// The list carries --tabs (how many) and --tab (which one) for the sliding fill in CSS, and
-// the element gets a "changed" attribute once someone switches, so only then do panels animate.
+// The element gets a "changed" attribute once someone switches, so only then do panels animate.
 // The URL hash picks the starting tab, either a panel id (/work/#clients) or any element
 // inside a panel. Changing tabs updates the hash with history.replaceState (no scroll jump).
 // Emits `tab-set:change` with `detail: { id }`.
@@ -66,8 +65,6 @@ export class TabSet extends HTMLElement {
       list.appendChild(tab);
       return tab;
     });
-
-    list.style.setProperty('--tabs', String(this.#tabs.length));
 
     const slot = this.querySelector('[data-tab-list-slot]');
     if (slot) slot.appendChild(list);
@@ -150,7 +147,6 @@ export class TabSet extends HTMLElement {
       tab.tabIndex = on ? 0 : -1;
       this.#panels[i].hidden = !on;
     });
-    this.#tabs[index].parentElement?.style.setProperty('--tab', String(index));
     if (updateHash) this.setAttribute('changed', '');
     if (focus) this.#tabs[index].focus();
     const id = this.#panels[index].id;

@@ -35,21 +35,23 @@
 @media (min-width:62em) {
   .project-grid { padding-inline:1.5em }
 }
+// Showcase two-up: with an odd number of pens, the first takes a whole row
+// instead of leaving one alone at the end. It keeps the other rows' height.
+@media (min-width:42em) and (max-width:66.99em) {
+  #showcase .project-grid > :first-child:nth-last-child(odd) { grid-column:1 / -1 }
+  #showcase .project-grid > :first-child:nth-last-child(odd)::before { padding-top:0 }
+  // Its text scales with card width, so halve those sizes to match the others.
+  #showcase .project-grid > :first-child:nth-last-child(odd) {
+    .project-card__meta { font-size:clamp(14px,1.85cqi,1rem) }
+    .project-card__title { font-size:clamp(2rem,5.6cqi,4rem) }
+    @media (forced-colors:none) {
+      .project-card__body { padding:9cqi 3cqi 2.5cqi; background:linear-gradient(transparent,var(--paper,var(--color-surface-dark)) 9cqi) }
+    }
+  }
+}
 @media (min-width:67em) {
   .project-grid:not(.project-grid--tools) { grid-template-columns:repeat(3,minmax(0,1fr)) }
   #product .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
-
-  // Three-up grids on a six-track grid, so a last row of two can split the
-  // width in half instead of leaving a gap. The wide pair keeps the row
-  // height of the square cards (rows are 1fr) rather than growing taller.
-  .project-grid:not(.project-grid--tools) { grid-template-columns:repeat(6,minmax(0,1fr)) }
-  .project-grid:not(.project-grid--tools) > * { grid-column:span 2 }
-  .project-grid:not(.project-grid--tools) > :nth-child(3n+1):nth-last-child(2),
-  .project-grid:not(.project-grid--tools) > :nth-child(3n+2):last-child { grid-column:span 3 }
-  .project-grid:not(.project-grid--tools) > :nth-child(3n+1):nth-last-child(2)::before,
-  .project-grid:not(.project-grid--tools) > :nth-child(3n+2):last-child::before { padding-top:0 }
-  #product .project-grid > * { grid-column:auto }
-  #product .project-grid > *::before { padding-top:100% }
 }
 @media (min-width:88em) {
   #product .project-grid, .project-grid.project-grid--tools { grid-template-columns:repeat(4,minmax(0,1fr)) }

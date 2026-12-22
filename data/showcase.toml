@@ -1,7 +1,8 @@
 # Showcase tab on /work/: creative and experimental pens, mostly from the
 # CodePen Showcase collection (https://codepen.io/collection/dbqbZz).
 # Leave out pens already shown as Product cards (content/clients), e.g. NYT UI.
-# image: the pen's CodePen screenshot. kind: the short label on the card.
+# image: the pen's CodePen screenshot, or a file in static/images/showcase/ when
+# that screenshot undersells it. kind: the short label on the card.
 
 [[pens]]
   title = "A Book Apart CSS Book Cover"
@@ -43,10 +44,16 @@
   title = "Project Kronos"
   kind = "Movie UI"
   url = "https://codepen.io/ericthayer/pen/BaQmGqX"
-  image = "https://shots.codepen.io/username/pen/BaQmGqX-512.jpg?version=1689313940"
+  image = "/images/showcase/project-kronos.webp"
 
 [[pens]]
   title = "STRFKR Vault Vol. 1"
   kind = "Album cover"
   url = "https://codepen.io/ericthayer/pen/VWNxpV"
   image = "https://assets.codepen.io/97621/internal/screenshots/pens/VWNxpV.custom.jpg?version=1506986800"
+
+[[pens]]
+  title = "Tournament Kings"
+  kind = "Landing page"
+  url = "https://codepen.io/ericthayer/pen/QRvKJa"
+  image = "https://shots.codepen.io/username/pen/QRvKJa-800.jpg?version=1683500982"

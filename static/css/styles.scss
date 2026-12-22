@@ -200,6 +200,9 @@ body:has(.resume) .main-menu { flex-direction:row }
   isolation:isolate;
   padding-block:calc(var(--wave-edge) + #{"clamp(2rem,4vw,4rem)"}) calc(var(--swirl) + var(--space-section));
 }
+@media (max-width:47.999em) { // phones: a fifth more room above and below
+  .inquiry { padding-block:calc((var(--wave-edge) + #{"clamp(2rem,4vw,4rem)"}) * 1.2) calc((var(--swirl) + var(--space-section)) * 1.2); }
+}
 .inquiry::before {
   content:"";
   position:absolute;
