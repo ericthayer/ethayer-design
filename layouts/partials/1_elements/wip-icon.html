@@ -1,3 +1,5 @@
+{{/* W.I.P. ribbon: off until the next version; switch with showWip in config.toml. */}}
+{{ if site.Params.showWip }}
 <!-- W.I.P ribbon -->
 <a class="corner-ribbon bottom-right wip" href="#0">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85 75">
@@ -7,3 +9,4 @@
       transform="translate(-0.38 -0.33)" />
   </svg><span>work in progress</span>
 </a>
+{{ end }}
