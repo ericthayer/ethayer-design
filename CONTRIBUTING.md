@@ -23,9 +23,11 @@ What a release updates, without hand edits:
 
 - `package.json`, `.release-please-manifest.json`, `CHANGELOG.md`
 - `config.toml` `params.versionTag`, the version shown in the footer
-- `data/versions.toml`, a new entry on `/versions/` whose summary comes from
-  the first three changelog items (edit the summary on the release PR's
-  branch, or in a later PR, if you want different wording)
+- `data/versions.toml`, which lists one entry per major version on
+  `/versions/`. A minor or patch release updates that major's version and date
+  and keeps its summary. A new major adds an entry whose summary comes from the
+  first three changelog items (edit any summary on the release PR's branch, or
+  in a later PR)
 - `public/`, rebuilt with Hugo 0.127.0 (`hugo --minify`), since Netlify
   publishes it as committed
 
@@ -42,12 +44,31 @@ whatever `hugo` is on your PATH:
 npm ci
 npm run hugo:install   # once: downloads Hugo extended 0.127.0
 npm run dev            # http://localhost:1313 with live reload; leaves public/ alone
+npm run dev:phone      # same, for a phone on your Wi-Fi: open the address it prints
 npm run build          # hugo --minify, writes public/: commit it with your change
 ```
 
 Plain CSS, templates and content live-reload. Hugo doesn't recompile SCSS
 under `static/` in watch mode, so `npm run dev` restarts Hugo when an `.scss`
 file changes: refresh the browser once the restart finishes.
+
+## Design tokens
+
+Colors, type, spacing, radii, motion, wave edges and header sizes are CSS
+variables in `static/css/scss/utilities/_tokens.scss`. Use them in SCSS, plain
+CSS or inline styles instead of raw values:
+
+- Pick a theme token by role: `var(--color-accent)`, `var(--color-text-muted)`,
+  `var(--space-section)`.
+- Use a primitive (`--color-navy-900`) only when no role fits.
+- Need a new color? Add the primitive, then a theme token that names its job.
+- Sass variables stay for media queries, `mix()` and `rgba()`, which need the
+  value at build time.
+
+## Contact page photos
+
+The banner reads `data/life.toml`. Put pictures in `static/images/life/` and
+edit the entries there; the file explains each field.
 
 ## Portfolio WebMCP tools
 

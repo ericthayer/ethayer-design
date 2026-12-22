@@ -161,7 +161,7 @@
 
 // adds border for lighter examples
 .media-light {
-  box-shadow: 0 0 0 1px #E5E5E5;
+  box-shadow: 0 0 0 1px var(--color-border-subtle);
 
   .media-caption {
     right: 1px;
@@ -173,7 +173,7 @@
 .time-stamp,
 .media-caption {
   background-color: rgba(black, .75); //border-radius: 15px 0 0 0;
-  color: #FFF;
+  color: var(--color-on-dark);
   @include fonts-loaded-Roboto;
   font-size: 1rem; //min-height: 10%;
   //min-width: 1%;

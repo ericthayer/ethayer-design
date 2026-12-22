@@ -1,0 +1,187 @@
+// Contact: the photo over the hero's edge, and the form as a postcard
+// (contact-inquiry.html). The band behind it is .inquiry in styles.scss.
+
+body:has(.contact-portrait) { --portrait: clamp(112px, 20vw, 200px); }
+
+.contact-portrait {
+  border-radius: var(--radius-round);
+  box-shadow: 0 0 0 6px var(--color-bg), 0 1.5em 3em -1em rgba(0, 0, 0, .45);
+  display: block;
+  height: auto;
+  margin: calc(var(--portrait) * -.6) var(--gutter-band) 0;
+  position: relative;
+  width: var(--portrait);
+  z-index: 1;
+
+  @media (min-width: $break-992) { margin-inline: auto; } // under the centered headline
+
+  + .interests { padding-top: #{"clamp(2.5rem, 5vw, 4.5rem)"}; }
+}
+
+// Room for the photo under the subtitle.
+#site-header:has(~ main .contact-portrait) .banner-headline .container {
+  padding-bottom: calc(var(--portrait) * .6 + var(--swirl) + 2.5rem);
+}
+
+.inquiry-intro {
+  margin-bottom: #{"clamp(2.25rem, 5vw, 4rem)"};
+
+  #inquiry-heading {
+    font: var(--weight-bold) var(--text-hero) / 1.04 var(--font-sans);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  @media (min-width: 54em) {
+    align-items: end;
+    display: grid;
+    gap: 2rem 4rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    p { margin-top: 0; }
+  }
+}
+
+.postcard {
+  isolation: isolate;
+  position: relative;
+
+  // A second card, showing past the edges.
+  &::before {
+    background: linear-gradient(90deg, #0F2A1D, #2E7D4F); // the hero's gradient
+    border-radius: var(--radius-md);
+    box-shadow: 0 1.5em 3em -1.5em rgba(24, 40, 32, .5);
+    content: "";
+    inset: 0;
+    position: absolute;
+    rotate: -1.75deg;
+    z-index: -1;
+  }
+}
+
+#contact-form.inquiry-form {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1.5em 3em -1.5em rgba(24, 40, 32, .45);
+  display: grid;
+  gap: 1.5rem;
+  grid-template: "postage" auto "message" auto "from" auto / minmax(0, 1fr);
+  margin: 0;
+  padding: #{"clamp(1.25rem, 3.5vw, 3rem)"};
+
+  @media (min-width: 54em) {
+    column-gap: #{"clamp(4rem, 7vw, 6rem)"};
+    grid-template: "message postage" auto "message from" 1fr / minmax(0, 1.1fr) minmax(0, 1fr);
+    position: relative;
+
+    // The fold between message and address
+    &::before {
+      background: #C3CEC7;
+      content: "";
+      grid-column: 2;
+      grid-row: 1 / -1;
+      margin-left: calc(#{"clamp(4rem, 7vw, 6rem)"} / -2);
+      width: 1px;
+    }
+  }
+}
+
+.postcard__postage {
+  align-items: start;
+  display: flex;
+  grid-area: postage;
+  justify-content: space-between;
+  position: relative;
+}
+
+.postcard__to {
+  font: var(--weight-semibold) 1.0625rem / 1.45 var(--font-sans);
+  margin: 0;
+}
+
+.postcard__stamp {
+  filter: drop-shadow(0 1px 2px rgba(24, 40, 32, .4));
+  flex: none;
+  height: auto;
+  rotate: 2deg;
+  width: #{"clamp(4.75rem, 9vw, 6.75rem)"};
+}
+
+.stamp-paper { fill: var(--color-white); }
+.stamp-sky { fill: var(--color-yellow-400); }
+.stamp-sun { fill: var(--color-coral-500); }
+.stamp-far { fill: #2E7D4F; }
+.stamp-near { fill: var(--color-forest-900); }
+.stamp-line { fill: none; stroke: #8FC7A4; stroke-width: 1.75; }
+
+// Lands when the required fields are filled in.
+.postcard__postmark {
+  bottom: -.75rem;
+  color: var(--color-forest-900);
+  height: auto;
+  opacity: 0;
+  position: absolute;
+  right: .5rem;
+  rotate: -8deg;
+  scale: 1.5;
+  width: #{"clamp(8.75rem, 17vw, 12.5rem)"};
+
+  text { fill: currentColor; font: 700 12px var(--font-sans); letter-spacing: .06em; }
+  .inquiry-form:valid & { opacity: .85; scale: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: scale var(--duration-base) cubic-bezier(.16, 1, .3, 1), opacity var(--duration-fast) linear;
+  }
+}
+
+.postcard__message { display: flex; flex-direction: column; grid-area: message; }
+.postcard__from { align-content: start; display: grid; gap: 1.25rem; grid-area: from; }
+
+.inquiry-form {
+  label { display: block; font: var(--weight-semibold) 1rem / 1.4 var(--font-sans); margin: 0 0 .5rem; }
+  label span { color: #52625A; font-size: .9375rem; font-weight: var(--weight-body); }
+
+  :is(input, textarea) {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid #6B7A71; // 4.4:1
+    border-radius: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+    caret-color: var(--color-accent);
+    color: #17251E;
+    display: block;
+    font: var(--weight-body) 1.125rem / 1.45 var(--font-sans);
+    margin: 0;
+    min-height: 48px;
+    padding: .5rem 0;
+    width: 100%;
+
+    &:hover { border-bottom-color: var(--color-forest-700); }
+    &:user-invalid { border-bottom: 3px solid var(--color-danger); }
+  }
+
+  textarea {
+    --rule: 2.5rem;
+    // The rules scroll with the text and sit just under each line of it.
+    background: linear-gradient(transparent calc(100% - 1px), #C3CEC7 0) 0 -.4rem / 100% var(--rule) local;
+    flex: 1 1 auto; // fills the column on wide screens
+    height: calc(var(--rule) * 6 - .4rem + 1px); // so the last rule meets the border
+    line-height: var(--rule);
+    min-height: calc(var(--rule) * 3);
+    padding-block: 0;
+    resize: vertical;
+  }
+
+  button { justify-self: start; margin-top: .75rem; }
+
+  @media (max-width: 35.99em) { button { justify-self: stretch; } }
+}
+
+.postcard__error {
+  color: var(--color-danger);
+  display: none;
+  font: var(--weight-medium) .9375rem / 1.4 var(--font-sans);
+  margin-top: .4rem;
+
+  :user-invalid + & { display: block; }
+}

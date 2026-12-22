@@ -19,7 +19,7 @@
 dialog.credits {
   background: transparent;
   border: 0;
-  color: #333;
+  color: var(--color-text);
   max-height: calc(100dvh - 2rem);
   max-width: #{"min(46rem, calc(100vw - 2rem))"};
   overflow: hidden;
@@ -30,7 +30,7 @@ dialog.credits {
 }
 
 .credits__card {
-  background: #FCFCFC;
+  background: var(--color-bg);
   box-shadow: 0 2.5em 5em -2em rgba(0, 0, 0, .5);
   display: flex;
   flex-direction: column;
@@ -39,7 +39,7 @@ dialog.credits {
 
 .credits__head {
   align-items: start;
-  border-bottom: 1px solid #E5E5E5;
+  border-bottom: 1px solid var(--color-border-subtle);
   display: flex;
   gap: .75em;
   justify-content: space-between;
@@ -48,7 +48,7 @@ dialog.credits {
 
 .credits__eyebrow {
   @include fonts-loaded-Roboto;
-  color: #595959;
+  color: var(--color-text-muted);
   font-size: .8em;
   letter-spacing: .06em;
   margin: 0;
@@ -59,15 +59,15 @@ dialog.credits {
 
 .credits__close {
   @include fonts-loaded-Roboto;
-  background: #222;
+  background: var(--color-ink);
   border: 0;
-  color: #FFF;
+  color: var(--color-on-dark);
   cursor: pointer;
   min-height: 44px;
   min-width: 44px;
   padding: 0 1em;
 
-  &:focus-visible { outline: 3px solid #639; outline-offset: 2px; }
+  &:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 }
 
 .credits__scroll {
@@ -85,13 +85,13 @@ dialog.credits {
   @include gradient-blue-purple-270;
   // Darken the gradient so white text keeps 4.5:1 at the light-blue end
   box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, .38);
-  color: #FFF;
+  color: var(--color-on-dark);
   display: grid;
   gap: .75em;
   justify-items: start;
   padding: 1.5em;
 
-  a { color: #FFF; }
+  a { color: var(--color-on-dark); }
 }
 
 .credits__contact-title { margin: 0; }
@@ -114,9 +114,9 @@ dialog.credits {
 }
 
 .credits__btn--primary {
-  background: #FFF;
-  border-color: #FFF;
-  color: #222 !important;
+  background: var(--color-surface);
+  border-color: var(--color-on-dark);
+  color: var(--color-ink) !important;
 
   @media (hover: hover) {
     &:hover { background: #F0F0F0; }
@@ -140,16 +140,17 @@ dialog.credits {
 
 @container (min-width: 34rem) {
   .credits__sections { grid-template-columns: 1fr 1fr; }
+  .credits__section--game,
   .credits__section--more { grid-column: 1 / -1; }
-  .credits__links { grid-template-columns: repeat(3, 1fr); }
+  .credits__section--more .credits__links { grid-template-columns: repeat(3, 1fr); }
 }
 
 .credits__section { align-content: start; display: grid; gap: .6em; }
 
 .credits__heading {
   @include fonts-loaded-Roboto;
-  border-bottom: 1px solid #E5E5E5;
-  color: #595959;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-muted);
   font-size: .8em;
   letter-spacing: .06em;
   margin: 0;
@@ -160,7 +161,7 @@ dialog.credits {
 .credits__pairs { display: grid; gap: .5em; margin: 0; padding: 0; }
 .credits__pair { margin: 0; padding: 0; }
 .credits__term { margin: 0; padding: 0; }
-.credits__term { color: #595959; font-size: .85em; }
+.credits__term { color: var(--color-text-muted); font-size: .85em; }
 .credits__detail { margin: 0; }
 
 .credits__notes,
@@ -175,7 +176,7 @@ dialog.credits {
 .credits__note { padding-left: 1em; position: relative; }
 
 .credits__note::before {
-  background: #639;
+  background: var(--color-accent);
   border-radius: 50%;
   content: "";
   height: 6px;
@@ -186,7 +187,7 @@ dialog.credits {
 }
 
 .credits__code {
-  background: #EEE;
+  background: var(--color-surface-sunken);
   font-size: .85em;
   padding: 0 .35em;
   white-space: nowrap;
@@ -194,7 +195,7 @@ dialog.credits {
 
 .credits__link {
   background: #F0F0F0;
-  color: #222;
+  color: var(--color-ink);
   display: grid;
   gap: 2px;
   min-height: 44px;
@@ -202,13 +203,13 @@ dialog.credits {
   text-decoration: none;
 
   @media (hover: hover) {
-    &:hover { background: #E5E5E5; }
+    &:hover { background: var(--color-gray-200); }
   }
 }
 
 .credits__link-label { @include fonts-loaded-Roboto; }
-.credits__link .credits__link-detail { color: #595959; font-size: .85em; }
-.credits__footer { color: #595959; font-size: .85em; margin: 0; }
+.credits__link .credits__link-detail { color: var(--color-text-muted); font-size: .85em; }
+.credits__footer { color: var(--color-text-muted); font-size: .85em; margin: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog.credits[open] { animation: credits-in .3s ease-out; }

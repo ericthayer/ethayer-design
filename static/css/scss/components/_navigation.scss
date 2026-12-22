@@ -31,7 +31,7 @@ nav {
 
   &:hover,
   &:focus {
-    color: #639;
+    color: var(--color-accent);
     .icon {
       transform: scale(1);
     }

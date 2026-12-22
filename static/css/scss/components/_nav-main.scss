@@ -124,7 +124,7 @@
     &:hover,
     &:focus {
       box-shadow: none;
-      color: #FFF;
+      color: var(--color-on-dark);
       text-shadow: .05rem .05rem .03rem rgba(black, .2);
 
       &::after {

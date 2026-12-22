@@ -10,7 +10,7 @@
   display: grid;
   gap: .875em 3rem;
 
-  & + & { margin-top: 3em; }
+  & + & { margin-top: var(--space-section); }
 
   @container (min-width: 44rem) {
     grid-template-columns: 10rem minmax(0, 1fr);
@@ -20,7 +20,7 @@
 .about-page__label {
   @include fonts-loaded-Roboto;
   align-self: start;
-  border-bottom: 1px solid #222;
+  border-bottom: 1px solid var(--color-ink);
   font-size: .8em;
   letter-spacing: .1em;
   margin: 0;
@@ -36,11 +36,11 @@
 // "Where I Started": a tinted side note that follows Focus.
 // Label column beside the text when wide, stacked when narrow.
 .about-page__origin {
-  background: #F1EDF6;
+  background: var(--color-surface-tint);
   container-type: inline-size;
   display: grid;
   gap: .35em 1.5em;
-  margin: 3.625em 0;
+  margin: var(--space-section) 0;
   padding: 1.1em 1.25em;
 
   p { margin: 0; }
@@ -50,9 +50,31 @@
   }
 }
 
+#main:has(> .about-page) { overflow-x: clip; } // the quote bands' art runs to the window edge
+
+.about-page__reel {
+  aspect-ratio: 16 / 9;
+  background: var(--color-navy-900) url("/images/hero-art/frames.svg") center / 100% auto no-repeat;
+  border-radius: var(--radius-lg);
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: end;
+  margin-top: .75em;
+  padding: 1em;
+
+  span {
+    color: var(--color-on-dark);
+    font-weight: var(--weight-semibold);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  &:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+}
+
 .about-page__origin-label {
   @include fonts-loaded-Roboto;
-  color: #639;
+  color: var(--color-accent);
   font-size: .8em;
   letter-spacing: .1em;
   line-height: 1.9;
@@ -74,23 +96,37 @@
   max-width: 100%;
 }
 .about-page__actions .btn {
-  --btn-bg: #fff;
-  --btn-edge: #fff;
+  --btn-bg: var(--color-surface);
+  --btn-edge: var(--color-on-dark);
   --btn-ink: #102653;
 }
 .about-page__actions .btn--secondary {
   --btn-bg: transparent;
-  --btn-ink: #fff;
+  --btn-ink: var(--color-on-dark);
 }
 .about-page__actions .btn:is(:hover, :focus-visible) {
-  --btn-bg: #639;
-  --btn-ink: #fff;
-  outline-color: #fff;
+  --btn-bg: var(--color-accent);
+  --btn-ink: var(--color-on-dark);
+  outline-color: var(--color-on-dark);
 }
 .about-page__strength + .about-page__strength {
   margin-top: 1.75em;
   padding-top: 1.75em;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: $break-992) {
+  .about-page__strengths {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-page__strengths > .about-page__strength {
+    border-top: 1px solid var(--color-border);
+    margin: 0;
+    padding-top: 1.25em;
+  }
 }
 .about-page__strength h3 { margin: 0 0 .35em; }
 .about-page__strength p { margin: 0 0 .5em; }
@@ -116,13 +152,13 @@
 }
 
 .about-page__focus a {
-  color: #1f6e80;
+  color: var(--color-link);
   text-decoration: underline;
   text-decoration-thickness: .06em;
   text-underline-offset: .15em;
 }
 .about-page__focus a:is(:hover, :focus-visible) {
-  color: #639;
+  color: var(--color-accent);
   text-decoration-thickness: .1em;
 }
 .about-page__focus a:focus-visible {
@@ -136,12 +172,14 @@
   padding: 0;
 
   li {
-    border-bottom: 1px solid #DDD;
+    border-bottom: 1px solid var(--color-border);
     column-gap: 1em;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     margin: 0;
     padding: .75em 0;
+    &:is(:first-of-type) { padding-top: 0; }
+    &:is(:last-of-type) { border-bottom: none; }
   }
 }
 
@@ -157,7 +195,7 @@
 }
 
 .about-page__dates {
-  color: #595959;
+  color: var(--color-text-muted);
   font-size: .9em;
   grid-column: 2;
   grid-row: 1;
@@ -202,7 +240,7 @@
 
 // Design-systems timeline under Career: sits on the About column, not the wide grid.
 .about-page__timeline {
-  margin-top: 5.375em;
+  margin-top: var(--space-section);
 
   .recent-work__header { margin-bottom: .5em; }
 

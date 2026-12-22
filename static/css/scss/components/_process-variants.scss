@@ -43,7 +43,7 @@
 
   .process-log__num {
     @include display-sans(700);
-    color: var(--accent, #639);
+    color: var(--accent, var(--color-accent));
     font-size: 2.5em;
     grid-row: 1 / span 2;
     line-height: .85;
@@ -69,7 +69,7 @@
 
   .process-log__item {
     background: #F5F5F5;
-    border-top: 4px solid var(--accent, #639);
+    border-top: 4px solid var(--accent, var(--color-accent));
     margin: 0;
     padding: 1.25em 1.5em 1.5em;
   }
@@ -85,13 +85,13 @@
 // Decisions: one row per call, when | call | detail
 .process-log--decisions {
   .process-log__list {
-    border-bottom: 1px solid #222;
+    border-bottom: 1px solid var(--color-ink);
 
     @media (min-width: $break-992) { grid-column: 1 / -1; }
   }
 
   .process-log__item {
-    border-top: 1px solid #222;
+    border-top: 1px solid var(--color-ink);
     margin: 0;
     padding: 1.25em 0;
 

@@ -57,7 +57,7 @@
 .project-grid .project-card {
   position:relative; container-type:inline-size; isolation:isolate;
   display:grid; grid-template-columns:minmax(0,1fr);
-  min-width:0; color:var(--ink,#fff); background:var(--paper,#171c29);
+  min-width:0; color:var(--ink,var(--color-on-dark)); background:var(--paper,var(--color-surface-dark));
   box-shadow:none; transform:none;
 }
 .project-grid .project-card::before { content:""; grid-area:1 / 1; padding-top:100% }
@@ -80,7 +80,7 @@
 .project-card .project-card__body {
   display:flex; flex-direction:column; flex:0 0 auto; gap:.45rem;
   grid-area:1 / 1; align-self:end; padding:18cqi 6cqi 5cqi;
-  background:linear-gradient(transparent,var(--paper,#171c29) 18cqi);
+  background:linear-gradient(transparent,var(--paper,var(--color-surface-dark)) 18cqi);
 }
 .project-card .project-card__meta {
   color:inherit; font-size:clamp(14px,3.7cqi,1rem); font-weight:550;
@@ -92,7 +92,7 @@
   margin:0; text-wrap:balance; overflow-wrap:anywhere;
 }
 .project-card .project-card__title .project-card__link {
-  color:var(--ink,#fff) !important; background:none; box-shadow:none; text-decoration:none; position:static;
+  color:var(--ink,var(--color-on-dark)) !important; background:none; box-shadow:none; text-decoration:none; position:static;
 }
 .project-card .project-card__link::after { content:""; position:absolute; inset:0 }
 .project-card .project-card__tagline {
@@ -106,7 +106,7 @@
   border:none; padding:0; margin:0; font-size:clamp(14px,3.5cqi,1rem); line-height:1.35;
 }
 .project-card .project-card__tags li + li::before { content:"/"; margin-right:.6rem; opacity:.65 }
-.project-grid .project-card:focus-within { outline:3px solid #171c29; outline-offset:4px }
+.project-grid .project-card:focus-within { outline:3px solid var(--color-surface-dark); outline-offset:4px }
 .project-card:is(:hover,:focus-within) .project-card__title .project-card__link {
   text-decoration:underline; text-decoration-thickness:.05em; text-underline-offset:.08em;
 }
@@ -139,7 +139,7 @@
 
 // Versions page: credits entry point (moved from the footer)
 .versions-credits {
-  border-top: 4px solid #639;
+  border-top: 4px solid var(--color-accent);
   padding-top: 1.25em;
 }
 
@@ -151,24 +151,24 @@
 }
 
 .version-list__item {
-  border-left: 4px solid #E5E5E5;
+  border-left: 4px solid var(--color-border-subtle);
   margin: 0 0 2.375em;
   padding-left: 1.25em;
 
-  &:first-child { border-left-color: #639; }
+  &:first-child { border-left-color: var(--color-accent); }
 }
 
 .version-list__badge {
   @include fonts-loaded-Roboto;
-  background: #639;
-  color: #FFF;
+  background: var(--color-accent);
+  color: var(--color-on-dark);
   font-size: .6em;
   padding: .15em .6em;
   vertical-align: middle;
 }
 
 .version-list__date {
-  color: #595959;
+  color: var(--color-text-muted);
   margin: 0 0 .5em;
 }
 

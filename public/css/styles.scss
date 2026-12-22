@@ -7,6 +7,9 @@
 @import "scss/utilities/mixins/gradients";
 @import "scss/utilities/mixins/theme-backgrounds";
 
+// Design tokens (CSS variables)
+@import "scss/utilities/tokens";
+
 // Base
 @import "scss/base/normalize.7.0";
 @import "scss/base/typography";
@@ -38,12 +41,12 @@
 @import "scss/components/hero-edge";
 @import "scss/components/hero-palettes";
 @import "scss/components/project-art";
-@import "scss/components/motion-reel";
 @import "scss/components/nav-icons";
 @import "scss/components/cards";
 @import "scss/components/banner-headline";
 @import "scss/components/forms";
 @import "scss/components/contact-form";
+@import "scss/components/photo-arc";
 @import "scss/components/process-steps";
 @import "scss/components/testimonials";
 @import "scss/components/features";
@@ -51,6 +54,8 @@
 @import "scss/components/bio";
 @import "scss/components/strengths";
 @import "scss/components/credits";
+@import "scss/components/site-intro";
+@import "scss/components/full-screen-page";
 @import "scss/components/case-study";
 @import "scss/components/process-log";
 @import "scss/components/process-variants";
@@ -59,6 +64,7 @@
 @import "scss/components/about-tools";
 @import "scss/components/ds-timeline";
 @import "scss/components/deep-dive";
+@import "scss/components/postcard";
 @import "scss/components/resume-print";
 
 // Modules
@@ -86,8 +92,8 @@
 @import "scss/templates/portfolio";
 /* Keep section links readable over every header and mobile gradient. */
 #site-header .main-menu .nav-main__link:is(:hover,:focus,[aria-current]) {
-  color:#fff;
-  background:#171c29;
+  color:var(--color-on-dark);
+  background:var(--color-surface-dark);
   text-shadow:none;
   transition:none;
 }
@@ -101,13 +107,30 @@
   background-image:none;
 }
 #site-header .main-menu .nav-main__link:active {
-  color:#171c29;
-  background:#f8b800;
+  color:var(--color-navy-900);
+  background:var(--color-yellow-400);
 }
-#site-header .main-menu :is(.nav-main__link,.menu-toggle,.folio-trigger):focus-visible {
+/* The logo and whatever sits opposite it (the Menu button, or the plain links
+   on the résumé, demo and 404 headers) react the same way: the menu panel's
+   navy, filling the full height of the bar. */
+.main-menu :is(.site-title,.menu-toggle,.nav-main:not(site-menu *) a) { transition:background-color var(--duration-base) ease }
+.main-menu :is(.site-title,.menu-toggle,.nav-main:not(site-menu *) a):is(:hover,:focus-visible) {
+  color:var(--color-on-dark);
+  background-color:var(--header-action-hover);
+}
+.main-menu .nav-main:not(site-menu *) a::after { display:none }
+/* The résumé has a lone back arrow there, in a slightly slimmer bar than the
+   home page (never below a 44px tap target). */
+body:has(.resume) { --header-menu-width:4.5rem }
+body:has(.resume) .main-menu .nav-main a {
+  display:flex; align-items:center; justify-content:center; box-sizing:border-box;
+  width:var(--header-menu-width); min-height:#{"max(var(--touch-target), 2.5rem)"}; padding:0;
+}
+body:has(.resume) .main-menu { flex-direction:row }
+#site-header .main-menu :is(.site-title,.nav-main a,.menu-toggle):focus-visible {
   outline:3px solid white;
   outline-offset:-5px;
-  box-shadow:inset 0 0 0 7px #171c29;
+  box-shadow:inset 0 0 0 7px var(--color-surface-dark);
 }
 
 /* Native closed disclosure and its enhanced dialog share one trigger size. */
@@ -117,21 +140,22 @@
 .main-menu .menu-disclosure:not([open]) > .nav-main__list { display:none }
 .main-menu .menu-disclosure[open] > .nav-main__list {
   display:flex; flex-direction:column; position:absolute; right:0; top:100%; z-index:10;
-  min-width:14rem; background:#171c29; margin:0; padding:.5rem;
+  min-width:14rem; background:var(--color-surface-dark); margin:0; padding:.5rem;
 }
 .main-menu .menu-disclosure .nav-main__link { width:100%; padding:1rem; color:white }
 .main-menu .menu-toggle {
-  display:flex; align-items:center; height:100%; min-height:3rem; color:white; list-style:none;
-  text-transform:uppercase; font-size:#{"clamp(1rem,.85rem + .45vw,1.4rem)"};
-  gap:.625em; padding:0 #{"clamp(.75rem,2vw,1.5rem)"};
+  display:flex; align-items:center; justify-content:center; box-sizing:border-box;
+  width:var(--header-menu-width); height:100%; min-height:3rem; color:white; list-style:none;
+  text-transform:uppercase; font-size:var(--header-menu-size); gap:.625em; padding:0;
 }
 .main-menu .menu-toggle::-webkit-details-marker { display:none }
 @media(max-width:47.999em) {
-  .main-menu:has(site-menu) .site-title { flex:0 1 14em; padding-block:1em }
+  :root { --header-logo-width:12.9em } // the 11em logo, 10% smaller, plus its 3em of padding
+  :is(.main-menu:has(site-menu), body:has(.resume) .main-menu, .full-screen .main-menu) .site-title { flex:0 1 var(--header-logo-width); padding-block:1em }
 }
 
 .main-menu .menu-toggle__label {
-  font-family:"DM Sans",system-ui,sans-serif;
+  font-family:var(--font-sans);
   font-weight:500;
   font-size:.9em;
   letter-spacing:.035em;
@@ -157,73 +181,36 @@
    other headings keep Knockout from the headline mixin. */
 #site-header .banner-headline h1, .inquiry h2, .interests h2 { text-wrap:balance; overflow-wrap:anywhere }
 #site-header .banner-headline h1 {
-  font:700 #{"clamp(2.125rem,1.25rem + 3.6vw,4.75rem)"}/1.04 "DM Sans",system-ui,sans-serif;
-  letter-spacing:-.03em; text-shadow:none; max-width:100%;
+  font:var(--weight-bold) var(--text-hero)/1.04 var(--font-sans);
+  letter-spacing:var(--tracking-tight); text-shadow:none; max-width:100%;
 }
 #site-header .banner-headline .subtitle { text-shadow:none; text-wrap:pretty }
 .inquiry, .interests {
-  width:92%; max-width:71rem; margin-inline:auto; padding-block:#{"clamp(3rem,7vw,7rem)"};
-  color:#182820; font-family:"DM Sans",system-ui,sans-serif; font-stretch:100%;
+  padding-block:var(--space-section); padding-inline:var(--gutter-band);
+  color:var(--color-forest-900); font-family:var(--font-sans); font-stretch:100%;
 }
-.inquiry { display:grid; align-items:start; gap:#{"clamp(2rem,6vw,6rem)"} }
-.inquiry h2, .interests h2 { font-size:1.625em; margin:0 } // same step as other section headings (.h3)
-.inquiry-intro p, .interests > p { margin:1rem 0; max-width:36ch; line-height: $leading; font-size:#{"clamp(1.0625rem,1rem + .35vw,1.3rem)"} }
-.inquiry-intro a { color:#195e43; font-weight:600; text-underline-offset:.23em; overflow-wrap:anywhere }
-.inquiry-avatar {
-  display: block;
-  width: #{"min(100%, clamp(112px, 20vw, 200px))"};
-  height: auto;
-  border-radius: 50%;
-  margin-top: #{"clamp(1.25rem, 3vw, 2rem)"};
-}
-#contact-form.inquiry-form {
-  display:grid; grid-template-columns:minmax(0,1fr);
-  gap:1.4rem 1.25rem; min-width:0; margin:0; padding:0;
-}
-.inquiry-form .inquiry-wide { grid-column:1/-1 }
-.inquiry-form label { display:block; margin:0 0 .5rem; font:600 1rem/1.4 "DM Sans",system-ui,sans-serif }
-.inquiry-form label span { font-size:.9375rem; font-weight:425; color:#52625a }
-.inquiry-form :is(input,textarea) {
-  box-sizing:border-box; width:100%; display:block; margin:0; padding:.85rem 1rem;
-  background:white; border:1px solid #7a8980; border-radius:6px;
-  font:425 1.0625rem/1.45 "DM Sans",system-ui,sans-serif; color:#17251e; box-shadow:none;
-}
-.inquiry-form textarea { resize:vertical; min-height:8rem }
-.inquiry-form :is(input,textarea):hover { border-color:#1b563e }
-.inquiry-form :is(input,textarea):user-invalid { border:2px solid #a42729 }
+.inquiry h2, .interests h2 { font-size:var(--text-heading); margin:0 } // same step as other section headings (.h3)
+.inquiry-intro p, .interests > p { margin:1rem 0; max-width:36ch; line-height: $leading; font-size:var(--text-lead) }
+.inquiry-intro a { color:var(--color-forest-700); font-weight:600; text-underline-offset:.23em; overflow-wrap:anywhere }
 .inquiry :is(a,button,input,textarea):focus-visible { outline:3px solid #20694c; outline-offset:3px }
-.interests {
-  --edge:#{"clamp(2.5rem,6vw,6rem)"};
+/* The form sits on a warm band with a wave on top. The section after it (the
+   photo banner, or the footer) draws its own wave over the bottom. */
+.inquiry {
   position:relative;
   isolation:isolate;
-  width:100%;
-  max-width:none;
-  padding-inline:#{"max(4%,calc((100% - 71rem) / 2))"};
-  padding-block:calc(var(--edge) + #{"clamp(2rem,4vw,4rem)"});
-  margin-bottom:#{"clamp(4.75rem,9.5vw,9.5rem)"};
+  padding-block:calc(var(--wave-edge) + #{"clamp(2rem,4vw,4rem)"}) calc(var(--swirl) + var(--space-section));
 }
-.interests::before {
-  --wave-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62C210 -52 368 96 575 51S862 3 1000 32V100H0Z'/%3E%3C/svg%3E");
-  --wave-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V33C890 20 804 91 663 87C445 81 292 1 0 67Z'/%3E%3C/svg%3E");
+.inquiry::before {
   content:"";
   position:absolute;
   inset:0;
   z-index:-1;
-  background:#fff1ed;
+  background:var(--color-surface-warm);
   mask:
-    var(--wave-top) center top / 100% var(--edge) no-repeat,
-    linear-gradient(black,black) center / 100% calc(100% - 2 * var(--edge) + 2px) no-repeat,
-    var(--wave-bottom) center bottom / 100% var(--edge) no-repeat;
+    var(--wave-top) center top / 100% var(--wave-edge) no-repeat,
+    linear-gradient(black,black) center bottom / 100% calc(100% - var(--wave-edge) + 1px) no-repeat;
 }
-/* When this section ends the page it runs straight into the footer: no
-   bottom wave or margin, so the footer's own wave meets the pink. */
-.interests:last-child { margin-bottom:0; padding-bottom:calc(1.4 * (var(--swirl) + #{"clamp(2rem,4vw,4rem)"}) + 50px) }
-.interests:last-child::before {
-  mask:
-    var(--wave-top) center top / 100% var(--edge) no-repeat,
-    linear-gradient(black,black) center bottom / 100% calc(100% - var(--edge) + 1px) no-repeat;
-}
-#main:has(> .interests:last-child) { margin-bottom:0 }
+.interests { padding-bottom:#{"clamp(2rem,4vw,4rem)"} } // the band's wave adds the rest
 .interests > p { max-width:none }
 .interests ul {
   display:grid; list-style:none; margin:#{"clamp(3rem,6vw,6rem)"} 0 0; padding:0;
@@ -239,13 +226,8 @@
 .interests li:nth-child(4n + 3) svg { color:#007469 }
 .interests li:nth-child(4n) svg { color:#bd3941 }
 .interests strong { display:block; font-size:#{"clamp(1.125rem,1rem + .4vw,1.3125rem)"}; font-weight:650;
-  line-height:1.25; letter-spacing:-.01em; margin-bottom:.75rem; color:#182820; text-wrap:balance }
-@media (min-width:36em) {
-  #contact-form.inquiry-form { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .inquiry-form button { justify-self:start }
-}
+  line-height:1.25; letter-spacing:-.01em; margin-bottom:.75rem; color:var(--color-forest-900); text-wrap:balance }
 @media (min-width:54em) {
-  .inquiry { grid-template-columns:minmax(0,2fr) minmax(0,3fr) }
   .interests ul { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 @media (max-width:30em) {
@@ -257,12 +239,25 @@
   margin:0 auto 1.25rem; text-wrap:balance;
 }
 .home-intro #work {
-  font:700 #{"clamp(2.4375rem,1.15rem + 4.37vw,5.4375rem)"}/1.04 "DM Sans",system-ui,sans-serif;
+  font:700 #{"clamp(2.4375rem,1.15rem + 4.37vw,5.4375rem)"}/1.04 var(--font-sans);
   letter-spacing:-.035em; max-width:24ch; margin:0 auto 1.5rem; text-wrap:balance;
 }
 .home-intro .home-intro__text {
   max-width:58ch; margin:0 auto 1.25rem; line-height: $leading; text-wrap:balance;
 }
+/* "AI" in the title opens the hidden game (static/js/game/launch.js). It reads as
+   plain text until hovered or focused, when a small wave underlines it. */
+.home-intro .game-word {
+  position:relative; display:inline-block; margin:0; padding:0; border:0; border-radius:0; background:none;
+  color:inherit; font:inherit; letter-spacing:inherit; text-transform:none; cursor:pointer;
+}
+.home-intro .game-word::after {
+  content:""; position:absolute; left:-.04em; right:-.04em; bottom:-.06em; height:.16em;
+  background:var(--color-accent); clip-path:inset(0 100% 0 0); transition:clip-path var(--duration-slow) var(--ease-out);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 16' preserveAspectRatio='none'%3E%3Cpath d='M2 9C18-1 34 1 50 8S82 17 98 7' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.home-intro .game-word:is(:hover,:focus-visible)::after { clip-path:inset(0) }
+.home-intro .game-word:focus-visible { outline:3px solid var(--color-focus); outline-offset:.06em }
 @media (max-width: 61.99em) {
   .home-intro :is(.home-role, #work, .home-intro__text) { margin-inline: 0; }
 }
@@ -270,8 +265,8 @@
 
 /* Keep the skip link legible over its teal background during focus and hover. */
 body > a.skip-link:any-link:is(:focus, :hover, :active) {
-  color: #fff;
-  background-color: #1f6e80;
+  color: var(--color-on-dark);
+  background-color: var(--color-surface-brand);
   transition-property: max-height, padding;
 }
 
@@ -313,15 +308,15 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   --swirl-turn: 180deg;
 }
 /* Use the interests wave where no project image crosses the banner edge. */
-#site-header:has(> .banner-headline):not(:has(~ #main > .case-study .case-study__hero))::after {
+#site-header:has(> .banner-headline):not(:has(> .site-footer), :has(~ #main > .case-study .case-study__hero))::after {
   content: "";
   position: absolute;
   inset: auto 0 -1px;
   height: #{"clamp(1.5rem, 4vw, 4rem)"};
   transform: rotateY(var(--swirl-turn, 0deg));
   pointer-events: none;
-  background: #fcfcfc;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62C210 -52 368 96 575 51S862 3 1000 32V100H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: var(--color-bg);
+  mask: var(--wave-top) center / 100% 100% no-repeat;
 }
 
 .about-quote {
@@ -337,15 +332,33 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   position: absolute;
   left: 0;
   top: -.05em;
-  color: #639;
+  color: var(--color-accent);
   font: bold 3em/1 Georgia, serif;
 }
 .about-quote p { margin: 0; font: inherit; text-wrap: pretty; }
 .about-page__section:has(> .about-quote) {
   padding-block: #{"clamp(1.5rem, 4vw, 3rem)"};
-  background: #f1edf7;
-  box-shadow: 0 0 0 100vmax #f1edf7;
+  background: var(--color-surface-tint);
+  box-shadow: 0 0 0 100vmax var(--color-surface-tint);
   clip-path: inset(0 -100vmax);
+}
+/* One line drawing per band, off the right edge. The art is white, so it is
+   used as a mask over a soft accent tint. */
+@media (min-width: 48em) {
+  .about-page__section:has(> .about-quote) { position: relative; }
+  .about-page__section:has(> .about-quote)::after {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw) 0 auto;
+    width: #{"clamp(10rem, 24vw, 20rem)"};
+    background: color-mix(in srgb, var(--color-accent) 24%, transparent);
+    mask: var(--quote-art) right center / cover no-repeat;
+    pointer-events: none;
+  }
+  /* The words stop where the drawing starts. */
+  .about-page__section > .about-quote { position: relative; z-index: 1; padding-right: #{"clamp(8rem, 20vw, 16rem)"}; }
+  .about-page__section[aria-labelledby="about-skilled-communicator"] { --quote-art: url("/images/hero-art/flow.svg"); }
+  .about-page__section[aria-labelledby="about-smooth-operator"] { --quote-art: url("/images/hero-art/modules.svg"); }
 }
 
 /* Tools page */
@@ -372,7 +385,7 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   align-items: baseline;
   gap: .75rem;
   margin: 0;
-  font: 650 #{"clamp(1.125rem, 1.9cqi, 1.375rem)"}/1.25 "DM Sans", system-ui, sans-serif;
+  font: 650 #{"clamp(1.125rem, 1.9cqi, 1.375rem)"}/1.25 var(--font-sans);
   letter-spacing: -.01em;
   text-wrap: balance;
 }
@@ -409,10 +422,9 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
    already end their banner in a wave). Drawn on
    pseudo-elements so the header, the footer and the menu dialog inside the
    header are never masked. */
-:root { --swirl: #{"clamp(14px, 2.2vw, 30px)"}; }
-
 body:has(.home-intro, .resume) #site-header::after,
-.site-footer::before {
+.site-footer::before,
+.photo-arc::before {
   content: "";
   position: absolute;
   left: 0;
@@ -421,18 +433,64 @@ body:has(.home-intro, .resume) #site-header::after,
   background: inherit;
   pointer-events: none;
 }
-body:has(.home-intro, .resume) #site-header::after {
-  top: calc(100% - 1px); // overlap a pixel so no seam shows
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V38C872 96 724 18 548 52S196 104 0 44Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+body:has(.home-intro, .resume) #site-header {
+  --swell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V38C872 96 724 18 548 52S196 104 0 44Z'/%3E%3C/svg%3E");
+  --wave-lift: 11px; // how far the wave rises into the bar
+  --bar-trim: calc(var(--wave-lift) - 2px); // the bar and hover fills end here, 2px under the wave so no seam shows
+  background-repeat: no-repeat !important; // the palette's background is !important too
+  background-size: 100% calc(100% - var(--bar-trim)) !important;
 }
-.site-footer { position: relative; }
+body:has(.home-intro, .resume) #site-header::after {
+  top: calc(100% - var(--wave-lift));
+  background-size: 100% 100%;
+  mask: var(--swell) center / 100% 100% no-repeat;
+}
+/* The logo and Menu hover fills follow the wave down instead of stopping square
+   at the bar: ::before repeats the wave in navy, as wide as whichever is hovered. */
+body:has(.home-intro, .resume) #site-header::before {
+  content: "";
+  position: absolute;
+  inset: calc(100% - var(--wave-lift)) 0 auto;
+  z-index: 1;
+  height: var(--swirl);
+  mask: var(--swell) center / 100% 100% no-repeat;
+  background: linear-gradient(var(--header-action-hover), var(--header-action-hover)) left / var(--header-logo-width) 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) ease;
+}
+body:has(.home-intro, .resume) #site-header:has(:is(.menu-toggle, .nav-main a):is(:hover, :focus-visible))::before {
+  background-position: right;
+  background-size: var(--header-menu-width) 100%;
+}
+body:has(.home-intro, .resume) #site-header:has(:is(.site-title, .menu-toggle, .nav-main a):is(:hover, :focus-visible))::before { opacity: 1; }
+/* The buttons keep the bar's full height to tap, with their labels centered in
+   it, but their fill stops with the bar: a clear bottom border does the trimming. */
+body:has(.home-intro, .resume) .main-menu :is(.site-title, .menu-toggle, .nav-main:not(site-menu *) a) {
+  background-clip: padding-box;
+  border-bottom: var(--bar-trim) solid transparent;
+}
+body:has(.home-intro, .resume) .main-menu :is(.menu-toggle, .nav-main:not(site-menu *) a) { padding-top: var(--bar-trim); }
+body:has(.home-intro) .main-menu .site-title.site-title { padding-block: 1em calc(1em - var(--bar-trim)); }
+body:has(.resume) .main-menu .site-title.site-title { padding-block: .65em calc(.65em - var(--bar-trim)); }
+/* Focus ring as inset shadows, which stay inside the fill (an outline would cross the wave). */
+body:has(.home-intro, .resume) #site-header .main-menu :is(.site-title, .nav-main a, .menu-toggle):focus-visible {
+  color: var(--color-on-dark);
+  .icon { fill: currentColor; } // the global link focus turns icons purple, too dark here
+  outline-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--color-surface-dark), inset 0 0 0 5px var(--color-white);
+}
+.site-footer, .photo-arc { position: relative; }
 #main { margin-bottom: var(--swirl); } // the wave never eats into the space above it
-.site-footer::before {
+.site-footer::before,
+.photo-arc::before {
   bottom: calc(100% - 1px);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V58C164 6 352 92 540 50S842 4 1000 60V100Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: var(--wave-rise) center / 100% 100% no-repeat;
 }
 
 /* Home: the Focus ticker is the last thing on the page and runs straight into
    the footer; its bottom strip sits under the footer wave. */
 #main:has(.focus-ticker) { padding-bottom: 0 !important; margin-bottom: 0; }
+/* Contact: the photo banner does the same. */
+#main:has(> .photo-arc) { margin-bottom: 0; }
 .focus-ticker { padding-bottom: var(--swirl); }

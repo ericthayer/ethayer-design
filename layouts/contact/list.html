@@ -1,10 +1,12 @@
 {{ partial "4_templates/header.html" . }}
 {{ partial "2_components/headlines/headline.html" . }}
 </header>
-<!-- Main: the contact form first, then what I'm looking for. -->
+<!-- Main: my photo over the hero's edge, what I'm looking for, the contact form, then a few personal photos (data/life.toml). -->
 <main id="main" class="main-content" role="main">
-  {{ partial "3_modules/contact-inquiry.html" . }}
+  <img class="contact-portrait" src="/images/eric-thayer.webp" width="399" height="399" alt="Eric Thayer">
   {{ .Content }}
+  {{ partial "3_modules/contact-inquiry.html" . }}
+  {{ partial "3_modules/photo-arc.html" . }}
 </main>
 {{ partial "1_elements/wip-icon.html" . }}
 {{ partial "4_templates/footer.html" . }}

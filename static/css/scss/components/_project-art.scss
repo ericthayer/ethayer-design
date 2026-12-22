@@ -6,11 +6,11 @@
 }
 
 // Light bezel for phones overlapping dark desktop screenshots.
-.media-univia .case-study__phone,
-.media-agentic-orchestrator .case-study__phone,
-.media-right-label .case-study__phone,
-.media-solving-ux .case-study__phone,
-.media-motion-ui .case-study__phone,
-.media-lit-fiber .case-study__phone {
-  border-color: var(--case-surface, #fcfcfc);
+.media-univia .case-study__phone img,
+.media-agentic-orchestrator .case-study__phone img,
+.media-right-label .case-study__phone img,
+.media-solving-ux .case-study__phone img,
+.media-motion-ui .case-study__phone img,
+.media-lit-fiber .case-study__phone img {
+  border-color: var(--case-surface, var(--color-bg));
 }

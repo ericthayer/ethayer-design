@@ -36,6 +36,7 @@ function external(href) {
 function link(item, className) {
   const a = el('a', className);
   a.href = item.href;
+  if (item.game) a.toggleAttribute('data-game-open', true); // static/js/game/launch.js opens it in place
   if (external(item.href)) {
     a.target = '_blank';
     a.rel = 'noopener';

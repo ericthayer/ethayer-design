@@ -1,0 +1,51 @@
+{{/* The home page intro: ERIC THAYER traces, fills with light, then the layer
+     lifts away on a wave. The head (1_elements/head.html) decides whether it
+     plays by putting "intro" on <html>. Styles: components/_site-intro.scss.
+     The letters are the paths of 1_elements/site-title.html, one per letter. */}}
+<div class="site-intro" aria-hidden="true" hidden>
+  <svg class="site-intro__logo" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 500.95 46.7" focusable="false">
+    <defs>
+      <linearGradient id="intro-fill"><stop class="site-intro__from"/><stop class="site-intro__to" offset="1"/></linearGradient>
+      <linearGradient id="intro-light"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="intro-letters"><use href="#intro-0"/><use href="#intro-1"/><use href="#intro-2"/><use href="#intro-3"/><use href="#intro-4"/><use href="#intro-5"/><use href="#intro-6"/><use href="#intro-7"/><use href="#intro-8"/><use href="#intro-9"/></clipPath>
+    </defs>
+    <g clip-path="url(#intro-letters)">
+      <rect class="site-intro__fill" width="497" height="43" fill="url(#intro-fill)"/>
+      <rect class="site-intro__light" width="120" height="43" fill="url(#intro-light)"/>
+    </g>
+    <g class="site-intro__lines">
+        <path id="intro-0" style="--i:0" pathLength="1" d="M0.00,41.20V1.49H42.93v12.7H19.58V18H34.21V24H19.58v3.4H42.93V41.2H0Z"/>
+        <path id="intro-1" style="--i:1" pathLength="1" d="M79.07,41.20c-2.25,0-4.5-2.62-4.5-6.14V31.43c0-2.8-.56-4.23-3.43-4.23H67.87v14H48.34V1.49H78.47c10.17,0,16.3,4.71,16.3,11.09v0.54c0,3.82-3.43,7.75-8.95,8.89,6.53,0.66,8.33,4.71,8.33,9.3v3.28a8.44,8.44,0,0,0,2,6v0.6H79.07ZM75.00,16.34c0-2.09-1.07-2.86-4-2.86H67.87V19.8H71c2.93,0,4-1.31,4-3.28V16.34h0Z"/>
+        <path id="intro-2" style="--i:2" pathLength="1" d="M101.12,41.21V1.49h19.58V41.2H101.08Z"/>
+        <path id="intro-3" style="--i:3" pathLength="1" d="M152.89,42.70c-16.43,0-27.12-8.71-27.12-21.11V21.11C125.73,8.71,136.42,0,152.85,0c8.61,0,16.94,2.86,21.38,6.8l-7.32,9.84a20.44,20.44,0,0,0-11.2-3.52c-5.68,0-10,3.22-10,8.11v0.24c0,4.89,4.33,8.11,10,8.11a20.28,20.28,0,0,0,11.2-3.52l6.7,9.84C168.78,40.19,161.47,42.7,152.85,42.7Z"/>
+        <path id="intro-4" style="--i:4" pathLength="1" d="M225.90,15.33V41.2H206.32V15.32H192.47V1.49h47.27V15.32H225.9Z"/>
+        <path id="intro-5" style="--i:5" pathLength="1" d="M274.24,41.21V27.43h-9.9V41.2H244.76V1.49h19.58V16.4h9.9V1.49h19.64V41.2H274.24Z"/>
+        <path id="intro-6" style="--i:6" pathLength="1" d="M331.03,41.21l-2.19-6.92H317.42l-2.53,6.92H297.78L314.32,1.49h20.15L351.35,41.2H331ZM323.60,17.77l-2.76,7.45H326Z"/>
+        <path id="intro-7" style="--i:7" pathLength="1" d="M378.95,27.77V41.2H359.37V27.73L341.76,1.49h21.71l7.2,11.57,6.88-11.57H397Z"/>
+        <path id="intro-8" style="--i:8" pathLength="1" d="M400.79,41.25V1.49h42.94v12.7H420.38V18H435V24H420.38v3.4h23.35V41.2H400.79v0Z"/>
+        <path id="intro-9" style="--i:9" pathLength="1" d="M479.86,41.25c-2.25,0-4.5-2.62-4.5-6.14V31.43c0-2.8-.56-4.23-3.43-4.23h-3.26v14H449.14V1.49h30.11c10.19,0,16.32,4.71,16.32,11.09v0.54c0,3.82-3.43,7.75-9,8.89,6.53,0.66,8.33,4.71,8.33,9.3v3.28a8.44,8.44,0,0,0,2,6v0.6H479.86v0.06ZM475.75,16.38c0-2.09-1.07-2.86-4-2.86h-3.08v6.32h3.09c2.93,0,4-1.31,4-3.28V16.38Z"/>
+    </g>
+  </svg>
+</div>
+<script>
+  // Any click, tap, key or scroll jumps to the wipe. CSS ends the intro on its
+  // own, so nothing here is needed for the page to appear.
+  (() => {
+    const root = document.documentElement;
+    const layer = document.querySelector('.site-intro');
+    if (!root.classList.contains('intro')) return layer.remove();
+    const inputs = ['pointerdown', 'keydown', 'wheel', 'touchmove', 'scroll'];
+    const skip = () => {
+      const wipe = layer.getAnimations?.()[0];
+      const { delay } = wipe?.effect.getTiming() ?? {};
+      if (wipe && wipe.currentTime < delay) wipe.currentTime = delay;
+    };
+    inputs.forEach((type) => addEventListener(type, skip, { passive: true }));
+    layer.addEventListener('animationend', (event) => {
+      if (event.target !== layer) return;
+      inputs.forEach((type) => removeEventListener(type, skip));
+      root.classList.remove('intro');
+      layer.remove();
+    });
+  })();
+</script>

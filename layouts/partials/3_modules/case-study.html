@@ -1,0 +1,110 @@
+{{/* The body of a project page. Context: the page. Used by layouts/work/single.html
+     and layouts/demo/list.html, which load case-editorial.css before it.
+     Media slot: `image` (with an optional `phone`) or `vimeo`, a video id.
+     `draft = true` on a story, process or gallery entry shows it in the local
+     preview only: see 1_elements/published.html. */}}
+  <article class="case-study media-{{ .File.ContentBaseName | urlize }}" style="--accent: {{ .Params.color | default "#639" | safeCSS }}; --vt: shot-{{ .File.ContentBaseName | urlize }}; --vt-phone: phone-{{ .File.ContentBaseName | urlize }}">
+    <div class="container case-study__grid pt-4 pb-4">
+
+      {{ with .Params.vimeo }}
+      <figure class="case-study__hero">
+        <iframe class="case-study__hero-video" src="https://player.vimeo.com/video/{{ . }}?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" title="{{ $.Params.vimeoTitle }}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </figure>
+      {{ end }}
+
+      {{ with .Params.image }}
+      <figure class="case-study__hero{{ if $.Params.phone }} has-phone{{ end }}">
+        <img class="case-study__hero-shot" src="{{ . }}" alt="{{ $.Params.imageAlt }}" width="1280" height="720" fetchpriority="high" decoding="async">
+        {{ with $.Params.phone }}
+        <span class="case-study__phone"><img src="{{ . }}" alt="{{ $.Params.phoneAlt }}" width="600" height="1298" loading="lazy" decoding="async"></span>
+        {{ end }}
+      </figure>
+      {{ end }}
+
+      <div class="case-study__intro{{ if not .Params.adventDay }} no-numeral{{ end }}">
+        {{ with .Params.adventDay }}<span class="case-study__numeral" aria-hidden="true">{{ printf "%02d" . }}</span>{{ end }}
+        {{ with .Params.summary }}<p class="case-study__lede">{{ . }}</p>{{ end }}
+      </div>
+
+      <aside class="case-study__facts" aria-label="Project facts">
+        <dl>
+          {{ with .Params.clientName }}<div><dt>Client</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with .Params.when }}<div><dt>When</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with .Params.role }}<div><dt>Role</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ range .Params.facts }}<div><dt>{{ .term }}</dt><dd>{{ .detail }}</dd></div>{{ end }}
+          {{ with .Params.stack }}<div><dt>Focus</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+          {{ with .Params.workType }}<div><dt>Type</dt><dd>{{ . }}</dd></div>{{ else }}{{ if .Params.client }}<div><dt>Type</dt><dd>Client concept</dd></div>{{ end }}{{ end }}
+        </dl>
+        {{ with .Params.link }}
+          {{ $label := $.Params.linkLabel | default "View Project" }}
+          <a class="btn case-study__cta" href="{{ . }}" aria-label="{{ $label }}: {{ $.Params.headline | default $.Title }}">{{ $label }}</a>
+        {{ end }}
+        {{ with .Params.links }}
+        <ul class="case-study__links">
+          {{ range . }}<li><a href="{{ .href }}">{{ .label }}</a></li>{{ end }}
+        </ul>
+        {{ end }}
+      </aside>
+
+      {{ with partial "1_elements/published.html" .Params.story }}
+      <div class="case-study__beats">
+        {{ range $b := . }}
+        <section class="case-study__beat">
+          <h2 class="h3">{{ $b.heading }}</h2>
+          <p>{{ $b.body }}</p>
+        </section>
+        {{ end }}
+      </div>
+      {{ end }}
+
+      {{ with .Content }}<div class="case-study__body text-block">{{ . }}</div>{{ end }}
+
+      {{ $gallery := partial "1_elements/published.html" .Params.gallery }}
+      {{ if ge (len $gallery) 1 }}{{ with index $gallery 0 }}
+      <figure class="case-study__plate case-study__plate--wide">
+        {{ if .video }}
+        <video controls muted loop playsinline preload="none" poster="{{ .src }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" aria-label="{{ .alt }}">
+          <source src="{{ .video }}" type="video/webm">
+          {{ with .videoMp4 }}<source src="{{ . }}" type="video/mp4">{{ end }}
+        </video>
+        {{ else }}
+        <img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" loading="lazy" decoding="async">
+        {{ end }}
+        <figcaption>{{ .alt }}{{ partial "2_components/plate-detail.html" (dict "image" (.slice | default $.Params.phone) "src" .src "slug" (printf "%s-primary" ($.File.ContentBaseName | urlize))) }}</figcaption>
+      </figure>
+      {{ end }}{{ end }}
+
+      {{ partial "2_components/process-log.html" . }}
+
+      {{ if ge (len $gallery) 2 }}{{ with index $gallery 1 }}
+      <figure class="case-study__plate case-study__plate--offset">
+        {{ if .video }}
+        <video controls muted loop playsinline preload="none" poster="{{ .src }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" aria-label="{{ .alt }}">
+          <source src="{{ .video }}" type="video/webm">
+          {{ with .videoMp4 }}<source src="{{ . }}" type="video/mp4">{{ end }}
+        </video>
+        {{ else }}
+        <img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" loading="lazy" decoding="async">
+        {{ end }}
+        <figcaption>{{ .alt }}{{ partial "2_components/plate-detail.html" (dict "image" .slice "src" .src "slug" (printf "%s-secondary" ($.File.ContentBaseName | urlize))) }}</figcaption>
+      </figure>
+      {{ end }}{{ end }}
+
+      {{ with .Params.lesson }}
+      <aside class="case-study__pull" aria-labelledby="pull-label">
+        <p id="pull-label" class="case-study__pull-label">What I’d keep</p>
+        <p class="case-study__pull-text">{{ . }}</p>
+      </aside>
+      {{ end }}
+
+      {{ with .Params.next }}
+      <nav class="case-study__next button-group" aria-label="Next steps">
+        {{ range . }}<a class="btn btn--lg{{ if .secondary }} btn--secondary{{ end }}" href="{{ .href | relURL }}">{{ .label }}</a>
+        {{ end }}
+      </nav>
+      {{ end }}
+
+      {{ if in (slice "work" "clients") .Section }}{{ partial "2_components/case-study-pager.html" . }}{{ end }}
+    </div>
+    {{ if .Params.walkthroughs }}<script type="module" src="/js/case-demos.js"></script>{{ end }}
+  </article>

@@ -1,0 +1,88 @@
+/* Drift Patrol, the hidden game. Loaded by static/js/game/element.js on opening. */
+
+dialog.drift {
+  --floor-edge:clamp(1rem, 3vw, 2.5rem);
+  width:100%; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0;
+  box-sizing:border-box; overflow:hidden; overscroll-behavior:contain;
+  background:var(--color-surface-dark); color:var(--color-on-dark);
+  font-family:var(--font-sans); line-height:1.45;
+}
+dialog.drift[open] { display:flex; flex-direction:column }
+.drift [hidden] { display:none !important }
+/* No extra weight on the selector, so the classes below still win. */
+:where(.drift) p { margin:0; max-width:none; color:inherit; font-size:inherit; letter-spacing:inherit }
+.drift :is(h1,h2) { color:inherit; margin:0; font-family:var(--font-sans); font-weight:var(--weight-bold); letter-spacing:var(--tracking-tight) }
+@media (prefers-reduced-motion:no-preference) {
+  dialog.drift[open] { animation:drift-open var(--duration-slow) var(--ease-out) }
+  @keyframes drift-open { from { opacity:0; translate:0 2rem } }
+}
+
+/* ---------- Top bar ---------- */
+.drift__head {
+  display:flex; align-items:center; gap:clamp(.6rem,2.5vw,1.75rem); flex:none;
+  padding:max(.6rem,env(safe-area-inset-top)) max(clamp(.9rem,3vw,2rem),env(safe-area-inset-right)) .6rem max(clamp(.9rem,3vw,2rem),env(safe-area-inset-left));
+}
+.drift .drift__title { margin-right:auto; font-size:clamp(1.05rem,.9rem + .8vw,1.6rem); line-height:1.1 }
+.drift__stat { font-size:.875rem; line-height:1.15; color:var(--color-on-dark-muted) }
+.drift__stat b { display:block; color:var(--color-on-dark); font-size:1.25rem; font-variant-numeric:tabular-nums; white-space:nowrap }
+.drift .drift__tool {
+  min-height:var(--touch-target); padding:.4rem .85rem; border:1px solid var(--color-border-on-dark); border-radius:var(--radius-sm);
+  background:none; color:var(--color-on-dark); font:var(--weight-medium) .95rem/1.1 var(--font-sans); cursor:pointer;
+}
+.drift__tool:hover { background:var(--color-accent) }
+
+.drift .btn { --btn-bg:var(--color-white); --btn-edge:var(--color-white); --btn-ink:var(--color-ink); margin:0 }
+.drift .btn--secondary { --btn-bg:transparent; --btn-ink:var(--color-on-dark) }
+.drift .btn:is(:hover,:focus-visible) { --btn-bg:var(--color-accent); --btn-edge:var(--color-white); --btn-ink:var(--color-on-dark) }
+.drift :is(button,a):focus-visible { outline:3px solid var(--color-accent-on-dark); outline-offset:3px }
+.drift__actions { display:flex; flex-wrap:wrap; gap:.85rem; margin:0 }
+
+/* ---------- The sky ---------- */
+.drift__sky {
+  position:relative; flex:1; min-height:0; display:flex; justify-content:center; overflow:hidden;
+  touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+.drift__column { position:relative; height:100%; border-inline:1px solid var(--color-border-on-dark) }
+.drift__field { display:block; width:100%; height:100%; outline:none }
+@media (hover:hover) { .drift[data-view=play] .drift__sky { cursor:none } }
+.drift .drift__bomb {
+  position:absolute; right:.75rem; bottom:max(.75rem,env(safe-area-inset-bottom)); display:grid; place-content:center; justify-items:center;
+  width:5.25rem; height:5.25rem; margin:0; padding:0; border:2px solid var(--color-white); border-radius:var(--radius-round);
+  background:rgb(23 28 41/.7); color:var(--color-white); font:var(--weight-semibold) .8rem/1.15 var(--font-sans); text-align:center; cursor:inherit;
+  touch-action:none; -webkit-tap-highlight-color:transparent;
+}
+.drift__bomb span { max-width:4em }
+.drift__bomb b { font-size:1.15rem }
+.drift__bomb:active { background:var(--color-accent) }
+.drift__bomb.is-empty { opacity:.45 }
+
+/* ---------- Start, paused and end ---------- */
+.drift__panel {
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; gap:clamp(.9rem,2.6vh,1.5rem);
+  padding:1.5rem clamp(1.1rem,5vw,2rem) max(1.5rem,env(safe-area-inset-bottom)); overflow:auto; touch-action:pan-y;
+  background:rgb(23 28 41/.86); text-align:center; font-size:var(--text-lead);
+}
+.drift__panel::before, .drift__panel::after { content:""; margin:auto } /* centered, but scrolls from the top when tall */
+.drift .drift__heading { font-size:clamp(2rem,1.4rem + 3.2vw,4rem); line-height:1.04; text-wrap:balance; outline:none }
+.drift__panel > p { max-width:34em; text-wrap:pretty }
+.drift__panel > p:empty { display:none }
+.drift__actions { justify-content:center }
+.drift__pickups { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem 1.25rem; max-width:40rem; margin:0; padding:0; list-style:none; font-size:1rem }
+.drift__pickups li { display:flex; align-items:center; gap:.35rem; margin:0 }
+.drift__pickups canvas { width:2.6rem; height:2.6rem }
+.drift__sign { display:grid; gap:.5rem; width:min(100%,24rem); margin:0; text-align:left; font-size:1rem }
+.drift__sign label { margin:0; color:inherit; font-size:1rem; font-weight:var(--weight-semibold) }
+.drift__sign input {
+  box-sizing:border-box; width:100%; min-height:3rem; margin:0; padding:.5rem .85rem; border:2px solid var(--color-white); border-radius:var(--radius-md);
+  background:var(--color-white); color:var(--color-ink); font:var(--weight-medium) 1.25rem/1.3 var(--font-sans); -webkit-user-select:text; user-select:text;
+}
+.drift__sign input:focus-visible { outline:3px solid var(--color-accent-on-dark); outline-offset:3px }
+.drift .drift__sign p { color:var(--color-on-dark-muted); font-size:.95rem; line-height:1.35 }
+.drift__sign .btn { justify-self:start; margin-top:.5rem }
+
+@media (max-width:30em) {
+  .drift .drift__title { font-size:0 } /* room for the score; still read aloud */
+  .drift__head { justify-content:flex-start }
+  .drift__stat { min-width:2.6rem }
+}
+@media (max-height:30rem) { .drift__panel { padding-block:.75rem } .drift .drift__heading { font-size:1.75rem } }

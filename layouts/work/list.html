@@ -4,8 +4,8 @@
 <main id="main" class="main-content" role="main">
   {{/* Tabs: static/js/tab-set. Without JS all sets stack in this order. */}}
   <tab-set class="tab-set work-tabs" label="Work">
-    <div class="container-xl" data-tab-list-slot></div>
-    <section id="recent" class="tab-set__panel" data-tab-label="Recent" aria-label="Recent work">
+    <div class="tab-set__slot" data-tab-list-slot></div>
+    <section id="recent" class="tab-set__panel" data-tab-label="Recent" data-tab-count="{{ len .Pages }}" aria-label="Recent work">
       <div class="recent-work pt-4 pb-4">
         <div class="container-xl">
           <div class="project-grid">
@@ -16,7 +16,7 @@
         </div>
       </div>
     </section>
-    <section id="product" class="tab-set__panel" data-tab-label="Product" aria-label="Product work">
+    <section id="product" class="tab-set__panel" data-tab-label="Product" data-tab-count="{{ len (site.GetPage "/clients").Pages }}" aria-label="Product work">
       <div class="recent-work pt-4 pb-4">
         <div class="container-xl">
           <div class="project-grid">
@@ -27,7 +27,7 @@
         </div>
       </div>
     </section>
-    <section id="showcase" class="tab-set__panel" data-tab-label="Showcase" aria-label="Showcase: creative and experimental pens">
+    <section id="showcase" class="tab-set__panel" data-tab-label="Showcase" data-tab-count="{{ len site.Data.showcase.pens }}" aria-label="Showcase: creative and experimental pens">
       <div class="recent-work pt-4 pb-4">
         <div class="container-xl">
           <div class="project-grid">
@@ -42,5 +42,5 @@
   </tab-set>
   {{ .Content }}
 </main>
-<script type="module" src="{{ "js/tab-set/main.js" | relURL }}"></script>
+<script type="module" src="{{ "js/tab-set/main.js" | relURL }}?v=2"></script>
 {{ partial "4_templates/footer.html" . }}

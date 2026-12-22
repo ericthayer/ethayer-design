@@ -35,7 +35,7 @@
 
   &:hover,
   &:focus {
-    box-shadow: var(--shadow-2, 0 0 20px 0 #CCC);
+    box-shadow: var(--shadow-2, 0 0 20px 0 var(--color-gray-400));
   }
 
   &.img {
@@ -93,7 +93,7 @@
 /* Works on Firefox */
 .portfolio {
   scrollbar-width: thin;
-  scrollbar-color: #333 rgba(black, 0.2);
+  scrollbar-color: var(--color-text) rgba(black, 0.2);
 }
 
 /* Works on Chrome, Edge, and Safari */

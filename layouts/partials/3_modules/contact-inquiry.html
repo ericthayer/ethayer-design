@@ -1,28 +1,59 @@
+{{/* The contact form, drawn as a postcard: a message on ruled lines, then who it
+     is from. The postmark lands on the stamp once the name and email are filled
+     in (form:valid in _postcard.scss). Netlify reads the field names. */}}
 <section id="contact" class="inquiry" aria-labelledby="inquiry-heading">
   <div class="inquiry-intro">
     <h2 id="inquiry-heading">{{ .Params.contactHeading }}</h2>
-    <p>Tell me about the project, the role, or the problem you’re working on.</p>
-    <a href="mailto:ethayer.design@gmail.com">ethayer.design@gmail.com</a>
-    <img class="inquiry-avatar" src="/images/eric-thayer.webp" width="399" height="399" alt="Eric Thayer" decoding="async">
+    <div>
+      <p>Tell me about the project, the role, or the problem you’re working on.</p>
+      <a href="mailto:ethayer.design@gmail.com">ethayer.design@gmail.com</a>
+    </div>
   </div>
-  <form id="contact-form" class="inquiry-form is-open" name="contact" method="post" action="/thank-you/" netlify-honeypot="bot-field" netlify aria-labelledby="inquiry-heading">
-    <div>
-      <label for="Name">Your name</label>
-      <input id="Name" name="Name" type="text" autocomplete="name" required>
-    </div>
-    <div>
-      <label for="Email">Email address</label>
-      <input id="Email" name="Email" type="email" autocomplete="email" required>
-    </div>
-    <div class="inquiry-wide">
-      <label for="Phone">Phone <span>(optional)</span></label>
-      <input id="Phone" name="Phone" type="tel" autocomplete="tel">
-    </div>
-    <div class="inquiry-wide">
-      <label for="Message">Message <span>(optional)</span></label>
-      <textarea id="Message" name="Message" rows="5"></textarea>
-    </div>
-    <p hidden><label>Leave this blank <input name="bot-field" autocomplete="off" tabindex="-1"></label></p>
-    <button class="btn inquiry-wide" type="submit">Send Message</button>
-  </form>
+  <div class="postcard">
+    <form id="contact-form" class="inquiry-form is-open" name="contact" method="post" action="/thank-you/" netlify-honeypot="bot-field" netlify aria-labelledby="inquiry-heading">
+      <div class="postcard__postage" aria-hidden="true">
+        <p class="postcard__to">Eric Thayer<br>Denver, CO</p>
+        <svg class="postcard__stamp" viewBox="0 0 100 120" width="100" height="120" focusable="false">
+          <defs>
+            <mask id="stamp-edge"><rect width="100" height="120" fill="#fff"/><rect width="100" height="120" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 10"/></mask>
+            <clipPath id="stamp-art"><path d="M10 10h80v100H10z"/></clipPath>
+          </defs>
+          <path class="stamp-paper" mask="url(#stamp-edge)" d="M0 0h100v120H0z"/>
+          <g clip-path="url(#stamp-art)">
+            <path class="stamp-sky" d="M10 10h80v100H10z"/>
+            <circle class="stamp-sun" cx="60" cy="42" r="17"/>
+            <path class="stamp-far" d="M10 66C26 48 40 52 54 62S80 66 90 54v56H10z"/>
+            <path class="stamp-near" d="M10 82c18-14 34-10 48 0s24 8 32 2v26H10z"/>
+            <path class="stamp-line" d="M10 89c18-14 34-10 48 0s24 8 32 2M10 96c18-14 34-10 48 0s24 8 32 2M10 103c18-14 34-10 48 0s24 8 32 2M10 110c18-14 34-10 48 0s24 8 32 2"/>
+          </g>
+        </svg>
+        <svg class="postcard__postmark" viewBox="0 0 200 92" width="200" height="92" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="46" cy="46" r="43"/><circle cx="46" cy="46" r="33" stroke-width="1.5"/><path d="M92 22c13-9 22 9 35 0s22 9 35 0 22 9 35 0M94 38c13-9 21 9 34 0s22 9 35 0 21 9 34 0M94 54c13-9 21 9 34 0s22 9 35 0 21 9 34 0M92 70c13-9 22 9 35 0s22 9 35 0 22 9 35 0"/></g>
+          <text x="46" y="45" text-anchor="middle">DENVER</text><text x="46" y="60" text-anchor="middle">CO</text>
+        </svg>
+      </div>
+      <div class="postcard__message">
+        <label for="Message">Message <span>(optional)</span></label>
+        <textarea id="Message" name="Message" rows="6"></textarea>
+      </div>
+      <div class="postcard__from">
+        <div>
+          <label for="Name">Your name</label>
+          <input id="Name" name="Name" type="text" autocomplete="name" aria-describedby="Name-error" required>
+          <span id="Name-error" class="postcard__error">Enter your name.</span>
+        </div>
+        <div>
+          <label for="Email">Email address</label>
+          <input id="Email" name="Email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="Email-error" required>
+          <span id="Email-error" class="postcard__error">Enter an email address, like name@example.com.</span>
+        </div>
+        <div>
+          <label for="Phone">Phone <span>(optional)</span></label>
+          <input id="Phone" name="Phone" type="tel" autocomplete="tel">
+        </div>
+        <p hidden><label>Leave this blank <input name="bot-field" autocomplete="off" tabindex="-1"></label></p>
+        <button class="btn btn--lg" type="submit">Send Message</button>
+      </div>
+    </form>
+  </div>
 </section>

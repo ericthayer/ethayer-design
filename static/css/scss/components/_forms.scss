@@ -38,7 +38,7 @@ input[type="password"],
 input[type="email"],
 input[type="tel"],
 textarea {
-  border: 0.125rem solid #ddd;
+  border: 0.125rem solid var(--color-border);
   //border: none;
   border-radius: 0.25rem;
   //box-shadow: 0 0 0 .125rem #DDD;

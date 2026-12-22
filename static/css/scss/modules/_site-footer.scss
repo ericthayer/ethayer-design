@@ -1,12 +1,12 @@
 .site-footer {
   margin-top: auto;
-  background-color: #1f6e7f;
-  color: #fff;
+  background-color: var(--color-surface-brand);
+  color: var(--color-on-dark);
   // Mobile browsers show the page canvas (the light body colour) below the
   // last element: behind the bottom toolbar, the home indicator and the
   // overscroll bounce. A shadow the footer's colour fills that area without
   // adding anything to the page's scroll height.
-  box-shadow: 0 100vh 0 100vh #1f6e7f;
+  box-shadow: 0 100vh 0 100vh var(--color-surface-brand);
 
   .container {
     @include mw-100p;

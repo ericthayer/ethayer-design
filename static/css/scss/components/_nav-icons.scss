@@ -33,7 +33,7 @@
   }
   a:hover .icon,
   a:focus .icon {
-    fill: #639;
+    fill: var(--color-accent);
     transform: scale(1.3);
   }
   // 480
@@ -59,11 +59,16 @@
       }
     }
   }
-  // < 645: icons span the container so the first and last align with its edges
-  @media (max-width: 40.313em) {
+  // < 600: a close group, centered over the copyright line
+  @media (max-width: 37.4375em) {
     ul {
-      justify-content: space-between;
+      justify-content: center;
     }
+    li:not(:last-child) {
+      margin-right: 1.5rem;
+    }
+  }
+  @media (max-width: 40.313em) {
     .flush-l {
       left: calc(50% - 2.5rem);
       &::before {
@@ -71,8 +76,8 @@
       }
     }
   }
-  // > 645
-  @media (min-width: 40.313em) {
+  // > 600
+  @media (min-width: 37.5em) {
     ul {
       justify-content: flex-start;
     }

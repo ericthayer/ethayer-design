@@ -7,6 +7,7 @@ intro = "Nearly six years at Health Scholars and three at CoBank, building and r
 
 [[companies]]
   id = "cobank"
+  media = { src = "/images/timeline/cobank/agrikit-2025.mp4", poster = "/images/timeline/cobank/agrikit-2025-poster.jpg", width = 1280, height = 928, caption = "Agrikit in use, August 2025." }
   metrics = [
     { value = "40%", label = "less time to build features" },
     { value = "120+", label = "designers and developers using Agrikit" },
@@ -41,6 +42,7 @@ intro = "Nearly six years at Health Scholars and three at CoBank, building and r
 
 [[companies]]
   id = "health-scholars"
+  media = { src = "/images/timeline/health-scholars/vr-survey-v2.mp4", poster = "/images/timeline/health-scholars/vr-survey-v2-poster.jpg", width = 1279, height = 894, caption = "VR survey version 2, demoed in VR." }
   metrics = [
     { value = "6", label = "web apps with a shared design system" },
     { value = "10", label = "VR simulation products with a design system" },

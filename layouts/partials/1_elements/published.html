@@ -1,0 +1,7 @@
+{{/* Returns a front matter list without its drafts, so unfinished copy can be
+     reviewed under `npm run dev` but never reaches the published build. */}}
+{{ $published := slice }}
+{{ range . }}
+  {{ if or hugo.IsServer (not .draft) }}{{ $published = $published | append . }}{{ end }}
+{{ end }}
+{{ return $published }}

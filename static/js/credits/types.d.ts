@@ -1,5 +1,5 @@
 // Shape of the credits dialog data. Hugo writes it from data/credits.toml.
-export interface CreditLink { label: string; href: string; detail?: string }
+export interface CreditLink { label: string; href: string; detail?: string; game?: boolean }
 export interface CreditPair { term: string; detail: string; href?: string }
 export type CreditSection =
   | { kind: 'pairs'; id: string; heading: string; items: CreditPair[] }

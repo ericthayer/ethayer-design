@@ -58,13 +58,11 @@ button {
 // Hover and focus always fill brand purple; 2px radius (--radius-sm); no shadows, no per-project accent
 // (half the project accents fail 4.5:1 under white text).
 
-:root { --radius-sm: 2px; } // buttons, form fields, button-like links
-
 .btn {
   @include fonts-loaded-Roboto;
-  --btn-bg: #222;
-  --btn-edge: #222;
-  --btn-ink: #FFF;
+  --btn-bg: var(--color-ink);
+  --btn-edge: var(--color-ink);
+  --btn-ink: var(--color-on-dark);
   align-items: center;
   background: var(--btn-bg);
   box-shadow: none;
@@ -85,15 +83,15 @@ button {
 
   &:hover,
   &:focus-visible {
-    --btn-bg: #639;
-    --btn-edge: #639;
-    --btn-ink: #FFF;
+    --btn-bg: var(--color-accent);
+    --btn-edge: var(--color-accent);
+    --btn-ink: var(--color-on-dark);
     color: var(--btn-ink);
     text-decoration: none;
   }
 
   &:focus-visible {
-    outline: 3px solid #639;
+    outline: 3px solid var(--color-focus);
     outline-offset: 2px;
   }
 
@@ -114,13 +112,13 @@ button {
 
 .btn--secondary {
   --btn-bg: transparent;
-  --btn-ink: #222;
+  --btn-ink: var(--color-ink);
 }
 
 .btn--tertiary {
   --btn-bg: transparent;
   --btn-edge: transparent;
-  --btn-ink: #222;
+  --btn-ink: var(--color-ink);
   padding-inline: 0;
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -132,7 +130,7 @@ button {
   &:focus-visible {
     --btn-bg: transparent;
     --btn-edge: transparent;
-    --btn-ink: #639;
+    --btn-ink: var(--color-accent);
     text-decoration: underline;
   }
 

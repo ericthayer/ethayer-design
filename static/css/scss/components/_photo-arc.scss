@@ -1,0 +1,137 @@
+// Contact: personal photos (photo-arc.html, js/photo-arc/).
+// Base state is a list that scrolls sideways. [data-live] means the canvas is
+// drawing the photos; the list stays in the page for screen readers.
+// The waves above and below come from the shared edge rules in styles.scss.
+
+.photo-arc {
+  --arc-stage: #{"clamp(21rem, 60svh, 36rem)"};
+  background: var(--color-surface-dark);
+  color: var(--color-on-dark);
+  font-family: var(--font-sans);
+  padding-block: #{"clamp(2rem, 4vw, 4rem)"} calc(var(--swirl) + #{"clamp(1.5rem, 3vw, 3rem)"});
+
+  @media (max-width: 39.999em) { --arc-stage: 21rem; } // one photo, sized by the width
+}
+
+photo-arc { display: block; }
+
+.photo-arc__bar {
+  align-items: center;
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+  min-height: var(--touch-target);
+  padding-inline: var(--gutter-band);
+
+  h2 { font-size: var(--text-heading); margin: 0; text-wrap: balance; }
+}
+
+.photo-arc__controls {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+
+  &[hidden] { display: none; }
+}
+
+button.photo-arc__button { // element + class: outranks normalize's `html [type="button"]`
+  background: none;
+  border: 1.5px solid var(--color-border-on-dark);
+  border-radius: var(--radius-round);
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  height: var(--touch-target);
+  padding: 0;
+  place-items: center;
+  transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  width: var(--touch-target);
+
+  &::before {
+    background: currentColor;
+    content: "";
+    height: 1.1rem;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 10h16m-6-6 6 6-6 6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+    width: 1.1rem;
+  }
+
+  &[data-step="-1"]::before { scale: -1 1; }
+  &:hover { border-color: var(--color-accent-on-dark); color: var(--color-accent-on-dark); }
+  &:focus-visible { outline: 2px solid var(--color-accent-on-dark); outline-offset: 3px; }
+}
+
+.photo-arc__stage {
+  // Read by the script for the text it draws.
+  --arc-title: var(--color-on-dark);
+  --arc-caption: var(--color-on-dark-muted);
+  height: var(--arc-stage);
+  overflow: hidden;
+  position: relative;
+
+  [data-live] & {
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+
+    &:active { cursor: grabbing; }
+  }
+
+  canvas { display: block; height: 100%; inset: 0; position: absolute; width: 100%; }
+}
+
+.photo-arc__list {
+  align-items: center;
+  display: flex;
+  gap: 1.375rem;
+  height: 100%;
+  list-style: none;
+  margin: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0 var(--gutter-band);
+  scroll-padding-inline: var(--gutter-band);
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--color-border-on-dark) transparent;
+
+  &:focus-visible { outline: 2px solid var(--color-accent-on-dark); outline-offset: -4px; }
+
+  li {
+    flex: none;
+    margin: 0;
+    padding: 0;
+    scroll-snap-align: start;
+    width: #{"min(80vw, 30rem, 62svh)"};
+  }
+
+  figure { display: grid; gap: .75rem; margin: 0; }
+  figcaption { display: contents; }
+  strong { font-weight: var(--weight-semibold); order: -1; }
+  span { color: var(--color-on-dark-muted); font-size: .9em; line-height: var(--leading); }
+  img { aspect-ratio: 3 / 2; border-radius: var(--radius-lg); height: auto; object-fit: cover; order: -1; width: 100%; }
+
+  [data-live] & {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+}
+
+// The round "Drag" badge that follows a mouse over a photo.
+.photo-arc__cursor {
+  background: var(--color-surface);
+  border-radius: var(--radius-round);
+  color: var(--color-navy-900);
+  display: grid;
+  font-size: .875rem;
+  font-weight: var(--weight-semibold);
+  height: 4rem;
+  left: 0;
+  place-items: center;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  transform: scale(0);
+  width: 4rem;
+}
