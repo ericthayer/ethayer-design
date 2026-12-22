@@ -37,10 +37,9 @@
 }
 @media (min-width:67em) {
   .project-grid:not(.project-grid--tools) { grid-template-columns:repeat(3,minmax(0,1fr)) }
-  :is(#product, #showcase) .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 @media (min-width:88em) {
-  :is(#product, #showcase) .project-grid, .project-grid.project-grid--tools { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .project-grid.project-grid--tools { grid-template-columns:repeat(4,minmax(0,1fr)) }
 }
 .project-grid .project-card {
   position:relative; container-type:inline-size; isolation:isolate;
