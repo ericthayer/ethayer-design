@@ -24,6 +24,9 @@
 .hero-brand-healthscholars { @include hero-palette(#0A2F31, #237071); } // healthscholars.com teal
 
 // Original site gradient (home), blue on the left.
+// Exception to the 4.5:1 rule above: white on the light blue end is only 2.6:1, so no
+// text may sit on the left 40% of this bar. The logo has its own navy box there and
+// the Menu button sits past 69% at every width (6.5:1 or better). Checked Dec 22, 2026.
 .hero-original {
   --hero-1: #{$purple};
   --hero-2: #{$blue};
