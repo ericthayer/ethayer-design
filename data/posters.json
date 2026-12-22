@@ -138,5 +138,61 @@
     "y": "100.0%",
     "paper": "#1b4545",
     "ink": "#ffffff"
+  },
+  "token-map": {
+    "sheet": "collection",
+    "x": "0.0%",
+    "y": "0.0%",
+    "paper": "#e7dec6",
+    "ink": "#212226"
+  },
+  "dmns-redesign": {
+    "sheet": "collection",
+    "x": "33.33333%",
+    "y": "0.0%",
+    "paper": "#acc3b5",
+    "ink": "#162825"
+  },
+  "slab16": {
+    "sheet": "collection",
+    "x": "66.66667%",
+    "y": "0.0%",
+    "paper": "#232229",
+    "ink": "#f7ecce"
+  },
+  "claude-ledger": {
+    "sheet": "collection",
+    "x": "100.0%",
+    "y": "0.0%",
+    "paper": "#f6cb49",
+    "ink": "#1a1916"
+  },
+  "top-heavy-tees": {
+    "sheet": "collection",
+    "x": "0.0%",
+    "y": "100.0%",
+    "paper": "#ef936f",
+    "ink": "#22212a"
+  },
+  "flowdex": {
+    "sheet": "collection",
+    "x": "33.33333%",
+    "y": "100.0%",
+    "paper": "#35285f",
+    "ink": "#faf4ff"
+  },
+  "mend": {
+    "sheet": "collection",
+    "x": "66.66667%",
+    "y": "100.0%",
+    "paper": "#afd3c9",
+    "ink": "#133632"
+  },
+  "playwell": {
+    "sheet": "collection",
+    "x": "100.0%",
+    "y": "100.0%",
+    "paper": "#afc3ee",
+    "ink": "#202345"
   }
 }

@@ -1,7 +1,7 @@
 {{ partial "4_templates/header.html" . }}
 {{ partial "2_components/headlines/headline.html" . }}
 </header>
-{{ $built := where (where site.RegularPages "Section" "work") "Params.tool" true }}
+{{ $built := partial "work-set.html" "tools" }}
 {{ $r := site.Data.resume }}
 <main id="main" class="main-content" role="main">
   {{ with $built }}

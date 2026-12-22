@@ -5,11 +5,12 @@
   {{/* Tabs: static/js/tab-set. Without JS all sets stack in this order. */}}
   <tab-set class="tab-set work-tabs" label="Work">
     <div class="tab-set__slot" data-tab-list-slot></div>
-    <section id="recent" class="tab-set__panel" data-tab-label="Recent" data-tab-count="{{ len .Pages }}" aria-label="Recent work">
+    {{ $recent := partial "work-set.html" "recent" }}
+    <section id="recent" class="tab-set__panel" data-tab-label="Recent" data-tab-count="{{ len $recent }}" aria-label="Recent work">
       <div class="recent-work pt-4 pb-4">
         <div class="container-xl">
           <div class="project-grid">
-            {{ range .Pages.ByWeight }}
+            {{ range $recent }}
               {{ partial "2_components/project-card.html" . }}
             {{ end }}
           </div>
