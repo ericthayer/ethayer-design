@@ -25,6 +25,9 @@ tab-set { display: block; }
 // low when the page opens and make the gap under the tabs uneven.
 tab-set[ready] > .tab-set__panel > .recent-work { padding-top: 2.75rem; }
 tab-set[ready] > .tab-set__panel .project-grid > .project-card:nth-child(-n + 3) { animation: none; }
+@media (min-width: 87.5em) { // 12 cards go four across here (_project-cards.scss)
+  tab-set[ready] > .tab-set__panel .project-grid > .project-card:nth-child(4) { animation: none; }
+}
 
 // Nested to beat normalize's `html [type="button"]` border reset.
 .tab-set__list .tab-set__tab {

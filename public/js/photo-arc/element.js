@@ -173,8 +173,8 @@ export class PhotoArc extends HTMLElement {
     }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const near = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
+    const near = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
       near.disconnect();
       this.#start(signal);
     }, { rootMargin: '600px' });
@@ -505,8 +505,9 @@ export class PhotoArc extends HTMLElement {
 
     layout();
     visible = false;
-    const seen = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    const seen = new IntersectionObserver((entries) => {
+      // A quick jump can queue "off screen" and "on screen" together; the last one is current.
+      visible = entries.at(-1).isIntersecting;
       if (visible && !born) born = performance.now(); // reveal when first seen
       wake();
     }, { threshold: 0.05 });

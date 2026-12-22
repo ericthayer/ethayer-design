@@ -7,6 +7,7 @@
   <photo-arc>
     <div class="photo-arc__bar">
       <h2 id="testimonials-heading">{{ .heading }}</h2>
+      {{ with .intro }}<p class="photo-arc__intro">{{ . }}</p>{{ end }}
       <div class="photo-arc__controls" hidden>
         <button type="button" class="photo-arc__button" data-step="-1"><span class="sr-only">Previous quote</span></button>
         <button type="button" class="photo-arc__button" data-step="1"><span class="sr-only">Next quote</span></button>

@@ -24,6 +24,7 @@
 
   --color-violet-50: #F1EDF7;
   --color-violet-600: #639;
+  --color-navy-700: #1C3D5A;
   --color-navy-900: #171C29;
   --color-cyan-300: #5FB8C9;
   --color-teal-700: #{$link};
@@ -56,6 +57,7 @@
   --color-surface-tint: var(--color-violet-50);   /* About quote */
   --color-surface-warm: var(--color-yellow-100);  /* Contact form */
   --color-surface-dark: var(--color-navy-900);    /* menu panel, ticker, photo banner */
+  --color-surface-quotes: var(--color-navy-700);  /* testimonials, a lighter, bluer navy than the ticker */
   --color-surface-brand: var(--color-teal-700);   /* footer, skip link */
 
   /* Text */
