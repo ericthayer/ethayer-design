@@ -2346,8 +2346,8 @@ tab-set[ready] > .tab-set__panel .project-grid > .project-card:nth-child(-n + 3)
 
 .hero-original {
   --hero-1: #93278F;
-  --hero-2: #29ABE2;
-  background: linear-gradient(90deg, #29ABE2 0%, #93278F 90%) !important; }
+  --hero-2: #007CB1;
+  background: linear-gradient(90deg, #007CB1 0%, #93278F 90%) !important; }
 
 .case-study .case-study__hero-shot {
   aspect-ratio: 16 / 9;
