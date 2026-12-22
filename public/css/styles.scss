@@ -55,6 +55,7 @@
 @import "scss/components/strengths";
 @import "scss/components/credits";
 @import "scss/components/site-intro";
+@import "scss/components/full-screen-page";
 @import "scss/components/case-study";
 @import "scss/components/process-log";
 @import "scss/components/process-variants";
@@ -149,7 +150,7 @@ body:has(.resume) .main-menu { flex-direction:row }
 .main-menu .menu-toggle::-webkit-details-marker { display:none }
 @media(max-width:47.999em) {
   :root { --header-logo-width:12.9em } // the 11em logo, 10% smaller, plus its 3em of padding
-  :is(.main-menu:has(site-menu), body:has(.resume) .main-menu) .site-title { flex:0 1 var(--header-logo-width); padding-block:1em }
+  :is(.main-menu:has(site-menu), body:has(.resume) .main-menu, .full-screen .main-menu) .site-title { flex:0 1 var(--header-logo-width); padding-block:1em }
 }
 
 .main-menu .menu-toggle__label {
@@ -334,7 +335,7 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
   --swirl-turn: 180deg;
 }
 /* Use the interests wave where no project image crosses the banner edge. */
-#site-header:has(> .banner-headline):not(:has(~ #main > .case-study .case-study__hero))::after {
+#site-header:has(> .banner-headline):not(:has(> .site-footer), :has(~ #main > .case-study .case-study__hero))::after {
   content: "";
   position: absolute;
   inset: auto 0 -1px;
