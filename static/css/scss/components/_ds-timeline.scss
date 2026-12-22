@@ -41,10 +41,9 @@
   padding-top: calc(1.25em + 1rem);
 }
 
-// One large clip opens each company's row, at its own shape.
+// A clip inside an entry's details, at its own shape.
 .ds-timeline__media {
-  grid-column: 1 / -1;
-  margin: 0 0 2em;
+  margin: .5em 0 1.25em;
   max-width: 36rem;
 
   video {
@@ -72,6 +71,17 @@
   }
 
   summary:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+  // Each entry has three samples: one even row when there is room, else stacked.
+  .deep-dive__media {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 1.25em;
+
+    @container (min-width: 36rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .deep-dive__zoom img,
+  .deep-dive__figure video { aspect-ratio: 16 / 9; } // most are wide screens, so less is cropped
 }
 
 .ds-timeline__company-head {
