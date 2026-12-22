@@ -6,6 +6,7 @@ summary = "The CoBank design system site, with foundations, components and workf
 when = "November 2026"
 role = "Design systems lead"
 stack = ["Design system", "MCP", "Documentation"]
+topics = ["banking"]
 glyph = "CB"
 color = "#F83800"
 adventDay = 16
