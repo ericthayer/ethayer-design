@@ -1,8 +1,14 @@
 +++
+# Legacy page with no layout head (renders as a bare fragment): not published.
+# Remove the _build block to bring it back.
+noindex = true
 type = "page"
 page = "styleguide/"
 title = "Styleguide"
 description = "The front-end design elements that make up this site"
+[_build]
+  render = "never"
+  list = "never"
 +++
 
 <!-- header-->
