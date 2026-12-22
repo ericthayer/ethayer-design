@@ -427,7 +427,8 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
    header are never masked. */
 body:has(.home-intro, .resume) #site-header::after,
 .site-footer::before,
-.photo-arc::before {
+.photo-arc::before,
+.focus-ticker::before {
   content: "";
   position: absolute;
   left: 0;
@@ -483,10 +484,11 @@ body:has(.home-intro, .resume) #site-header .main-menu :is(.site-title, .nav-mai
   outline-color: transparent;
   box-shadow: inset 0 0 0 2px var(--color-surface-dark), inset 0 0 0 5px var(--color-white);
 }
-.site-footer, .photo-arc { position: relative; }
+.site-footer, .photo-arc, .focus-ticker { position: relative; }
 #main { margin-bottom: var(--swirl); } // the wave never eats into the space above it
 .site-footer::before,
-.photo-arc::before {
+.photo-arc::before,
+.focus-ticker::before {
   bottom: calc(100% - 1px);
   mask: var(--wave-rise) center / 100% 100% no-repeat;
 }

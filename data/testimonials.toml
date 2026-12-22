@@ -8,6 +8,7 @@
 # To take the banner off the published site, add `draft = true` above the
 # heading; `npm run dev` still shows it.
 heading = "Word on the Street"
+intro = "I’ve had the privilege of working with great people across many industries. Here’s what a few of them have to say."
 
 [[quotes]]
 quote = "Eric didn’t just want to solve our users’ problems. He wanted to improve the way our teams work together."

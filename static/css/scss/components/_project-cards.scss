@@ -41,6 +41,9 @@
 @media (min-width:88em) {
   .project-grid.project-grid--tools { grid-template-columns:repeat(4,minmax(0,1fr)) }
 }
+@media (min-width:87.5em) { // 1400px, most laptops: exactly 12 cards make three full rows of four
+  .project-grid:not(.project-grid--tools):has(> :nth-child(12):last-child) { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
 .project-grid .project-card {
   position:relative; container-type:inline-size; isolation:isolate;
   display:grid; grid-template-columns:minmax(0,1fr);
