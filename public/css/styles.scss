@@ -198,10 +198,10 @@ body:has(.resume) .main-menu { flex-direction:row }
 .inquiry {
   position:relative;
   isolation:isolate;
-  padding-block:calc(var(--wave-edge) + #{"clamp(2rem,4vw,4rem)"}) calc(var(--swirl) + var(--space-section));
+  padding-block:calc(var(--wave-edge) + #{"clamp(2rem,4vw,4rem)"}) calc(var(--swirl) + var(--space-section) * 1.75);
 }
 @media (max-width:47.999em) { // phones: a fifth more room above and below
-  .inquiry { padding-block:calc((var(--wave-edge) + #{"clamp(2rem,4vw,4rem)"}) * 1.2) calc((var(--swirl) + var(--space-section)) * 1.2); }
+  .inquiry { padding-block:calc((var(--wave-edge) + #{"clamp(2rem,4vw,4rem)"}) * 1.2) calc((var(--swirl) + var(--space-section) * 1.75) * 1.2); }
 }
 .inquiry::before {
   content:"";
@@ -213,7 +213,7 @@ body:has(.resume) .main-menu { flex-direction:row }
     var(--wave-top) center top / 100% var(--wave-edge) no-repeat,
     linear-gradient(black,black) center bottom / 100% calc(100% - var(--wave-edge) + 1px) no-repeat;
 }
-.interests { padding-bottom:#{"clamp(2rem,4vw,4rem)"} } // the band's wave adds the rest
+.interests { padding-bottom:#{"clamp(4rem,9vw,8rem)"} } // clear of the band's wave
 .interests > p { max-width:none }
 .interests ul {
   display:grid; list-style:none; margin:#{"clamp(3rem,6vw,6rem)"} 0 0; padding:0;
@@ -427,7 +427,8 @@ body :is(a,button) > :is(.icon,span[aria-hidden="true"]:not([class])) {
    header are never masked. */
 body:has(.home-intro, .resume) #site-header::after,
 .site-footer::before,
-.photo-arc::before {
+.photo-arc::before,
+.focus-ticker::before {
   content: "";
   position: absolute;
   left: 0;
@@ -483,12 +484,31 @@ body:has(.home-intro, .resume) #site-header .main-menu :is(.site-title, .nav-mai
   outline-color: transparent;
   box-shadow: inset 0 0 0 2px var(--color-surface-dark), inset 0 0 0 5px var(--color-white);
 }
-.site-footer, .photo-arc { position: relative; }
+.site-footer, .photo-arc, .focus-ticker { position: relative; }
 #main { margin-bottom: var(--swirl); } // the wave never eats into the space above it
 .site-footer::before,
-.photo-arc::before {
+.photo-arc::before,
+.focus-ticker::before {
   bottom: calc(100% - 1px);
   mask: var(--wave-rise) center / 100% 100% no-repeat;
+}
+
+/* Home: the testimonials sit mid-page, so Core Strengths cuts the same wave
+   into the bottom of their band, in the page color. */
+.photo-arc ~ .strengths { // ~ because the ribbon's script tag sits between them
+  padding-top: #{"clamp(3rem, 6vw, 5rem)"};
+  position: relative;
+
+  &::before {
+    background: #FCFCFC; // the body background
+    bottom: calc(100% - 1px);
+    content: "";
+    height: var(--swirl);
+    inset-inline: 0;
+    mask: var(--wave-rise) center / 100% 100% no-repeat;
+    pointer-events: none;
+    position: absolute;
+  }
 }
 
 /* Home: the Focus ticker is the last thing on the page and runs straight into

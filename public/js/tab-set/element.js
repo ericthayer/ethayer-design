@@ -10,7 +10,6 @@
 // On upgrade it builds a role="tablist" of buttons from each panel's data-tab-label,
 // shows one panel at a time (panels hold links, so they get no tabindex of their own) and follows the WAI-ARIA tabs pattern: roving tabindex,
 // Left/Right arrows (wrapping), Home and End, automatic activation.
-// A panel's optional data-tab-count adds "12 projects" to its tab.
 // The element gets a "changed" attribute once someone switches, so only then do panels animate.
 // The URL hash picks the starting tab, either a panel id (/work/#clients) or any element
 // inside a panel. Changing tabs updates the hash with history.replaceState (no scroll jump).
@@ -49,15 +48,6 @@ export class TabSet extends HTMLElement {
       tab.className = 'tab-set__tab';
       tab.id = `${prefix}-tab-${i}`;
       tab.textContent = panel.dataset.tabLabel ?? '';
-      if (panel.dataset.tabCount) {
-        const count = document.createElement('span');
-        count.className = 'tab-set__count';
-        const unit = document.createElement('span');
-        unit.className = 'sr-only';
-        unit.textContent = ' projects';
-        count.append(panel.dataset.tabCount, unit);
-        tab.append(' ', count);
-      }
       tab.setAttribute('role', 'tab');
       tab.setAttribute('aria-controls', panel.id);
       panel.setAttribute('role', 'tabpanel');

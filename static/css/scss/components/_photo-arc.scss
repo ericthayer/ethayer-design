@@ -1,4 +1,4 @@
-// Contact: personal photos (photo-arc.html) or testimonials (testimonial-arc.html), js/photo-arc/.
+// Personal photos (photo-arc.html, Contact) or testimonials (testimonial-arc.html, Home), js/photo-arc/.
 // Base state is a list that scrolls sideways. [data-live] means the canvas is
 // drawing the photos; the list stays in the page for screen readers.
 // The waves above and below come from the shared edge rules in styles.scss.
@@ -28,6 +28,23 @@ photo-arc { display: block; }
   padding-inline: var(--gutter-band);
 
   h2 { font-size: var(--text-heading); margin: 0; text-wrap: balance; }
+}
+
+.photo-arc__bar:has(.photo-arc__intro) { // heading and buttons, then the intro under both
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: var(--space-2);
+}
+
+.photo-arc__intro {
+  color: var(--color-on-dark-muted);
+  font-size: #{"clamp(1rem, .95rem + .25vw, 1.1875rem)"};
+  grid-column: 1 / -1;
+  line-height: var(--leading);
+  margin: 0;
+  max-width: 38rem;
+  order: 1;
+  text-wrap: pretty;
 }
 
 .photo-arc__controls {
@@ -124,6 +141,22 @@ button.photo-arc__button { // element + class: outranks normalize's `html [type=
 
 // Testimonials: quote cards in the flat colors of the project covers. The script
 // reads --card, --ring and the text color to paint the same cards on its canvas.
+.photo-arc--quotes {
+  background: var(--color-surface-quotes);
+  isolation: isolate;
+
+  &::after { // faint speech bubbles behind the cards
+    background: url(/images/patterns/speech-bubbles.svg) center / cover no-repeat;
+    content: "";
+    inset: 0;
+    mask: linear-gradient(transparent 5rem, black 14rem); // fades in below the heading and intro
+    opacity: .12;
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+  }
+}
+
 .photo-arc--quotes .photo-arc__list {
   li { --card: #EBDCC4; --ring: #BC5A40; color: var(--color-navy-900); }
   li:nth-child(4n + 2) { --card: #C0CFAD; --ring: #385A49; }

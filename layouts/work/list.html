@@ -6,7 +6,7 @@
   <tab-set class="tab-set work-tabs" label="Work">
     <div class="tab-set__slot" data-tab-list-slot></div>
     {{ $recent := partial "work-set.html" "recent" }}
-    <section id="recent" class="tab-set__panel" data-tab-label="Recent" data-tab-count="{{ len $recent }}" aria-label="Recent work">
+    <section id="recent" class="tab-set__panel" data-tab-label="Recent" aria-label="Recent work">
       <div class="recent-work pt-4 pb-4">
         <div class="container-xl">
           <div class="project-grid">
@@ -17,7 +17,7 @@
         </div>
       </div>
     </section>
-    <section id="product" class="tab-set__panel" data-tab-label="Product" data-tab-count="{{ len (site.GetPage "/clients").Pages }}" aria-label="Product work">
+    <section id="product" class="tab-set__panel" data-tab-label="Product" aria-label="Product work">
       <div class="recent-work pt-4 pb-4">
         <div class="container-xl">
           <div class="project-grid">
@@ -28,7 +28,7 @@
         </div>
       </div>
     </section>
-    <section id="showcase" class="tab-set__panel" data-tab-label="Showcase" data-tab-count="{{ len site.Data.showcase.pens }}" aria-label="Showcase: creative and experimental pens">
+    <section id="showcase" class="tab-set__panel" data-tab-label="Showcase" aria-label="Showcase: creative and experimental pens">
       <div class="recent-work pt-4 pb-4">
         <div class="container-xl">
           <div class="project-grid">

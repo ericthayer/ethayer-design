@@ -10,14 +10,6 @@
       {{ range .companies }}
       {{ $co := . }}
       <article class="ds-timeline__company" aria-labelledby="ds-{{ .id }}">
-        {{ with .media }}
-        <figure class="ds-timeline__media">
-          <video controls muted playsinline preload="none" poster="{{ .poster | relURL }}" width="{{ .width }}" height="{{ .height }}" aria-label="{{ .caption }}">
-            <source src="{{ .src | relURL }}" type="video/mp4">
-          </video>
-          <figcaption>{{ .caption }}</figcaption>
-        </figure>
-        {{ end }}
         <header class="ds-timeline__company-head">
           <h3 id="ds-{{ .id }}" class="ds-timeline__name">{{ .name }}</h3>
           <p class="ds-timeline__role">{{ .role }}</p>
@@ -40,10 +32,19 @@
             <h4 class="ds-timeline__heading">{{ .heading }}</h4>
             <p>{{ .body }}</p>
             {{ $heading := .heading }}
-            {{ with .points }}
+            {{ if or .points .media .samples }}
             <details class="ds-timeline__details">
               <summary>Show details<span class="sr-only">: {{ $heading }}</span></summary>
-              <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+              {{ with .media }}
+              <figure class="ds-timeline__media">
+                <video controls muted playsinline preload="none" poster="{{ .poster | relURL }}" width="{{ .width }}" height="{{ .height }}" aria-label="{{ .caption }}">
+                  <source src="{{ .src | relURL }}" type="video/mp4">
+                </video>
+                <figcaption>{{ .caption }}</figcaption>
+              </figure>
+              {{ end }}
+              {{ with .points }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+              {{ partial "2_components/deep-dive-media.html" .samples }}
             </details>
             {{ end }}
           </li>
