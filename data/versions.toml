@@ -17,5 +17,5 @@
   version = "5.5.0"
   date = "2024-04-09"
   summary = "Flexbox project grid, QR landing and component library samples, Knockout and Roboto Condensed type."
-  # url = "https://archive-v5--ethayer.netlify.app"  # 404 until an archive-v5 branch deploy exists
+  url = "https://v5-5-0--ethayer.netlify.app"
   source = "https://github.com/ericthayer/ethayer-design/tree/v5.5.0"
