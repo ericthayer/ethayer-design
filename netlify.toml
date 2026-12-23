@@ -1,0 +1,11 @@
+# Archive of the last v5 build that was live on ethayer.design (cf55907,
+# April 9, 2024). Publishes the committed public/ folder as is.
+[build]
+  command = "echo 'Publishing the archived v5 build'"
+  publish = "public"
+
+# Keep the archive out of search so it never competes with the current site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
