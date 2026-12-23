@@ -43,7 +43,7 @@ processIntro = "Real documents and real bills found most of these."
   kind = "iterated"
   heading = "Sign-in left the modal"
   when = "January 2026"
-  body = "Sign-in started as a modal over the app. I replaced it with dedicated sign-up, sign-in and password recovery pages and added retry logic to the sign-in callback."
+  body = "Sign-in started as a modal over the app. I prefer full-screen flows where they fit, so I replaced it with dedicated sign-up, sign-in and password recovery pages and added retry logic to the sign-in callback."
 
 [[process]]
   kind = "failed"
@@ -61,7 +61,7 @@ processIntro = "Real documents and real bills found most of these."
   kind = "pivot"
   heading = "Pricing came down to $9"
   when = "November 2026"
-  body = "The first paid plan was Pro at $49 a month. I replaced it with Monitor at $9 a month per site, or $90 a year, with Free and Agency on either side. The internal plan ids stayed the same, so the change needed no database migration."
+  body = "The first paid plan was Pro at $49 a month. To make it affordable enough for firms to use as an everyday remediation tool, I replaced it with Monitor at $9 a month per site, or $90 a year, with Free and Agency on either side. The internal plan ids stayed the same, so the change needed no database migration."
 
 [[process]]
   kind = "iterated"
