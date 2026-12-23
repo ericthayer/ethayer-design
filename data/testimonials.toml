@@ -1,32 +1,31 @@
-# Quotes in the banner at the end of the Contact page, in order.
+# Quotes in the banner on the home page, after Recent Work, in order.
 #
 #   quote  what they said, in their words. Up to about 160 characters reads best.
 #   name   who said it
 #   role   their job title and company
 #
-# These are placeholders (the first three from yofolio.design). Before showing
-# them, replace each with real quotes, names and roles, each with that person's permission.
-# `draft = true` keeps the banner off the published site; `npm run dev` still
-# shows it. Delete that line once every quote is real.
-draft = true
+# Only add or change a quote with that person's approval of the wording.
+# To take the banner off the published site, add `draft = true` above the
+# heading; `npm run dev` still shows it.
 heading = "Word on the Street"
+intro = "I’ve had the privilege of working with great people across many industries. Here’s what a few of them have to say."
 
 [[quotes]]
-quote = "They not only wanted to solve our users’ problems, but they wanted to improve the way our teams work together."
-name = "Prior Colleague"
-role = "Job title, at Company Name"
+quote = "Eric didn’t just want to solve our users’ problems. He wanted to improve the way our teams work together."
+name = "Dustin Parham"
+role = "CTO, Health Scholars"
 
 [[quotes]]
-quote = "They provide such a wonderful experience and attention to detail that surpasses most designers we’ve worked with."
-name = "Another Reference"
-role = "Job title, at Company Name"
+quote = "It’s a pleasure to work with Eric, and his attention to detail surpasses most designers we’ve worked with."
+name = "Troy Fulton"
+role = "CEO, KyaMedia"
 
 [[quotes]]
-quote = "We had the pleasure of collaborating on several projects throughout the years and they always delivered on-time."
-name = "Final Testimonial"
-role = "Job title, at Company Name"
+quote = "We’ve worked with Eric on several projects over the years, and he has always delivered on time."
+name = "Clint Macklin"
+role = "Co-founder, VEA Technologies"
 
 [[quotes]]
-quote = "A fourth quote goes here, in the words of someone you have worked with, about what it was like."
-name = "Fourth Reference"
-role = "Job title, at Company Name"
+quote = "Our designers and developers actually use the system Eric built. He speaks both design and engineering."
+name = "Matt Timmons"
+role = "Director of UX, CoBank"

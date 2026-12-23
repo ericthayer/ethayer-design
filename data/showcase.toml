@@ -51,3 +51,27 @@
   kind = "Landing page"
   url = "https://codepen.io/ericthayer/pen/QRvKJa"
   image = "https://shots.codepen.io/username/pen/QRvKJa-800.jpg?version=1683500982"
+
+[[pens]]
+  title = "Split Screen Layout"
+  kind = "Layout"
+  url = "https://codepen.io/ericthayer/pen/BWJKvo"
+  image = "https://shots.codepen.io/username/pen/BWJKvo-1280.jpg?version=1570756544"
+
+[[pens]]
+  title = "Grid Typeface"
+  kind = "Typography"
+  url = "https://codepen.io/ericthayer/pen/aVyKwK"
+  image = "/images/showcase/grid-typeface.jpg"
+
+[[pens]]
+  title = "Vue Browser"
+  kind = "Vue"
+  url = "https://codepen.io/ericthayer/pen/OpxWaE"
+  image = "https://shots.codepen.io/username/pen/OpxWaE-1280.jpg?version=1691424089"
+
+[[pens]]
+  title = "Container Queries"
+  kind = "CSS demo"
+  url = "https://codepen.io/ericthayer/pen/dyjPNvB"
+  image = "https://shots.codepen.io/username/pen/dyjPNvB-1280.jpg?version=1684559125"

@@ -6,7 +6,7 @@
   <tab-set class="tab-set work-tabs" label="Work">
     <div class="tab-set__slot" data-tab-list-slot></div>
     {{ $recent := partial "work-set.html" "recent" }}
-    <section id="recent" class="tab-set__panel" data-tab-label="Recent" data-tab-count="{{ len $recent }}" aria-labelledby="recent-heading">
+    <section id="recent" class="tab-set__panel" data-tab-label="Recent" aria-labelledby="recent-heading">
       <h2 class="sr-only" id="recent-heading">Recent work</h2>
       <div class="recent-work pt-4 pb-4">
         <div class="container-xl">
@@ -18,7 +18,7 @@
         </div>
       </div>
     </section>
-    <section id="product" class="tab-set__panel" data-tab-label="Product" data-tab-count="{{ len (site.GetPage "/clients").Pages }}" aria-labelledby="product-heading">
+    <section id="product" class="tab-set__panel" data-tab-label="Product" aria-labelledby="product-heading">
       <h2 class="sr-only" id="product-heading">Product work</h2>
       <div class="recent-work pt-4 pb-4">
         <div class="container-xl">
@@ -30,7 +30,7 @@
         </div>
       </div>
     </section>
-    <section id="showcase" class="tab-set__panel" data-tab-label="Showcase" data-tab-count="{{ len site.Data.showcase.pens }}" aria-labelledby="showcase-heading">
+    <section id="showcase" class="tab-set__panel" data-tab-label="Showcase" aria-labelledby="showcase-heading">
       <h2 class="sr-only" id="showcase-heading">Showcase: creative and experimental pens</h2>
       <div class="recent-work pt-4 pb-4">
         <div class="container-xl">
