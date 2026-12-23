@@ -69,7 +69,13 @@ processIntro = "Three years, from a new team of four to the system product teams
   kind = "pivot"
   heading = "One handoff path instead of three"
   when = "October 2026"
-  body = "Teams were reaching production three ways. Figma-first caused the most rework, because props were guessed and drift turned up in QA. Prototype-first was fast but had no agreed path to production. I proposed a component-first handoff with a spec that design and development approve before any code, and asked two teams to pilot it for a sprint."
+  body = "Teams were reaching production three ways. Figma-first caused the most rework, because props were guessed and drift turned up in QA. Prototype-first was fast but had no agreed path to production. I proposed a component-first handoff with a spec that design and development approve before any code, and two teams piloted it for a sprint. It worked: developers built from a working prototype, which carried the UX and interaction details into the product."
+
+[[process]]
+  kind = "iterated"
+  heading = "Dark mode, take two"
+  when = "2026"
+  body = "The first dark theme was a grayscale palette. The second, in progress by October, uses dark blues and tones drawn from the brand. It is one theme that switches between light, dark and system without a remount."
 
 [[gallery]]
   src = "/images/advent/day-16-2.webp"

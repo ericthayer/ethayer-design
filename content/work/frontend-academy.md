@@ -20,7 +20,7 @@ linkLabel = "Visit Live Site"
 
 processStyle = "cards"
 processTitle = "How it was built"
-processIntro = "Three days in October 2026, from a shared draft to a public site."
+processIntro = "Built in three days in October 2026 for CoBank designers and developers. A few designers took the course."
 
 [[links]]
   href = "https://github.com/ericthayer/master-frontend"
@@ -41,7 +41,7 @@ processIntro = "Three days in October 2026, from a shared draft to a public site
 [[process]]
   kind = "held"
   heading = "No build step"
-  body = "A course that teaches designers code should be code they can read. The portal is plain Web Components and native ES modules with no bundler, so View Source shows exactly what runs. Types are still checked in strict mode through JSDoc."
+  body = "It started as a Claude artifact, which serves files as written, so there was nothing to build. I kept it that way on Netlify: plain Web Components and native ES modules, no bundler and no build settings to maintain. Types are still checked in strict mode through JSDoc."
 
 [[process]]
   kind = "iterated"
