@@ -1,5 +1,25 @@
 # Changelog
 
+## [6.4.0](https://github.com/ericthayer/ethayer-design/compare/v6.3.0...v6.4.0) (2026-12-24)
+
+
+### Features
+
+* add How it went to CoBank DS and Frontend Academy, plus confirmed case-study facts ([#24](https://github.com/ericthayer/ethayer-design/issues/24)) ([3da0955](https://github.com/ericthayer/ethayer-design/commit/3da0955af6f0d8cf45c5dccbfbfb12600279f223))
+* add photo postcards to the Contact page ([#31](https://github.com/ericthayer/ethayer-design/issues/31)) ([2ca29eb](https://github.com/ericthayer/ethayer-design/commit/2ca29ebcd2383218f5bb55dacded27e393ad64e4))
+* home testimonials, 12 Showcase projects and matching Work grids ([#26](https://github.com/ericthayer/ethayer-design/issues/26)) ([70ba93b](https://github.com/ericthayer/ethayer-design/commit/70ba93bca66ad0a553228079aa54487dc2b0a711))
+* new Drift Patrol game, Contact and Work redesigns, and Motion Reel page ([#19](https://github.com/ericthayer/ethayer-design/issues/19)) ([7f3fbd6](https://github.com/ericthayer/ethayer-design/commit/7f3fbd697133d4541b338c5ae157731a6eab792c))
+* new Work tabs and Showcase projects, hidden testimonial banner ([#22](https://github.com/ericthayer/ethayer-design/issues/22)) ([7b1b035](https://github.com/ericthayer/ethayer-design/commit/7b1b035b76904a937c688ef1eb7fbef2d0d5ebbc))
+* show work samples inside the About timeline details ([#28](https://github.com/ericthayer/ethayer-design/issues/28)) ([da01ca5](https://github.com/ericthayer/ethayer-design/commit/da01ca5bd2c5cf0c7b83c777aad8f7a5fb066e43))
+* speech bubble testimonials and four-across project grids ([#27](https://github.com/ericthayer/ethayer-design/issues/27)) ([9a90c97](https://github.com/ericthayer/ethayer-design/commit/9a90c97af962430c4b51d631f8346dbb428c6a5a))
+
+
+### Bug fixes
+
+* hide the Contact photo ribbon until real photos arrive ([#21](https://github.com/ericthayer/ethayer-design/issues/21)) ([2f0232f](https://github.com/ericthayer/ethayer-design/commit/2f0232f459accb2d8a87bff696c6cfc94ca0f239))
+* hide the work in progress ribbon until the next version ([#29](https://github.com/ericthayer/ethayer-design/issues/29)) ([6f166b5](https://github.com/ericthayer/ethayer-design/commit/6f166b5899a0be21cb63fb921af204e1dce25191))
+* pre-share QA fixes, and raw CSS moved out of Sass ([#25](https://github.com/ericthayer/ethayer-design/issues/25)) ([bd9ae90](https://github.com/ericthayer/ethayer-design/commit/bd9ae909fef67d30a910839b89238e8bce22e336))
+
 ## [6.3.0](https://github.com/ericthayer/ethayer-design/compare/v6.2.0...v6.3.0) (2026-12-20)
 
 
