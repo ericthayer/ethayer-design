@@ -18,9 +18,9 @@ heading = "A Little About Me"
 intro = "A few postcards from outside of work."
 
 [[photos]]
-image = "/images/life/lake-blanche.webp"
-title = "Lake Blanche, Minnesota"
-caption = "The place I keep going back to."
+image = "/images/life/chatfield.webp"
+title = "Chatfield State Park"
+caption = "Close to home. I also keep going back to Lake Blanche in Minnesota."
 alt = "Holding up a freshly caught fish on a boat, smiling in sunglasses and a San Francisco Giants cap, with calm water and a green shoreline behind."
 
 [[photos]]
