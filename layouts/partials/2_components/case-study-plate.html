@@ -1,0 +1,18 @@
+{{/* One gallery entry: a screenshot or video with its caption.
+     Context: a dict of `item` (the gallery entry), `layout` ("wide" or "offset"),
+     `slug` (names the line art beside the caption) and an optional `fallback`,
+     the picture beside the caption when the entry has no `slice`. */}}
+{{ $slug := .slug }}{{ $fallback := .fallback }}{{ $layout := .layout }}
+{{ with .item }}
+<figure class="case-study__plate case-study__plate--{{ $layout }}">
+  {{ if .video }}
+  <video controls muted loop playsinline preload="none" poster="{{ .src }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" aria-label="{{ .alt }}">
+    <source src="{{ .video }}" type="video/webm">
+    {{ with .videoMp4 }}<source src="{{ . }}" type="video/mp4">{{ end }}
+  </video>
+  {{ else }}
+  <img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" loading="lazy" decoding="async">
+  {{ end }}
+  <figcaption>{{ .alt }}{{ partial "2_components/plate-detail.html" (dict "image" (.slice | default $fallback) "src" .src "slug" $slug) }}</figcaption>
+</figure>
+{{ end }}

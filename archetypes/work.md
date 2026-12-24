@@ -51,7 +51,7 @@ imageAlt = ""  # what the picture shows
 #   when = ""
 #   body = ""
 
-# One or two more pictures.
+# More pictures. The first sits above the process section, the rest below it.
 # [[gallery]]
 #   src = "/images/work/name-2.webp"
 #   alt = ""

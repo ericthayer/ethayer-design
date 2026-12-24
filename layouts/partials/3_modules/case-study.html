@@ -61,35 +61,17 @@
       {{ with .Content }}<div class="case-study__body text-block">{{ . }}</div>{{ end }}
 
       {{ $gallery := partial "1_elements/published.html" .Params.gallery }}
-      {{ if ge (len $gallery) 1 }}{{ with index $gallery 0 }}
-      <figure class="case-study__plate case-study__plate--wide">
-        {{ if .video }}
-        <video controls muted loop playsinline preload="none" poster="{{ .src }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" aria-label="{{ .alt }}">
-          <source src="{{ .video }}" type="video/webm">
-          {{ with .videoMp4 }}<source src="{{ . }}" type="video/mp4">{{ end }}
-        </video>
-        {{ else }}
-        <img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" loading="lazy" decoding="async">
-        {{ end }}
-        <figcaption>{{ .alt }}{{ partial "2_components/plate-detail.html" (dict "image" (.slice | default $.Params.phone) "src" .src "slug" (printf "%s-primary" ($.File.ContentBaseName | urlize))) }}</figcaption>
-      </figure>
-      {{ end }}{{ end }}
+      {{ $name := .File.ContentBaseName | urlize }}
+      {{ range first 1 $gallery }}
+      {{ partial "2_components/case-study-plate.html" (dict "item" . "layout" "wide" "slug" (printf "%s-primary" $name) "fallback" $.Params.phone) }}
+      {{ end }}
 
       {{ partial "2_components/process-log.html" . }}
 
-      {{ if ge (len $gallery) 2 }}{{ with index $gallery 1 }}
-      <figure class="case-study__plate case-study__plate--offset">
-        {{ if .video }}
-        <video controls muted loop playsinline preload="none" poster="{{ .src }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" aria-label="{{ .alt }}">
-          <source src="{{ .video }}" type="video/webm">
-          {{ with .videoMp4 }}<source src="{{ . }}" type="video/mp4">{{ end }}
-        </video>
-        {{ else }}
-        <img src="{{ .src }}" alt="{{ .alt }}" width="{{ .width | default 1280 }}" height="{{ .height | default 720 }}" loading="lazy" decoding="async">
-        {{ end }}
-        <figcaption>{{ .alt }}{{ partial "2_components/plate-detail.html" (dict "image" .slice "src" .src "slug" (printf "%s-secondary" ($.File.ContentBaseName | urlize))) }}</figcaption>
-      </figure>
-      {{ end }}{{ end }}
+      {{/* The rest follow the process section, alternating sides. */}}
+      {{ range $i, $item := after 1 $gallery }}
+      {{ partial "2_components/case-study-plate.html" (dict "item" $item "layout" (cond (modBool $i 2) "offset" "wide") "slug" (cond (eq $i 0) (printf "%s-secondary" $name) (printf "%s-%d" $name (add $i 2)))) }}
+      {{ end }}
 
       {{ with .Params.lesson }}
       <aside class="case-study__pull" aria-labelledby="pull-label">
