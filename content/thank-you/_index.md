@@ -1,4 +1,6 @@
 +++
+# Legacy or utility page: reachable by URL, kept out of search and the sitemap.
+noindex = true
 type = "page"
 title = "Thank You"
 description = "Thank you for contacting Eric Thayer"

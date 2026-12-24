@@ -1,4 +1,7 @@
 +++
+# Legacy page with no layout head (renders as a bare fragment): not published.
+# Remove the _build block to bring it back.
+noindex = true
 type = "page"
 page = ""
 title = "questions"
@@ -7,6 +10,9 @@ headline = ""
 subtitle = ""
 headerStyle = ""
 headerBGImage = ""
+[_build]
+  render = "never"
+  list = "never"
 +++
 
 <!--<p class="question">

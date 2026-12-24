@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Runs the Hugo dev server and restarts it when an .scss file changes.
+// Runs the Hugo dev server and restarts it when an .scss file or
+// static/css/site.css changes (site.css is bundled with the compiled Sass).
 // config.toml sets assetDir = "static", and Hugo 0.127 treats any change
 // under static/ as a static file copy, so it never recompiles styles.scss
 // in watch mode. A restart (about half a second) rebuilds it; refresh the
@@ -53,10 +54,11 @@ function start() {
 }
 
 watch("static", { recursive: true }, (_event, file) => {
-  if (!file?.endsWith(".scss")) return;
+  const bundled = file?.endsWith(".scss") || file?.replaceAll("\\", "/") === "css/site.css";
+  if (!bundled) return;
   clearTimeout(timer);
   timer = setTimeout(() => {
-    console.log(`\n${file} changed, restarting Hugo to recompile SCSS…`);
+    console.log(`\n${file} changed, restarting Hugo to rebuild styles…`);
     restarting = true;
     hugo.kill("SIGTERM");
   }, 150);

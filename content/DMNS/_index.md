@@ -1,4 +1,7 @@
 +++
+# Legacy page with no layout head (renders as a bare fragment): not published.
+# Remove the _build block to bring it back.
+noindex = true
 type = "page"
 page = "/dmns"
 title = "Denver Museum of Nature and Science"
@@ -19,6 +22,9 @@ projectLibsFrameworks = "custom"
 headerStyle = "bg-feature bg-blend-mode-exclusion"
 headerBGImage = "/images/content-img/16x9/img-16x9-DMNS.webp"
 bannerStyle = ""
+[_build]
+  render = "never"
+  list = "never"
 +++
 
 <!-- DMNS -->
