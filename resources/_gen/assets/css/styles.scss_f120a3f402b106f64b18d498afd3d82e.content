@@ -290,6 +290,7 @@
   --color-yellow-100: #FFE9B0;
   --color-yellow-400: #F8B800;
   --color-amber-500: #E0A100;
+  --color-forest-100: #D5E6DC;
   --color-forest-700: #195E43;
   --color-forest-900: #182820;
   --color-red-700: #A42729;
@@ -313,7 +314,7 @@
   --color-surface-sunken: var(--color-gray-100);
   --color-surface-tint: var(--color-violet-50);
   /* About quote */
-  --color-surface-warm: var(--color-yellow-100);
+  --color-surface-form: var(--color-forest-100);
   /* Contact form */
   --color-surface-dark: var(--color-navy-900);
   /* menu panel, ticker, photo banner */

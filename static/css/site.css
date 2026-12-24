@@ -111,7 +111,7 @@
   position:absolute;
   inset:0;
   z-index:-1;
-  background:var(--color-surface-warm);
+  background:var(--color-surface-form);
   mask:
     var(--wave-top) center top / 100% var(--wave-edge) no-repeat,
     linear-gradient(black,black) center bottom / 100% calc(100% - var(--wave-edge) + 1px) no-repeat;
