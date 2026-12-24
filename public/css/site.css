@@ -425,6 +425,6 @@ body:has(.home-intro, .resume) #site-header .main-menu :is(.site-title, .nav-mai
 /* Home: the Focus ticker is the last thing on the page and runs straight into
    the footer; its bottom strip sits under the footer wave. */
 #main:has(.focus-ticker) { padding-bottom: 0 !important; margin-bottom: 0; }
-/* Contact: so does its last band, the photo banner or, while that's hidden, the form. */
+/* Contact: so does its last band, the form. */
 #main:has(> .photo-arc, > .inquiry) { margin-bottom: 0; }
 .focus-ticker { padding-bottom: var(--swirl); }
