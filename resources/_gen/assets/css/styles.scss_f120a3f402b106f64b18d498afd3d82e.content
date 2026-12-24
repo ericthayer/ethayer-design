@@ -5249,12 +5249,23 @@ body:has(.full-screen > .site-footer) {
 @media (min-width: 62em) {
   .about-page__strengths {
     display: grid;
-    gap: 2rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    gap: 0 2rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 1.24rem; }
   .about-page__strengths > .about-page__strength {
     border-top: 1px solid var(--color-border);
+    display: grid;
+    font-size: .9rem;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
     margin: 0;
-    padding-top: 1.25em; } }
+    padding-top: 1.25em; }
+    .about-page__strengths > .about-page__strength h3 {
+      font-size: 1.1rem; }
+    .about-page__strengths > .about-page__strength p {
+      font-size: inherit; }
+    .about-page__strengths > .about-page__strength a {
+      justify-self: start; } }
 
 .about-page__strength h3 {
   margin: 0 0 .35em; }
