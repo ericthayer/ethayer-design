@@ -1,8 +1,7 @@
 # Personal photos, shown as postcards above the form on the Contact page, in order.
 #
 # To add one, put the picture in static/images/life/ and add a [[photos]] entry.
-# Two to four; only the first four show. To swap a picture, give the new file a
-# new name: returning visitors keep the old one at the old address.
+# Two to four; only the first four show.
 #   image    path from the site root. About 1200px wide, 3:2, .webp or .jpg.
 #            Other shapes are cropped to 3:2 around the middle, and a stamp
 #            covers the top right corner, so keep faces clear of it.
@@ -12,8 +11,7 @@
 #   alt      what the picture shows, for people who can't see it
 #
 # To hide the section, add `draft = true` on its own line above the heading:
-# the built site leaves it out and `npm run dev` still shows it. Run
-# `npm run build` after any change here.
+# the live site leaves it out and `npm run dev` still shows it.
 heading = "A Little About Me"
 intro = "A few postcards from outside of work."
 

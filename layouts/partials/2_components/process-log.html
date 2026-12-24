@@ -20,7 +20,7 @@
       {{ else if eq $style "cards" }}
         {{ if in (slice "failed" "pivot") $e.kind }}<p class="process-log__meta"><span class="process-log__tag">{{ index $labels $e.kind }}</span></p>{{ end }}
       {{ end }}
-      <h3 class="process-log__heading">{{ $e.heading }}</h3>
+      <h3 class="process-log__heading">{{ $e.heading }}{{ partial "1_elements/draft-label.html" $e }}</h3>
       <p class="process-log__body">{{ $e.body }}</p>
     </li>
     {{ end }}

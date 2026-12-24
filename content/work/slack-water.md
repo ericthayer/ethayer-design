@@ -10,7 +10,6 @@ role = "Design + build"
 stack = ["PWA", "WCAG 2.2 AA", "Offline"]
 glyph = "SW"
 color = "#F878F8"
-adventDay = 15
 weight = 5
 headerStyle = "small bg-dark hero-graphite hero-pattern pattern-tides"
 image = "/images/advent/day-15.webp"

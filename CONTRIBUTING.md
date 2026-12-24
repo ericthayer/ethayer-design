@@ -28,8 +28,6 @@ What a release updates, without hand edits:
   and keeps its summary. A new major adds an entry whose summary comes from the
   first three changelog items (edit any summary on the release PR's branch, or
   in a later PR)
-- `public/`, rebuilt with Hugo 0.127.0 (`hugo --minify`), since Netlify
-  publishes it as committed
 
 Don't edit versions or `CHANGELOG.md` by hand; release-please owns them.
 
@@ -45,8 +43,13 @@ npm ci
 npm run hugo:install   # once: downloads Hugo extended 0.127.0
 npm run dev            # http://localhost:1313 with live reload; leaves public/ alone
 npm run dev:phone      # same, for a phone on your Wi-Fi: open the address it prints
-npm run build          # hugo --minify, writes public/: commit it with your change
+npm run build          # hugo --minify, writes public/ (not committed)
+npm test               # after a build: unit tests, then content checks
 ```
+
+Netlify runs the same build on every deploy, with the Hugo version pinned in
+`netlify.toml`. To undo a bad deploy, publish the previous one from the Deploys
+page in Netlify.
 
 Plain CSS, templates and content live-reload. Hugo doesn't recompile SCSS
 under `static/` in watch mode, so `npm run dev` restarts Hugo when an `.scss`
@@ -61,6 +64,29 @@ finishes.
   stylesheet. Hugo 0.127's LibSass misreads modern CSS such as
   `clamp(1rem, 2vw + .5rem, 2rem)`, so write anything modern here, as is.
   No Sass variables, `//` comments or nesting: use custom properties.
+
+## Writing content
+
+```sh
+npm run new work/my-project.md     # case study
+npm run new clients/client-name.md # client or product work
+```
+
+The new file lists every field with a note. It starts as a draft: drafts show
+under `npm run dev` and on pull request previews, labelled "Draft", and never on
+the live site. Single story, process and gallery entries can be drafts too.
+
+- **Link previews:** each page uses its own `description` (or `summary`) and
+  `image`. Pages without a picture use `static/images/share/default.png`.
+- **Résumé PDF:** a print of the Resume page. After changing `data/resume.toml`,
+  open `/resume/` in Chrome, print to PDF (Letter, background graphics on, headers
+  and footers off) and save it over `static/files/Eric-Thayer-Design-Engineer-Resume.pdf`.
+- **Availability:** `data/availability.toml` fills one line on Contact and Resume.
+- **Analytics:** off until `params.analytics.websiteId` is set in `config.toml`.
+  Counts page views, résumé downloads, email clicks, sent contact forms and
+  visits to live projects.
+- **Checks:** every pull request runs `npm test`. A weekly job opens an issue
+  when a link to another site dies.
 
 ## Design tokens
 
@@ -89,11 +115,7 @@ No agent input goes to the server. Keep the field list in
 `layouts/partials/portfolio-data.html` limited to public résumé and project data.
 Add optional industry keywords in the project’s `topics` front matter.
 
-After changing the résumé, projects or tools, build with `hugo --minify`.
-Commit the generated HTML, module and JSON in public/. Remove superseded
-`public/portfolio.<hash>.json` and `public/js/portfolio-tools.<hash>.js`
-files after checking the new references in public/index.html.
-Run `node --test scripts/portfolio-tools.test.mjs` with Node 22 or newer.
+After changing the résumé, projects or tools, build and run `npm test`.
 
 For a browser check, serve public/ on localhost with WebMCP enabled.
 Inspect get_profile, get_experience and get_contact_info with empty arguments.

@@ -4,3 +4,5 @@
 # Contact page moved from /hire-me/ (Dec 2026).
 /hire-me/    /contact/    301
 /hire-me     /contact/    301
+# Old résumé PDF, removed Dec 2026.
+/Eric-Thayer-Resume-UI-UX-Designer-and-Front-end-Developer.pdf    /resume/    301

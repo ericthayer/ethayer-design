@@ -1,0 +1,8 @@
+{{/* Measured results. Context: front matter `results`, a list of {value, label}. */}}
+<section class="case-study__results" aria-labelledby="results-title">
+  <h2 id="results-title" class="h3">Results</h2>
+  <ul class="resume__highlights">
+    {{ range . }}<li><strong>{{ .value }}</strong> <span>{{ .label }}</span></li>
+    {{ end }}
+  </ul>
+</section>

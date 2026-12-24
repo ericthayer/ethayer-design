@@ -21,10 +21,11 @@ _assets/
 
 node_modules/
 
-# public/js/libs/ is published as-is (fontfaceobserver loads from it)
+# Build output: Netlify runs Hugo on every deploy (netlify.toml).
+/public/
 
-public/css/scss/
-
-public/Eric-Thayer-Resume-Web-Designer-and-Front-end-Developer_MASTER.pdf
 ethayer-design-main
 .env
+
+# Link preview crops, remade by each build.
+/resources/_gen/images/

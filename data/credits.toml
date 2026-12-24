@@ -57,7 +57,7 @@ footer = "Built with Hugo on Netlify."
     detail = "Vanilla JavaScript and a Web Component for this dialog"
   [[sections.items]]
     term = "Platform"
-    detail = "Service worker for offline visits, hosted on Netlify"
+    detail = "Hosted on Netlify"
 
 [[sections]]
   kind = "notes"

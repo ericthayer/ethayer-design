@@ -1,0 +1,6 @@
+{{/* The last thing on a page: where to go next. Context: a list of
+     {label, href, secondary}, from front matter `next` or a (slice (dict …)). */}}
+<nav class="case-study__next button-group" aria-label="Next steps">
+  {{ range . }}<a class="btn btn--lg{{ if .secondary }} btn--secondary{{ end }}" href="{{ .href | relURL }}">{{ .label }}</a>
+  {{ end }}
+</nav>

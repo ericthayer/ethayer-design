@@ -10,8 +10,14 @@ DIR="$HOME/.local/hugo-0.127"
 HUGO="${HUGO:-$DIR/hugo}"
 
 if [ "$1" = "install" ]; then
+  case "$(uname -s)-$(uname -m)" in
+    Darwin-*) BUILD=darwin-universal ;;
+    Linux-x86_64) BUILD=linux-amd64 ;;
+    Linux-aarch64 | Linux-arm64) BUILD=linux-arm64 ;;
+    *) echo "No Hugo $VERSION extended build for $(uname -s) $(uname -m)." >&2; exit 1 ;;
+  esac
   mkdir -p "$DIR"
-  curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v$VERSION/hugo_extended_${VERSION}_darwin-universal.tar.gz" \
+  curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v$VERSION/hugo_extended_${VERSION}_$BUILD.tar.gz" \
     | tar -xz -C "$DIR" hugo
   "$DIR/hugo" version
   exit 0

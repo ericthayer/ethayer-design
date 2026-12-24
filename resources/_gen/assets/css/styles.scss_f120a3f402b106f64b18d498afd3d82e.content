@@ -3253,6 +3253,20 @@ button.photo-arc__button {
 .project-card:is(:hover,:focus-within) .project-card__details {
   grid-template-rows: 1fr; }
 
+/* Touch screens can't hover, so the tagline is always there. The tags stay
+   hidden from view to leave room for the artwork; screen readers still get them. */
+@media (hover: none) {
+  .project-card .project-card__details {
+    grid-template-rows: 1fr; }
+  .project-card .project-card__tags {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap; } }
+
 @media (prefers-reduced-motion: no-preference) {
   .project-card__details {
     transition: grid-template-rows .35s ease; }
@@ -4071,28 +4085,8 @@ body:has(.full-screen > .site-footer) {
         border-radius: 2.25em; } }
 @media (min-width: 62em) {
   .case-study__intro {
-    align-items: start;
-    display: grid;
-    gap: 2.375rem 2rem;
-    grid-column: 1 / 10 !important;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 7fr); }
-    .case-study__intro.no-numeral {
-      grid-template-columns: minmax(0, 1fr); }
-    .case-study__intro.no-numeral .case-study__lede {
-      grid-column: 1; } }
+    grid-column: 1 / 10 !important; } }
 
-.case-study__numeral {
-  font-family: "DM Sans", -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-weight: 700;
-  letter-spacing: -.02em;
-  color: var(--accent, var(--color-accent));
-  display: block;
-  font-size: 4em;
-  letter-spacing: -.04em;
-  line-height: .8; }
-  @media (min-width: 62em) {
-    .case-study__numeral {
-      font-size: clamp(5rem, 8vw, 8rem); } }
 .case-study__lede {
   font-size: 1.25em;
   line-height: calc(.95em + .6rem);
@@ -4100,7 +4094,6 @@ body:has(.full-screen > .site-footer) {
   @media (min-width: 62em) {
     .case-study__lede {
       font-size: clamp(1.4rem, 1.9vw, 1.85rem);
-      grid-column: 2;
       line-height: calc(.95em + .6rem); } }
 .case-study__facts {
   border-top: 4px solid var(--accent, var(--color-accent));
@@ -4415,6 +4408,46 @@ body:has(.full-screen > .site-footer) {
   .case-study__pager-tip {
     transition: none; } }
 
+@media (min-width: 62em) {
+  .case-study__results {
+    grid-column: 1 / -1 !important; } }
+
+.case-study__results .resume__highlights li {
+  border-top-color: var(--accent, var(--color-accent));
+  font-size: 1em; }
+
+.case-study__quote {
+  margin-inline: 0; }
+  .case-study__quote blockquote {
+    margin: 0;
+    padding: 0; }
+  .case-study__quote figcaption {
+    color: var(--color-text-muted);
+    margin-top: 1em; }
+
+.availability {
+  margin: 0 0 1em; }
+
+.main-content > .availability {
+  margin: 1.5em auto 0;
+  max-width: 48rem;
+  padding-inline: 1.5em;
+  text-align: center; }
+
+.draft-label {
+  background: var(--color-surface-dark);
+  border-radius: 2em;
+  color: var(--color-on-dark);
+  display: inline-block;
+  font: 600 0.875rem/1.4 var(--font-sans);
+  letter-spacing: 0;
+  padding: .15em .75em;
+  vertical-align: middle; }
+
+@media (min-width: 62em) {
+  .site-header.full-screen .about-page__actions {
+    justify-content: center; } }
+
 .process-log {
   --pl-failed: #B3261E;
   --pl-pivot: #5B2A9A;
@@ -4677,14 +4710,6 @@ body:has(.full-screen > .site-footer) {
   to {
     transform: scaleX(1); } }
 
-@keyframes motion-numeral {
-  from {
-    opacity: 0;
-    transform: translateX(-1.5rem); }
-  to {
-    opacity: 1;
-    transform: none; } }
-
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .project-card,
@@ -4700,10 +4725,6 @@ body:has(.full-screen > .site-footer) {
     .case-study__phone img {
       animation: motion-float linear both;
       animation-range: cover 0% cover 100%;
-      animation-timeline: view(); }
-    .case-study__numeral {
-      animation: motion-numeral linear both;
-      animation-range: entry 10% entry 90%;
       animation-timeline: view(); } }
   @media (prefers-reduced-motion: no-preference) and (min-width: 62em) {
     .case-study::before {
@@ -5946,6 +5967,16 @@ body:has(.contact-portrait) {
       font-size: 8pt; }
     .resume-page .resume__section + .resume__section {
       margin-top: 1.4em; }
+    .resume-page .resume__label {
+      break-after: avoid; }
+    .resume-page .resume__side .resume__section + .resume__section {
+      margin-top: 1.1em; }
+    .resume-page .resume__degree {
+      line-height: 1.35;
+      margin-bottom: .6em; }
+    .resume-page .resume__side a {
+      color: inherit;
+      text-decoration: none; }
     .resume-page * {
       animation: none !important;
       box-shadow: none !important;

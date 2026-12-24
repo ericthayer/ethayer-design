@@ -1,0 +1,39 @@
+# Checks links to other sites every Monday. Dead ones go in one open issue
+# labelled "dead-links", updated each week and closed when all links work.
+name: Links
+
+on:
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  outbound:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run hugo:install
+      - run: npm run build
+      - name: Check links and update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          node scripts/check-links.mjs > dead.md || [ -s dead.md ]
+          gh label create dead-links --description "Links on the site that no longer work" --force
+          issue=$(gh issue list --label dead-links --state open --json number --jq '.[0].number // empty')
+          if [ -s dead.md ]; then
+            if [ -n "$issue" ]; then gh issue edit "$issue" --body-file dead.md
+            else gh issue create --title "Dead links on the site" --label dead-links --body-file dead.md; fi
+          elif [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "All links work again."
+          fi

@@ -1,13 +1,17 @@
-# ethayer.design publishes the prebuilt public/ folder, the same way the
-# repo has always committed public/. Netlify does not run Hugo, so a build
-# image change (Node, Hugo, dashboard command) cannot break the deploy.
+# Netlify builds the site with Hugo on every deploy. public/ is build output
+# and is not committed.
 #
-# Before committing a change, rebuild locally:
-#   npm install && hugo   (Hugo extended 0.127.0; 0.128+ removed resources.ToCSS)
+# HUGO_VERSION pins Hugo extended 0.127.0; 0.128+ removed resources.ToCSS. The
+# first command stops the deploy if the build image ever ships another version.
 [build]
-  command = "echo 'Publishing prebuilt public/ (Hugo 0.127.0)'"
+  command = "hugo version | grep -q 'v0.127.0.*extended' && hugo --minify"
   publish = "public"
 
 [build.environment]
   HUGO_VERSION = "0.127.0"
   NODE_VERSION = "22"
+
+# Pull request previews also show drafts, labelled "Draft".
+# See layouts/partials/1_elements/published.html.
+[context.deploy-preview]
+  command = "hugo version | grep -q 'v0.127.0.*extended' && hugo --minify --buildDrafts --environment preview"

@@ -11,7 +11,7 @@ intro = "Nearly six years at Health Scholars and three at CoBank, building and r
   id = "cobank"
   metrics = [
     { value = "40%", label = "less time to build features" },
-    { value = "120+", label = "designers and developers using Agrikit" },
+    { value = "100+", label = "developers and 10 designers using Agrikit" },
   ]
   name = "CoBank"
   role = "Senior UX Engineer"
@@ -24,7 +24,7 @@ intro = "Nearly six years at Health Scholars and three at CoBank, building and r
   [[companies.entries]]
     year = "2025"
     heading = "Ran the design system"
-    body = "Took ownership of CoBank's official design system and led development and governance of Agrikit, a React and Material UI component library documented in Storybook. It serves 120+ developers and designers, including the Customer Portal, DAX and 8 internal micro-frontends."
+    body = "Took ownership of CoBank's official design system and led development and governance of Agrikit, a React and Material UI component library documented in Storybook. It serves 100+ developers and 10 designers, including the Customer Portal, DAX and 8 internal micro-frontends."
     media = { src = "/images/timeline/cobank/agrikit-2025.mp4", poster = "/images/timeline/cobank/agrikit-2025-poster.jpg", width = 1280, height = 928, caption = "Agrikit in use, August 2025." }
     samples = [
       { kind = "image", src = "/images/advent/day-16.webp", caption = "The CoBank Design System site, November 2026." },

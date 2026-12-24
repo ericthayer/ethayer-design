@@ -3,11 +3,10 @@
 # 1. release-please reads Conventional Commits on main and keeps one open
 #    release PR ("chore(main): release X.Y.Z") that bumps package.json,
 #    config.toml (params.versionTag, shown in the footer) and CHANGELOG.md.
-# 2. sync-site checks out that PR's branch, adds the release to
-#    data/versions.toml (/versions/ page) and rebuilds the committed public/
-#    folder with Hugo 0.127.0, since Netlify publishes public/ as-is.
-# 3. Merging the release PR tags vX.Y.Z and creates the GitHub release; the
-#    merged public/ already shows the new version, so Netlify deploys it.
+# 2. sync-site checks out that PR's branch and adds the release to
+#    data/versions.toml (/versions/ page).
+# 3. Merging the release PR tags vX.Y.Z and creates the GitHub release; Netlify
+#    then builds main, which shows the new version.
 name: Release
 
 on:
@@ -22,9 +21,6 @@ permissions:
 concurrency:
   group: release
   cancel-in-progress: false
-
-env:
-  HUGO_VERSION: 0.127.0
 
 jobs:
   release-please:
@@ -64,33 +60,21 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
 
       - if: steps.pr.outputs.branch != ''
-        name: Install Hugo extended
-        run: |
-          curl -sSL -o /tmp/hugo.tgz \
-            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
-          mkdir -p /tmp/hugo && tar xzf /tmp/hugo.tgz -C /tmp/hugo
-          echo /tmp/hugo >> "$GITHUB_PATH"
-
-      - if: steps.pr.outputs.branch != ''
-        name: Add release to /versions/ and rebuild public/
-        run: |
-          npm ci
-          node scripts/sync-release.mjs
-          hugo --minify
+        name: Add release to /versions/
+        run: node scripts/sync-release.mjs
 
       - if: steps.pr.outputs.branch != ''
         name: Commit to the release PR
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/versions.toml public
+          git add data/versions.toml
           if git diff --cached --quiet; then
             echo "Release PR already up to date."
           else
             version=$(node -p "require('./package.json').version")
-            git commit -m "chore: list v${version} on /versions/ and rebuild public/"
+            git commit -m "chore: list v${version} on /versions/"
             git push origin "HEAD:${{ steps.pr.outputs.branch }}"
           fi

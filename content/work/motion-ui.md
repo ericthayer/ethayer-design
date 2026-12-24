@@ -8,7 +8,6 @@ role = "Design + build"
 stack = ["View Transitions", "Motion", "CSS"]
 glyph = "VT"
 color = "#3CBCFC"
-adventDay = 8
 weight = 6
 headerStyle = "small bg-dark hero-graphite"
 image = "/images/advent/day-08.webp"

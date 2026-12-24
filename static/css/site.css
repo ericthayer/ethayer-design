@@ -22,7 +22,7 @@
   background:var(--color-yellow-400);
 }
 /* The logo and whatever sits opposite it (the Menu button, or the plain links
-   on the résumé, demo and 404 headers) react the same way: the menu panel's
+   on the thank-you and 404 headers) react the same way: the menu panel's
    navy, filling the full height of the bar. */
 .main-menu :is(.site-title,.menu-toggle,.nav-main:not(site-menu *) a) { transition:background-color var(--duration-base) ease }
 .main-menu :is(.site-title,.menu-toggle,.nav-main:not(site-menu *) a):is(:hover,:focus-visible) {
@@ -30,14 +30,6 @@
   background-color:var(--header-action-hover);
 }
 .main-menu .nav-main:not(site-menu *) a::after { display:none }
-/* The résumé has a lone back arrow there, in a slightly slimmer bar than the
-   home page (never below a 44px tap target). */
-body:has(.resume) { --header-menu-width:4.5rem }
-body:has(.resume) .main-menu .nav-main a {
-  display:flex; align-items:center; justify-content:center; box-sizing:border-box;
-  width:var(--header-menu-width); min-height:max(var(--touch-target), 2.5rem); padding:0;
-}
-body:has(.resume) .main-menu { flex-direction:row }
 #site-header .main-menu :is(.site-title,.nav-main a,.menu-toggle):focus-visible {
   outline:3px solid white;
   outline-offset:-5px;

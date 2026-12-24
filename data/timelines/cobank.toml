@@ -13,7 +13,7 @@ caseStudyLabel = "CoBank Case Study"
 [[years]]
   year = "2025"
   title = "Year two: leading the system"
-  intro = "My role moved into design system leadership. I took ownership of CoBank's official design system and led development and governance of Agrikit, our React and Material UI component library, published as a Storybook instance. It serves 120+ developers and designers."
+  intro = "My role moved into design system leadership. I took ownership of CoBank's official design system and led development and governance of Agrikit, our React and Material UI component library, published as a Storybook instance. It serves 100+ developers and 10 designers."
 
   [[years.sections]]
     heading = "Agrikit: component library and platform"

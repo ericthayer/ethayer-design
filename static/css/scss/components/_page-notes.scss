@@ -1,0 +1,27 @@
+// Small one-line notes: availability (Contact, Resume) and the draft label
+// (previews only).
+
+.availability { margin: 0 0 1em; }
+
+.main-content > .availability {
+  margin: 1.5em auto 0;
+  max-width: 48rem;
+  padding-inline: 1.5em;
+  text-align: center;
+}
+
+.draft-label {
+  background: var(--color-surface-dark);
+  border-radius: 2em;
+  color: var(--color-on-dark);
+  display: inline-block;
+  font: 600 .875rem / 1.4 var(--font-sans);
+  letter-spacing: 0;
+  padding: .15em .75em;
+  vertical-align: middle;
+}
+
+// Thank You: the buttons follow the text, which centers from 992px up.
+.site-header.full-screen .about-page__actions {
+  @media (min-width: $break-992) { justify-content: center; }
+}

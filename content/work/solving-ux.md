@@ -8,7 +8,6 @@ role = "Design + build"
 stack = ["Accessibility", "React", "Patterns"]
 glyph = "UX"
 color = "#0058F8"
-adventDay = 3
 weight = 3
 headerStyle = "small bg-dark hero-graphite"
 image = "/images/advent/day-03.webp"

@@ -2,7 +2,7 @@
 type = "page"
 page = "/contact"
 title = "Contact · Eric Thayer"
-description = "At my dream job, my team and I would…"
+description = "Contact Eric Thayer, a Principal Design Engineer in Denver, about a role or a design systems project."
 headline = "Let’s Create Something"
 subtitle = "I want to be part of a product design or development team that cares deeply about communication, accessibility and performance based UI/UX solutions."
 headerStyle = "small bg-dark hero-forest hero-pattern pattern-tides"

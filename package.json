@@ -9,7 +9,9 @@
     "hugo:install": "sh scripts/hugo.sh install",
     "dev": "node scripts/dev.mjs",
     "dev:phone": "node scripts/dev.mjs --phone",
-    "build": "sh scripts/hugo.sh --minify"
+    "build": "sh scripts/hugo.sh --minify",
+    "new": "sh scripts/hugo.sh new content",
+    "test": "node --test scripts/*.test.mjs && node scripts/check-content.mjs"
   },
   "dependencies": {
     "autoprefixer": "^9.1.5",
