@@ -1,6 +1,0 @@
-# Client & Product Work moved into the Product tab on the Work page.
-/clients/    /work/#product    301
-/clients     /work/#product    301
-# Contact page moved from /hire-me/ (Dec 2026).
-/hire-me/    /contact/    301
-/hire-me     /contact/    301
