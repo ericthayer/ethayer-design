@@ -36,7 +36,7 @@ processIntro = "Three years, from a new team of four to the system product teams
 
 [[story]]
   heading = "Many products, one steward"
-  body = "The library had to work across very different products, and it serves more than 120 designers and developers. As the only front-end steward for the whole system, I needed updates to be predictable and safe."
+  body = "The library had to work across very different products, and it serves more than 100 developers and 10 designers. As the only front-end steward for the whole system, I needed updates to be predictable and safe."
 
 [[story]]
   heading = "Where it stands"

@@ -1,0 +1,120 @@
+// Contact: personal photos as postcards (postcards.html), above the postcard form.
+// Narrow: a row that swipes sideways. Medium: two by two. Wide: one row.
+
+.postcards {
+  color: var(--color-forest-900);
+  container-type: inline-size;
+  font-family: var(--font-sans);
+  padding: 0 var(--gutter-band) #{"clamp(4rem, 9vw, 8rem)"}; // clear of the band's wave, like .interests
+
+  h2 { font-size: var(--text-heading); margin: 0; text-wrap: balance; }
+  > p { font-size: var(--text-lead); line-height: var(--leading); margin: 1rem 0 0; text-wrap: pretty; }
+}
+
+.postcards__defs { position: absolute; }
+
+.postcards__list {
+  --postcards-bleed: 4.35cqi; // --gutter-band's 4% of the page, measured from inside it
+  --postcard-gap: #{"clamp(1.25rem, 2.5vw, 2.25rem)"};
+  display: grid;
+  gap: var(--postcard-gap);
+  grid-auto-columns: #{"min(80%, 20rem)"};
+  grid-auto-flow: column;
+  list-style: none;
+  margin: 1rem calc(-1 * var(--postcards-bleed)) 0; // out to the screen edges
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 1.5rem var(--postcards-bleed) 2.5rem; // room for the tilted cards behind
+  scroll-padding-inline: var(--postcards-bleed);
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+
+  &:focus-visible { outline: 3px solid var(--color-forest-700); outline-offset: -3px; }
+
+  @container (min-width: 38rem) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-inline: 0;
+    overflow: visible;
+    padding: 1.5rem 0 0;
+    row-gap: calc(var(--postcard-gap) * 1.25);
+
+    &:focus-visible { outline-offset: 6px; }
+  }
+
+  @container (min-width: 50rem) {
+    grid-auto-columns: minmax(0, 24rem);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+  }
+
+  li {
+    isolation: isolate;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    rotate: var(--tilt);
+    scroll-snap-align: start;
+
+    // A second card in the stamp's color, turned the other way.
+    &::before {
+      background: var(--stamp-sky, var(--color-yellow-400));
+      border-radius: var(--radius-md);
+      content: "";
+      inset: 0;
+      position: absolute;
+      rotate: calc(var(--tilt) * -2);
+      z-index: -1;
+    }
+  }
+
+  // Each card gets its own tilt and stamp.
+  li:nth-child(1) { --tilt: -1.5deg; }
+  li:nth-child(2) { --tilt: 1deg; --stamp-sky: #A9CDD2; --stamp-far: var(--color-teal-700); --stamp-near: var(--color-navy-700); --stamp-line: var(--color-cyan-300); }
+  li:nth-child(3) { --tilt: -.75deg; --stamp-sky: #F3C9B8; --stamp-sun: var(--color-yellow-400); --stamp-far: var(--color-coral-500); --stamp-near: var(--color-red-700); --stamp-line: #F3C9B8; }
+  li:nth-child(4) { --tilt: 1.75deg; --stamp-sky: #CBBBE2; --stamp-sun: var(--color-white); --stamp-far: #8A63B5; --stamp-near: var(--color-violet-600); --stamp-line: #CBBBE2; }
+
+  figure {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    height: 100%;
+    margin: 0;
+    padding: .75rem .75rem 1.375rem;
+    position: relative;
+  }
+
+  img { aspect-ratio: 3 / 2; border-radius: var(--radius-sm); display: block; height: auto; object-fit: cover; width: 100%; }
+  figcaption { padding: 1.125rem .5rem 0; }
+
+  strong {
+    display: block;
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    margin-bottom: .375rem;
+    text-wrap: balance;
+  }
+
+  span { color: #38493F; display: block; line-height: var(--leading); text-wrap: pretty; }
+}
+
+.postcards__stamp {
+  height: auto;
+  position: absolute;
+  right: .125rem;
+  rotate: 4deg;
+  top: -.625rem;
+  width: 3.5rem;
+}
+
+// The first card keeps the form's stamp colors.
+#postcards-stamp {
+  .stamp-sky { fill: var(--stamp-sky, var(--color-yellow-400)); }
+  .stamp-sun { fill: var(--stamp-sun, var(--color-coral-500)); }
+  .stamp-far { fill: var(--stamp-far, #2E7D4F); }
+  .stamp-near { fill: var(--stamp-near, var(--color-forest-900)); }
+  .stamp-line { stroke: var(--stamp-line, #8FC7A4); }
+}

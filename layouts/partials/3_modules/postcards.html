@@ -1,0 +1,37 @@
+{{/* Up to four personal photos as postcards, from data/life.toml, just above the
+     form that answers them. While that file says draft, `npm run dev` shows the
+     section and the built site leaves it out. The stamp's shapes take their fills
+     from the .stamp-* rules in _postcard.scss; _postcards.scss recolors each one. */}}
+{{ with site.Data.life }}
+{{ if or hugo.IsServer (not .draft) }}
+<section class="postcards" aria-labelledby="postcards-heading">
+  <h2 id="postcards-heading">{{ .heading }}</h2>
+  {{ with .intro }}<p>{{ . }}</p>{{ end }}
+  <svg class="postcards__defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <mask id="postcards-stamp-edge"><rect width="100" height="120" fill="#fff"/><rect width="100" height="120" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 10"/></mask>
+    <clipPath id="postcards-stamp-art"><path d="M10 10h80v100H10z"/></clipPath>
+    <symbol id="postcards-stamp" viewBox="0 0 100 120">
+      <path class="stamp-paper" mask="url(#postcards-stamp-edge)" d="M0 0h100v120H0z"/>
+      <g clip-path="url(#postcards-stamp-art)">
+        <path class="stamp-sky" d="M10 10h80v100H10z"/>
+        <circle class="stamp-sun" cx="60" cy="42" r="17"/>
+        <path class="stamp-far" d="M10 66C26 48 40 52 54 62S80 66 90 54v56H10z"/>
+        <path class="stamp-near" d="M10 82c18-14 34-10 48 0s24 8 32 2v26H10z"/>
+        <path class="stamp-line" d="M10 89c18-14 34-10 48 0s24 8 32 2M10 96c18-14 34-10 48 0s24 8 32 2M10 103c18-14 34-10 48 0s24 8 32 2"/>
+      </g>
+    </symbol>
+  </svg>
+  <ul class="postcards__list" role="list" tabindex="0" aria-labelledby="postcards-heading">
+    {{ range first 4 .photos }}
+    <li>
+      <figure>
+        <img src="{{ .image }}" width="1200" height="800" alt="{{ .alt }}" loading="lazy" decoding="async">
+        <svg class="postcards__stamp" width="100" height="120" aria-hidden="true" focusable="false"><use href="#postcards-stamp"/></svg>
+        <figcaption><strong>{{ .title }}</strong> <span>{{ .caption }}</span></figcaption>
+      </figure>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}

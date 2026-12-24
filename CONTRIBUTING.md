@@ -90,8 +90,9 @@ CSS or inline styles instead of raw values:
 
 ## Contact page photos
 
-The banner reads `data/life.toml`. Put pictures in `static/images/life/` and
-edit the entries there; the file explains each field.
+The postcards above the form read `data/life.toml`. Put pictures in
+`static/images/life/` and edit the entries there; the file explains each field.
+While it says `draft = true`, only `npm run dev` shows them.
 
 ## Portfolio WebMCP tools
 
