@@ -1,8 +1,5 @@
-{{ partial "4_templates/header.html" . }}
-{{ partial "1_elements/svg-icons.html" . }}
-<!-- Header -->
-<header id="site-header" class="site-header full-screen gradient-change hero-pattern pattern-modules" role="banner">
-    {{ partial "2_components/menus/main-menu.html" . }}
-    {{ partial "2_components/headlines/wip-headline.html" . }}
-</header>
-{{ partial "scripts/main-js.html" . }}
+{{ partial "4_templates/message-page.html" (dict
+  "page" .
+  "heading" "Redesign in Progress"
+  "text" (printf `Pardon any broken links or placeholder content but I’m in the middle of building a new personal site. <a href="%s">Please let me know what you think</a> or if I can make any improvements to your browsing experience.` ("contact/" | relURL))
+  "actions" (slice (dict "label" "Go to the Home Page" "url" "/"))) }}
