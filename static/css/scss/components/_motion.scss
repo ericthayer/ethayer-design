@@ -59,11 +59,6 @@ $client-slugs: qr-landing, hs-component-library, mad-ramps, figma-design-templat
   to { transform: scaleX(1); }
 }
 
-@keyframes motion-numeral {
-  from { opacity: 0; transform: translateX(-1.5rem); }
-  to { opacity: 1; transform: none; }
-}
-
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .project-card,
@@ -81,12 +76,6 @@ $client-slugs: qr-landing, hs-component-library, mad-ramps, figma-design-templat
     .case-study__phone img {
       animation: motion-float linear both;
       animation-range: cover 0% cover 100%;
-      animation-timeline: view();
-    }
-
-    .case-study__numeral {
-      animation: motion-numeral linear both;
-      animation-range: entry 10% entry 90%;
       animation-timeline: view();
     }
 

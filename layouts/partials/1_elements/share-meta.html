@@ -1,0 +1,32 @@
+{{/* What search results and link previews show. Context: the page.
+     description  share.description, description, summary or tagline, first one set
+     picture      share.image (a full address), or the page's image cropped to
+                  1200×630, or params.shareImage */}}
+{{ $share := .Params.share | default dict }}
+{{ $title := $share.title | default .Title | default site.Title }}
+{{ $description := $share.description | default .Params.description | default .Params.summary | default .Params.tagline | default .Params.subtitle | default site.Params.description }}
+{{ $description = $description | plainify | htmlUnescape }}
+{{ $url := printf "%s%s" site.Params.siteURL .RelPermalink }}
+{{ $image := $share.image }}
+{{ $alt := $share.imageAlt | default "" }}
+{{ if not $image }}
+  {{ $source := "" }}
+  {{ with .Params.image }}{{ $source = resources.Get (strings.TrimPrefix "/" .) }}{{ end }}
+  {{ with $source }}
+    {{ $image = printf "%s%s" site.Params.siteURL (.Fill "1200x630 Top jpg q82").RelPermalink }}
+    {{ $alt = $.Params.imageAlt }}
+  {{ else }}
+    {{ $image = printf "%s/%s" site.Params.siteURL site.Params.shareImage }}
+    {{ $alt = "Eric Thayer, Principal Design Engineer" }}
+  {{ end }}
+{{ end }}
+<meta name="description" content="{{ $description }}">
+{{ if not .Params.noindex }}<link rel="canonical" href="{{ $url }}">{{ end }}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eric Thayer">
+<meta property="og:url" content="{{ $url }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:image" content="{{ $image }}">
+{{ with $alt }}<meta property="og:image:alt" content="{{ . }}">{{ end }}
+<meta name="twitter:card" content="summary_large_image">

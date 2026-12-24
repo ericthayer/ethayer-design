@@ -104,6 +104,14 @@
 .project-card__details { display:grid; grid-template-rows:0fr }
 .project-card__details > div { overflow:hidden }
 .project-card:is(:hover,:focus-within) .project-card__details { grid-template-rows:1fr }
+/* Touch screens can't hover, so the tagline is always there. The tags stay
+   hidden from view to leave room for the artwork; screen readers still get them. */
+@media (hover:none) {
+  .project-card .project-card__details { grid-template-rows:1fr }
+  .project-card .project-card__tags {
+    position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+  }
+}
 @media (prefers-reduced-motion:no-preference) {
   .project-card__details { transition:grid-template-rows .35s ease }
   .project-card .project-card__print { transition:transform .5s cubic-bezier(.2,.7,.2,1) }

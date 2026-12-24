@@ -4,6 +4,19 @@ Reviewed 2026-12-23 at v6.3.0, alongside the [performance and accessibility plan
 
 An item is here only if it helps a hiring manager decide, or removes work or risk for you. These are judgments from reading the site and code. There is no analytics or user research behind them, which is why measurement comes first.
 
+## Status, 2026-12-24
+
+| Item | State |
+|---|---|
+| U1, U2, U4, U5, U7, U8 | Built |
+| U3 | Built and hidden until `data/availability.toml` is filled in |
+| U6 | Layout preview awaiting approval |
+| A1 | Built and off until `params.analytics.websiteId` is set in `config.toml` |
+| A2, A3, A4, A5 | Built. A2 and A5 still need a real Netlify deploy preview to confirm |
+| A6 | Dropped: there is one editor |
+
+U5 leaves the sitemap and `robots.txt` to pull request #25, which already has them. `baseURL` stays "/" so deploy previews load their own files; full addresses come from `params.siteURL` instead.
+
 ## The main finding
 
 **The home page makes a strong claim and then sends people to the thinnest proof.** The first link in the hero, "design systems", opens the CoBank case study. Its story is 25 words long. The evidence already exists elsewhere:

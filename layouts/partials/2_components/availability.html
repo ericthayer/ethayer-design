@@ -1,0 +1,5 @@
+{{/* One line on what Eric is open to, from data/availability.toml. Shows nothing
+     until that file has a role. */}}
+{{ with site.Data.availability }}{{ if .role }}
+<p class="availability"><strong>Open to:</strong> {{ .role }}{{ with .where }} · {{ . }}{{ end }}{{ with .start }} · {{ . }}{{ end }}</p>
+{{ end }}{{ end }}

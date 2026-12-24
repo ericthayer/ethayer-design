@@ -8,7 +8,6 @@ role = "Design + build"
 stack = ["Education", "Frontend", "Design"]
 glyph = "FA"
 color = "#0058F8"
-adventDay = 19
 weight = 8
 headerStyle = "small bg-dark hero-graphite"
 image = "/images/advent/day-19.webp"

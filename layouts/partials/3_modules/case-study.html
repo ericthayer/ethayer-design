@@ -21,8 +21,7 @@
       </figure>
       {{ end }}
 
-      <div class="case-study__intro{{ if not .Params.adventDay }} no-numeral{{ end }}">
-        {{ with .Params.adventDay }}<span class="case-study__numeral" aria-hidden="true">{{ printf "%02d" . }}</span>{{ end }}
+      <div class="case-study__intro">
         {{ with .Params.summary }}<p class="case-study__lede">{{ . }}</p>{{ end }}
       </div>
 
@@ -50,12 +49,14 @@
       <div class="case-study__beats">
         {{ range $b := . }}
         <section class="case-study__beat">
-          <h2 class="h3">{{ $b.heading }}</h2>
+          <h2 class="h3">{{ $b.heading }}{{ partial "1_elements/draft-label.html" $b }}</h2>
           <p>{{ $b.body }}</p>
         </section>
         {{ end }}
       </div>
       {{ end }}
+
+      {{ with .Params.results }}{{ partial "2_components/case-study-results.html" . }}{{ end }}
 
       {{ with .Content }}<div class="case-study__body text-block">{{ . }}</div>{{ end }}
 
@@ -97,12 +98,10 @@
       </aside>
       {{ end }}
 
-      {{ with .Params.next }}
-      <nav class="case-study__next button-group" aria-label="Next steps">
-        {{ range . }}<a class="btn btn--lg{{ if .secondary }} btn--secondary{{ end }}" href="{{ .href | relURL }}">{{ .label }}</a>
-        {{ end }}
-      </nav>
-      {{ end }}
+      {{ with .Params.quoteBy }}{{ partial "2_components/case-study-quote.html" . }}{{ end }}
+
+      {{ $next := .Params.next | default (slice (dict "label" "View My Resume" "href" "resume/") (dict "label" "Contact Me" "href" "contact/" "secondary" true)) }}
+      {{ partial "2_components/next-steps.html" $next }}
 
       {{ if in (slice "work" "clients") .Section }}{{ partial "2_components/case-study-pager.html" . }}{{ end }}
     </div>

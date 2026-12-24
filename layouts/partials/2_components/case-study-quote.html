@@ -1,0 +1,9 @@
+{{/* A testimonial on a project page. Context: the person's name, exactly as in
+     data/testimonials.toml, so the approved wording lives in one place. */}}
+{{ $quote := index (where site.Data.testimonials.quotes "name" .) 0 }}
+{{ with $quote }}
+<figure class="case-study__pull case-study__quote">
+  <blockquote><p class="case-study__pull-text">“{{ .quote }}”</p></blockquote>
+  <figcaption><strong>{{ .name }}</strong>, {{ .role }}</figcaption>
+</figure>
+{{ else }}{{ errorf "quoteBy: no testimonial from %q in data/testimonials.toml" . }}{{ end }}

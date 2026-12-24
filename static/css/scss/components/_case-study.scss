@@ -1,6 +1,6 @@
 // Case study page: editorial layout.
 // Phones stack in reading order. From 992px a 12-column grid art-directs
-// the page: overlapping phone plate, oversized numeral, three-up beats,
+// the page: overlapping phone plate, three-up beats,
 // offset plates with side captions, a sticky process header and a pull quote.
 
 $cs-wide: $break-992;
@@ -70,31 +70,9 @@ $cs-wide: $break-992;
   }
 }
 
-// Intro: oversized day numeral beside a display-size lede
+// Intro: a display-size lede
 .case-study__intro {
-  @media (min-width: $cs-wide) {
-    align-items: start;
-    display: grid;
-    gap: 2.375rem 2rem;
-    grid-column: 1 / 10 !important;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 7fr);
-
-    &.no-numeral { grid-template-columns: minmax(0, 1fr); }
-    &.no-numeral .case-study__lede { grid-column: 1; }
-  }
-}
-
-.case-study__numeral {
-  @include display-sans(700);
-  color: var(--accent, var(--color-accent));
-  display: block;
-  font-size: 4em;
-  letter-spacing: -.04em;
-  line-height: .8;
-
-  @media (min-width: $cs-wide) {
-    font-size: #{"clamp(5rem, 8vw, 8rem)"};
-  }
+  @media (min-width: $cs-wide) { grid-column: 1 / 10 !important; }
 }
 
 .case-study__lede {
@@ -104,7 +82,6 @@ $cs-wide: $break-992;
 
   @media (min-width: $cs-wide) {
     font-size: #{"clamp(1.4rem, 1.9vw, 1.85rem)"};
-    grid-column: 2;
     line-height: $leading;
   }
 }
@@ -418,4 +395,18 @@ $pager-ease: cubic-bezier(.2, .7, .2, 1);
   .case-study__pager-steps a::before,
   .case-study__pager-steps a::after,
   .case-study__pager-tip { transition: none; }
+}
+
+// Measured results and a testimonial, both optional front matter.
+.case-study__results {
+  @media (min-width: $cs-wide) { grid-column: 1 / -1 !important; }
+
+  .resume__highlights li { border-top-color: var(--accent, var(--color-accent)); font-size: 1em; }
+}
+
+.case-study__quote {
+  margin-inline: 0;
+
+  blockquote { margin: 0; padding: 0; }
+  figcaption { color: var(--color-text-muted); margin-top: 1em; }
 }

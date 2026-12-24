@@ -1,0 +1,9 @@
+# What you're open to, shown in one line on the Contact and Resume pages.
+# While `role` is empty the line is hidden. Leave out any part you don't need.
+#
+#   role   the job you want, e.g. "Principal or staff design engineer, full time"
+#   where  place and remote preference, e.g. "Denver or remote in the US"
+#   start  when, e.g. "Available March 2027"
+role = ""
+where = ""
+start = ""

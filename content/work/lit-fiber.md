@@ -8,7 +8,6 @@ role = "Concept, design + build"
 stack = ["three.js", "GSAP", "View Transitions"]
 glyph = "LF"
 color = "#F8B800"
-adventDay = 21
 weight = 7
 headerStyle = "small bg-dark hero-graphite"
 image = "/images/advent/day-21.webp"

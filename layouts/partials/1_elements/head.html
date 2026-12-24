@@ -28,16 +28,9 @@
   <meta name="theme-color" content="#FCFCFC">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .Title }}</title>
-  {{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }} 
+  {{ partial "1_elements/share-meta.html" . }}
   {{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
   {{ if .Params.noindex }}<meta name="robots" content="noindex">{{ end }}
-  {{ with .Params.share }}
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ .title }}">
-  <meta property="og:description" content="{{ .description }}">
-  <meta property="og:image" content="{{ .image }}">
-  <meta name="twitter:card" content="summary_large_image">
-  {{ end }}
   <meta name="msapplication-TileColor" content="#222222">
   <meta name="msapplication-TileImage" content="{{ .Site.BaseURL }}images/icons/icon-144.png">
   <link rel="manifest" href="{{ .Site.BaseURL }}manifest.json">
@@ -58,6 +51,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap">
   <link rel="preload" as="style" href="{{ $styleURL }}" crossorigin="anonymous">
   <link rel="stylesheet" href="{{ $styleURL }}" crossorigin="anonymous">
+  {{ partial "scripts/analytics-js.html" . }}
   {{ if or .IsHome (in (slice "work" "resume" "about" "contact") .Section) }}{{ partial "webmcp.html" . }}{{ end }}
 </head>
 <body{{ with .Params.bodyClass }} class="{{ . }}"{{ end }}>

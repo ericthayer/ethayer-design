@@ -1,6 +1,6 @@
 {{ partial "1_elements/head.html" . }}
 <header id="site-header" class="site-header {{ site.Home.Params.headerStyle }}" role="banner">
-  {{ partial "2_components/menus/demo-menu.html" . }}
+  {{ partial "2_components/menus/main-menu.html" . }}
 </header>
 {{ $r := site.Data.resume }}
 <main id="main" class="main-content" role="main">
@@ -8,6 +8,7 @@
     <header class="resume__head">
       <h1 id="resume-name" class="resume__name">{{ $r.name }}</h1>
       <p class="resume__title">{{ $r.title }} · {{ $r.location }}</p>
+      {{ partial "2_components/availability.html" . }}
       <ul class="resume__contact" aria-label="Contact and profiles">
         <li><a href="mailto:{{ $r.email }}">{{ $r.email }}</a></li>
         {{ range $r.links }}<li{{ if .printOnly }} class="resume__print-only"{{ end }}><a href="{{ .href }}"><span class="resume__contact-label">{{ .label }}</span> <span class="resume__contact-url">{{ .display }}</span></a></li>{{ end }}
