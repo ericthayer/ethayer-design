@@ -1,0 +1,7 @@
+{{/* Off until params.analytics.websiteId is set in config.toml.
+     exclude-search and exclude-hash matter: Drift Patrol victory links carry the
+     player's name after the #. Events: static/js/analytics/main.js. */}}
+{{ with site.Params.analytics }}{{ if .websiteid }}
+<script defer src="{{ .script }}" data-website-id="{{ .websiteid }}" data-domains="{{ .domains }}" data-do-not-track="true" data-exclude-search="true" data-exclude-hash="true"></script>
+<script type="module" src="{{ "js/analytics/main.js" | relURL }}"></script>
+{{ end }}{{ end }}
