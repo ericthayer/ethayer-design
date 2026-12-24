@@ -1,53 +1,42 @@
-# Photos in the banner at the end of the Contact page, in order.
+# Personal photos, shown as postcards above the form on the Contact page, in order.
 #
 # To add one, put the picture in static/images/life/ and add a [[photos]] entry.
-# Five to ten works well. To swap a picture, give the new file a new name:
-# returning visitors keep the old one at the old address.
-#   image    path from the site root. About 1600px wide, 3:2, .webp or .jpg.
-#            Other shapes are cropped to 3:2 around the middle, and the banner
-#            trims about 5% more from each edge, so keep faces clear of it.
-#   title    a word or two, shown above the picture
-#   caption  one short sentence, shown under it
+# Two to four; only the first four show. To swap a picture, give the new file a
+# new name: returning visitors keep the old one at the old address.
+#   image    path from the site root. About 1200px wide, 3:2, .webp or .jpg.
+#            Other shapes are cropped to 3:2 around the middle, and a stamp
+#            covers the top right corner, so keep faces clear of it.
+#            Remove location data first: exiftool -all= photo.jpg
+#   title    a place or a few words, in bold under the picture
+#   caption  one short sentence, under the title
 #   alt      what the picture shows, for people who can't see it
 #
-# These six are placeholders until the real photos and descriptions arrive.
-# `draft = true` hides the banner everywhere, `npm run dev` included. Delete
-# that line to bring it back.
-draft = true
+# To hide the section, add `draft = true` on its own line above the heading:
+# the built site leaves it out and `npm run dev` still shows it. Run
+# `npm run build` after any change here.
 heading = "A Little About Me"
+intro = "A few postcards from outside of work."
 
 [[photos]]
-image = "/images/life/placeholder-1.svg"
-title = "Photo One"
-caption = "A sentence about this photo goes here."
-alt = "Placeholder"
+image = "/images/life/chatfield.webp"
+title = "Chatfield State Park"
+caption = "Close to home. I also keep going back to Lake Blanche in Minnesota."
+alt = "Holding up a freshly caught fish on a boat, smiling in sunglasses and a San Francisco Giants cap, with calm water and a green shoreline behind."
 
 [[photos]]
-image = "/images/life/placeholder-2.svg"
-title = "Photo Two"
-caption = "A sentence about this photo goes here."
-alt = "Placeholder"
+image = "/images/life/pizza-salsa-macha.webp"
+title = "Pizza and Salsa Macha"
+caption = "What I make when I’m away from the screen."
+alt = "Two photos side by side: a pizza with tomato, salami and parsley on a wooden board, and a spoonful of dark, nutty salsa macha over its jar."
 
 [[photos]]
-image = "/images/life/placeholder-3.svg"
-title = "Photo Three"
-caption = "A sentence about this photo goes here."
-alt = "Placeholder"
+image = "/images/life/balloon-crew.webp"
+title = "FreeSun Hot Air Balloon Crew"
+caption = "Some of the people I spend my time with."
+alt = "The crew standing around a wicker balloon basket in a field, with a gray balloon filling overhead, a yellow one behind it and fall trees in the distance."
 
 [[photos]]
-image = "/images/life/placeholder-4.svg"
-title = "Photo Four"
-caption = "A sentence about this photo goes here."
-alt = "Placeholder"
-
-[[photos]]
-image = "/images/life/placeholder-5.svg"
-title = "Photo Five"
-caption = "A sentence about this photo goes here."
-alt = "Placeholder"
-
-[[photos]]
-image = "/images/life/placeholder-6.svg"
-title = "Photo Six"
-caption = "A sentence about this photo goes here."
-alt = "Placeholder"
+image = "/images/life/coaster-pile.webp"
+title = "Drink Coasters"
+caption = "I collect them. Here’s part of the pile."
+alt = "Dozens of overlapping brewery coasters, including Earth Rider, Ursa Minor, Spilled Grain, Bad Weather and Up the Wooden Hill."
