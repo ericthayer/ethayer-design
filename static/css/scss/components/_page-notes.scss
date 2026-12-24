@@ -1,5 +1,5 @@
 // Small one-line notes: availability (Contact, Resume) and the draft label
-// (previews only).
+// (previews only). Also the one-message pages (message-page.html).
 
 .availability { margin: 0 0 1em; }
 
@@ -21,7 +21,7 @@
   vertical-align: middle;
 }
 
-// Thank You: the buttons follow the text, which centers from 992px up.
-.site-header.full-screen .about-page__actions {
+// Thank You, 404 and Work in Progress: the home intro with buttons under it.
+.message-page .button-group {
   @media (min-width: $break-992) { justify-content: center; }
 }

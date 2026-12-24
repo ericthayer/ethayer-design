@@ -1,6 +1,9 @@
 {{/* The contact form, drawn as a postcard: a message on ruled lines, then who it
      is from. The postmark lands on the stamp once the name and email are filled
-     in (form:valid in _postcard.scss). Netlify reads the field names. */}}
+     in (form:valid in _postcard.scss). Netlify reads the field names.
+     Rules are native attributes: a name needs a character that isn't a space, an
+     email needs a dot after the @, a phone needs 7 digits in any format.
+     js/form-errors adds the screen reader side. */}}
 <section id="contact" class="inquiry" aria-labelledby="inquiry-heading">
   <div class="inquiry-intro">
     <h2 id="inquiry-heading">{{ .Params.contactHeading }}</h2>
@@ -10,7 +13,7 @@
     </div>
   </div>
   <div class="postcard">
-    <form id="contact-form" class="inquiry-form is-open" name="contact" method="post" action="/thank-you/" netlify-honeypot="bot-field" netlify aria-labelledby="inquiry-heading">
+    <form id="contact-form" class="inquiry-form is-open" name="contact" method="post" action="/thank-you/" netlify-honeypot="bot-field" netlify data-form-errors aria-labelledby="inquiry-heading">
       <div class="postcard__postage" aria-hidden="true">
         <p class="postcard__to">Eric Thayer<br>Denver, CO</p>
         <svg class="postcard__stamp" viewBox="0 0 100 120" width="100" height="120" focusable="false">
@@ -39,17 +42,18 @@
       <div class="postcard__from">
         <div>
           <label for="Name">Your name</label>
-          <input id="Name" name="Name" type="text" autocomplete="name" aria-describedby="Name-error" required>
+          <input id="Name" name="Name" type="text" autocomplete="name" pattern=".*\S.*" enterkeyhint="next" required>
           <span id="Name-error" class="postcard__error">Enter your name.</span>
         </div>
         <div>
           <label for="Email">Email address</label>
-          <input id="Email" name="Email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="Email-error" required>
+          <input id="Email" name="Email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" enterkeyhint="next" required>
           <span id="Email-error" class="postcard__error">Enter an email address, like name@example.com.</span>
         </div>
         <div>
           <label for="Phone">Phone <span>(optional)</span></label>
-          <input id="Phone" name="Phone" type="tel" autocomplete="tel">
+          <input id="Phone" name="Phone" type="tel" autocomplete="tel" pattern="(?:\D*\d){7,}\D*" enterkeyhint="send">
+          <span id="Phone-error" class="postcard__error">Enter a full phone number, or leave this blank.</span>
         </div>
         <p hidden><label>Leave this blank <input name="bot-field" autocomplete="off" tabindex="-1"></label></p>
         <button class="btn btn--lg" type="submit">Send Message</button>
@@ -57,3 +61,4 @@
     </form>
   </div>
 </section>
+<script type="module" src="{{ "js/form-errors/main.js" | relURL }}"></script>

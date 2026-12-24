@@ -54,7 +54,7 @@
 .main-menu .menu-toggle::-webkit-details-marker { display:none }
 @media(max-width:47.999em) {
   :root { --header-logo-width:12.9em } /* the 11em logo, 10% smaller, plus its 3em of padding */
-  :is(.main-menu:has(site-menu), body:has(.resume) .main-menu, .full-screen .main-menu) .site-title { flex:0 1 var(--header-logo-width); padding-block:1em }
+  :is(.main-menu:has(site-menu), body:has(.resume) .main-menu) .site-title { flex:0 1 var(--header-logo-width); padding-block:1em }
 }
 
 .main-menu .menu-toggle__label {
@@ -144,7 +144,7 @@
   color:#47545b; font-size:clamp(.9375rem,.825rem + .3vw,1.125rem); font-weight:550;
   margin:0 auto 1.25rem; text-wrap:balance;
 }
-.home-intro #work {
+.home-intro :is(#work, h1) {
   font:700 clamp(2.4375rem,1.15rem + 4.37vw,5.4375rem)/1.04 var(--font-sans);
   letter-spacing:-.035em; max-width:24ch; margin:0 auto 1.5rem; text-wrap:balance;
 }
@@ -165,7 +165,7 @@
 .home-intro .game-word:is(:hover,:focus-visible)::after { clip-path:inset(0) }
 .home-intro .game-word:focus-visible { outline:3px solid var(--color-focus); outline-offset:.06em }
 @media (max-width: 61.99em) {
-  .home-intro :is(.home-role, #work, .home-intro__text) { margin-inline: 0; }
+  .home-intro :is(.home-role, #work, h1, .home-intro__text) { margin-inline: 0; }
 }
 .home-intro .home-resume { display:inline-block; font-weight:600; text-underline-offset:.2em; margin-bottom:2rem }
 

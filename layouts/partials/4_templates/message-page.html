@@ -1,0 +1,26 @@
+{{/* A page that is one short message, in the home page's header, type and footer:
+     Thank You, 404 and Work in Progress. Context is a dict:
+       page     the page
+       kicker   small line above the heading (optional)
+       heading
+       text     may hold HTML
+       actions  slice of dicts: label, url. The first is the primary button. */}}
+{{ partial "1_elements/head.html" .page }}
+<header id="site-header" class="site-header {{ site.Home.Params.headerStyle }}" role="banner">
+  {{ partial "2_components/menus/main-menu.html" .page }}
+</header>
+<main id="main" class="main-content" role="main">
+  <section class="home-intro message-page hero-pattern pattern-signal">
+    <div class="container md-align-center">
+      {{ with .kicker }}<p class="home-role">{{ . }}</p>{{ end }}
+      <h1>{{ .heading }}</h1>
+      <p class="subtitle home-intro__text">{{ .text | safeHTML }}</p>
+      <nav class="button-group" aria-label="Next steps">
+        {{ range $i, $action := .actions }}
+        <a class="btn{{ if $i }} btn--secondary{{ end }}" href="{{ $action.url | relURL }}">{{ $action.label }}</a>
+        {{ end }}
+      </nav>
+    </div>
+  </section>
+</main>
+{{ partial "4_templates/footer.html" .page }}

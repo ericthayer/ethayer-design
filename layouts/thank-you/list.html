@@ -1,6 +1,7 @@
-{{ partial "1_elements/head.html" . }}
-<header id="site-header" class="site-header {{ .Params.headerStyle }}" role="banner">
-  {{ partial "2_components/menus/demo-menu.html" . }}
-  {{ partial "2_components/headlines/thank-you-headline.html" . }}
-  {{ partial "4_templates/footer.html" . }}
-</header>
+{{ partial "4_templates/message-page.html" (dict
+  "page" .
+  "heading" .Params.headline
+  "text" .Params.subtitle
+  "actions" (slice
+    (dict "label" "See My Case Studies" "url" "work/")
+    (dict "label" "View My Resume" "url" "resume/"))) }}

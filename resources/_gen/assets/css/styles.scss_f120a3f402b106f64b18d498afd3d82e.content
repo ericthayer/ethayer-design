@@ -3995,52 +3995,6 @@ dialog.credits {
     transform: translateY(calc(-100% - var(--intro-wave)));
     visibility: hidden; } }
 
-#site-header.full-screen:has(> .site-footer) {
-  grid-template-rows: auto 1fr auto;
-  height: auto;
-  min-height: 100vh;
-  min-height: 100svh; }
-  #site-header.full-screen:has(> .site-footer) .main-menu {
-    flex-flow: row nowrap;
-    justify-content: space-between; }
-  @media (max-width: 47.99em) {
-    #site-header.full-screen:has(> .site-footer) .nav-main :is(ul, li) {
-      height: 100%;
-      margin-block: 0; }
-    #site-header.full-screen:has(> .site-footer) .nav-main a {
-      align-items: center;
-      display: flex;
-      height: 100%;
-      min-height: 3rem;
-      padding-block: 0; } }
-  #site-header.full-screen:has(> .site-footer) > .site-footer {
-    background: none;
-    box-shadow: none;
-    color: var(--color-white); }
-    #site-header.full-screen:has(> .site-footer) > .site-footer::before {
-      content: none; }
-  #site-header.full-screen:has(> .site-footer).gradient-change > .site-footer {
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.32) 45%); }
-  @media (max-width: 61.99em) {
-    #site-header.full-screen:has(> .site-footer) .banner-headline .subtitle {
-      text-align: left !important; } }
-html:has(.full-screen > .site-footer),
-body:has(.full-screen > .site-footer) {
-  background: var(--color-surface-dark); }
-
-#site-header .display-404 {
-  color: var(--color-white);
-  font: 800 clamp(5.25rem, min(34.5vw, 31.5vh), 18rem)/0.8 var(--font-sans);
-  letter-spacing: -.05em;
-  margin: 0 0 clamp(1.25rem, 4vw, 2.5rem) -0.04em;
-  text-shadow: none; }
-
-#site-header:has(.display-404) .banner-headline {
-  padding-block: 4.5rem 1rem; }
-
-#site-header:has(.display-404) .banner-headline .container {
-  padding-block: 0; }
-
 .case-study__grid {
   display: grid;
   gap: 2.375em 2em; }
@@ -4452,7 +4406,7 @@ body:has(.full-screen > .site-footer) {
   vertical-align: middle; }
 
 @media (min-width: 62em) {
-  .site-header.full-screen .about-page__actions {
+  .message-page .button-group {
     justify-content: center; } }
 
 @media (min-width: 42em) {
@@ -5940,6 +5894,11 @@ body:has(.contact-portrait) {
     border-bottom-color: var(--color-forest-700); }
   .inquiry-form :is(input, textarea):user-invalid {
     border-bottom: 3px solid var(--color-danger); }
+
+.inquiry-form input:autofill {
+  --filled: #E6F2EA;
+  box-shadow: inset 0 -2px 0 #2E7D4F, inset 0 0 0 100vmax var(--filled), -0.5rem 0 0 var(--filled), 0.5rem 0 0 var(--filled);
+  -webkit-text-fill-color: #17251E; }
 
 .inquiry-form textarea {
   --rule: 2.5rem;
