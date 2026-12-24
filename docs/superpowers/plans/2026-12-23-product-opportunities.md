@@ -10,7 +10,7 @@ An item is here only if it helps a hiring manager decide, or removes work or ris
 |---|---|
 | U1, U2, U4, U5, U7, U8 | Built |
 | U3 | Built, and off by Eric's choice (`data/availability.toml` is empty) |
-| U6 | First layout rejected; new directions in review. The Home and Work grids are unchanged until one is approved |
+| U6 | Done on Home: a poster lead with a bento grid under it, chosen in `data/featured.toml`. The Work grid is unchanged |
 | A1 | Built and off until `params.analytics.websiteId` is set in `config.toml` |
 | A2, A3, A4, A5 | Built. A2 and A5 still need a real Netlify deploy preview to confirm |
 | A6 | Dropped: there is one editor |

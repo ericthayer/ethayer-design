@@ -1,19 +1,17 @@
-{{/* Recent Work: data-driven from content/work/*.md, ordered by weight. */}}
-{{ $projects := partial "work-set.html" "recent" }}
-{{ with $projects }}
+{{/* Home: five featured posters, then a bento grid of more
+     projects. Both are chosen in data/featured.toml. */}}
 <section class="recent-work pt-2 pb-4" aria-labelledby="recent-work-title">
   <div class="container-xl">
     <header class="recent-work__header">
-      <h2 id="recent-work-title" class="h3 mb-0">Recent Work</h2>
+      <h2 id="recent-work-title" class="h3 mb-0">Featured Work</h2>
     </header>
-    <div class="project-grid">
-      {{ range .ByWeight }}
+    <div class="project-grid project-grid--lead">
+      {{ range site.Data.featured.lead }}{{ with site.GetPage . }}
         {{ partial "2_components/project-card.html" . }}
-      {{ end }}
-    </div>
-    <div class="recent-work__more button-group">
-      <a class="btn btn--lg" href="{{ "work/" | relURL }}">All Case Studies</a>
+      {{ else }}
+        {{ errorf "data/featured.toml: no page at %s" . }}
+      {{ end }}{{ end }}
     </div>
   </div>
 </section>
-{{ end }}
+{{ partial "3_modules/project-bento.html" . }}

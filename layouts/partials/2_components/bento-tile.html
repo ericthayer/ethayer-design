@@ -1,0 +1,20 @@
+{{/* One bento tile: a real screen, or the project's poster art, over a name bar.
+     Context: dict "page" a project page, "shape" phone|large|wide|square, "shot" an image path,
+     "rest" "bottom" to start a tall shot at its foot,
+     "paper" and "ink" to replace the poster's name bar colors on hover. */}}
+{{ $name := .page.File.ContentBaseName }}
+{{ $id := printf "tile-%s" ($name | urlize) }}
+{{ $print := index site.Data.posters $name }}
+<article class="bento-tile bento-tile--{{ .shape }}{{ with .rest }} bento-tile--rest-{{ . }}{{ end }}" style="--paper: {{ .paper | default $print.paper | safeCSS }}; --ink: {{ .ink | default $print.ink | safeCSS }}; --px: {{ $print.x | safeCSS }}; --py: {{ $print.y | safeCSS }}" aria-labelledby="{{ $id }}">
+  <div class="bento-tile__media" aria-hidden="true">
+    {{ with .shot }}
+      <img class="bento-tile__shot" src="{{ . }}" alt=""{{ if not (strings.HasSuffix . ".svg") }}{{ with imageConfig (printf "static%s" .) }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ end }} loading="lazy" decoding="async">
+    {{ else }}
+      <span class="bento-tile__print print-{{ $print.sheet }}"></span>
+    {{ end }}
+  </div>
+  <div class="bento-tile__bar">
+    <h3 class="bento-tile__name" id="{{ $id }}"><a class="bento-tile__link" href="{{ .page.RelPermalink }}">{{ .page.Params.headline }}</a></h3>
+    <p class="bento-tile__tagline">{{ .page.Params.tagline }}</p>
+  </div>
+</article>
