@@ -1,53 +1,43 @@
-# Photos in the banner at the end of the Contact page, in order.
+# Personal photos, shown as postcards above the form on the Contact page, in order.
 #
 # To add one, put the picture in static/images/life/ and add a [[photos]] entry.
-# Five to ten works well. To swap a picture, give the new file a new name:
-# returning visitors keep the old one at the old address.
-#   image    path from the site root. About 1600px wide, 3:2, .webp or .jpg.
-#            Other shapes are cropped to 3:2 around the middle, and the banner
-#            trims about 5% more from each edge, so keep faces clear of it.
-#   title    a word or two, shown above the picture
-#   caption  one short sentence, shown under it
+# Two to four; only the first four show. To swap a picture, give the new file a
+# new name: returning visitors keep the old one at the old address.
+#   image    path from the site root. About 1200px wide, 3:2, .webp or .jpg.
+#            Other shapes are cropped to 3:2 around the middle, and a stamp
+#            covers the top right corner, so keep faces clear of it.
+#            Remove location data first: exiftool -all= photo.jpg
+#   title    a place or a few words, in bold under the picture
+#   caption  one short sentence, under the title
 #   alt      what the picture shows, for people who can't see it
 #
-# These six are placeholders until the real photos and descriptions arrive.
-# `draft = true` hides the banner everywhere, `npm run dev` included. Delete
-# that line to bring it back.
+# These four are placeholders until the real photos and descriptions arrive.
+# `draft = true` keeps them off the built site; `npm run dev` still shows them.
+# Delete that line, then run `npm run build`, to publish them.
 draft = true
 heading = "A Little About Me"
+intro = "A few postcards from outside of work."
 
 [[photos]]
 image = "/images/life/placeholder-1.svg"
-title = "Photo One"
-caption = "A sentence about this photo goes here."
+title = "A Place"
+caption = "Placeholder: somewhere you keep going back to."
 alt = "Placeholder"
 
 [[photos]]
 image = "/images/life/placeholder-2.svg"
-title = "Photo Two"
-caption = "A sentence about this photo goes here."
+title = "Something I Make"
+caption = "Placeholder: a thing you make away from the screen."
 alt = "Placeholder"
 
 [[photos]]
 image = "/images/life/placeholder-3.svg"
-title = "Photo Three"
-caption = "A sentence about this photo goes here."
+title = "Good Company"
+caption = "Placeholder: who or what you spend time with."
 alt = "Placeholder"
 
 [[photos]]
 image = "/images/life/placeholder-4.svg"
-title = "Photo Four"
-caption = "A sentence about this photo goes here."
-alt = "Placeholder"
-
-[[photos]]
-image = "/images/life/placeholder-5.svg"
-title = "Photo Five"
-caption = "A sentence about this photo goes here."
-alt = "Placeholder"
-
-[[photos]]
-image = "/images/life/placeholder-6.svg"
-title = "Photo Six"
-caption = "A sentence about this photo goes here."
+title = "Slightly Odd"
+caption = "Placeholder: a collection, an obsession or a bad habit."
 alt = "Placeholder"

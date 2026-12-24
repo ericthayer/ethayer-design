@@ -1,12 +1,12 @@
 {{ partial "4_templates/header.html" . }}
 {{ partial "2_components/headlines/headline.html" . }}
 </header>
-<!-- Main: my photo over the hero's edge, what I'm looking for, the contact form, then personal photos (data/life.toml), hidden while that file says draft. -->
+<!-- Main: my photo over the hero's edge, what I'm looking for, personal photos as postcards (data/life.toml; only in `npm run dev` while that file says draft), then the contact form. -->
 <main id="main" class="main-content" role="main">
   <img class="contact-portrait" src="/images/eric-thayer.webp" width="399" height="399" alt="Eric Thayer">
   {{ .Content }}
+  {{ partial "3_modules/postcards.html" . }}
   {{ partial "3_modules/contact-inquiry.html" . }}
-  {{ partial "3_modules/photo-arc.html" . }}
 </main>
 {{ partial "1_elements/wip-icon.html" . }}
 {{ partial "4_templates/footer.html" . }}
