@@ -84,7 +84,7 @@
    panel's wave mask trims both. Each drawing is cropped for the bottom-left
    corner: its left and bottom run off the edge, its top and right are complete.
    preserveAspectRatio="xMinYMax meet" keeps it in the corner, unstretched.
-   The SVG strokes repeat each project's `color` from its front matter. Don't
+   The SVG strokes are a darker shade of each project's `color`. Don't
    tint them with a mask over a solid fill: when a browser gets that mask wrong
    (Safari does), the fill covers the panel and the text is unreadable.
    Shown from 992px, where the title's column has room for it. */
@@ -130,7 +130,14 @@
     row-gap:0;
     --art-height:min(21cqi,13rem);
     --art-center:11%;
+    /* Pale project colours get a darker ink so the art shows on white. */
+    --art-ink:var(--accent);
   }
+  @supports (color:oklch(from red l c h)) {
+    .case-study__intro { --art-ink:oklch(from var(--accent) min(l,.56) c h) }
+  }
+  /* These facts are short, so the row needs its own room for the art. */
+  .media-demo .case-study__intro { display:grid; grid-template-rows:auto calc(var(--art-height) + 2rem) }
   .case-study__intro::before,
   .case-study__intro::after {
     content:"";
@@ -141,7 +148,7 @@
     pointer-events:none;
   }
   .case-study__intro::before {
-    --line:color-mix(in srgb,var(--accent) 12%,transparent);
+    --line:color-mix(in srgb,var(--art-ink) var(--line-strength,12%),transparent);
     --cell:clamp(2rem,4cqi,3rem);
     width:160%;
     height:min(150%,calc(var(--art-height) * 1.55));
@@ -149,18 +156,20 @@
     background:
       linear-gradient(90deg,var(--line) 1px,transparent 1px) center / var(--cell) var(--cell),
       linear-gradient(var(--line) 1px,transparent 1px) center / var(--cell) var(--cell),
-      color-mix(in srgb,var(--accent) 6%,transparent);
+      color-mix(in srgb,var(--art-ink) 6%,transparent);
     mask-image:radial-gradient(ellipse closest-side,black 8%,transparent);
   }
   .case-study__intro::after {
     bottom:0;
     height:min(100%,var(--art-height));
     aspect-ratio:3.5;
-    background:var(--accent);
+    background:var(--art-ink);
     opacity:.42;
     mask:var(--project-art,linear-gradient(transparent,transparent)) center / contain no-repeat;
   }
 }
+/* No drawing on these pages: the grid is the art, so its lines are stronger. */
+body:has(> #site-header:not(.hero-pattern)) { --line-strength:32% }
 body:has(> #site-header.pattern-audit) { --project-art:url(/images/hero-art/audit.svg) }
 body:has(> #site-header.pattern-orbit) { --project-art:url(/images/hero-art/orbit.svg) }
 body:has(> #site-header.pattern-fields) { --project-art:url(/images/hero-art/fields.svg) }
@@ -169,6 +178,7 @@ body:has(> #site-header.pattern-calendar) { --project-art:url(/images/hero-art/c
 body:has(> #site-header.pattern-modules) { --project-art:url(/images/hero-art/modules.svg) }
 body:has(> #site-header.pattern-signal) { --project-art:url(/images/hero-art/signal.svg) }
 body:has(> #site-header.pattern-frames) { --project-art:url(/images/hero-art/frames.svg) }
+.media-demo { --project-art:url(/images/hero-art/frames-full.svg) } /* whole frames, nothing cut off */
 body:has(> #site-header.pattern-swatches) { --project-art:url(/images/hero-art/swatches.svg) }
 body:has(> #site-header.pattern-board) { --project-art:url(/images/hero-art/board.svg) }
 body:has(> #site-header.pattern-tides) { --project-art:url(/images/hero-art/tides.svg) }

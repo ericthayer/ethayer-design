@@ -290,6 +290,7 @@
   --color-yellow-100: #FFE9B0;
   --color-yellow-400: #F8B800;
   --color-amber-500: #E0A100;
+  --color-forest-100: #D5E6DC;
   --color-forest-700: #195E43;
   --color-forest-900: #182820;
   --color-red-700: #A42729;
@@ -313,7 +314,7 @@
   --color-surface-sunken: var(--color-gray-100);
   --color-surface-tint: var(--color-violet-50);
   /* About quote */
-  --color-surface-warm: var(--color-yellow-100);
+  --color-surface-form: var(--color-forest-100);
   /* Contact form */
   --color-surface-dark: var(--color-navy-900);
   /* menu panel, ticker, photo banner */
@@ -5249,12 +5250,23 @@ body:has(.full-screen > .site-footer) {
 @media (min-width: 62em) {
   .about-page__strengths {
     display: grid;
-    gap: 2rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    gap: 0 2rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 1.24rem; }
   .about-page__strengths > .about-page__strength {
     border-top: 1px solid var(--color-border);
+    display: grid;
+    font-size: .9rem;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
     margin: 0;
-    padding-top: 1.25em; } }
+    padding-top: 1.25em; }
+    .about-page__strengths > .about-page__strength h3 {
+      font-size: 1.1rem; }
+    .about-page__strengths > .about-page__strength p {
+      font-size: inherit; }
+    .about-page__strengths > .about-page__strength a {
+      justify-self: start; } }
 
 .about-page__strength h3 {
   margin: 0 0 .35em; }
