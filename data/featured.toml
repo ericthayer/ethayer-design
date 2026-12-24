@@ -1,0 +1,59 @@
+# Projects on the home page, in order. Each is a page under content/.
+
+# The poster cards: the first is double size, then four beside it.
+lead = ["/work/cobank-ds", "/work/univia", "/work/motion-ui", "/work/agentic-orchestrator", "/work/dmns-redesign"]
+
+# The bento grid under them. The shapes fit together in this order, so swap a
+# project for one of the same shape:
+#   phone  narrow and tall   screenshot 390 × 780, or taller to scroll on hover
+#   large  double size       screenshot about 900 × 970
+#   wide   two columns       screenshot about 1240 × 645
+#   square one column        screenshot about 600 × 650, or leave shot out for the poster art
+# The name bar covers about the bottom fifth of a wide or square one.
+
+[[bento]]
+page = "/work/slack-water"
+shape = "phone"
+shot = "/images/bento/slack-water.webp"
+paper = "#f07f96" # its tide marker; the poster color is too close to the bar
+ink = "#14161b"
+
+[[bento]]
+page = "/work/advent-2026"
+shape = "phone"
+shot = "/images/bento/advent-tower.webp"
+rest = "bottom" # starts at the foot of the tower; hover climbs it
+paper = "#a9c79f" # name bar color on hover, in place of the poster's
+ink = "#14161b"
+
+[[bento]]
+page = "/work/slab16"
+shape = "large"
+shot = "/images/bento/slab16.webp"
+paper = "#4aa8e0" # its blue keys; the poster color is near black
+ink = "#14161b"
+
+[[bento]]
+page = "/work/claude-ledger"
+shape = "square"
+shot = "/images/bento/claude-ledger.webp"
+
+[[bento]]
+page = "/clients/flowdex"
+shape = "wide"
+shot = "/images/bento/flowdex-course.webp"
+
+[[bento]]
+page = "/clients/top-heavy-tees"
+shape = "phone"
+shot = "/images/bento/top-heavy-tees.webp"
+
+[[bento]]
+page = "/work/frontend-academy"
+shape = "square"
+shot = "/images/bento/frontend-academy.webp"
+
+[[bento]]
+page = "/work/token-map"
+shape = "wide"
+shot = "/images/bento/token-map-dark.webp"

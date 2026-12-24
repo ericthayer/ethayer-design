@@ -1,0 +1,21 @@
+{{/* Home: more projects under the posters, in tiles of mixed shapes.
+     Chosen in data/featured.toml. */}}
+{{ with site.Data.featured.bento }}
+<section class="explore" aria-labelledby="explore-title">
+  <div class="container-xl">
+    <header class="recent-work__header">
+      <h2 id="explore-title" class="h3 mb-0">More to Explore</h2>
+    </header>
+    <div class="bento"><div class="bento__grid">
+      {{ range . }}{{ $tile := . }}{{ with site.GetPage .page }}
+        {{ partial "2_components/bento-tile.html" (dict "page" . "shape" $tile.shape "shot" $tile.shot "rest" $tile.rest "paper" $tile.paper "ink" $tile.ink) }}
+      {{ else }}
+        {{ errorf "data/featured.toml: no page at %s" $tile.page }}
+      {{ end }}{{ end }}
+    </div></div>
+    <div class="recent-work__more button-group">
+      <a class="btn btn--lg" href="{{ "work/" | relURL }}">All Case Studies</a>
+    </div>
+  </div>
+</section>
+{{ end }}

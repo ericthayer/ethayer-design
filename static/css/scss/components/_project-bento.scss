@@ -1,0 +1,144 @@
+// Home: the featured poster grid, and the bento grid of real screens under it.
+
+.project-grid--lead {
+  @media (min-width: 42em) {
+    > :first-child { grid-column: span 2; }
+  }
+  // Tablets: a wide lead, so it doesn't fill the whole screen.
+  @media (max-width: 66.99em) { grid-auto-rows: auto; }
+  @media (min-width: 42em) and (max-width: 66.99em) {
+    > .project-card:first-child::before { padding-top: 76%; }
+  }
+  @media (min-width: 67em) {
+    &:not(.project-grid--tools) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    > :first-child { grid-row: span 2; }
+  }
+  > :first-child .project-card__details { grid-template-rows: 1fr; }
+  > :first-child .project-card__tags { display: none; }
+}
+
+.explore { padding-block: #{"clamp(1.5rem, 3vw, 3rem) clamp(3rem, 6vw, 6rem)"}; }
+
+.bento {
+  container: bento / inline-size;
+
+  @media (min-width: 62em) { margin-inline: 1.5em; }
+}
+
+// Row height comes from the column width, so a phone tile always shows a
+// 1:2 phone screen above its name bar.
+.bento__grid {
+  --cols: 2;
+  --bar: 3.25rem;
+  --gap: #{"clamp(.75rem, 1.7vw, 2rem)"};
+  --col: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  display: grid;
+  gap: var(--gap);
+  grid-auto-flow: dense;
+  grid-auto-rows: calc(var(--col) + (var(--bar) - var(--gap)) / 2);
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+}
+
+// Name bars are all see-through black, clear of the near-black buttons; a tile shows its own colors while it has the pointer or focus.
+.bento-tile {
+  --bar-paper: #{"rgb(12 12 12 / .8)"};
+  --bar-ink: var(--color-white);
+  color: var(--bar-ink);
+  container: tile / inline-size;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+
+  &:is(:hover, :focus-within) { --bar-paper: var(--paper); --bar-ink: var(--ink); }
+  &:focus-within { outline: 3px solid var(--color-surface-dark); outline-offset: 4px; }
+  &:is(:hover, :focus-within) .bento-tile__link { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
+}
+.bento-tile--phone { grid-row: span 2; }
+.bento-tile--wide { grid-column: span 2; }
+.bento-tile--large { grid-area: span 2 / span 2; }
+
+// The picture fills the tile, and the name bar lies over its foot.
+.bento-tile__media { background: var(--paper); grid-area: 1 / 1 / -1; container-type: size; overflow: hidden; position: relative; }
+.bento-tile__shot { display: block; height: 100%; max-width: none; object-fit: cover; object-position: top; width: 100%; }
+// A tall screenshot scrolls inside its tile on hover.
+.bento-tile--phone .bento-tile__shot { height: auto; min-height: 100%; }
+
+// Starts at the foot of the screenshot, and hover climbs it.
+.bento-tile--rest-bottom .bento-tile__shot { translate: 0 calc(100cqh - 100%); }
+
+.bento-tile__print {
+  aspect-ratio: 1;
+  background-position: var(--px) var(--py);
+  background-repeat: no-repeat;
+  background-size: calc(var(--cells) * 100%) auto;
+  display: block;
+  left: 0;
+  position: absolute;
+  scale: 1.03; // hides the edge of the next poster on the sheet
+  top: 0;
+  width: 100%;
+
+  &.print-series { --cells: 4; background-image: url(/images/posters/series.svg); }
+  &.print-collection { --cells: 4; background-image: url(/images/posters/collection.svg); }
+  &.print-studio { --cells: 2; background-image: url(/images/posters/studio.svg); }
+}
+
+.bento-tile__bar {
+  align-items: center;
+  background: var(--bar-paper);
+  display: flex;
+  gap: 1rem;
+  grid-area: 2 / 1;
+  justify-content: space-between;
+  min-height: var(--bar);
+  padding: .5rem .85rem;
+  z-index: 1; // not positioned: the link still covers the whole tile
+}
+.bento-tile__name {
+  color: inherit;
+  font-family: var(--font-sans); // Knockout is kept for the poster art
+  font-size: 1rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  margin: 0;
+}
+.bento-tile .bento-tile__link {
+  background: none;
+  box-shadow: none;
+  color: var(--bar-ink) !important;
+  text-decoration: none;
+
+  &::after { content: ""; inset: 0; position: absolute; }
+  &:focus { outline: none; } // the tile carries the outline
+}
+.bento-tile__tagline { color: inherit; display: none; font-size: 1rem; line-height: 1.3; margin: 0; text-align: right; }
+
+@container tile (min-width: 30em) {
+  .bento-tile__tagline { display: block; }
+}
+@container bento (min-width: 40em) {
+  .bento__grid { --bar: 3.75rem; }
+  .bento-tile__bar { padding-inline: 1.1rem; }
+  .bento-tile__name { font-size: 1.25rem; }
+}
+// Two columns: the first wide tile goes above the art tiles, so no gap opens beside them.
+@container bento (max-width: 47.99em) {
+  .bento-tile--wide:nth-child(5) { grid-row: 5; }
+}
+@container bento (min-width: 48em) {
+  .bento__grid { --cols: 4; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bento-tile__shot, .bento-tile__print { transition: scale .6s var(--ease-out), translate .6s var(--ease-out); }
+  .bento-tile__bar, .bento-tile .bento-tile__link, .bento-tile__tagline { transition: background-color .3s ease, color .3s ease; }
+  .bento-tile:not(.bento-tile--phone):is(:hover, :focus-within) :is(.bento-tile__shot, .bento-tile__print) { scale: 1.06; }
+  .bento-tile--phone:is(:hover, :focus-within) .bento-tile__shot { transition-duration: 2.4s; transition-timing-function: ease-in-out; translate: 0 calc(100cqh - 100%); }
+  .bento-tile--rest-bottom:is(:hover, :focus-within) .bento-tile__shot { translate: 0 0; }
+}
+@media (forced-colors: active) {
+  .bento-tile { border: 1px solid CanvasText; }
+}

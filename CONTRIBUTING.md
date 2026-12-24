@@ -88,6 +88,13 @@ the live site. Single story, process and gallery entries can be drafts too.
 - **Checks:** every pull request runs `npm test`. A weekly job opens an issue
   when a link to another site dies.
 
+## Home page projects
+
+`data/featured.toml` picks the projects on the home page: `lead` for the poster
+cards, and one `[[bento]]` entry per tile in the grid under them. The comments
+in that file give each tile shape and its screenshot size. Screenshots go in
+`static/images/bento/`. A path with no page stops the build.
+
 ## Design tokens
 
 Colors, type, spacing, radii, motion, wave edges and header sizes are CSS

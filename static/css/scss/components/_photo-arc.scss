@@ -145,6 +145,15 @@ button.photo-arc__button { // element + class: outranks normalize's `html [type=
   background: var(--color-surface-quotes);
   isolation: isolate;
 
+  // Large screens: the stage follows the card size (28vw is the least that fits
+  // its swell), and the text sits a little lower.
+  @media (min-width: 64em) {
+    --arc-stage: #{"clamp(21rem, min(60svh, 30vw), 500px)"};
+    padding-top: calc(#{"clamp(2rem, 4vw, 4rem)"} * 1.035);
+
+    .photo-arc__stage { margin-block: #{"min(.3vw, 5px) min(.75vw, 13px)"}; } // a tenth more room around the cards
+  }
+
   &::after { // faint speech bubbles behind the cards
     background: url(/images/patterns/speech-bubbles.svg) center / cover no-repeat;
     content: "";
