@@ -24,7 +24,7 @@
   margin: 1rem calc(-1 * var(--postcards-bleed)) 0; // out to the screen edges
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  padding: 1.5rem var(--postcards-bleed) 2.5rem; // room for the tilt and shadows
+  padding: 1.5rem var(--postcards-bleed) 2.5rem; // room for the tilted cards behind
   scroll-padding-inline: var(--postcards-bleed);
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
@@ -49,10 +49,23 @@
   }
 
   li {
+    isolation: isolate;
     margin: 0;
     padding: 0;
+    position: relative;
     rotate: var(--tilt);
     scroll-snap-align: start;
+
+    // A second card in the stamp's color, turned the other way.
+    &::before {
+      background: var(--stamp-sky, var(--color-yellow-400));
+      border-radius: var(--radius-md);
+      content: "";
+      inset: 0;
+      position: absolute;
+      rotate: calc(var(--tilt) * -2);
+      z-index: -1;
+    }
   }
 
   // Each card gets its own tilt and stamp.
@@ -63,8 +76,8 @@
 
   figure {
     background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
     border-radius: var(--radius-md);
-    box-shadow: 0 0 0 1px rgba(24, 40, 32, .06), 0 1.25em 2.25em -1.25em rgba(24, 40, 32, .45);
     box-sizing: border-box;
     height: 100%;
     margin: 0;
@@ -89,7 +102,6 @@
 }
 
 .postcards__stamp {
-  filter: drop-shadow(0 1px 2px rgba(24, 40, 32, .4));
   height: auto;
   position: absolute;
   right: .125rem;
@@ -100,6 +112,7 @@
 
 // The first card keeps the form's stamp colors.
 #postcards-stamp {
+  .stamp-paper { fill: var(--color-yellow-100); } // warm, so the edge shows on white without a shadow
   .stamp-sky { fill: var(--stamp-sky, var(--color-yellow-400)); }
   .stamp-sun { fill: var(--stamp-sun, var(--color-coral-500)); }
   .stamp-far { fill: var(--stamp-far, #2E7D4F); }
