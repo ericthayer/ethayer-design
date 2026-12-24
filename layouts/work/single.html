@@ -3,6 +3,7 @@
 </header>
 <link rel="stylesheet" href="/css/case-editorial.css">
 <main id="main" class="main-content" role="main">
+  {{ if .Draft }}<p class="container"><span class="draft-label">Draft</span> This page is not on the live site.</p>{{ end }}
   {{ partial "3_modules/case-study.html" . }}
 </main>
 {{ partial "4_templates/footer.html" . }}

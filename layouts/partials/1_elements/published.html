@@ -1,7 +1,8 @@
 {{/* Returns a front matter list without its drafts, so unfinished copy can be
-     reviewed under `npm run dev` but never reaches the published build. */}}
+     reviewed under `npm run dev` and on pull request previews (built with
+     --environment preview, see netlify.toml) but never reaches the live site. */}}
 {{ $published := slice }}
 {{ range . }}
-  {{ if or hugo.IsServer (not .draft) }}{{ $published = $published | append . }}{{ end }}
+  {{ if or hugo.IsServer (eq hugo.Environment "preview") (not .draft) }}{{ $published = $published | append . }}{{ end }}
 {{ end }}
 {{ return $published }}
