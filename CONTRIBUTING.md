@@ -78,6 +78,9 @@ the live site. Single story, process and gallery entries can be drafts too.
 
 - **Link previews:** each page uses its own `description` (or `summary`) and
   `image`. Pages without a picture use `static/images/share/default.png`.
+- **Résumé PDF:** a print of the Resume page. After changing `data/resume.toml`,
+  open `/resume/` in Chrome, print to PDF (Letter, background graphics on, headers
+  and footers off) and save it over `static/files/Eric-Thayer-Design-Engineer-Resume.pdf`.
 - **Availability:** `data/availability.toml` fills one line on Contact and Resume.
 - **Analytics:** off until `params.analytics.websiteId` is set in `config.toml`.
   Counts page views, résumé downloads, email clicks, sent contact forms and

@@ -5967,6 +5967,16 @@ body:has(.contact-portrait) {
       font-size: 8pt; }
     .resume-page .resume__section + .resume__section {
       margin-top: 1.4em; }
+    .resume-page .resume__label {
+      break-after: avoid; }
+    .resume-page .resume__side .resume__section + .resume__section {
+      margin-top: 1.1em; }
+    .resume-page .resume__degree {
+      line-height: 1.35;
+      margin-bottom: .6em; }
+    .resume-page .resume__side a {
+      color: inherit;
+      text-decoration: none; }
     .resume-page * {
       animation: none !important;
       box-shadow: none !important;
