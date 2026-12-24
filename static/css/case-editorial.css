@@ -46,6 +46,10 @@
 .case-study .case-study__pull-text { font-size:clamp(2rem,1.45rem + 2.25cqi,4.25rem); text-wrap:pretty }
 .case-study__detail { display:none }
 .case-study__detail img { object-fit:cover }
+@media (max-width:767.98px) {
+  /* Capped near the smaller picture's own width, so it stays sharp. */
+  .case-study__detail--phone { display:block; max-width:340px; margin-top:.875rem }
+}
 @media (min-width:992px) {
   .case-study .case-study__plate { align-items:start }
   .case-study__plate figcaption { align-self:stretch; display:flex; flex-direction:column; gap:1.1rem }
