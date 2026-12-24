@@ -11,33 +11,32 @@
 #   caption  one short sentence, under the title
 #   alt      what the picture shows, for people who can't see it
 #
-# These four are placeholders until the real photos and descriptions arrive.
-# `draft = true` keeps them off the built site; `npm run dev` still shows them.
-# Delete that line, then run `npm run build`, to publish them.
-draft = true
+# To hide the section, add `draft = true` on its own line above the heading:
+# the built site leaves it out and `npm run dev` still shows it. Run
+# `npm run build` after any change here.
 heading = "A Little About Me"
 intro = "A few postcards from outside of work."
 
 [[photos]]
-image = "/images/life/placeholder-1.svg"
-title = "A Place"
-caption = "Placeholder: somewhere you keep going back to."
-alt = "Placeholder"
+image = "/images/life/lake-blanche.webp"
+title = "Lake Blanche, Minnesota"
+caption = "The place I keep going back to."
+alt = "Holding up a freshly caught fish on a boat, smiling in sunglasses and a San Francisco Giants cap, with calm water and a green shoreline behind."
 
 [[photos]]
-image = "/images/life/placeholder-2.svg"
-title = "Something I Make"
-caption = "Placeholder: a thing you make away from the screen."
-alt = "Placeholder"
+image = "/images/life/pizza-salsa-macha.webp"
+title = "Pizza and Salsa Macha"
+caption = "What I make when I’m away from the screen."
+alt = "Two photos side by side: a pizza with tomato, salami and parsley on a wooden board, and a spoonful of dark, nutty salsa macha over its jar."
 
 [[photos]]
-image = "/images/life/placeholder-3.svg"
-title = "Good Company"
-caption = "Placeholder: who or what you spend time with."
-alt = "Placeholder"
+image = "/images/life/balloon-crew.webp"
+title = "FreeSun Hot Air Balloon Crew"
+caption = "Some of the people I spend my time with."
+alt = "The crew standing around a wicker balloon basket in a field, with a gray balloon filling overhead, a yellow one behind it and fall trees in the distance."
 
 [[photos]]
-image = "/images/life/placeholder-4.svg"
-title = "Slightly Odd"
-caption = "Placeholder: a collection, an obsession or a bad habit."
-alt = "Placeholder"
+image = "/images/life/coaster.webp"
+title = "Drink Coasters"
+caption = "I collect them. This one is from Locavore Beer Works in Littleton."
+alt = "Square black and orange coaster from Locavore Beer Works, Littleton, Colorado, with a rooster raising a beer on top of a weather vane."
