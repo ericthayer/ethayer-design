@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.5.1](https://github.com/ericthayer/ethayer-design/compare/v6.5.0...v6.5.1) (2026-12-24)
+
+
+### Bug fixes
+
+* contact band colour, project line art, and About and Motion Reel layout ([#34](https://github.com/ericthayer/ethayer-design/issues/34)) ([b50b303](https://github.com/ericthayer/ethayer-design/commit/b50b303ef268b5a3fab4fd6fe0601421b9c9b16d))
+
 ## [6.5.0](https://github.com/ericthayer/ethayer-design/compare/v6.4.0...v6.5.0) (2026-12-24)
 
 

@@ -8,7 +8,7 @@ assetDir = "static"
 [params]
   author = "Eric Thayer"
   description = "I'm a UI/UX designer and developer with a passion for building design systems and inclusive components with other like-minded people."
-  versionTag = "6.5.0" # x-release-please-version
+  versionTag = "6.5.1" # x-release-please-version
   repoURL = "https://github.com/ericthayer/ethayer-design"
   siteURL = "https://ethayer.design" # full addresses in share tags; baseURL stays "/" so previews link to themselves
   shareImage = "images/share/default.png" # for pages without a picture of their own; path inside static/
