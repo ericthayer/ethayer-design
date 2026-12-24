@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.5.0](https://github.com/ericthayer/ethayer-design/compare/v6.4.0...v6.5.0) (2026-12-24)
+
+
+### Features
+
+* hiring-manager and editing improvements, built on Netlify ([#30](https://github.com/ericthayer/ethayer-design/issues/30)) ([5fb6037](https://github.com/ericthayer/ethayer-design/commit/5fb603707e098972e7a9a03797837ec66cd8a239))
+* **home:** featured posters and a bento grid of real project screens ([#33](https://github.com/ericthayer/ethayer-design/issues/33)) ([5133fd7](https://github.com/ericthayer/ethayer-design/commit/5133fd7ebf7481a8344fe74403d9f03d90e8d12c))
+
 ## [6.4.0](https://github.com/ericthayer/ethayer-design/compare/v6.3.0...v6.4.0) (2026-12-24)
 
 
