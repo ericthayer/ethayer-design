@@ -41,7 +41,10 @@
   {{ $styleCSS := $styleSCSS | resources.ToCSS (dict "targetPath" "styles.css" "enableSourceMap" false) }}
   {{ $styleAutoprefixed := $styleCSS | resources.PostCSS }}
   {{ $styleMinified := $styleAutoprefixed | resources.Minify }}
-  {{ $style := resources.Get "css/styles.scss" | toCSS | postCSS | minify }}
+  {{/* Sass compiles only styles.scss and its partials. site.css is plain CSS,
+       added after it untouched, so Sass can never misread modern CSS there. */}}
+  {{ $sass := resources.Get "css/styles.scss" | toCSS }}
+  {{ $style := slice $sass (resources.Get "css/site.css") | resources.Concat "css/styles.css" | postCSS | minify }}
   {{/* The address changes whenever the styles do. Otherwise a browser can pair
        its saved stylesheet with newer markup and scripts. */}}
   {{ $styleURL := printf "%s?v=%s" $style.Permalink (substr (md5 $style.Content) 0 8) }}

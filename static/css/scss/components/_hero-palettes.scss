@@ -23,9 +23,13 @@
 .hero-brand-cobank        { @include hero-palette(#041D39, #1F6A94); }  // cobank.design navy + blue
 .hero-brand-healthscholars { @include hero-palette(#0A2F31, #237071); } // healthscholars.com teal
 
-// Original site gradient (home), blue on the left.
+// Original site gradient (home), blue on the left. The blue end is $blue (#29ABE2)
+// darkened in OKLCH (same hue and chroma, L .70 -> .55) to #007CB1: the white logo
+// sits on it, and white on the original blue was only 2.6:1. Now 4.65:1 or better
+// across the whole bar.
+$hero-original-blue: #007CB1;
 .hero-original {
   --hero-1: #{$purple};
-  --hero-2: #{$blue};
-  background: linear-gradient(90deg, $blue 0%, $purple 90%) !important;
+  --hero-2: #{$hero-original-blue};
+  background: linear-gradient(90deg, $hero-original-blue 0%, $purple 90%) !important;
 }

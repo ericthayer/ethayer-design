@@ -62,7 +62,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
   dates = "Dec 2023 – Present"
   bullets = [
     "Direct multi-framework design system strategy supporting React applications across enterprise software products.",
-    "Build and maintain a React/MUI component architecture serving 120+ cross-functional developers and designers.",
+    "Build and maintain a React/MUI component architecture serving 100+ cross-functional developers and 10 designers.",
     "Developed an agentic engineering loop with an MCP server and agent toolkit, reducing feature development time by 40%.",
     "Built a design token pipeline syncing Figma variables directly to JSON-based tokens, Material UI styles, and Storybook component libraries.",
     "Engineered an automated agentic spec and drift detection tool integrated into CI/CD pipelines, cutting drift-related release fixes by 33%.",

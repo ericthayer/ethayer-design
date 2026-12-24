@@ -9,8 +9,8 @@ An item is here only if it helps a hiring manager decide, or removes work or ris
 | Item | State |
 |---|---|
 | U1, U2, U4, U5, U7, U8 | Built |
-| U3 | Built and hidden until `data/availability.toml` is filled in |
-| U6 | Layout preview awaiting approval |
+| U3 | Built, and off by Eric's choice (`data/availability.toml` is empty) |
+| U6 | Rejected. The Home and Work grids stay as they are |
 | A1 | Built and off until `params.analytics.websiteId` is set in `config.toml` |
 | A2, A3, A4, A5 | Built. A2 and A5 still need a real Netlify deploy preview to confirm |
 | A6 | Dropped: there is one editor |

@@ -53,7 +53,17 @@ page in Netlify.
 
 Plain CSS, templates and content live-reload. Hugo doesn't recompile SCSS
 under `static/` in watch mode, so `npm run dev` restarts Hugo when an `.scss`
-file changes: refresh the browser once the restart finishes.
+file or `static/css/site.css` changes: refresh the browser once the restart
+finishes.
+
+## Where styles go
+
+- `static/css/scss/**`: Sass partials, imported by `static/css/styles.scss`
+  (imports only). Use them when you need Sass variables, mixins or `mix()`.
+- `static/css/site.css`: plain CSS, added after the compiled Sass in one
+  stylesheet. Hugo 0.127's LibSass misreads modern CSS such as
+  `clamp(1rem, 2vw + .5rem, 2rem)`, so write anything modern here, as is.
+  No Sass variables, `//` comments or nesting: use custom properties.
 
 ## Writing content
 
