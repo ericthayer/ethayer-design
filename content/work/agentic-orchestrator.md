@@ -55,7 +55,7 @@ processIntro = "What the January build taught the November one."
   kind = "pivot"
   heading = "From one landing page to a site about the method"
   when = "November 2026"
-  body = "The first version in January was a single landing page with a particle hero and 3D sections. In November I rebuilt it as a six-page site that teaches the workflow itself."
+  body = "The first version in January was a single landing page with a particle hero and 3D sections. In November I rebuilt it as a six-page site that teaches the workflow itself, because the goal had changed from showing off the build to getting other people to try agentic, spec-driven development."
 
 [[gallery]]
   src = "/images/advent/day-04-2.webp"

@@ -20,9 +20,11 @@ linkLabel = "Visit Live Site"
 
 quoteBy = "Matt Timmons"
 
-processStyle = "decisions"
-processTitle = "Decisions that shaped it"
-processIntro = "What I chose at each stage, and why."
+lesson = "Make the right path the easy one. Rules nobody can find don't hold; an install command, a spec template and a review gate do."
+
+processStyle = "log"
+processTitle = "How it went"
+processIntro = "Three years, from a new team of four to the system product teams build on."
 
 [[links]]
   href = "https://state-of-agrikit.netlify.app/"
@@ -30,7 +32,7 @@ processIntro = "What I chose at each stage, and why."
 
 [[story]]
   heading = "A new team, no system"
-  body = "CoBank hired me in December 2023 onto a newly formed UX team of four, to build a design system and React component library from scratch. The first month went into tokens, wireframes and components, which fed our first design and prototype."
+  body = "CoBank hired me in December 2023 onto a newly formed UX team of four, to build a design system and React component library from scratch."
 
 [[story]]
   heading = "Many products, one steward"
@@ -53,33 +55,40 @@ processIntro = "What I chose at each stage, and why."
   label = "fewer runtime performance and accessibility errors"
 
 [[process]]
-  kind = "held"
-  heading = "Compile the brand into tokens first"
-  when = "2023 to 2024"
-  body = "I built the CoBank theme so the visual language compiles into design tokens at build time and comes out as CSS custom properties. The goal was one source of truth: the same system in the Figma libraries and in production code."
+  kind = "iterated"
+  heading = "A system built by a team, not by me"
+  when = "December 2023"
+  body = "I joined a new UX team of four to build the design system and a React component library. Every system before this one I had built alone. Our first month went to tokens, wireframes and the components behind our first prototype, and we planned the work alongside the product teams at PI planning."
 
 [[process]]
-  kind = "held"
-  heading = "Own adoption, not just components"
+  kind = "pivot"
+  heading = "From contributor to steward"
   when = "2025"
-  body = "Adoption depends on the work around the components, so I owned that too: Storybook docs, usage guidance, Figma kits, templates, examples and support."
+  body = "I took ownership of the official design system and of Agrikit, our React and MUI component library in Storybook. The job shifted from building components to running the system: governance, documentation, Figma kits that match production, and support for more than 100 developers and 10 designers."
 
 [[process]]
-  kind = "held"
-  heading = "Give coding agents rules"
-  when = "2025"
-  body = "I defined the rules, instructions and skills agents follow when they change the system, then built an Agrikit MCP server, custom agents and self-healing workflows. Specs drive the work, so behavior stays consistent across apps."
+  kind = "iterated"
+  heading = "Quality moved from memory to tooling"
+  when = "2026"
+  body = "Checklists depended on someone remembering them. Now pre-commit hooks catch drift between code, spec, story and docs, every pull request runs Playwright visual and axe checks, and visual diffs are approved before merge. Weekly accessibility and performance audit agents handle the rest."
 
 [[process]]
-  kind = "held"
-  heading = "Catch drift before release"
-  body = "An automated spec and drift detection tool runs in the CI/CD pipelines, so differences between the spec and the code surface before a release instead of after it."
+  kind = "failed"
+  heading = "The assistant knew MUI, not CoBank"
+  when = "2026"
+  body = "Asked for a customer card, a coding assistant wrote raw MUI with hard-coded colors, an image without alt text and an unlabeled icon button. Our own accessibility check found five issues. So I built the Agrikit MCP server: 10 tools that read the live library, plus rules, agents and 31 skills that one install command adds to a product repo."
 
 [[process]]
-  kind = "held"
-  heading = "Prototype with the real components"
-  when = "2025"
-  body = "I produced more than 50 coded prototypes to test ideas early, and set up a component-first workflow so teammates who don’t code can prototype in a React app with production-ready output."
+  kind = "pivot"
+  heading = "One handoff path instead of three"
+  when = "October 2026"
+  body = "Teams were reaching production three ways. Figma-first caused the most rework, because props were guessed and drift turned up in QA. Prototype-first was fast but had no agreed path to production. I proposed a component-first handoff with a spec that design and development approve before any code, and two teams piloted it for a sprint. It worked: developers built from a working prototype, which carried the UX and interaction details into the product."
+
+[[process]]
+  kind = "iterated"
+  heading = "Dark mode, take two"
+  when = "2026"
+  body = "The first dark theme was a grayscale palette. The second, in progress by October, uses dark blues and tones drawn from the brand. It is one theme that switches between light, dark and system without a remount."
 
 [[next]]
   label = "Read the Full CoBank Story"
