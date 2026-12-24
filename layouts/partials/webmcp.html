@@ -1,4 +1,4 @@
-{{- /* Fingerprint both resources because the service worker caches scripts and JSON. */ -}}
+{{- /* Fingerprint both resources so an open page never pairs an old module with new data. */ -}}
 {{- $catalog := partialCached "portfolio-data.html" site -}}
 {{- $data := resources.FromString "portfolio.json" ($catalog | jsonify) | fingerprint -}}
 {{- $module := resources.FromString "js/portfolio-tools.js" (readFile "scripts/portfolio-tools.mjs") | fingerprint -}}

@@ -1,8 +1,7 @@
 # Photos in the banner at the end of the Contact page, in order.
 #
 # To add one, put the picture in static/images/life/ and add a [[photos]] entry.
-# Five to ten works well. To swap a picture, give the new file a new name:
-# returning visitors keep the old one at the old address.
+# Five to ten works well.
 #   image    path from the site root. About 1600px wide, 3:2, .webp or .jpg.
 #            Other shapes are cropped to 3:2 around the middle, and the banner
 #            trims about 5% more from each edge, so keep faces clear of it.
