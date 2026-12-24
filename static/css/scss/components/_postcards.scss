@@ -112,7 +112,6 @@
 
 // The first card keeps the form's stamp colors.
 #postcards-stamp {
-  .stamp-paper { fill: var(--color-yellow-100); } // warm, so the edge shows on white without a shadow
   .stamp-sky { fill: var(--stamp-sky, var(--color-yellow-400)); }
   .stamp-sun { fill: var(--stamp-sun, var(--color-coral-500)); }
   .stamp-far { fill: var(--stamp-far, #2E7D4F); }
