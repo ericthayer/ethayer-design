@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.6.0](https://github.com/ericthayer/ethayer-design/compare/v6.5.1...v6.6.0) (2026-12-25)
+
+
+### Features
+
+* stricter contact form validation, and the home header on Thank You, 404 and WIP ([#36](https://github.com/ericthayer/ethayer-design/issues/36)) ([d03b913](https://github.com/ericthayer/ethayer-design/commit/d03b9130dd559edea6f665630a954ae2cbe615ee))
+* **work:** more screens and detail on project pages ([#38](https://github.com/ericthayer/ethayer-design/issues/38)) ([e4d3190](https://github.com/ericthayer/ethayer-design/commit/e4d31907c314118acbb1cb5fe9bc149effd8ec69))
+
 ## [6.5.1](https://github.com/ericthayer/ethayer-design/compare/v6.5.0...v6.5.1) (2026-12-24)
 
 
