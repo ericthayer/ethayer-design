@@ -12,6 +12,8 @@ weight = -3
 headerStyle = "small bg-dark hero-graphite hero-pattern pattern-signal"
 image = "/images/projects/flowdex.webp"
 imageAlt = "Flowdex course homepage with a skier crossing a violet landscape"
+phone = "/images/projects/flowdex-phone.webp"
+phoneAlt = "The Flowdex home page on a phone"
 link = "https://flowdex.works/"
 linkLabel = "Explore Flowdex"
 
@@ -22,4 +24,20 @@ linkLabel = "Explore Flowdex"
 [[story]]
   heading = "Keep the work small"
   body = "A short project gives each lesson a purpose. The learner tries a step, checks the result and builds on it in the next lesson."
+
+[[story]]
+  heading = "Where it stands"
+  body = "The catalog is live as a curriculum preview. The first course, Your First AI Workflow, is planned as six short missions that end with a reusable project brief and an interactive checklist. It’s still in development, so you can read the outline or ask for an email when it opens."
+
+[[gallery]]
+  src = "/images/projects/flowdex-2.webp"
+  alt = "The course catalog, with each course drawn as a small book"
+  width = 1280
+  height = 720
+
+[[gallery]]
+  src = "/images/projects/flowdex-3.webp"
+  alt = "The outline for Your First AI Workflow: what you’ll make, then the six missions"
+  width = 1280
+  height = 720
 +++

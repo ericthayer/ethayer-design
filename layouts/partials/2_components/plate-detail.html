@@ -1,8 +1,10 @@
+{{/* The picture beside a caption. Decorative and hidden below 992px, unless `alt`
+     is set: then phones (under 768px) show it too, and screen readers get it. */}}
 {{- $detail := .image -}}
 {{- $art := printf "/images/details/%s.svg" .slug -}}
 {{- if and (or (not $detail) (eq $detail .src)) (fileExists (printf "static%s" $art)) -}}
   {{- $detail = $art -}}
 {{- end -}}
 {{- if and $detail (ne $detail .src) -}}
-<span class="case-study__detail" aria-hidden="true"><img src="{{ $detail }}" alt="" loading="lazy" decoding="async"></span>
+<span class="case-study__detail{{ if .alt }} case-study__detail--phone{{ end }}"{{ if not .alt }} aria-hidden="true"{{ end }}><img src="{{ $detail }}" alt="{{ .alt }}" loading="lazy" decoding="async"></span>
 {{- end -}}
