@@ -31,6 +31,22 @@ What a release updates, without hand edits:
 
 Don't edit versions or `CHANGELOG.md` by hand; release-please owns them.
 
+### Release token
+
+GitHub holds the checks on a release PR for approval when the built-in token
+opens it. To have them start on their own, give the release job your own token:
+
+1. On GitHub, open Settings → Developer settings → Fine-grained tokens and
+   generate one with access to this repository only.
+2. Under repository permissions, set **Contents**, **Issues** and
+   **Pull requests** to read and write.
+3. In this repository, open Settings → Secrets and variables → Actions and save
+   it as a repository secret named `RELEASE_PLEASE_TOKEN`.
+
+Release PRs are then opened under your account. When the token expires, the
+Release job fails until you replace the secret. Delete the secret to go back to
+the built-in token.
+
 ## Building locally
 
 Hugo extended 0.127.0 (0.128+ removed `resources.ToCSS`):
