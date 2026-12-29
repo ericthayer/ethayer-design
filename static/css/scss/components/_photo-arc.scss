@@ -151,9 +151,9 @@ button.photo-arc__button { // element + class: outranks normalize's `html [type=
     padding-block: calc(#{"clamp(2rem, 4vw, 4rem)"} * 1.5) calc((var(--swirl) + #{"clamp(1.5rem, 3vw, 3rem)"}) * 1.5);
   }
 
-  // About a quarter more visible gap between the intro and the cards. None below:
-  // the section's own padding already adds it there.
-  --ribbon-space: calc(var(--arc-stage) * .025);
+  // Extra gap between the intro and the cards: 24px plus a sliver of the strip's
+  // height. None below: the section's own padding already adds it there.
+  --ribbon-space: calc(var(--arc-stage) * .025 + 24px); // px: the root font size is fluid
   .photo-arc__stage { margin-top: var(--ribbon-space); }
 
   // Large screens: the stage follows the card size (28vw is the least that fits

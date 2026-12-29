@@ -2831,7 +2831,7 @@ button.photo-arc__button {
   background: var(--color-surface-quotes);
   isolation: isolate;
   padding-block: calc(clamp(2rem, 4vw, 4rem) * 1.25) calc((var(--swirl) + clamp(1.5rem, 3vw, 3rem)) * 1.25);
-  --ribbon-space: calc(var(--arc-stage) * .025); }
+  --ribbon-space: calc(var(--arc-stage) * .025 + 24px); }
   @media (max-width: 47.999em) {
     .photo-arc--quotes {
       padding-block: calc(clamp(2rem, 4vw, 4rem) * 1.5) calc((var(--swirl) + clamp(1.5rem, 3vw, 3rem)) * 1.5); } }
