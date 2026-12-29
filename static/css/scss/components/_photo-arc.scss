@@ -144,12 +144,18 @@ button.photo-arc__button { // element + class: outranks normalize's `html [type=
 .photo-arc--quotes {
   background: var(--color-surface-quotes);
   isolation: isolate;
+  // A quarter more room above and below than the photo strip, at every size.
+  padding-block: calc(#{"clamp(2rem, 4vw, 4rem)"} * 1.25) calc((var(--swirl) + #{"clamp(1.5rem, 3vw, 3rem)"}) * 1.25);
+
+  @media (max-width: 47.999em) {
+    padding-block: calc(#{"clamp(2rem, 4vw, 4rem)"} * 1.5) calc((var(--swirl) + #{"clamp(1.5rem, 3vw, 3rem)"}) * 1.5);
+  }
 
   // Large screens: the stage follows the card size (28vw is the least that fits
   // its swell), and the text sits a little lower.
   @media (min-width: 64em) {
     --arc-stage: #{"clamp(21rem, min(60svh, 30vw), 500px)"};
-    padding-top: calc(#{"clamp(2rem, 4vw, 4rem)"} * 1.035);
+    padding-top: calc(#{"clamp(2rem, 4vw, 4rem)"} * 1.035 * 1.25);
 
     .photo-arc__stage { margin-block: #{"min(.3vw, 5px) min(.75vw, 13px)"}; } // a tenth more room around the cards
   }
