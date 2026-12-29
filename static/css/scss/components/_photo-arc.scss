@@ -151,13 +151,18 @@ button.photo-arc__button { // element + class: outranks normalize's `html [type=
     padding-block: calc(#{"clamp(2rem, 4vw, 4rem)"} * 1.5) calc((var(--swirl) + #{"clamp(1.5rem, 3vw, 3rem)"}) * 1.5);
   }
 
+  // The card strip takes a quarter more height, split above and below, with the
+  // cards kept at their size (the script sizes them from the stage height).
+  --ribbon-space: calc(var(--arc-stage) * .125);
+  .photo-arc__stage { margin-block: var(--ribbon-space); }
+
   // Large screens: the stage follows the card size (28vw is the least that fits
   // its swell), and the text sits a little lower.
   @media (min-width: 64em) {
     --arc-stage: #{"clamp(21rem, min(60svh, 30vw), 500px)"};
     padding-top: calc(#{"clamp(2rem, 4vw, 4rem)"} * 1.035 * 1.25);
 
-    .photo-arc__stage { margin-block: #{"min(.3vw, 5px) min(.75vw, 13px)"}; } // a tenth more room around the cards
+    .photo-arc__stage { margin-block: calc(#{"min(.3vw, 5px)"} + var(--ribbon-space)) calc(#{"min(.75vw, 13px)"} + var(--ribbon-space)); } // a tenth more room around the cards
   }
 
   &::after { // faint speech bubbles behind the cards
