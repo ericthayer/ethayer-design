@@ -73,16 +73,15 @@
       {{ partial "2_components/case-study-plate.html" (dict "item" $item "layout" (cond (modBool $i 2) "offset" "wide") "slug" (cond (eq $i 0) (printf "%s-secondary" $name) (printf "%s-%d" $name (add $i 2)))) }}
       {{ end }}
 
-      {{/* With a testimonial, the testimonial is the page's only pull quote and the
-           takeaway drops to body copy, so two display quotes never stack. */}}
-      {{ with .Params.lesson }}
-      <aside class="{{ if $.Params.quoteBy }}case-study__lesson{{ else }}case-study__pull{{ end }}" aria-labelledby="pull-label">
+      {{/* One pull quote per page: a testimonial replaces the lesson. */}}
+      {{ if .Params.quoteBy }}
+      {{ partial "2_components/case-study-quote.html" .Params.quoteBy }}
+      {{ else }}{{ with .Params.lesson }}
+      <aside class="case-study__pull" aria-labelledby="pull-label">
         <p id="pull-label" class="case-study__pull-label">What I’d keep</p>
-        <p class="{{ if $.Params.quoteBy }}case-study__lesson-text{{ else }}case-study__pull-text{{ end }}">{{ . }}</p>
+        <p class="case-study__pull-text">{{ . }}</p>
       </aside>
-      {{ end }}
-
-      {{ with .Params.quoteBy }}{{ partial "2_components/case-study-quote.html" . }}{{ end }}
+      {{ end }}{{ end }}
 
       {{/* Only page-specific next steps. Resume and Contact live in the main nav,
            and the pager below is the default next step. */}}
