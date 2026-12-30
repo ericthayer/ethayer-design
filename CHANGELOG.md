@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.9.0](https://github.com/ericthayer/ethayer-design/compare/v6.8.1...v6.9.0) (2026-12-30)
+
+
+### Features
+
+* **home:** end each card grid with a primary button ([#48](https://github.com/ericthayer/ethayer-design/issues/48)) ([95b27a0](https://github.com/ericthayer/ethayer-design/commit/95b27a081df29af5ffd43ee953e00fb7d2b513bd))
+
 ## [6.8.1](https://github.com/ericthayer/ethayer-design/compare/v6.8.0...v6.8.1) (2026-12-30)
 
 
