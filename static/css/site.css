@@ -397,13 +397,13 @@ body:has(.home-intro, .resume) #site-header .main-menu :is(.site-title, .nav-mai
   mask: var(--wave-rise) center / 100% 100% no-repeat;
 }
 
-/* Home: the testimonials sit mid-page, so Core Strengths cuts the same wave
+/* Home: the testimonials sit mid-page, so More to Explore cuts the same wave
    into the bottom of their band, in the page color. */
-.photo-arc ~ .strengths { /* ~ because the ribbon's script tag sits between them */
+.photo-arc ~ .explore { /* ~ because the ribbon's script tag sits between them */
   padding-top: clamp(3rem, 6vw, 5rem);
   position: relative;
 }
-.photo-arc ~ .strengths::before {
+.photo-arc ~ .explore::before {
   background: #FCFCFC; /* the body background */
   bottom: calc(100% - 1px);
   content: "";

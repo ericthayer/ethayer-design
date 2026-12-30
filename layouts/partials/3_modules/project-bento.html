@@ -1,10 +1,11 @@
-{{/* Home: more projects under the posters, in tiles of mixed shapes.
+{{/* Home: six more projects, after the testimonials.
      Chosen in data/featured.toml. */}}
 {{ with site.Data.featured.bento }}
 <section class="explore" aria-labelledby="explore-title">
   <div class="container-xl">
     <header class="recent-work__header">
       <h2 id="explore-title" class="h3 mb-0">More to Explore</h2>
+      <a class="btn btn--tertiary" href="{{ "work/#product" | relURL }}">All Projects</a>
     </header>
     <div class="bento"><div class="bento__grid">
       {{ range . }}{{ $tile := . }}{{ with site.GetPage .page }}
@@ -13,9 +14,6 @@
         {{ errorf "data/featured.toml: no page at %s" $tile.page }}
       {{ end }}{{ end }}
     </div></div>
-    <div class="recent-work__more button-group">
-      <a class="btn btn--lg" href="{{ "work/" | relURL }}">All Case Studies</a>
-    </div>
   </div>
 </section>
 {{ end }}

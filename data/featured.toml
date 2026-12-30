@@ -1,15 +1,22 @@
 # Projects on the home page, in order. Each is a page under content/.
 
-# The poster cards: the first is double size, then four beside it.
-lead = ["/work/cobank-ds", "/work/univia", "/work/motion-ui", "/work/agentic-orchestrator", "/work/dmns-redesign"]
+# The poster cards. On large screens their place in the list sets their shape:
+# 1 is double size, 2 is tall, 6 is wide, the rest are square. Phones leave out
+# 5 and 7. Seven fill the grid exactly, so swap projects rather than add one.
+lead = [
+  "/work/cobank-ds",
+  "/work/univia",
+  "/work/motion-ui",
+  "/work/dmns-redesign",
+  "/work/frontend-academy",
+  "/work/agentic-orchestrator",
+  "/work/solving-ux",
+]
 
-# The bento grid under them. The shapes fit together in this order, so swap a
-# project for one of the same shape:
-#   phone  narrow and tall   screenshot 390 × 780, or taller to scroll on hover
-#   large  double size       screenshot about 900 × 970
-#   wide   two columns       screenshot about 1240 × 645
-#   square one column        screenshot about 600 × 650, or leave shot out for the poster art
-# The name bar covers about the bottom fifth of a wide or square one.
+# The "More to Explore" grid after the testimonials: six same-size 4:3 tiles (two rows of
+# three on desktop), each screenshot filling its tile from the top, name below.
+# Screenshots about 1200 × 900 or larger; a taller one shows its top, or its
+# foot with rest = "bottom". Leave shot out for the poster art.
 
 [[bento]]
 page = "/work/slack-water"
@@ -22,7 +29,6 @@ ink = "#14161b"
 page = "/work/advent-2026"
 shape = "phone"
 shot = "/images/bento/advent-tower.webp"
-rest = "bottom" # starts at the foot of the tower; hover climbs it
 paper = "#a9c79f" # name bar color on hover, in place of the poster's
 ink = "#14161b"
 
@@ -42,16 +48,6 @@ shot = "/images/bento/claude-ledger.webp"
 page = "/clients/flowdex"
 shape = "wide"
 shot = "/images/bento/flowdex-course.webp"
-
-[[bento]]
-page = "/clients/top-heavy-tees"
-shape = "phone"
-shot = "/images/bento/top-heavy-tees.webp"
-
-[[bento]]
-page = "/work/frontend-academy"
-shape = "square"
-shot = "/images/bento/frontend-academy.webp"
 
 [[bento]]
 page = "/work/token-map"

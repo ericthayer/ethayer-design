@@ -1,9 +1,9 @@
-{{/* Home: five featured posters, then a bento grid of more
-     projects. Both are chosen in data/featured.toml. */}}
+{{/* Home: seven featured posters, chosen in data/featured.toml. */}}
 <section class="recent-work pt-2 pb-4" aria-labelledby="recent-work-title">
   <div class="container-xl">
     <header class="recent-work__header">
       <h2 id="recent-work-title" class="h3 mb-0">Featured Work</h2>
+      <a class="btn btn--tertiary" href="{{ "work/" | relURL }}">Case Studies</a>
     </header>
     <div class="project-grid project-grid--lead">
       {{ range site.Data.featured.lead }}{{ with site.GetPage . }}
@@ -14,4 +14,4 @@
     </div>
   </div>
 </section>
-{{ partial "3_modules/project-bento.html" . }}
+

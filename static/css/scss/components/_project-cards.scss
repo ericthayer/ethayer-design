@@ -14,6 +14,16 @@
   @media (max-width: $break-992 - .01) {
     padding-inline: 0;
   }
+
+  // A title with a link stays on one row, down to the narrowest phones.
+  &:has(> .btn) { column-gap: .4rem; flex-wrap: nowrap; }
+  // Lifted so the link's underline, not just its text, sits with the title.
+  // A margin would do nothing here: baseline alignment cancels it out.
+  > .btn { flex: none; translate: 0 -3px; }
+  @media (max-width: 26.25em) {
+    &:has(> .btn) > h2 { font-size: #{"min(8.6vw - 8px, 26px)"}; }
+    > .btn { font-size: #{"max(13px, 3.6vw)"}; }
+  }
 }
 
 .recent-work__all {
@@ -189,18 +199,6 @@ section.home-intro {
   margin-bottom: 4.125em;
 }
 
-
-// Home: centered CTA under the Recent Work grid.
-.recent-work__more {
-  display: flex;
-  justify-content: center;
-  margin: 3em 0 0;
-  padding-inline: 1.5em;
-
-  @media (max-width: $break-992 - .01) {
-    padding-inline: 0;
-  }
-}
 
 // Showcase tab: pens link out to CodePen; the screenshots are not artwork,
 // so keep them centered and let the dark scrim carry the title.
