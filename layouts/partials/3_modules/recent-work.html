@@ -3,7 +3,6 @@
   <div class="container-xl">
     <header class="recent-work__header">
       <h2 id="recent-work-title" class="h3 mb-0">Featured Work</h2>
-      <a class="btn btn--tertiary" href="{{ "work/" | relURL }}">Case Studies</a>
     </header>
     <div class="project-grid project-grid--lead">
       {{ range site.Data.featured.lead }}{{ with site.GetPage . }}
@@ -11,6 +10,9 @@
       {{ else }}
         {{ errorf "data/featured.toml: no page at %s" . }}
       {{ end }}{{ end }}
+    </div>
+    <div class="recent-work__more button-group">
+      <a class="btn btn--lg" href="{{ "work/" | relURL }}">View All Case Studies</a>
     </div>
   </div>
 </section>

@@ -3085,17 +3085,6 @@ button.photo-arc__button {
   @media (max-width: 61.99em) {
     .recent-work__header {
       padding-inline: 0; } }
-  .recent-work__header:has(> .btn) {
-    column-gap: .4rem;
-    flex-wrap: nowrap; }
-  .recent-work__header > .btn {
-    flex: none;
-    translate: 0 -3px; }
-  @media (max-width: 26.25em) {
-    .recent-work__header:has(> .btn) > h2 {
-      font-size: min(8.6vw - 8px, 26px); }
-    .recent-work__header > .btn {
-      font-size: max(13px, 3.6vw); } }
 .recent-work__all {
   font-family: "DM Sans", -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   .fonts-loaded .recent-work__all {
@@ -3362,6 +3351,14 @@ section.home-intro {
 .home-intro__text {
   margin-bottom: 4.125em; }
 
+.recent-work__more {
+  display: flex;
+  justify-content: center;
+  margin: 3em 0 0;
+  padding-inline: 1.5em; }
+  @media (max-width: 61.99em) {
+    .recent-work__more {
+      padding-inline: 0; } }
 .showcase-card .project-card__img {
   object-position: center top; }
 
