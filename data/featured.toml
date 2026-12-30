@@ -3,13 +3,12 @@
 # The poster cards: the first is double size, then four beside it.
 lead = ["/work/cobank-ds", "/work/univia", "/work/motion-ui", "/work/agentic-orchestrator", "/work/dmns-redesign"]
 
-# The bento grid under them. The shapes fit together in this order, so swap a
-# project for one of the same shape:
-#   phone  narrow and tall   screenshot 390 × 780, or taller to scroll on hover
-#   large  double size       screenshot about 900 × 970
-#   wide   two columns       screenshot about 1240 × 645
-#   square one column        screenshot about 600 × 650, or leave shot out for the poster art
-# The name bar covers about the bottom fifth of a wide or square one.
+# The "More to Explore" grid under them: same-size tiles, each screen inset
+# on a neutral mat with its name below. Shape only sets how wide the screen sits:
+#   phone  a narrow phone screen, screenshot 390 × 780 or taller (shows the top)
+#   others a wider screen, screenshot about 600 × 650 or wider (shows the top)
+# rest = "bottom" shows a tall screenshot's foot instead; paper is the mat color
+# on hover. Leave shot out for the poster art.
 
 [[bento]]
 page = "/work/slack-water"
