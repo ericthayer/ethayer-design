@@ -57,6 +57,10 @@ story = [
       caption = "Scene editor 1.0 in code."
     [[years.sections.media]]
       kind = "image"
+      src = "/images/timeline/health-scholars/course-launcher-map.webp"
+      caption = "Course launcher journey map: a first-time learner, from sign-in to survey."
+    [[years.sections.media]]
+      kind = "image"
       src = "/images/timeline/health-scholars/course-launcher-vr.webp"
       caption = "Cosmōs course launcher UI in VR."
     [[years.sections.media]]

@@ -73,6 +73,24 @@ processIntro = "Three foundations in five years, from my year-by-year notes."
   when = "2022"
   body = "The library went live in Storybook at v0.1.0. A component wasn't done until its page was: a description, a props table with defaults, and live controls."
 
+[[links]]
+  href = "/timeline/health-scholars/"
+  label = "Read the Full Health Scholars Story"
+
+[[gallery]]
+  src = "/media/clients/hs-sim-ui-poster.webp"
+  alt = "Sim UI in 2018: the logo, color and component pages of the first library"
+  width = 1280
+  height = 720
+  video = "/media/clients/hs-sim-ui.webm"
+  videoMp4 = "/media/clients/hs-sim-ui.mp4"
+
+[[gallery]]
+  src = "/images/clients/hs-design-system.webp"
+  alt = "The Storybook home page at v0.1.0, with Elements, Components, Modules and Templates in the sidebar"
+  width = 1280
+  height = 720
+
 +++
 
 ## How the library is organized
