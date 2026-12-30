@@ -11,8 +11,32 @@
   }
   @media (min-width: 67em) {
     &:not(.project-grid--tools) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    > :first-child { grid-row: span 2; }
+    > :is(:first-child, :nth-child(2)) { grid-row: span 2; }
+    > :nth-child(6) { grid-column: span 2; }
+    // The squares set the row height; these two fill what they are given.
+    > :is(:nth-child(2), :nth-child(6))::before { padding-top: 0; }
+    > :is(:nth-child(2), :nth-child(6)) .project-card__details { grid-template-rows: 1fr; }
+    > :is(:nth-child(2), :nth-child(6)) .project-card__tags { display: none; }
+
+    // Tall: the poster grows past the sides and fades lower down.
+    > :nth-child(2) .project-card__print { inset: 0 -36% auto; width: 172%; }
+
+    // Wide: the poster stands at the right and fades into the text's side.
+    > :nth-child(6) {
+      .project-card__print {
+        height: 100%;
+        inset: 0 0 0 auto;
+        mask-image: linear-gradient(to right, transparent 3%, black 55%);
+        transform-origin: right;
+        width: auto;
+      }
+      .project-card__body { background: none; padding: 3cqi; width: 56%; }
+      .project-card__title { font-size: #{"clamp(2rem, 7.5cqi, 4rem)"}; }
+      .project-card__tagline { font-size: #{"clamp(1rem, 2.1cqi, 1.2rem)"}; }
+    }
   }
+  // Phones: one long column, so two fewer.
+  @media (max-width: 41.99em) { > :is(:nth-child(5), :nth-child(7)) { display: none; } }
   > :first-child .project-card__details { grid-template-rows: 1fr; }
   > :first-child .project-card__tags { display: none; }
 }

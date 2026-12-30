@@ -1,7 +1,17 @@
 # Projects on the home page, in order. Each is a page under content/.
 
-# The poster cards: the first is double size, then four beside it.
-lead = ["/work/cobank-ds", "/work/univia", "/work/motion-ui", "/work/agentic-orchestrator", "/work/dmns-redesign"]
+# The poster cards. On large screens their place in the list sets their shape:
+# 1 is double size, 2 is tall, 6 is wide, the rest are square. Phones leave out
+# 5 and 7. Seven fill the grid exactly, so swap projects rather than add one.
+lead = [
+  "/work/cobank-ds",
+  "/work/univia",
+  "/work/motion-ui",
+  "/work/agentic-orchestrator",
+  "/work/frontend-academy",
+  "/work/dmns-redesign",
+  "/work/solving-ux",
+]
 
 # The "More to Explore" grid after the testimonials: six same-size 4:3 tiles (two rows of
 # three on desktop), each screenshot filling its tile from the top, name below.
