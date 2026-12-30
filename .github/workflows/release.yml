@@ -1,17 +1,19 @@
-# Semantic releases for ethayer.design.
+# Semantic releases for ethayer.design, published on merge.
 #
-# 1. release-please reads Conventional Commits on main and keeps one open
-#    release PR ("chore(main): release X.Y.Z") that bumps package.json,
-#    config.toml (params.versionTag, shown in the footer) and CHANGELOG.md.
-# 2. sync-site checks out that PR's branch and adds the release to
-#    data/versions.toml (/versions/ page).
-# 3. Merging the release PR tags vX.Y.Z and creates the GitHub release; Netlify
-#    then builds main, which shows the new version.
+# Every push to main runs semantic-release. It reads the Conventional Commit
+# prefix of each new commit (a squash merge uses the PR title): fix: gives a
+# patch, feat: a minor and a breaking change a major. Other prefixes release
+# nothing. When there is a release, it:
+# 1. bumps package.json and writes CHANGELOG.md,
+# 2. runs scripts/sync-release.mjs, which sets the footer version in
+#    config.toml and updates /versions/ (data/versions.toml),
+# 3. commits those files to main as "chore(release): X.Y.Z [skip ci]",
+#    tags vX.Y.Z and creates the GitHub release.
+# Netlify then builds the release commit, so the live site shows the version.
 #
-# GitHub holds the checks on a pull request opened with the built-in token until
-# someone approves them. With a RELEASE_PLEASE_TOKEN secret, both jobs use that
-# instead and the checks start on their own. Without it, releases still work.
-# Setup: CONTRIBUTING.md, "Release token".
+# main only accepts pull requests, so the release commit is pushed with a
+# repository admin's fine-grained token (secret RELEASE_TOKEN, or the older
+# RELEASE_PLEASE_TOKEN). Setup: CONTRIBUTING.md, "Release token".
 name: Release
 
 on:
@@ -21,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pull-requests: write
 
 concurrency:
@@ -28,61 +31,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release-please:
+  release:
     runs-on: ubuntu-latest
-    outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
+    env:
+      GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.RELEASE_PLEASE_TOKEN || github.token }}
     steps:
-      - id: release
-        uses: googleapis/release-please-action@v5
+      - uses: actions/checkout@v7
         with:
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
+          fetch-depth: 0
+          token: ${{ env.GITHUB_TOKEN }}
 
-  sync-site:
-    needs: release-please
-    if: needs.release-please.outputs.release_created != 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Find the open release PR
-        id: pr
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          branch=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open \
-            --label "autorelease: pending" --json headRefName \
-            --jq '.[0].headRefName // empty')
-          echo "branch=$branch" >> "$GITHUB_OUTPUT"
-          if [ -z "$branch" ]; then echo "No open release PR; nothing to sync."; fi
-
-      - if: steps.pr.outputs.branch != ''
-        uses: actions/checkout@v7
+      # semantic-release 26 needs Node 26.13+. The site itself builds on
+      # Node 22 (netlify.toml), so these tools are installed here only.
+      - uses: actions/setup-node@v7
         with:
-          ref: ${{ steps.pr.outputs.branch }}
-          # Also used by the push below, so the checks run on that commit too.
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          node-version: 26
 
-      - if: steps.pr.outputs.branch != ''
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
+      - name: Install semantic-release
+        run: >
+          npm install --no-save --no-package-lock
+          semantic-release@26.0.3
+          @semantic-release/changelog@8.0.0
+          @semantic-release/exec@8.0.1
+          @semantic-release/git@12.0.0
+          conventional-changelog-conventionalcommits@10.4.3
 
-      - if: steps.pr.outputs.branch != ''
-        name: Add release to /versions/
-        run: node scripts/sync-release.mjs
-
-      - if: steps.pr.outputs.branch != ''
-        name: Commit to the release PR
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/versions.toml
-          if git diff --cached --quiet; then
-            echo "Release PR already up to date."
-          else
-            version=$(node -p "require('./package.json').version")
-            git commit -m "chore: list v${version} on /versions/"
-            git push origin "HEAD:${{ steps.pr.outputs.branch }}"
-          fi
+      - name: Release
+        run: npx semantic-release

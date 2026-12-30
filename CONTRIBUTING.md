@@ -2,50 +2,57 @@
 
 ## Releases and versioning
 
-Versions follow [semver](https://semver.org) and are cut automatically by
-[release-please](https://github.com/googleapis/release-please) from
-[Conventional Commits](https://www.conventionalcommits.org).
+Versions follow [semver](https://semver.org) and are published automatically
+on merge by [semantic-release](https://github.com/semantic-release/semantic-release)
+from [Conventional Commits](https://www.conventionalcommits.org). There are no
+release PRs.
 
-Flow: branch → PR with a conventional title → squash merge → release-please
-updates its release PR → merge the release PR to publish the version.
+Flow: branch → PR with a conventional title → squash merge → the Release
+workflow publishes the version within a minute or two.
 
 | PR title / commit | Release |
 |---|---|
 | `fix: …` | patch (6.0.0 → 6.0.1) |
 | `feat: …` | minor (6.0.0 → 6.1.0) |
 | `feat!: …` or a `BREAKING CHANGE:` footer | major (6.0.0 → 7.0.0), for a full redesign |
-| `docs` `style` `refactor` `perf` `test` `build` `ci` `chore` | none on its own |
+| `perf: …` | patch |
+| `docs` `style` `refactor` `test` `build` `ci` `chore` | none |
 
 Suggested scopes: `home`, `work`, `clients`, `resume`, `versions`, `theme`,
 `footer`, `content`.
 
-What a release updates, without hand edits:
+What a release updates, without hand edits, in one
+`chore(release): X.Y.Z [skip ci]` commit on `main`:
 
-- `package.json`, `.release-please-manifest.json`, `CHANGELOG.md`
+- `package.json`, `package-lock.json`, `CHANGELOG.md`
 - `config.toml` `params.versionTag`, the version shown in the footer
 - `data/versions.toml`, which lists one entry per major version on
   `/versions/`. A minor or patch release updates that major's version and date
   and keeps its summary. A new major adds an entry whose summary comes from the
-  first three changelog items (edit any summary on the release PR's branch, or
-  in a later PR)
+  first three changelog items; reword it in a follow-up `docs:` PR.
 
-Don't edit versions or `CHANGELOG.md` by hand; release-please owns them.
+It also tags `vX.Y.Z` and creates the GitHub release. Netlify deploys the
+merge first (still showing the old version) and then the release commit.
+
+Config: `.releaserc.json`. Workflow: `.github/workflows/release.yml`. Don't
+edit versions or `CHANGELOG.md` by hand; semantic-release owns them.
 
 ### Release token
 
-GitHub holds the checks on a release PR for approval when the built-in token
-opens it. To have them start on their own, give the release job your own token:
+`main` only accepts pull requests, and the built-in Actions token can't get
+past that rule, so the release commit is pushed with a repository admin's
+token:
 
 1. On GitHub, open Settings → Developer settings → Fine-grained tokens and
    generate one with access to this repository only.
 2. Under repository permissions, set **Contents**, **Issues** and
    **Pull requests** to read and write.
 3. In this repository, open Settings → Secrets and variables → Actions and save
-   it as a repository secret named `RELEASE_PLEASE_TOKEN`.
+   it as a repository secret named `RELEASE_TOKEN`. The older
+   `RELEASE_PLEASE_TOKEN` secret also works.
 
-Release PRs are then opened under your account. When the token expires, the
-Release job fails until you replace the secret. Delete the secret to go back to
-the built-in token.
+Tags, releases and "released in" comments appear under your account. When the
+token expires, the Release job fails until you replace the secret.
 
 ## Building locally
 

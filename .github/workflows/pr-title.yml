@@ -1,4 +1,4 @@
-# Squash merges use the PR title as the commit message, and release-please
+# Squash merges use the PR title as the commit message, and semantic-release
 # reads those commits to pick the next version, so titles must follow
 # Conventional Commits (feat:, fix:, chore:, ...).
 name: PR title
