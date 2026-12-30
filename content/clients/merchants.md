@@ -65,6 +65,24 @@ processIntro = "The calls that shaped a storefront for buyers who furnish whole 
   width = 1280
   height = 720
 
+[[gallery]]
+  src = "/images/clients/merchants-project.webp"
+  alt = "A project page, led by the finished space with its location and size"
+  width = 1280
+  height = 720
+
+[[gallery]]
+  src = "/images/clients/merchants-product.webp"
+  alt = "A product page: options, lead time, a bulk discount, and delivery and returns beside the chair"
+  width = 1280
+  height = 720
+
+[[gallery]]
+  src = "/images/clients/merchants-builder.webp"
+  alt = "The Project Builder asks whether you’re refreshing an office or moving, and when"
+  width = 1280
+  height = 720
+
 +++
 
 ## A showroom that sells projects, not chairs
@@ -79,3 +97,5 @@ A numbered carousel shows completed installs with the client, the location and t
 
 - A gold monogram and "Est. 1940" under the wordmark, to carry the company's history
 - Search, cart and account in the header, for repeat buyers
+- A Project Builder in four steps: plan the project, choose a style, pick items, get a quote
+- Chairs go straight to the cart, while workstation benches ask for a quote

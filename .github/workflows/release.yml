@@ -7,6 +7,11 @@
 #    data/versions.toml (/versions/ page).
 # 3. Merging the release PR tags vX.Y.Z and creates the GitHub release; Netlify
 #    then builds main, which shows the new version.
+#
+# GitHub holds the checks on a pull request opened with the built-in token until
+# someone approves them. With a RELEASE_PLEASE_TOKEN secret, both jobs use that
+# instead and the checks start on their own. Without it, releases still work.
+# Setup: CONTRIBUTING.md, "Release token".
 name: Release
 
 on:
@@ -32,6 +37,7 @@ jobs:
       - id: release
         uses: googleapis/release-please-action@v5
         with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
@@ -55,6 +61,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ steps.pr.outputs.branch }}
+          # Also used by the push below, so the checks run on that commit too.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
 
       - if: steps.pr.outputs.branch != ''
         uses: actions/setup-node@v7
