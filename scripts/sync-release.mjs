@@ -1,15 +1,18 @@
 #!/usr/bin/env node
-// Records the release that release-please is preparing in data/versions.toml.
-// /versions/ lists one entry per major version, so a minor or patch release
-// updates its major's entry and only a new major adds one. Runs on the release PR branch (see
-// .github/workflows/release.yml); the footer reads the version from
-// config.toml, which release-please bumps itself.
+// Records a release on the site. semantic-release runs it after bumping
+// package.json and writing CHANGELOG.md (see .releaserc.json), then commits
+// the result to main with the release:
+// - config.toml params.versionTag, the version in the footer
+// - data/versions.toml, the /versions/ page. It lists one entry per major
+//   version, so a minor or patch release updates its major's entry and only a
+//   new major adds one.
 //
 // Usage: node scripts/sync-release.mjs [--date YYYY-MM-DD]
 // Idempotent. An existing entry keeps its summary, which is edited by hand.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const VERSIONS = 'data/versions.toml';
+const CONFIG = 'config.toml';
 const MAX_ITEMS = 3;
 
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
@@ -36,7 +39,7 @@ function changelogItems(v) {
       .replace(/\*\*([^*]+):\*\*\s*/g, '') // **scope:** prefix
       .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // remaining links
       .trim();
-    if (item) items.push(item);
+    if (item && !items.includes(item)) items.push(item); // breaking changes are listed twice
   }
   return items;
 }
@@ -77,3 +80,11 @@ if (existing > -1) {
 }
 
 writeFileSync(VERSIONS, header + entries.join(''));
+
+if (existsSync(CONFIG)) {
+  const config = readFileSync(CONFIG, 'utf8');
+  const tag = /^(\s*versionTag\s*=\s*)"[^"]*"/m;
+  if (!tag.test(config)) throw new Error(`${CONFIG} has no params.versionTag`);
+  writeFileSync(CONFIG, config.replace(tag, `$1"${version}"`));
+  console.log(`Footer version set to v${version}.`);
+}

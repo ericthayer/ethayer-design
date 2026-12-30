@@ -2,9 +2,10 @@
 # Each archived major lives on its own git branch (archive/vN) with a
 # Netlify branch deploy, so its URL never expires under deploy retention.
 #
-# Releases are automated: release-please bumps the version in config.toml
-# (footer), and on the release PR scripts/sync-release.mjs updates the current
-# major's version and date here, or adds an entry when a new major starts.
+# Releases are automated: when a feat: or fix: PR merges, semantic-release runs
+# scripts/sync-release.mjs, which sets the footer version in config.toml and
+# updates the current major's version and date here, or adds an entry when a
+# new major starts.
 # Summaries describe the whole major version and are edited by hand.
 # "Current" is whichever entry matches params.versionTag.
 # `source` defaults to the release's git tag (repo/tree/vX.Y.Z).
