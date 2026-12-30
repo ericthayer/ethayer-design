@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.8.1](https://github.com/ericthayer/ethayer-design/compare/v6.8.0...v6.8.1) (2026-12-30)
+
+
+### Bug fixes
+
+* correct The Navigators stat to 34 ([#46](https://github.com/ericthayer/ethayer-design/issues/46)) ([8606a8a](https://github.com/ericthayer/ethayer-design/commit/8606a8a0fdfd8ac9151fe64998a7c129851c67cb))
+
 ## [6.8.0](https://github.com/ericthayer/ethayer-design/compare/v6.7.0...v6.8.0) (2026-12-30)
 
 
