@@ -3089,7 +3089,8 @@ button.photo-arc__button {
     column-gap: .4rem;
     flex-wrap: nowrap; }
   .recent-work__header > .btn {
-    flex: none; }
+    flex: none;
+    translate: 0 -3px; }
   @media (max-width: 26.25em) {
     .recent-work__header:has(> .btn) > h2 {
       font-size: min(8.6vw - 8px, 26px); }

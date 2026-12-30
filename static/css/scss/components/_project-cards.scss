@@ -17,7 +17,9 @@
 
   // A title with a link stays on one row, down to the narrowest phones.
   &:has(> .btn) { column-gap: .4rem; flex-wrap: nowrap; }
-  > .btn { flex: none; }
+  // Lifted so the link's underline, not just its text, sits with the title.
+  // A margin would do nothing here: baseline alignment cancels it out.
+  > .btn { flex: none; translate: 0 -3px; }
   @media (max-width: 26.25em) {
     &:has(> .btn) > h2 { font-size: #{"min(8.6vw - 8px, 26px)"}; }
     > .btn { font-size: #{"max(13px, 3.6vw)"}; }
