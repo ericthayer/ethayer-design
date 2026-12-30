@@ -3,7 +3,7 @@
 # The poster cards: the first is double size, then four beside it.
 lead = ["/work/cobank-ds", "/work/univia", "/work/motion-ui", "/work/agentic-orchestrator", "/work/dmns-redesign"]
 
-# The "More to Explore" grid under them: six same-size 4:3 tiles (two rows of
+# The "More to Explore" grid after the testimonials: six same-size 4:3 tiles (two rows of
 # three on desktop), each screenshot filling its tile from the top, name below.
 # Screenshots about 1200 × 900 or larger; a taller one shows its top, or its
 # foot with rest = "bottom". Leave shot out for the poster art.

@@ -3612,9 +3612,6 @@ section.home-intro:has(+ .strengths) {
   align-self: flex-start;
   margin-top: auto; }
 
-.strengths + .bio .focus-ticker {
-  margin-top: 0; }
-
 section.home-intro:has(+ .strengths) > .recent-work {
   padding-bottom: 5.52em; }
 
@@ -4442,6 +4439,9 @@ dialog.credits {
 
 .explore {
   padding-block: clamp(1.5rem, 3vw, 3rem) clamp(3rem, 6vw, 6rem); }
+
+.explore + .bio .focus-ticker {
+  margin-top: 0; }
 
 .bento {
   container: bento / inline-size; }

@@ -19,6 +19,9 @@
 
 .explore { padding-block: #{"clamp(1.5rem, 3vw, 3rem) clamp(3rem, 6vw, 6rem)"}; }
 
+// The section's own bottom padding is the space above the Focus ticker.
+.explore + .bio .focus-ticker { margin-top: 0; }
+
 .bento {
   container: bento / inline-size;
 
