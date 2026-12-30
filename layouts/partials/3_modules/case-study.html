@@ -84,8 +84,9 @@
 
       {{ with .Params.quoteBy }}{{ partial "2_components/case-study-quote.html" . }}{{ end }}
 
-      {{ $next := .Params.next | default (slice (dict "label" "View My Resume" "href" "resume/") (dict "label" "Contact Me" "href" "contact/" "secondary" true)) }}
-      {{ partial "2_components/next-steps.html" $next }}
+      {{/* Only page-specific next steps. Resume and Contact live in the main nav,
+           and the pager below is the default next step. */}}
+      {{ with .Params.next }}{{ partial "2_components/next-steps.html" . }}{{ end }}
 
       {{ if in (slice "work" "clients") .Section }}{{ partial "2_components/case-study-pager.html" . }}{{ end }}
     </div>
