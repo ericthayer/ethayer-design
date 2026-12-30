@@ -30,6 +30,14 @@
         transform-origin: right;
         width: auto;
       }
+      // Its layers fill the top three quarters of the poster and bleed off the
+      // sides, so center them by eye and let both sides fade out.
+      &.media-agentic-orchestrator .project-card__print {
+        height: 88%;
+        inset: 17.8% 3% auto auto;
+        mask-image: linear-gradient(to right, transparent 2%, black 45%, black 86%, transparent);
+        transform-origin: 50% 37%;
+      }
       .project-card__body { background: none; padding: 3cqi; width: 56%; }
       .project-card__title { font-size: #{"clamp(2rem, 7.5cqi, 4rem)"}; }
       .project-card__tagline { font-size: #{"clamp(1rem, 2.1cqi, 1.2rem)"}; }
@@ -41,7 +49,7 @@
   > :first-child .project-card__tags { display: none; }
 }
 
-.explore { padding-block: #{"clamp(1.5rem, 3vw, 3rem) clamp(3rem, 6vw, 6rem)"}; }
+.explore { padding-block: #{"clamp(1.5rem, 3vw, 3rem) calc(clamp(3rem, 6vw, 6rem) + 24px)"}; }
 
 // The section's own bottom padding is the space above the Focus ticker.
 .explore + .bio .focus-ticker { margin-top: 0; }
