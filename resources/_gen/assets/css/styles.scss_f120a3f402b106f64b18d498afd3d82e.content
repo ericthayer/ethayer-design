@@ -4443,10 +4443,9 @@ dialog.credits {
     transform-origin: right;
     width: auto; }
   .project-grid--lead > :nth-child(6).media-agentic-orchestrator .project-card__print {
-    height: 88%;
-    inset: 17.8% 3% auto auto;
-    mask-image: linear-gradient(to right, transparent 2%, black 45%, black 86%, transparent);
-    transform-origin: 50% 37%; }
+    height: 128%;
+    inset: -20% -15% auto auto;
+    mask-image: linear-gradient(to right, transparent 3%, black 42%); }
   .project-grid--lead > :nth-child(6) .project-card__body {
     background: none;
     padding: 3cqi;
