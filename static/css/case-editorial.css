@@ -195,3 +195,7 @@ body:has(> #site-header.pattern-routes) { --project-art:url(/images/hero-art/rou
 .media-lit-fiber .case-study__plate {
   margin-block: 1.125rem;
 }
+/* The takeaway as body copy, used when a testimonial follows it. */
+.case-study .case-study__lesson { max-inline-size:40rem }
+@media (min-width:992px) { .case-study .case-study__lesson { grid-column:2 / 12 !important } }
+.case-study .case-study__lesson-text { font-size:var(--reading-size); line-height:1.55; margin:0; text-wrap:pretty }
