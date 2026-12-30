@@ -4471,30 +4471,18 @@ dialog.credits {
     text-underline-offset: .12em; }
 
 .bento-tile__media {
-  --inset: 10%;
-  aspect-ratio: 1;
-  background: var(--color-surface-sunken);
-  container-type: size;
+  aspect-ratio: 4 / 3;
+  background: var(--paper);
   overflow: hidden;
   position: relative; }
 
-.bento-tile--phone .bento-tile__media {
-  --inset-x: 27%; }
-
-.bento-tile:is(:hover, :focus-within) .bento-tile__media {
-  background: var(--paper); }
-
 .bento-tile__shot {
-  box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 .5rem 1.5rem rgb(0 0 0 / .08);
   display: block;
-  height: calc(100% - var(--inset));
-  left: var(--inset-x, var(--inset));
+  height: 100%;
   max-width: none;
   object-fit: cover;
   object-position: left top;
-  position: absolute;
-  top: var(--inset);
-  width: calc(100% - 2 * var(--inset-x, var(--inset))); }
+  width: 100%; }
 
 .bento-tile--rest-bottom .bento-tile__shot {
   object-position: center bottom; }
@@ -4505,7 +4493,7 @@ dialog.credits {
   background-repeat: no-repeat;
   background-size: calc(var(--cells) * 100%) auto;
   display: block;
-  inset: var(--inset) var(--inset) auto;
+  inset: 0 0 auto;
   position: absolute; }
   .bento-tile__print.print-series {
     --cells: 4;
@@ -4553,19 +4541,17 @@ dialog.credits {
 
 @container bento (min-width: 48em) {
   .bento__grid {
-    --cols: 4; }
+    --cols: 3; }
   .bento-tile__name {
     font-size: 1.125rem; }
   .bento-tile__tagline {
     display: block; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bento-tile__media {
-    transition: background-color .4s ease; }
   .bento-tile__shot, .bento-tile__print {
-    transition: translate 0.5s var(--ease-out); }
+    transition: scale 0.5s var(--ease-out); }
   .bento-tile:is(:hover, :focus-within) :is(.bento-tile__shot, .bento-tile__print) {
-    translate: 0 -4%; } }
+    scale: 1.04; } }
 
 @media (forced-colors: active) {
   .bento-tile__media {

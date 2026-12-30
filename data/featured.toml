@@ -3,12 +3,10 @@
 # The poster cards: the first is double size, then four beside it.
 lead = ["/work/cobank-ds", "/work/univia", "/work/motion-ui", "/work/agentic-orchestrator", "/work/dmns-redesign"]
 
-# The "More to Explore" grid under them: same-size tiles, each screen inset
-# on a neutral mat with its name below. Shape only sets how wide the screen sits:
-#   phone  a narrow phone screen, screenshot 390 × 780 or taller (shows the top)
-#   others a wider screen, screenshot about 600 × 650 or wider (shows the top)
-# rest = "bottom" shows a tall screenshot's foot instead; paper is the mat color
-# on hover. Leave shot out for the poster art.
+# The "More to Explore" grid under them: six same-size 4:3 tiles (two rows of
+# three on desktop), each screenshot filling its tile from the top, name below.
+# Screenshots about 1200 × 900 or larger; a taller one shows its top, or its
+# foot with rest = "bottom". Leave shot out for the poster art.
 
 [[bento]]
 page = "/work/slack-water"
@@ -21,7 +19,6 @@ ink = "#14161b"
 page = "/work/advent-2026"
 shape = "phone"
 shot = "/images/bento/advent-tower.webp"
-rest = "bottom" # starts at the foot of the tower; hover climbs it
 paper = "#a9c79f" # name bar color on hover, in place of the poster's
 ink = "#14161b"
 
@@ -41,16 +38,6 @@ shot = "/images/bento/claude-ledger.webp"
 page = "/clients/flowdex"
 shape = "wide"
 shot = "/images/bento/flowdex-course.webp"
-
-[[bento]]
-page = "/clients/top-heavy-tees"
-shape = "phone"
-shot = "/images/bento/top-heavy-tees.webp"
-
-[[bento]]
-page = "/work/frontend-academy"
-shape = "square"
-shot = "/images/bento/frontend-academy.webp"
 
 [[bento]]
 page = "/work/token-map"
