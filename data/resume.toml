@@ -37,7 +37,7 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
   label = "web applications and VR simulation products given core design systems"
   company = "Health Scholars"
 [[highlights]]
-  value = "40+"
+  value = "34"
   label = "responsive web platforms delivered"
   company = "The Navigators"
 
@@ -96,12 +96,12 @@ summary = "Principal Design Engineer with extensive experience building AI-enabl
 
 [[experience]]
   company = "The Navigators"
-  aboutHighlight = "40+ responsive web platforms delivered"
+  aboutHighlight = "34 responsive web platforms delivered"
   role = "Web Designer"
   location = "Colorado Springs, CO"
   dates = "Jan 2011 – Jul 2015"
   bullets = [
-    "Delivered 40+ responsive web platforms, standardizing UI patterns and significantly improving conversion and donation workflows.",
+    "Delivered 34 responsive web platforms, standardizing UI patterns and significantly improving conversion and donation workflows.",
     "Built a reusable Bootstrap-based framework and UI template system for Kentico CMS, cutting delivery cycles.",
     "Authored system documentation and UX guidelines for cross-functional project teams and client discovery.",
   ]
