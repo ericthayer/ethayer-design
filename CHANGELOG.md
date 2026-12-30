@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.8.0](https://github.com/ericthayer/ethayer-design/compare/v6.7.0...v6.8.0) (2026-12-30)
+
+
+### Features
+
+* **home:** calmer More to Explore, and Core Strengths moves up ([#44](https://github.com/ericthayer/ethayer-design/issues/44)) ([7beff4b](https://github.com/ericthayer/ethayer-design/commit/7beff4b4d054c62e677315495836ed18d6201a41))
+
+
+### Bug fixes
+
+* **work:** simplify case study endings ([#43](https://github.com/ericthayer/ethayer-design/issues/43)) ([02b819e](https://github.com/ericthayer/ethayer-design/commit/02b819eef88b347d1234c6ddaffb699a6cee3cd7))
+
 ## [6.7.0](https://github.com/ericthayer/ethayer-design/compare/v6.6.1...v6.7.0) (2026-12-30)
 
 
