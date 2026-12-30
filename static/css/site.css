@@ -400,7 +400,7 @@ body:has(.home-intro, .resume) #site-header .main-menu :is(.site-title, .nav-mai
 /* Home: the testimonials sit mid-page, so More to Explore cuts the same wave
    into the bottom of their band, in the page color. */
 .photo-arc ~ .explore { /* ~ because the ribbon's script tag sits between them */
-  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-top: calc(clamp(3rem, 6vw, 5rem) * var(--roomier, 1)); /* --roomier: _project-bento.scss */
   position: relative;
 }
 .photo-arc ~ .explore::before {
