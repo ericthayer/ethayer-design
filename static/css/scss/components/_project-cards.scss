@@ -15,8 +15,9 @@
     padding-inline: 0;
   }
 
-  // Narrow phones: every link drops under its title, not just the long ones.
-  @media (max-width: 29.99em) { flex-direction: column; }
+  // A title with a link stays on one row, down to the narrowest phones.
+  &:has(> .btn) { column-gap: 1rem; flex-wrap: nowrap; }
+  > .btn { flex: none; }
 }
 
 .recent-work__all {

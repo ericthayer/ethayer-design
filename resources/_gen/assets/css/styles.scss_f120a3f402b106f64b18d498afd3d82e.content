@@ -3085,9 +3085,12 @@ button.photo-arc__button {
   @media (max-width: 61.99em) {
     .recent-work__header {
       padding-inline: 0; } }
-  @media (max-width: 29.99em) {
-    .recent-work__header {
-      flex-direction: column; } }
+  .recent-work__header:has(> .btn) {
+    column-gap: 1rem;
+    flex-wrap: nowrap; }
+  .recent-work__header > .btn {
+    flex: none; }
+
 .recent-work__all {
   font-family: "DM Sans", -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   .fonts-loaded .recent-work__all {
