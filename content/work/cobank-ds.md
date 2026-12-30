@@ -93,14 +93,6 @@ processIntro = "Three years, from a new team of four to the system product teams
 [[next]]
   label = "Read the Full CoBank Story"
   href = "timeline/cobank/"
-[[next]]
-  label = "View My Resume"
-  href = "resume/"
-  secondary = true
-[[next]]
-  label = "Contact Me"
-  href = "contact/"
-  secondary = true
 
 [[gallery]]
   src = "/images/advent/day-16-2.webp"
