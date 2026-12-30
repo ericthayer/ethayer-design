@@ -2829,13 +2829,20 @@ button.photo-arc__button {
 
 .photo-arc--quotes {
   background: var(--color-surface-quotes);
-  isolation: isolate; }
+  isolation: isolate;
+  padding-block: calc(clamp(2rem, 4vw, 4rem) * 1.25) calc((var(--swirl) + clamp(1.5rem, 3vw, 3rem)) * 1.25);
+  --ribbon-space: calc(var(--arc-stage) * .025 + 24px); }
+  @media (max-width: 47.999em) {
+    .photo-arc--quotes {
+      padding-block: calc(clamp(2rem, 4vw, 4rem) * 1.5) calc((var(--swirl) + clamp(1.5rem, 3vw, 3rem)) * 1.5); } }
+  .photo-arc--quotes .photo-arc__stage {
+    margin-top: var(--ribbon-space); }
   @media (min-width: 64em) {
     .photo-arc--quotes {
       --arc-stage: clamp(21rem, min(60svh, 30vw), 500px);
-      padding-top: calc(clamp(2rem, 4vw, 4rem) * 1.035); }
+      padding-top: calc(clamp(2rem, 4vw, 4rem) * 1.035 * 1.25); }
       .photo-arc--quotes .photo-arc__stage {
-        margin-block: min(.3vw, 5px) min(.75vw, 13px); } }
+        margin-block: calc(min(.3vw, 5px) + var(--ribbon-space)) min(.75vw, 13px); } }
   .photo-arc--quotes::after {
     background: url(/images/patterns/speech-bubbles.svg) center/cover no-repeat;
     content: "";

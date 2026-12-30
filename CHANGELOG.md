@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.1](https://github.com/ericthayer/ethayer-design/compare/v6.6.0...v6.6.1) (2026-12-29)
+
+
+### Bug fixes
+
+* **home:** more vertical padding on the testimonials section ([#39](https://github.com/ericthayer/ethayer-design/issues/39)) ([dbb70ad](https://github.com/ericthayer/ethayer-design/commit/dbb70ad629e013f27ab8f0720df39cbba4fa9ab2))
+
 ## [6.6.0](https://github.com/ericthayer/ethayer-design/compare/v6.5.1...v6.6.0) (2026-12-25)
 
 
