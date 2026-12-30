@@ -14,6 +14,9 @@
   @media (max-width: $break-992 - .01) {
     padding-inline: 0;
   }
+
+  // Narrow phones: every link drops under its title, not just the long ones.
+  @media (max-width: 29.99em) { flex-direction: column; }
 }
 
 .recent-work__all {
@@ -189,18 +192,6 @@ section.home-intro {
   margin-bottom: 4.125em;
 }
 
-
-// Home: centered CTA under the Recent Work grid.
-.recent-work__more {
-  display: flex;
-  justify-content: center;
-  margin: 3em 0 0;
-  padding-inline: 1.5em;
-
-  @media (max-width: $break-992 - .01) {
-    padding-inline: 0;
-  }
-}
 
 // Showcase tab: pens link out to CodePen; the screenshots are not artwork,
 // so keep them centered and let the dark scrim carry the title.
