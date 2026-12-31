@@ -1,3 +1,4 @@
+import { createMenuArt } from './art.js';
 import { morph } from './morph.js';
 
 const WIDE = '(min-width: 48em)';
@@ -54,6 +55,8 @@ export function mountPanelMenu(menu, indexNumber = 0) {
     logo.setAttribute('aria-hidden','true');
     index.querySelector('.folio-brand').replaceChildren(logo);
   }
+  const art = createMenuArt();
+  dialog.append(art.element);
   function report(open) {
     trigger.setAttribute('aria-expanded', String(open));
     menu.dispatchEvent(new CustomEvent('site-menu:toggle', {detail:{open}, bubbles:true}));
@@ -69,6 +72,15 @@ export function mountPanelMenu(menu, indexNumber = 0) {
   }
   const root = document.documentElement;
   const wide = window.matchMedia(WIDE);
+  /** Keeps the logo exactly where the header shows it. */
+  function alignBrand() {
+    const box = header.querySelector('.site-title svg')?.getBoundingClientRect();
+    if (!box) return;
+    const top = Math.max(0, box.top);
+    dialog.style.setProperty('--brand-width', `${box.width}px`);
+    dialog.style.setProperty('--brand-block-width', `${box.left * 2 + box.width}px`);
+    dialog.style.setProperty('--brand-block-height', `${top * 2 + box.height}px`);
+  }
   /** Puts Close exactly where the Menu button is, icon on icon. */
   function alignClose() {
     const button = trigger.getBoundingClientRect();
@@ -78,6 +90,11 @@ export function mountPanelMenu(menu, indexNumber = 0) {
       width:button.width, height:button.height, inset:icon.left - button.left,
     };
     for (const [name, value] of Object.entries(place)) dialog.style.setProperty(`--close-${name}`, `${value}px`);
+  }
+  function fit() {
+    alignClose();
+    alignBrand();
+    art.fit();
   }
   function hide() {
     if (!dialog.open) return;
@@ -93,7 +110,7 @@ export function mountPanelMenu(menu, indexNumber = 0) {
     dialog.scrollTop = 0;
     report(true);
     root.classList.add('folio-open');
-    alignClose(); // last: the button's size follows the window, scrollbar included
+    fit(); // last: the header's size follows the window, scrollbar included
   }
   /** Desktop plays one view transition; phones keep the panel's own slide. */
   const run = (change, ...classes) => (wide.matches ? morph(['folio-morph', ...classes], change) : change());
@@ -104,10 +121,10 @@ export function mountPanelMenu(menu, indexNumber = 0) {
     const link = event.target.closest('a');
     // On desktop the open menu fades straight into the next page.
     if (link && wide.matches && leavesPage(event, link)) return;
-    if (link || event.target === dialog || event.target.closest('.folio-close')) dismiss();
+    if (link || event.target === dialog || event.target.closest('.folio-close, .menu-art')) dismiss();
   };
   window.addEventListener('pagehide', hide);
-  window.addEventListener('resize', () => { if (dialog.open) alignClose(); });
+  window.addEventListener('resize', () => { if (dialog.open) fit(); });
   document.body.append(dialog);
   trigger.setAttribute('aria-controls', dialog.id);
   trigger.setAttribute('aria-haspopup', 'dialog');

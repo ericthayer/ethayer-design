@@ -1,4 +1,6 @@
-/* Site menu: a navy panel that opens over the page on desktop and fills the screen on mobile. */
+/* Site menu: a navy panel that opens over the page on desktop, with artwork beside
+   it (art.css), and fills the screen on mobile. */
+@import "./art.css";
 .folio-open { overflow:hidden }
 :root { --folio-width:min(50vw,44rem); --folio-ease:cubic-bezier(.2,.76,.22,1) }
 
@@ -76,9 +78,6 @@ dialog.folio-menu .folio-footer a:is(:hover,:focus-visible),
 .folio-menu .folio-close:is(:hover,:focus-visible) { color:var(--accent) }
 .folio-menu :is(a,button):focus-visible { outline:2px solid var(--accent); outline-offset:3px }
 
-@media (min-width:48em) {
-  .folio-brand { visibility:hidden }
-}
 @media (max-width:47.999em) {
   dialog.folio-menu { width:100% }
   .folio-index {
@@ -104,6 +103,12 @@ dialog.folio-menu .folio-footer a:is(:hover,:focus-visible),
   }
   .folio-close-glyph { display:inline-block; transition:rotate .45s var(--folio-ease) }
   .folio-close:hover .folio-close-glyph { rotate:90deg }
+}
+
+/* Desktop: only the view transition moves the panel. Any translate here would trap
+   the fixed artwork and logo inside the panel. Without one, the menu just opens. */
+@media (min-width:48em) {
+  dialog.folio-menu, .folio-menu[open] { translate:none; transition:none }
 }
 
 /* Desktop: Close sits exactly over the Menu button (alignClose in desktop.js) and
