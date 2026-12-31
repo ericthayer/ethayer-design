@@ -1689,6 +1689,28 @@ button {
 .portfolio:hover::-webkit-scrollbar-thumb {
   background-color: rgba(255, 255, 255, 0.75); }
 
+.wavy-1 {
+  clip-path: shape(from 0 calc(8 * var(--wave, 1px)), curve to 30% calc(8 * var(--wave, 1px)) with 20% calc(5 * var(--wave, 1px)), smooth to 50% calc(11 * var(--wave, 1px)), smooth to 70% calc(9 * var(--wave, 1px)), smooth to 100% calc(8 * var(--wave, 1px)), vline to calc(100% - 8 * var(--wave, 1px)), curve to 70% calc(100% - 3.5 * var(--wave, 1px)) with 80% calc(100% - 1 * var(--wave, 1px)), smooth to 50% calc(100% - 9 * var(--wave, 1px)), smooth to 30% calc(100% - 8 * var(--wave, 1px)), smooth to 0 calc(100% - 8 * var(--wave, 1px)), vline to 0); }
+
+.wavy-2 {
+  clip-path: shape(from 0 calc(8 * var(--wave, 1px)), curve to 30% calc(3 * var(--wave, 1px)) with 20% calc(4 * var(--wave, 1px)), smooth to 50% calc(7 * var(--wave, 1px)), smooth to 70% calc(7.5 * var(--wave, 1px)), smooth to 100% calc(8 * var(--wave, 1px)), vline to calc(100% - 8 * var(--wave, 1px)), curve to 70% calc(100% - 7 * var(--wave, 1px)) with 80% calc(100% - 6 * var(--wave, 1px)), smooth to 50% calc(100% - 7.5 * var(--wave, 1px)), smooth to 30% calc(100% - 7.5 * var(--wave, 1px)), smooth to 0 calc(100% - 8 * var(--wave, 1px)), vline to 0); }
+
+.wavy-3 {
+  clip-path: shape(from 0 calc(8 * var(--wave, 1px)), curve to 30% calc(6 * var(--wave, 1px)) with 20% calc(8 * var(--wave, 1px)), smooth to 50% calc(7.5 * var(--wave, 1px)), smooth to 70% calc(12.5 * var(--wave, 1px)), smooth to 100% calc(8 * var(--wave, 1px)), vline to calc(100% - 8 * var(--wave, 1px)), curve to 70% calc(100% - 7.5 * var(--wave, 1px)) with 80% calc(100% - 8 * var(--wave, 1px)), smooth to 50% calc(100% - 8.5 * var(--wave, 1px)), smooth to 30% calc(100% - 9 * var(--wave, 1px)), smooth to 0 calc(100% - 8 * var(--wave, 1px)), vline to 0); }
+
+.wavy-4 {
+  clip-path: shape(from 100% calc(8 * var(--wave, 1px)), curve to 70% calc(8 * var(--wave, 1px)) with 80% calc(5 * var(--wave, 1px)), smooth to 50% calc(11 * var(--wave, 1px)), smooth to 30% calc(9 * var(--wave, 1px)), smooth to 0 calc(8 * var(--wave, 1px)), vline to calc(100% - 8 * var(--wave, 1px)), curve to 30% calc(100% - 3.5 * var(--wave, 1px)) with 20% calc(100% - 1 * var(--wave, 1px)), smooth to 50% calc(100% - 9 * var(--wave, 1px)), smooth to 70% calc(100% - 8 * var(--wave, 1px)), smooth to 100% calc(100% - 8 * var(--wave, 1px)), vline to 0); }
+
+.wavy-5 {
+  clip-path: shape(from 100% calc(8 * var(--wave, 1px)), curve to 70% calc(3 * var(--wave, 1px)) with 80% calc(4 * var(--wave, 1px)), smooth to 50% calc(7 * var(--wave, 1px)), smooth to 30% calc(7.5 * var(--wave, 1px)), smooth to 0 calc(8 * var(--wave, 1px)), vline to calc(100% - 8 * var(--wave, 1px)), curve to 30% calc(100% - 7 * var(--wave, 1px)) with 20% calc(100% - 6 * var(--wave, 1px)), smooth to 50% calc(100% - 7.5 * var(--wave, 1px)), smooth to 70% calc(100% - 7.5 * var(--wave, 1px)), smooth to 100% calc(100% - 8 * var(--wave, 1px)), vline to 0); }
+
+.wavy-6 {
+  clip-path: shape(from 100% calc(8 * var(--wave, 1px)), curve to 70% calc(6 * var(--wave, 1px)) with 80% calc(8 * var(--wave, 1px)), smooth to 50% calc(7.5 * var(--wave, 1px)), smooth to 30% calc(12.5 * var(--wave, 1px)), smooth to 0 calc(8 * var(--wave, 1px)), vline to calc(100% - 8 * var(--wave, 1px)), curve to 30% calc(100% - 7.5 * var(--wave, 1px)) with 20% calc(100% - 8 * var(--wave, 1px)), smooth to 50% calc(100% - 8.5 * var(--wave, 1px)), smooth to 70% calc(100% - 9 * var(--wave, 1px)), smooth to 100% calc(100% - 8 * var(--wave, 1px)), vline to 0); }
+
+@media (forced-colors: active) {
+  [class*="wavy-"] {
+    clip-path: none; } }
+
 p.copyrights {
   letter-spacing: -.03em;
   font-family: "DM Sans", -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -4472,10 +4494,9 @@ dialog.credits {
   display: none; }
 
 .explore {
+  --roomier: 2;
   padding-block: calc(clamp(1.5rem, 3vw, 3rem) * var(--roomier, 1)) calc((clamp(3rem, 6vw, 6rem) + 24px) * var(--roomier, 1)); }
-  @media (max-width: 41.99em) {
-    .explore {
-      --roomier: 1.2; } }
+
 .explore + .bio .focus-ticker {
   margin-top: 0; }
 
@@ -4485,8 +4506,8 @@ dialog.credits {
     .bento {
       margin-inline: 1.5em; } }
 .bento__grid {
-  --cols: 2;
-  --gap: clamp(1rem, 2vw, 2rem);
+  --cols: 1;
+  --gap: clamp(2rem, 2vw, 2.5rem);
   display: grid;
   gap: var(--gap) calc(var(--gap) * .75);
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
@@ -4511,6 +4532,8 @@ dialog.credits {
   background: var(--paper);
   overflow: hidden;
   position: relative; }
+  .bento-tile__media:has(> .bento-tile__shot) {
+    background: linear-gradient(var(--paper), var(--paper)) center/100% calc(100% - 28 * var(--wave, 1px)) no-repeat; }
 
 .bento-tile__shot {
   display: block;
@@ -4574,6 +4597,12 @@ dialog.credits {
   line-height: 1.35;
   margin: 0;
   text-wrap: pretty; }
+
+@container bento (min-width: 434.5px) {
+  .bento__grid {
+    --cols: 2; }
+  .bento-tile__media {
+    --wave: clamp(.5px, .15cqi, 1px); } }
 
 @container bento (min-width: 48em) {
   .bento__grid {

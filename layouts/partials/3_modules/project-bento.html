@@ -7,8 +7,10 @@
       <h2 id="more-to-explore" class="h3 mb-0">More to Explore</h2>
     </header>
     <div class="bento"><div class="bento__grid">
-      {{ range . }}{{ $tile := . }}{{ with site.GetPage .page }}
-        {{ partial "2_components/bento-tile.html" (dict "page" . "shape" $tile.shape "shot" $tile.shot "rest" $tile.rest "paper" $tile.paper "ink" $tile.ink) }}
+      {{/* An order that keeps similar edges apart at two and three columns. */}}
+      {{ $waves := slice 1 5 3 6 4 2 }}
+      {{ range $i, $tile := . }}{{ with site.GetPage .page }}
+        {{ partial "2_components/bento-tile.html" (dict "page" . "shape" $tile.shape "shot" $tile.shot "rest" $tile.rest "wave" (index $waves (mod $i 6)) "paper" $tile.paper "ink" $tile.ink) }}
       {{ else }}
         {{ errorf "data/featured.toml: no page at %s" $tile.page }}
       {{ end }}{{ end }}

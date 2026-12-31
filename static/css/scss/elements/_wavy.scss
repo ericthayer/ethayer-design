@@ -1,0 +1,33 @@
+// Hand-cut wavy edges, top and bottom, for pictures. Give neighbours different
+// numbers so a grid doesn't look stamped out. 4 to 6 are 1 to 3 mirrored.
+// Set --wave lower than 1px for shallower waves on small pictures.
+// Browsers without shape() keep straight edges.
+
+.wavy-1 {
+  clip-path: shape(from 0 calc(8 * var(--wave, 1px)), curve to 30% calc(8 * var(--wave, 1px)) with 20% calc(5 * var(--wave, 1px)), smooth to 50% calc(11 * var(--wave, 1px)), smooth to 70% calc(9 * var(--wave, 1px)), smooth to 100% calc(8 * var(--wave, 1px)), vline to calc(100% - 8 * var(--wave, 1px)), curve to 70% calc(100% - 3.5 * var(--wave, 1px)) with 80% calc(100% - 1 * var(--wave, 1px)), smooth to 50% calc(100% - 9 * var(--wave, 1px)), smooth to 30% calc(100% - 8 * var(--wave, 1px)), smooth to 0 calc(100% - 8 * var(--wave, 1px)), vline to 0);
+}
+
+.wavy-2 {
+  clip-path: shape(from 0 calc(8 * var(--wave, 1px)), curve to 30% calc(3 * var(--wave, 1px)) with 20% calc(4 * var(--wave, 1px)), smooth to 50% calc(7 * var(--wave, 1px)), smooth to 70% calc(7.5 * var(--wave, 1px)), smooth to 100% calc(8 * var(--wave, 1px)), vline to calc(100% - 8 * var(--wave, 1px)), curve to 70% calc(100% - 7 * var(--wave, 1px)) with 80% calc(100% - 6 * var(--wave, 1px)), smooth to 50% calc(100% - 7.5 * var(--wave, 1px)), smooth to 30% calc(100% - 7.5 * var(--wave, 1px)), smooth to 0 calc(100% - 8 * var(--wave, 1px)), vline to 0);
+}
+
+.wavy-3 {
+  clip-path: shape(from 0 calc(8 * var(--wave, 1px)), curve to 30% calc(6 * var(--wave, 1px)) with 20% calc(8 * var(--wave, 1px)), smooth to 50% calc(7.5 * var(--wave, 1px)), smooth to 70% calc(12.5 * var(--wave, 1px)), smooth to 100% calc(8 * var(--wave, 1px)), vline to calc(100% - 8 * var(--wave, 1px)), curve to 70% calc(100% - 7.5 * var(--wave, 1px)) with 80% calc(100% - 8 * var(--wave, 1px)), smooth to 50% calc(100% - 8.5 * var(--wave, 1px)), smooth to 30% calc(100% - 9 * var(--wave, 1px)), smooth to 0 calc(100% - 8 * var(--wave, 1px)), vline to 0);
+}
+
+.wavy-4 {
+  clip-path: shape(from 100% calc(8 * var(--wave, 1px)), curve to 70% calc(8 * var(--wave, 1px)) with 80% calc(5 * var(--wave, 1px)), smooth to 50% calc(11 * var(--wave, 1px)), smooth to 30% calc(9 * var(--wave, 1px)), smooth to 0 calc(8 * var(--wave, 1px)), vline to calc(100% - 8 * var(--wave, 1px)), curve to 30% calc(100% - 3.5 * var(--wave, 1px)) with 20% calc(100% - 1 * var(--wave, 1px)), smooth to 50% calc(100% - 9 * var(--wave, 1px)), smooth to 70% calc(100% - 8 * var(--wave, 1px)), smooth to 100% calc(100% - 8 * var(--wave, 1px)), vline to 0);
+}
+
+.wavy-5 {
+  clip-path: shape(from 100% calc(8 * var(--wave, 1px)), curve to 70% calc(3 * var(--wave, 1px)) with 80% calc(4 * var(--wave, 1px)), smooth to 50% calc(7 * var(--wave, 1px)), smooth to 30% calc(7.5 * var(--wave, 1px)), smooth to 0 calc(8 * var(--wave, 1px)), vline to calc(100% - 8 * var(--wave, 1px)), curve to 30% calc(100% - 7 * var(--wave, 1px)) with 20% calc(100% - 6 * var(--wave, 1px)), smooth to 50% calc(100% - 7.5 * var(--wave, 1px)), smooth to 70% calc(100% - 7.5 * var(--wave, 1px)), smooth to 100% calc(100% - 8 * var(--wave, 1px)), vline to 0);
+}
+
+.wavy-6 {
+  clip-path: shape(from 100% calc(8 * var(--wave, 1px)), curve to 70% calc(6 * var(--wave, 1px)) with 80% calc(8 * var(--wave, 1px)), smooth to 50% calc(7.5 * var(--wave, 1px)), smooth to 30% calc(12.5 * var(--wave, 1px)), smooth to 0 calc(8 * var(--wave, 1px)), vline to calc(100% - 8 * var(--wave, 1px)), curve to 30% calc(100% - 7.5 * var(--wave, 1px)) with 20% calc(100% - 8 * var(--wave, 1px)), smooth to 50% calc(100% - 8.5 * var(--wave, 1px)), smooth to 70% calc(100% - 9 * var(--wave, 1px)), smooth to 100% calc(100% - 8 * var(--wave, 1px)), vline to 0);
+}
+
+// The outline drawn for high contrast needs its corners.
+@media (forced-colors: active) {
+  [class*="wavy-"] { clip-path: none; }
+}
