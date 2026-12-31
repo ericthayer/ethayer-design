@@ -55,10 +55,22 @@ assetDir = "static"
   priority = 0.5
   filename = "sitemap.xml"
 
+# A pattern's example is a page of its own, so the frame that shows it has a real
+# viewport: /patterns/buttons/ embeds /patterns/buttons/example.html.
+[outputFormats.example]
+  mediaType = "text/html"
+  baseName = "example"
+  isHTML = true
+  permalinkable = false
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+  # Code samples are plain text on a tint: the default theme's inline colors are
+  # made for a dark background and fail contrast here.
+  [markup.highlight]
+    noClasses = false
 
 # hugo server only (ignored by builds): stop the browser reusing stale CSS/JS.
 [server]

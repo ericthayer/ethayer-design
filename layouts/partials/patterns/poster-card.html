@@ -1,0 +1,5 @@
+<main id="main" class="main-content plib-stage plib-stage--pad">
+  <div class="project-grid">
+    {{ range slice "/work/cobank-ds" "/work/univia" "/work/motion-ui" }}{{ partial "2_components/project-card.html" (site.GetPage .) }}{{ end }}
+  </div>
+</main>

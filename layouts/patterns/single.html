@@ -1,0 +1,89 @@
+{{/* One pattern: a live example, then when to use it, the rules and the code.
+     Front matter is explained in archetypes/patterns.md and checked by
+     scripts/check-patterns.mjs. */}}
+{{ partial "4_templates/header.html" . }}
+{{ partial "2_components/headlines/headline.html" . }}
+</header>
+<link rel="stylesheet" href="{{ "css/patterns.css" | relURL }}?v={{ substr (md5 (readFile "static/css/patterns.css")) 0 8 }}">
+<main id="main" class="main-content" role="main">
+  <article class="plib container pt-4 pb-4">
+    {{ if .OutputFormats.Get "example" }}
+    <section aria-labelledby="plib-example">
+      <h2 id="plib-example" class="sr-only">Example</h2>
+      {{ partial "2_components/pattern-frame.html" . }}
+      {{ with .Params.exampleNote }}<p class="plib-frame__note">{{ . }}</p>{{ end }}
+    </section>
+    {{ end }}
+    {{ with .Params.live }}
+    <p class="plib-live"><a class="btn btn--secondary" href="{{ .href | relURL }}"{{ if $.Params.creditsDialog }} data-credits-open{{ end }}>{{ .label }}</a></p>
+    {{ end }}
+    <div class="plib-usage">
+      <section class="plib-usage__do" aria-labelledby="plib-use">
+        <h2 id="plib-use" class="h4">Use it for</h2>
+        <ul>{{ range .Params.use }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+      </section>
+      <section class="plib-usage__dont" aria-labelledby="plib-avoid">
+        <h2 id="plib-avoid" class="h4">Don’t use it for</h2>
+        <ul>{{ range .Params.avoid }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+      </section>
+    </div>
+
+    <section class="plib-section" aria-labelledby="plib-rules">
+      <h2 id="plib-rules" class="plib-label">Rules</h2>
+      <ol class="plib-rules" role="list">
+        {{ range .Params.rules }}<li><strong>{{ .rule | markdownify }}</strong> <span>{{ .why | markdownify }}</span></li>{{ end }}
+      </ol>
+    </section>
+
+    {{ with .Params.a11y }}
+    <section class="plib-section" aria-labelledby="plib-a11y">
+      <h2 id="plib-a11y" class="plib-label">Accessibility</h2>
+      <ul class="plib-list">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+    </section>
+    {{ end }}
+
+    {{ range .Params.tokenGroups }}
+    <section class="plib-section" aria-labelledby="tokens-{{ .title | urlize }}">
+      <h2 id="tokens-{{ .title | urlize }}" class="plib-label">{{ .title }}</h2>
+      <div>
+        {{ with .note }}<p>{{ . }}</p>{{ end }}
+        {{ partial "2_components/pattern-tokens.html" . }}
+      </div>
+    </section>
+    {{ end }}
+
+    {{ with .Content }}
+    <section class="plib-section" aria-labelledby="plib-code">
+      <h2 id="plib-code" class="plib-label">How to add it</h2>
+      <div class="plib-code">{{ . }}</div>
+    </section>
+    {{ end }}
+
+    <section class="plib-section" aria-labelledby="plib-where">
+      <h2 id="plib-where" class="plib-label">Where it lives</h2>
+      <div class="plib-where">
+        <div>
+          <h3 class="plib-where__title">Source</h3>
+          <ul role="list">{{ range .Params.sources }}<li><a href="{{ site.Params.repoURL }}/blob/main/{{ . }}"><code>{{ path.Base . }}</code></a></li>{{ end }}</ul>
+        </div>
+        {{ with .Params.usedOn }}
+        <div>
+          <h3 class="plib-where__title">Used on</h3>
+          <ul role="list">{{ range . }}<li><a href="{{ index . 1 }}">{{ index . 0 }}</a></li>{{ end }}</ul>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+
+    {{/* Next in the order of the index, across groups. */}}
+    {{ $order := slice }}
+    {{ range $g := .CurrentSection.Params.groups }}{{ range (where $.CurrentSection.RegularPages "Params.group" $g).ByWeight }}{{ $order = $order | append . }}{{ end }}{{ end }}
+    {{ $next := index $order 0 }}
+    {{ range $i, $p := $order }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $next = index $order (mod (add $i 1) (len $order)) }}{{ end }}{{ end }}
+    <nav class="plib-next button-group" aria-label="Patterns">
+      <a class="btn btn--tertiary btn--back" href="{{ .CurrentSection.RelPermalink }}">All Patterns</a>
+      <a class="btn btn--tertiary" href="{{ $next.RelPermalink }}">{{ $next.Params.headline }}</a>
+    </nav>
+  </article>
+</main>
+{{ partial "4_templates/footer.html" . }}
