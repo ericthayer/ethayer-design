@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.13.0](https://github.com/ericthayer/ethayer-design/compare/v6.12.0...v6.13.0) (2026-12-31)
+
+### Features
+
+* **home:** give the More to Explore pictures wavy edges and more room ([#57](https://github.com/ericthayer/ethayer-design/issues/57)) ([d730bce](https://github.com/ericthayer/ethayer-design/commit/d730bcea114fd70f704f8a5cda495ccb8b80e986))
+
 ## [6.12.0](https://github.com/ericthayer/ethayer-design/compare/v6.11.0...v6.12.0) (2026-12-31)
 
 ### Features
