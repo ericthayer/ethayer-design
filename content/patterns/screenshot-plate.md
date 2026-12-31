@@ -5,7 +5,7 @@ description = "Screenshot Plate: Show one screen or clip at full size, with a ca
 group = "Projects"
 weight = 3
 outputs = ["HTML", "example"]
-art = "pic.on 8 14 72 52, line.on 87 22 26, line.on 87 32 22, line.on 87 42 25, line.on 87 52 14"
+art = "pic.on 10 15 68 50, line.gray-700 86 20 22, line 86 29 24, line 86 36 20, line 86 43 23, line 86 50 12"
 a11y = [
   "The caption is the alt text",
   "Video starts muted, never by itself",
@@ -24,20 +24,20 @@ usedOn = [
 [[rules]]
   rule = "Alternate sides"
   alt = "Captions right, then left, then right, not all on one side."
-  do = "pic.on 12 6 54 20, line 72 10 34, line 72 18 24, pic.on 54 30 54 20, line 12 34 34, line 12 42 24, pic.on 12 54 54 20, line 72 58 34, line 72 66 24"
-  dont = "pic.on 12 6 54 20, line 72 10 34, line 72 18 24, pic.on 12 30 54 20, line 72 34 34, line 72 42 24, pic.on 12 54 54 20, line 72 58 34, line 72 66 24"
+  do = "pic.on 14 7 48 19, line 70 13 32, line 70 19 22, pic.on 58 31 48 19, line 16 37 32, line 16 43 22, pic.on 14 55 48 19, line 70 61 32, line 70 67 22"
+  dont = "pic.on 14 7 48 19, line 70 13 32, line 70 19 22, pic.on 14 31 48 19, line 70 37 32, line 70 43 22, pic.on 14 55 48 19, line 70 61 32, line 70 67 22"
 
 [[rules]]
   rule = "One picture per point"
   alt = "One picture, not three of the same thing."
-  do = "pic.on 24 14 72 48"
-  dont = "pic.on 6 24 34 26, pic.on 43 24 34 26, pic.on 80 24 34 26"
+  do = "pic.on 28 17 64 46"
+  dont = "pic.on 9 28 31 24, pic.on 44.5 28 31 24, pic.on 80 28 31 24"
 
 [[rules]]
   rule = "Hide private details"
   alt = "Names covered, not readable."
-  do = "box 14 10 92 60 2, box.on 22 20 52 12, box.on 22 38 70 12, line 22 58 60"
-  dont = "box 14 10 92 60 2, text.on 21 31 11 Jo_Smith, text.on 21 49 11 jo@example.com, line 22 58 60"
+  do = "panel 14 8 92 64, box.on 22 19 42 9 2, box.on 22 33 66 9 2, line 22 52 56, line 22 59 40"
+  dont = "panel 14 8 92 64, text.on 22 27.5 9.5 Jo_Smith, text.on 22 41 9.5 jo@example.com, line 22 52 56, line 22 59 40"
 +++
 
 ```toml

@@ -18,36 +18,36 @@ groups = ["Foundations", "Page", "Actions and navigation", "Projects", "Quotes",
 [[rules]]
   rule = "Show, don’t tell"
   alt = "A picture, not six lines of text."
-  do = "pic.on 22 12 76 56"
-  dont = "line.on 14 12 92, line.on 14 22 86, line.on 14 32 92, line.on 14 42 80, line.on 14 52 90, line.on 14 62 56"
+  do = "pic.on 28 16 64 48"
+  dont = "panel 14 8 92 64, line.on 24 18 72, line.on 24 26 66, line.on 24 34 72, line.on 24 42 60, line.on 24 50 70, line.on 24 58 40"
 
 [[rules]]
   rule = "Tokens, not hex"
   alt = "A color called accent, not #639."
-  do = "dot.violet-600 60 30 20, text.mid.on 60 68 14 accent"
-  dont = "dot.violet-600 60 30 20, text.mid.on 60 68 14 #639"
+  do = "dot.violet-600 60 30 15, text.mid.on 60 63 12 accent"
+  dont = "dot.violet-600 60 30 15, text.mid.on 60 63 12 #639"
 
 [[rules]]
   rule = "One solid button"
   alt = "A solid button beside an outlined one, not two solid ones."
-  do = "btn.on 12 30 44 20, btn.open.on 64 30 44 20"
-  dont = "btn.on 12 30 44 20, btn.on 64 30 44 20"
+  do = "btn.on 18 31 38 17, btn.open.on 64 31 38 17"
+  dont = "btn.on 18 31 38 17, btn.on 64 31 38 17"
 
 [[rules]]
   rule = "Knockout stays on posters"
   alt = "Knockout on a poster, not on a button."
-  do = "box.on 36 6 48 68, text.mid.cut.display 60 56 46 Aa"
-  dont = "box.on 14 24 92 32, text.mid.cut.display 60 49 26 Send"
+  do = "box.on 41 8 38 64 3, text.mid.white.display 60 53 38 Aa"
+  dont = "box.on 20 28 80 24 3, text.mid.white.display 60 47 19 Send"
 
 [[rules]]
   rule = "Never color alone"
   alt = "A tick and a cross in color, not two plain dots."
-  do = "dot.teal-700 38 40 17, tick.white 30 31 17, dot.red-700 82 40 17, cross.white 75 33 14"
-  dont = "dot.teal-700 38 40 17, dot.red-700 82 40 17"
+  do = "dot.violet-600 42 40 13, tick.white 36 34 11, dot.gray-700 78 40 13, cross.white 73 35 10"
+  dont = "dot.violet-600 42 40 13, dot.gray-700 78 40 13"
 
 [[rules]]
   rule = "Move, don’t fade"
   alt = "A block that slides, not one that fades in."
-  do = "box.open 12 24 32 32, arrow.on 50 40 20, box.on 76 24 32 32"
-  dont = "box.on.f3 8 24 32 32, box.on.f2 44 24 32 32, box.on 80 24 32 32"
+  do = "panel 16 27 26 26, arrow.on 50 40 18, box.on 78 27 26 26"
+  dont = "box.f3.on 16 27 26 26, box.f2.on 47 27 26 26, box.on 78 27 26 26"
 +++

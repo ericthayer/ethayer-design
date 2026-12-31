@@ -5,7 +5,7 @@ description = "Project Pager: Lead from one project to the next."
 group = "Actions and navigation"
 weight = 4
 outputs = ["HTML", "example"]
-art = "arrow.on 34 32 -20, arrow.on 86 32 20, line 12 54 14 6, line 28 54 14 6, line.on 44 54 32 6, line 78 54 14 6, line 94 54 14 6"
+art = "panel 14 8 92 64, line 24 18 72, line 24 25 60, arrow.on 40 42 -14, arrow.on 80 42 14, line 24 57 12, line 39 57 12, line.on 54 57 12, line 69 57 12, line 84 57 12"
 a11y = [
   "A labeled `nav`, with `aria-current=\"page\"`",
   "Every segment is named",
@@ -23,20 +23,20 @@ usedOn = [
 [[rules]]
   rule = "Last on the page"
   alt = "The pager at the foot of a project, not at the top."
-  do = "line 14 8 50 7, line 14 22 92, line 14 30 84, line 14 38 90, box.on 14 54 92 18, line.cut 20 61 24, line.cut 76 61 24"
-  dont = "box.on 14 8 92 18, line.cut 20 15 24, line.cut 76 15 24, line 14 36 50 7, line 14 50 92, line 14 58 84, line 14 66 90"
+  do = "panel 14 8 92 64, line.gray-700 24 17 36 4, line 24 27 72, line 24 34 64, line 24 41 70, box.on 14.5 54 91 17.5 0, arrow.white 34 62.5 -10, arrow.white 86 62.5 10"
+  dont = "panel 14 8 92 64, box.on 14.5 8.5 91 17.5 0, arrow.white 34 17 -10, arrow.white 86 17 10, line.gray-700 24 36 36 4, line 24 46 72, line 24 53 64, line 24 60 70"
 
 [[rules]]
   rule = "Nothing above it"
   alt = "The pager alone, not under extra buttons."
-  do = "line 14 14 92, line 14 22 70, box.on 14 48 92 20, line.cut 20 56 24, line.cut 76 56 24"
-  dont = "line 14 8 92, btn.on 14 20 40 16, btn.on 62 20 40 16, box.on 14 48 92 20, line.cut 20 56 24, line.cut 76 56 24"
+  do = "panel 14 8 92 64, line 24 18 72, line 24 25 60, box.on 14.5 54 91 17.5 0, arrow.white 34 62.5 -10, arrow.white 86 62.5 10"
+  dont = "panel 14 8 92 64, line 24 16 72, btn.on 24 30 30 13, btn.on 60 30 30 13, box.on 14.5 54 91 17.5 0, arrow.white 34 62.5 -10, arrow.white 86 62.5 10"
 
 [[rules]]
   rule = "Twelve projects, tops"
   alt = "Eight wide segments, not two dozen slivers."
-  do = "line 8 34 11 12, line 21.25 34 11 12, line.on 34.5 34 11 12, line 47.75 34 11 12, line 61 34 11 12, line 74.25 34 11 12, line 87.5 34 11 12, line 100.75 34 11 12"
-  dont = "line 8 34 2.4 12, line 12.35 34 2.4 12, line 16.7 34 2.4 12, line 21.05 34 2.4 12, line 25.4 34 2.4 12, line 29.75 34 2.4 12, line.on 34.1 34 2.4 12, line 38.45 34 2.4 12, line 42.8 34 2.4 12, line 47.15 34 2.4 12, line 51.5 34 2.4 12, line 55.85 34 2.4 12, line 60.2 34 2.4 12, line 64.55 34 2.4 12, line 68.9 34 2.4 12, line 73.25 34 2.4 12, line 77.6 34 2.4 12, line 81.95 34 2.4 12, line 86.3 34 2.4 12, line 90.65 34 2.4 12, line 95 34 2.4 12, line 99.35 34 2.4 12, line 103.7 34 2.4 12, line 108.05 34 2.4 12"
+  do = "line 11.25 37 10 6, line 23.75 37 10 6, line.on 36.25 37 10 6, line 48.75 37 10 6, line 61.25 37 10 6, line 73.75 37 10 6, line 86.25 37 10 6, line 98.75 37 10 6"
+  dont = "line 15.2 37 2.2 6, line 19 37 2.2 6, line 22.8 37 2.2 6, line 26.6 37 2.2 6, line 30.4 37 2.2 6, line 34.2 37 2.2 6, line.on 38 37 2.2 6, line 41.8 37 2.2 6, line 45.6 37 2.2 6, line 49.4 37 2.2 6, line 53.2 37 2.2 6, line 57 37 2.2 6, line 60.8 37 2.2 6, line 64.6 37 2.2 6, line 68.4 37 2.2 6, line 72.2 37 2.2 6, line 76 37 2.2 6, line 79.8 37 2.2 6, line 83.6 37 2.2 6, line 87.4 37 2.2 6, line 91.2 37 2.2 6, line 95 37 2.2 6, line 98.8 37 2.2 6, line 102.6 37 2.2 6"
 +++
 
 ```go-html-template

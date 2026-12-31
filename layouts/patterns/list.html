@@ -4,11 +4,11 @@
 <link rel="stylesheet" href="{{ "css/patterns.css" | relURL }}?v={{ substr (md5 (readFile "static/css/patterns.css")) 0 8 }}">
 <main id="main" class="main-content" role="main">
   <div class="plib container pt-4 pb-4">
-    {{/* One wall of pictures. Groups set the order and the color. */}}
+    {{/* One wall of pictures. Groups set the order. */}}
     <ul class="plib-wall" role="list">
-      {{ range $i, $group := .Params.groups }}
+      {{ range $group := .Params.groups }}
       {{ range (where $.RegularPages "Params.group" $group).ByWeight }}
-      <li class="plib-tile" data-group="{{ add $i 1 }}">
+      <li class="plib-tile">
         <div class="plib-tile__picture">{{ partial "1_elements/pattern-art.html" .Params.art }}</div>
         <a class="plib-tile__name" href="{{ .RelPermalink }}">{{ .Params.headline }}</a>
       </li>

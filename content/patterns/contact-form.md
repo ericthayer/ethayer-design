@@ -4,7 +4,7 @@ headline = "Contact Form"
 description = "Contact Form: Ask for as little as it takes to reply."
 group = "Forms and dialogs"
 weight = 1
-art = "line.on 20 8 24, box.open.on 20 16 80 14, line.on 20 37 32, box.open.on 20 45 80 14, btn.on 20 65 34 12"
+art = "panel 26 6 68 68, line.gray-700 34 13 18, panel 34 18 52 11 2, line.gray-700 34 35 24, panel 34 40 52 11 2, btn.on 34 58 22 10"
 a11y = [
   "A visible `label` on every field",
   "Errors take focus",
@@ -26,20 +26,20 @@ usedOn = [
 [[rules]]
   rule = "Ask for less"
   alt = "Two fields, not six."
-  do = "box.open.on 24 14 72 14, box.open.on 24 34 72 14, btn.on 24 56 32 12"
-  dont = "box.open.on 24 4 72 8, box.open.on 24 15 72 8, box.open.on 24 26 72 8, box.open.on 24 37 72 8, box.open.on 24 48 72 8, box.open.on 24 59 72 8, btn.on 24 69 24 9"
+  do = "panel 26 6 68 68, line 34 15 18, panel.on 34 20 52 11 2, line 34 37 24, panel.on 34 42 52 11 2, btn.on 34 59 20 9"
+  dont = "panel 26 6 68 68, panel.on 34 11 52 6 1, panel.on 34 19 52 6 1, panel.on 34 27 52 6 1, panel.on 34 35 52 6 1, panel.on 34 43 52 6 1, panel.on 34 51 52 6 1, btn.on 34 61 20 8"
 
 [[rules]]
   rule = "Labels stay put"
   alt = "A label above the field, not inside it."
-  do = "text.on 18 30 12 Email, box.open.on 18 36 84 22"
-  dont = "box.open.on 18 30 84 22, text.f1.on 26 45 12 Email"
+  do = "text.on 22 32 10 Email, panel 22 37 76 17 2"
+  dont = "panel 22 31 76 17 2, text.on 28 43 10 Email"
 
 [[rules]]
   rule = "Say the fix"
   alt = "An error that gives an example, not one that says Invalid."
-  do = "box.open.red-700 14 16 92 22, line 22 25 30, text.red-700 14 54 10 Try_jo@example.com"
-  dont = "box.open.red-700 14 16 92 22, line 22 25 30, text.red-700 14 54 10 Invalid"
+  do = "panel.on 18 22 84 17 2, line 25 29.5 24, text.on 18 51 9 Try_jo@example.com"
+  dont = "panel.on 18 22 84 17 2, line 25 29.5 24, text.on 18 51 9 Invalid"
 +++
 
 ```html

@@ -4,7 +4,7 @@ headline = "Type"
 description = "Type: One family for reading and interface, one for the poster art."
 group = "Foundations"
 weight = 2
-art = "text.on 9 57 48 Aa, text.on.display 70 57 52 Aa"
+art = "text.gray-900 16 55 42 Aa, text.on.display 70 55 46 Aa"
 a11y = [
   "Sizes in rem or em",
   "No skipped heading levels",
@@ -17,20 +17,20 @@ sources = [
 [[rules]]
   rule = "One h1"
   alt = "One large title over small headings, not two large titles."
-  do = "line.on 14 12 74 12, line 14 32 92, line 14 40 84, line 14 50 40 6, line 14 62 92"
-  dont = "line.on 14 12 74 12, line 14 30 92, line.on 14 42 60 12, line 14 62 92"
+  do = "panel 14 8 92 64, line.on 23 17 48 6, line 23 31 74, line 23 38 66, line.gray-700 23 47 28, line 23 55 74"
+  dont = "panel 14 8 92 64, line.on 23 17 48 6, line 23 29 74, line 23 36 66, line.on 23 45 40 6, line 23 57 74"
 
 [[rules]]
   rule = "Keep lines short"
   alt = "Text in a narrow column, not across the full width."
-  do = "line.on 30 16 60, line.on 30 25 56, line.on 30 34 60, line.on 30 43 52, line.on 30 52 60, line.on 30 61 34"
-  dont = "line.on 0 16 120, line.on 0 25 120, line.on 0 34 120, line.on 0 43 120, line.on 0 52 120, line.on 0 61 70"
+  do = "panel 14 8 92 64, line.on 35 18 50, line.on 35 26 46, line.on 35 34 50, line.on 35 42 42, line.on 35 50 50, line.on 35 58 28"
+  dont = "panel 14 8 92 64, line.on 18 18 84, line.on 18 26 84, line.on 18 34 84, line.on 18 42 84, line.on 18 50 84, line.on 18 58 50"
 
 [[rules]]
   rule = "Balance headings"
   alt = "Two heading lines of equal length, not one long and one tiny."
-  do = "line.on 20 24 78 12, line.on 20 44 70 12"
-  dont = "line.on 8 24 104 12, line.on 8 44 18 12"
+  do = "line.on 30 30 60 7, line.on 33 43 54 7"
+  dont = "line.on 18 30 84 7, line.on 53 43 14 7"
 
 [[tokenGroups]]
   title = "Type"

@@ -5,7 +5,7 @@ description = "Buttons: Show the next step, and how much it matters."
 group = "Actions and navigation"
 weight = 1
 outputs = ["HTML", "example"]
-art = "btn.on 12 29 44 22, btn.open.on 64 29 44 22"
+art = "panel 14 8 92 64, line.gray-700 24 20 40 4, line 24 30 64, line 24 37 50, btn.on 24 50 30 13, btn.open.on 60 50 30 13"
 a11y = [
   "44px tall, 48px for large",
   "Same label twice? Add the subject with `aria-label`",
@@ -24,26 +24,26 @@ usedOn = [
 [[rules]]
   rule = "One solid button"
   alt = "A solid button beside an outlined one, not two solid ones."
-  do = "btn.on 12 30 44 20, btn.open.on 64 30 44 20"
-  dont = "btn.on 12 30 44 20, btn.on 64 30 44 20"
+  do = "btn.on 18 31 38 17, btn.open.on 64 31 38 17"
+  dont = "btn.on 18 31 38 17, btn.on 64 31 38 17"
 
 [[rules]]
   rule = "Solid goes first"
   alt = "The solid button on the left, not on the right."
-  do = "btn.on 12 30 44 20, btn.open 64 30 44 20, line 12 14 60"
-  dont = "btn.open 12 30 44 20, btn.on 64 30 44 20, line 12 14 60"
+  do = "line 18 20 50, btn.on 18 34 38 17, btn.open 64 34 38 17"
+  dont = "line 18 20 50, btn.open 18 34 38 17, btn.on 64 34 38 17"
 
 [[rules]]
   rule = "Name the result"
   alt = "A button that says View Resume, not one that says Click Here."
-  do = "box.on 14 26 92 28, text.mid.cut 60 44.5 12.5 View_Resume"
-  dont = "box.on 14 26 92 28, text.mid.cut 60 44.5 12.5 Click_Here"
+  do = "box.on 20 28 80 24 3, text.mid.white 60 43.8 11.5 View_Resume"
+  dont = "box.on 20 28 80 24 3, text.mid.white 60 43.8 11.5 Click_Here"
 
 [[rules]]
   rule = "Underline links in text"
   alt = "An underlined word in a sentence, not a button in a sentence."
-  do = "line 14 20 92, line 14 36 22, line.on 40 36 34, line.on 40 43 34 2, line 78 36 28, line 14 54 70"
-  dont = "line 14 16 92, line 14 38 22, btn.on 40 30 34 20, line 78 38 28, line 14 60 70"
+  do = "panel 14 8 92 64, line 24 22 72, line 24 37 18, line.on 46 37 26, line.on 46 41.5 26 1.2, line 76 37 20, line 24 52 50"
+  dont = "panel 14 8 92 64, line 24 18 72, line 24 38 18, btn.on 46 31 26 16, line 76 38 20, line 24 56 50"
 +++
 
 ```html

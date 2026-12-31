@@ -4,7 +4,7 @@ headline = "Color"
 description = "Color: Name the job a color does, then use the token for that job."
 group = "Foundations"
 weight = 1
-art = "box.violet-600 0 0 40 40, pie.yellow-400 0 0 40 1, box.teal-700 40 0 40 40, pie.white 40 0 40 3, box.coral-500 80 0 40 40, pie.navy-900 80 0 40 2, box.yellow-400 0 40 40 40, pie.coral-500 0 40 40 2, box.white 40 40 40 40, dot.violet-600 60 60 20, box.navy-700 80 40 40 40, pie.cyan-300 80 40 40 4"
+art = "box.on 22 15 23 23 4, box.f1.on 49 15 23 23 4, box.tint 76 15 23 23 4, box.gray-900 22 42 23 23 4, box 49 42 23 23 4, panel 76 42 23 23 4"
 a11y = [
   "Text 4.5:1",
   "Large text, icons and lines 3:1",
@@ -17,20 +17,20 @@ sources = [
 [[rules]]
   rule = "One accent per page"
   alt = "A page with one violet part, not a page with four colors."
-  do = "line 14 14 50 7, line 14 28 60, line 14 36 52, box 82 14 24 30, btn.on 14 52 34 14, box 82 50 24 16"
-  dont = "line.coral-500 14 14 50 7, line 14 28 60, line 14 36 52, box.yellow-400 82 14 24 30, btn.violet-600 14 52 34 14, box.teal-700 82 50 24 16"
+  do = "panel 14 8 92 64, line.gray-700 23 18 40 4, line 23 29 46, line 23 36 38, btn.on 23 52 24 11, box.gray-200 78 17 20 24, box.gray-200 78 46 20 17"
+  dont = "panel 14 8 92 64, line.coral-500 23 18 40 4, line 23 29 46, line 23 36 38, btn.violet-600 23 52 24 11, box.yellow-400 78 17 20 24, box.teal-700 78 46 20 17"
 
 [[rules]]
   rule = "Muted, not faint"
   alt = "Dark gray text, not pale gray text."
-  do = "text.gray-700 34 56 46 Aa"
-  dont = "text.gray-400 34 56 46 Aa"
+  do = "panel 24 16 72 48, text.mid.gray-700 60 53 36 Aa"
+  dont = "panel 24 16 72 48, text.mid.gray-400 60 53 36 Aa"
 
 [[rules]]
   rule = "Go lighter on navy"
   alt = "Cyan on navy, not violet on navy."
-  do = "box.navy-900 10 10 100 60, line.cyan-300 24 26 56 8, line.cyan-300 24 42 36 8"
-  dont = "box.navy-900 10 10 100 60, line.violet-600 24 26 56 8, line.violet-600 24 42 36 8"
+  do = "box.navy-900 24 16 72 48 4, line.cyan-300 34 31 46 5, line.cyan-300 34 43 30 5"
+  dont = "box.navy-900 24 16 72 48 4, line.violet-600 34 31 46 5, line.violet-600 34 43 30 5"
 
 [[tokenGroups]]
   title = "Surfaces"

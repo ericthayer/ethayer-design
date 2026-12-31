@@ -5,7 +5,7 @@ description = "Dialog: Show something extra without leaving the page."
 group = "Forms and dialogs"
 weight = 2
 creditsDialog = true
-art = "line 8 10 40 6, line 8 24 104, line 8 33 96, line 8 42 104, line 8 51 90, line 8 60 100, line 8 69 70, box.cut 24 14 72 52 2, box.on 27 17 66 46 2, line.cut 34 26 30 6, line.cut 34 40 48, line.cut 34 49 36, cross.cut 81 23 6"
+art = "box.gray-200 10 8 100 64 4, line 18 15 34, line 18 22 84, line 18 29 76, line 18 36 84, line 18 43 70, line 18 50 84, line 18 57 60, line 18 64 40, panel 30 18 60 44, line.gray-700 39 28 26, line 39 38 38, btn.on 39 47 18 8, cross.on 77 26 5"
 a11y = [
   "Named by its title",
   "Escape closes, focus returns",
@@ -27,20 +27,20 @@ usedOn = [
 [[rules]]
   rule = "Always show Close"
   alt = "A dialog with a close button, not one without."
-  do = "box 0 0 120 80, box.on 22 14 76 52 2, line.cut 30 24 30 6, line.cut 30 40 52, cross.cut 84 22 7"
-  dont = "box 0 0 120 80, box.on 22 14 76 52 2, line.cut 30 24 30 6, line.cut 30 40 52"
+  do = "box.gray-200 0 0 120 80 0, panel 26 16 68 48, line.gray-700 35 26 26, line 35 35 50, line 35 41 36, btn.on 35 49 18 8, cross.on 81 24 5"
+  dont = "box.gray-200 0 0 120 80 0, panel 26 16 68 48, line.gray-700 35 26 26, line 35 35 50, line 35 41 36, btn.on 35 49 18 8"
 
 [[rules]]
   rule = "One at a time"
   alt = "A single dialog, not one on top of another."
-  do = "box 0 0 120 80, box.on 22 14 76 52 2, line.cut 30 24 30 6, line.cut 30 40 52, cross.cut 84 22 7"
-  dont = "box 0 0 120 80, box.on.f1 14 8 76 50 2, box.cut 37 23 72 50 2, box.on 40 26 66 44 2, line.cut 48 36 26 6, cross.cut 93 33 6"
+  do = "box.gray-200 0 0 120 80 0, panel 26 16 68 48, line.gray-700 35 26 26, line 35 35 50, line 35 41 36, btn.on 35 49 18 8, cross.on 81 24 5"
+  dont = "box.gray-200 0 0 120 80 0, panel 14 8 68 46, line 23 17 26, box.gray-400 38 22 68 48 4, panel 40 24 66 46, line.gray-700 49 34 26, line 49 44 44, btn.on 49 55 18 8, cross.on 93 32 5"
 
 [[rules]]
   rule = "Fill the phone"
   alt = "A dialog as big as the phone, not a small box inside it."
-  do = "box 39 2 42 76 6, box.on 42 5 36 70 4, line.cut 47 14 14 6, cross.cut 68 13 6, line.cut 47 30 26, line.cut 47 39 22"
-  dont = "box 39 2 42 76 6, box.on 46 26 28 28 2, line.cut 50 32 9, cross.cut 66 31 4, line.cut 50 42 18"
+  do = "box 39 3 42 74 7, panel.on 42 7 36 66 5, line.gray-700 48 15 14, cross.on 68 13.5 4.5, line 48 28 24, line 48 35 20, line 48 42 24, line 48 49 14"
+  dont = "box 39 3 42 74 7, box.gray-200 42 7 36 66 5, panel.on 47 26 26 28 3, line.gray-700 51 32 9, cross.on 65 31.5 3.5, line 51 41 17, line 51 47 12"
 +++
 
 ```html

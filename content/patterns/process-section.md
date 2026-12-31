@@ -5,7 +5,7 @@ description = "Process Section: Tell the story of how a project went, in the sha
 group = "Projects"
 weight = 4
 outputs = ["HTML", "example"]
-art = "line.on 27 6 3 68, dot.on 28.5 14 7, line.on 44 9 40 5, line 44 18 62, dot.on 28.5 40 7, line.on 44 35 52 5, line 44 44 56, dot.on 28.5 66 7, line.on 44 61 34 5, line 44 70 60"
+art = "line 27.3 12 1.4 56, dot.on 28 16 4, line.gray-700 42 12 38, line 42 19 60, dot.on 28 40 4, line.gray-700 42 36 48, line 42 43 54, dot.on 28 64 4, line.gray-700 42 60 32, line 42 67 58"
 a11y = [
   "Each type is a word and a color",
   "An ordered list",
@@ -26,20 +26,20 @@ usedOn = [
 [[rules]]
   rule = "Show what failed"
   alt = "A timeline with a failure in it, not one with only wins."
-  do = "line 23 10 2 60, dot.teal-700 24 14 8, tick.white 20.5 10.5 7, line 42 12 60, dot.red-700 24 40 8, cross.white 21 37 6, line 42 38 50, dot.teal-700 24 66 8, tick.white 20.5 62.5 7, line 42 64 56"
-  dont = "line 23 10 2 60, dot.teal-700 24 14 8, tick.white 20.5 10.5 7, line 42 12 60, dot.teal-700 24 40 8, tick.white 20.5 36.5 7, line 42 38 50, dot.teal-700 24 66 8, tick.white 20.5 62.5 7, line 42 64 56"
+  do = "line 27.3 14 1.4 52, dot.tint 28 16 6, tick.on 25.3 13 5, dot.on 28 40 6, cross.white 25.7 37.7 4.6, dot.tint 28 64 6, tick.on 25.3 61 5, line 42 14 58, line 42 38 46, line 42 62 54"
+  dont = "line 27.3 14 1.4 52, dot.tint 28 16 6, tick.on 25.3 13 5, dot.tint 28 40 6, tick.on 25.3 37 5, dot.tint 28 64 6, tick.on 25.3 61 5, line 42 14 58, line 42 38 46, line 42 62 54"
 
 [[rules]]
   rule = "Three sentences, tops"
   alt = "Three lines under a heading, not eight."
-  do = "line.on 20 16 56 8, line 20 34 80, line 20 44 74, line 20 54 48"
-  dont = "line.on 20 6 56 8, line 20 19 80, line 20 27 74, line 20 35 80, line 20 43 68, line 20 51 80, line 20 59 76, line 20 67 40"
+  do = "panel 14 8 92 64, line.gray-700 24 22 40 5, line.on 24 37 72, line.on 24 45 66, line.on 24 53 40"
+  dont = "panel 14 8 92 64, line.gray-700 24 14 40 5, line.on 24 24.0 72, line.on 24 30.4 66, line.on 24 36.8 72, line.on 24 43.2 60, line.on 24 49.6 72, line.on 24 56.0 68, line.on 24 62.400000000000006 34"
 
 [[rules]]
   rule = "One per page"
   alt = "One timeline, not two."
-  do = "line 14 8 50 7, line.on 21 24 2 48, dot.on 22 28 5, line 34 26 60, dot.on 22 48 5, line 34 46 66, dot.on 22 68 5, line 34 66 50"
-  dont = "line.on 21 6 2 28, dot.on 22 10 5, line 34 8 60, dot.on 22 30 5, line 34 28 66, line.on 21 46 2 28, dot.on 22 50 5, line 34 48 60, dot.on 22 70 5, line 34 68 50"
+  do = "panel 14 8 92 64, line.gray-700 24 16 36 4, line.on 27.3 30 1.4 30, dot.on 28 31 3, dot.on 28 45 3, dot.on 28 59 3, line 38 29.5 50, line 38 43.5 56, line 38 57.5 40"
+  dont = "panel 14 8 92 64, line.on 27.3 17 1.4 14, dot.on 28 18 3, dot.on 28 31 3, line 38 16.5 50, line 38 29.5 56, line.on 27.3 47 1.4 14, dot.on 28 48 3, dot.on 28 61 3, line 38 46.5 50, line 38 59.5 40"
 +++
 
 ```toml

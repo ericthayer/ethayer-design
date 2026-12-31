@@ -5,7 +5,7 @@ description = "Main Menu: get to any main section from any page."
 group = "Actions and navigation"
 weight = 2
 outputs = ["HTML", "example"]
-art = "pie.on 0 0 27 3, pie.on 27 0 27 1, pie.f2.on 0 27 27 2, pie.on 27 27 27 4, pie.on 0 54 27 1, pie.f2.on 27 54 27 3, line.on 66 20 26 7, line.on 66 33 34 7, line.on 66 46 22 7, line.on 66 59 30 7, cross.on 106 7 6"
+art = "panel 12 8 96 64, pie.on 12 8 21.3 3, pie.tint 33.3 8 21.3 1, pie.tint 12 29.3 21.3 2, pie.f2.on 33.3 29.3 21.3 4, pie.f2.on 12 50.6 21.3 2, pie.on 33.3 50.6 21.3 3, line.on 65 24 18 4, line.gray-700 65 33 26, line.gray-700 65 42 16, line.gray-700 65 51 22, cross.on 97 14 5"
 a11y = [
   "Native `dialog`: Escape closes, focus returns",
   "`aria-current` on the current link",
@@ -28,26 +28,26 @@ usedOn = [
 [[rules]]
   rule = "One word each"
   alt = "Five short links, not five long ones."
-  do = "line.on 20 10 34 8, line.on 20 23 26 8, line.on 20 36 32 8, line.on 20 49 40 8, line.on 20 62 36 8"
-  dont = "line.on 8 10 104 8, line.on 8 23 92 8, line.on 8 36 100 8, line.on 8 49 84 8, line.on 8 62 96 8"
+  do = "panel 14 8 92 64, line.on 26 18 24, line.on 26 27 18, line.on 26 36 22, line.on 26 45 28, line.on 26 54 24"
+  dont = "panel 14 8 92 64, line.on 26 18 72, line.on 26 27 62, line.on 26 36 68, line.on 26 45 56, line.on 26 54 66"
 
 [[rules]]
   rule = "Close replaces Menu"
   alt = "Close where Menu was, not in another corner."
-  do = "box 6 16 50 48, line.on 40 23 10 2, line.on 40 28 10 2, box 64 16 50 48, cross.on 99 22 8"
-  dont = "box 6 16 50 48, line.on 40 23 10 2, line.on 40 28 10 2, box 64 16 50 48, cross.on 70 50 8"
+  do = "panel 8 18 50 44, line.on 41 25 10 1.4, line.on 41 29 10 1.4, panel 62 18 50 44, cross.on 99 24 6"
+  dont = "panel 8 18 50 44, line.on 41 25 10 1.4, line.on 41 29 10 1.4, panel 62 18 50 44, cross.on 68 50 6"
 
 [[rules]]
   rule = "Line up both edges"
   alt = "Icons at the left edge and copyright at the right edge, not floating between."
-  do = "box 14 8 92 40, dot.on 18 62 4, dot.on 30 62 4, dot.on 42 62 4, line.on 72 60 34, path.f1 M14 4h1v72h-1z, path.f1 M105 4h1v72h-1z"
-  dont = "box 14 8 92 40, dot.on 18 62 4, dot.on 30 62 4, dot.on 42 62 4, line.on 54 60 34, path.f1 M14 4h1v72h-1z, path.f1 M105 4h1v72h-1z"
+  do = "panel 14 8 92 64, box.gray-200 22 16 76 34, dot.on 24.5 60 2.5, dot.on 32.5 60 2.5, dot.on 40.5 60 2.5, line.on 72 58 26, path.f1 M21.6 12h.8v56h-.8z, path.f1 M97.6 12h.8v56h-.8z"
+  dont = "panel 14 8 92 64, box.gray-200 22 16 76 34, dot.on 24.5 60 2.5, dot.on 32.5 60 2.5, dot.on 40.5 60 2.5, line.on 53 58 26, path.f1 M21.6 12h.8v56h-.8z, path.f1 M97.6 12h.8v56h-.8z"
 
 [[rules]]
   rule = "No artwork on phones"
   alt = "A phone filled with links, not one half filled with artwork."
-  do = "box 41 4 38 72 5, line.on 47 18 20 6, line.on 47 30 26 6, line.on 47 42 18 6, line.on 47 54 24 6"
-  dont = "box 41 4 38 72 5, pie.on 41 8 18 1, pie.on 41 26 18 3, pie.on 41 44 18 2, line.on 62 18 12, line.on 62 28 14, line.on 62 38 10, line.on 62 48 13"
+  do = "panel 41 6 38 68 6, line.on 48 20 18, line.on 48 31 24, line.on 48 42 16, line.on 48 53 22"
+  dont = "panel 41 6 38 68 6, pie.on 41 14 16 1, pie.on 41 30 16 4, pie.on 41 46 16 1, line.on 62 20 10, line.on 62 31 12, line.on 62 42 9, line.on 62 53 11"
 +++
 
 ```toml

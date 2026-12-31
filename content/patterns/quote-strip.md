@@ -5,7 +5,7 @@ description = "Quote Strip: Let several people vouch for the work, one card at a
 group = "Quotes"
 weight = 1
 outputs = ["HTML", "example"]
-art = "box.f2.on -10 24 34 40 3, box.on 30 14 60 54 3, box.f2.on 96 24 34 40 3, text.cut 37 46 40 “, line.cut 38 42 42, line.cut 38 51 30"
+art = "panel -14 22 38 38 3, line 4 34 14, line 4 42 10, panel 96 22 38 38 3, line 103 34 20, line 103 42 20, panel 32 12 56 56 4, text.on 38 47 34 “, line.gray-700 40 40 38, line.gray-700 40 48 28, line 40 58 16"
 a11y = [
   "A list first; it scrolls without motion",
   "Buttons do what dragging does",
@@ -23,20 +23,20 @@ usedOn = [
 [[rules]]
   rule = "Dark band"
   alt = "Light cards on navy, not on white."
-  do = "box.navy-700 0 10 120 60, box.white 8 20 32 40 2, box.white 44 20 32 40 2, box.white 80 20 32 40 2, line.gray-400 13 28 20, line.gray-400 13 36 16, line.gray-400 49 28 20, line.gray-400 49 36 16, line.gray-400 85 28 20, line.gray-400 85 36 16"
-  dont = "box.white 8 20 32 40 2, box.white 44 20 32 40 2, box.white 80 20 32 40 2, line.gray-400 13 28 20, line.gray-400 13 36 16, line.gray-400 49 28 20, line.gray-400 49 36 16, line.gray-400 85 28 20, line.gray-400 85 36 16"
+  do = "box.navy-900 0 14 120 52 0, panel 8 22 32 36 3, line 13 29 20, line 13 35 16, panel 44 22 32 36 3, line 49 29 20, line 49 35 16, panel 80 22 32 36 3, line 85 29 20, line 85 35 16"
+  dont = "panel 8 22 32 36 3, line 13 29 20, line 13 35 16, panel 44 22 32 36 3, line 49 29 20, line 49 35 16, panel 80 22 32 36 3, line 85 29 20, line 85 35 16"
 
 [[rules]]
   rule = "Short quotes"
   alt = "A card with two lines, not one filled with text."
-  do = "box.on 32 10 56 60 3, line.cut 40 22 40, line.cut 40 31 28, line.cut 40 56 20 3"
-  dont = "box.on 32 10 56 60 3, line.cut 40 16 40 3, line.cut 40 23 38 3, line.cut 40 30 40 3, line.cut 40 37 36 3, line.cut 40 44 40 3, line.cut 40 51 34 3, line.cut 40 58 40 3"
+  do = "panel 34 12 52 56 4, line.on 42 24 36, line.on 42 32 24, line 42 56 16"
+  dont = "panel 34 12 52 56 4, line.on 42 19.0 36, line.on 42 25.4 34, line.on 42 31.8 36, line.on 42 38.2 30, line.on 42 44.6 36, line.on 42 51.0 24, line 42 60 16"
 
 [[rules]]
   rule = "One per page"
   alt = "One strip, not two."
-  do = "line 14 8 60 6, box.on 8 24 32 34 2, box.on 44 24 32 34 2, box.on 80 24 32 34 2, line 14 68 80"
-  dont = "box.on 8 6 32 30 2, box.on 44 6 32 30 2, box.on 80 6 32 30 2, box.on 8 44 32 30 2, box.on 44 44 32 30 2, box.on 80 44 32 30 2"
+  do = "panel 14 8 92 64, line.gray-700 24 16 34 4, box.on 22 29 24 26 2, box.on 49 29 24 26 2, box.on 76 29 24 26 2, line 24 62 50"
+  dont = "panel 14 8 92 64, box.on 22 15 24 22 2, box.on 49 15 24 22 2, box.on 76 15 24 22 2, box.on 22 43 24 22 2, box.on 49 43 24 22 2, box.on 76 43 24 22 2"
 +++
 
 ```toml

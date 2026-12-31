@@ -5,7 +5,7 @@ description = "Screen Tile: Show a real screen from a project, with its name bel
 group = "Projects"
 weight = 2
 outputs = ["HTML", "example"]
-art = "pic 8 8 32 24, line 8 35 18 3, pic.on 44 8 32 24, line.on 44 35 24 3, pic 80 8 32 24, line 80 35 20 3, pic 8 44 32 24, line 8 71 22 3, pic 44 44 32 24, line 44 71 16 3, pic 80 44 32 24, line 80 71 24 3"
+art = "pic 13 9 28 21, line 13 32 16, pic.on 46 9 28 21, line.on 46 32 20, pic 79 9 28 21, line 79 32 14, pic 13 42 28 21, line 13 65 20, pic 46 42 28 21, line 46 65 14, pic 79 42 28 21, line 79 65 16"
 a11y = [
   "The name is the link",
   "The picture is silent",
@@ -23,20 +23,20 @@ usedOn = [
 [[rules]]
   rule = "Six tiles"
   alt = "Two full rows of three, not a seventh tile alone on a third row."
-  do = "box.on 16 16 27 21, box.on 47 16 27 21, box.on 78 16 27 21, box.on 16 41 27 21, box.on 47 41 27 21, box.on 78 41 27 21"
-  dont = "box.on 16 6 27 20, box.on 47 6 27 20, box.on 78 6 27 20, box.on 16 30 27 20, box.on 47 30 27 20, box.on 78 30 27 20, box.on 16 54 27 20"
+  do = "panel.on 17 17 26 20 2, panel.on 47 17 26 20 2, panel.on 77 17 26 20 2, panel.on 17 41 26 20 2, panel.on 47 41 26 20 2, panel.on 77 41 26 20 2"
+  dont = "panel 17 6 26 20 2, panel 47 6 26 20 2, panel 77 6 26 20 2, panel 17 30 26 20 2, panel 47 30 26 20 2, panel 77 30 26 20 2, box.on 17 54 26 20 2"
 
 [[rules]]
   rule = "Always 4:3"
   alt = "Tiles of one shape, not a mix of tall and wide."
-  do = "pic.on 8 24 32 24, pic.on 44 24 32 24, pic.on 80 24 32 24"
-  dont = "pic.on 8 12 22 52, pic.on 36 24 50 18, pic.on 92 24 20 20"
+  do = "pic.on 13 29 28 21, pic.on 46 29 28 21, pic.on 79 29 28 21"
+  dont = "pic.on 12 18 20 44, pic.on 37 30 46 18, pic.on 88 29 20 20"
 
 [[rules]]
   rule = "No device frames"
   alt = "A plain screen, not one inside a laptop."
-  do = "pic.on 24 13 72 54"
-  dont = "box.on 32 14 56 40 3, pic.white 36 18 48 32, path.on M20 58h80l-6 6H26z"
+  do = "pic.on 28 17 64 46"
+  dont = "box.on 34 16 52 38 3, box.white 37 19 46 32 1, dot.gray-400 72 27 3, path.gray-400 M42 46L54 31L63 41L68 36L78 46Z, path.on M24 57h72l-4 6H28z"
 +++
 
 ```toml

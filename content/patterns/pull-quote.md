@@ -5,7 +5,7 @@ description = "Pull Quote: Close a project page on one line worth remembering."
 group = "Quotes"
 weight = 2
 outputs = ["HTML", "example"]
-art = "text.on 12 74 92 “, line.on 60 24 50 9, line.on 60 40 44 9, line.on 60 58 26 4"
+art = "text.on 14 68 76 “, line.gray-900 58 26 46 6, line.gray-900 58 38 38 6, line 58 52 22"
 a11y = [
   "`blockquote`, with its source in `figcaption`",
 ]
@@ -22,20 +22,20 @@ usedOn = [
 [[rules]]
   rule = "One per page"
   alt = "One quote, not two."
-  do = "line 14 10 92, line 14 18 84, line.on 14 34 84 9, line.on 14 48 60 9, line 14 68 30"
-  dont = "line.on 14 10 84 9, line.on 14 24 60 9, line 14 38 92, line.on 14 48 84 9, line.on 14 62 60 9"
+  do = "panel 14 8 92 64, line 24 17 72, line 24 24 60, line.on 24 34 68 6, line.on 24 44 46 6, line 24 59 26"
+  dont = "panel 14 8 92 64, line.on 24 15 68 6, line.on 24 25 46 6, line 24 39 72, line.on 24 49 68 6, line.on 24 59 46 6"
 
 [[rules]]
   rule = "Two sentences, tops"
   alt = "Two large lines, not five."
-  do = "line.on 14 24 92 10, line.on 14 42 64 10"
-  dont = "line.on 14 8 92 10, line.on 14 22 88 10, line.on 14 36 92 10, line.on 14 50 80 10, line.on 14 64 56 10"
+  do = "panel 14 8 92 64, line.on 24 30 70 6, line.on 24 42 48 6"
+  dont = "panel 14 8 92 64, line.on 24 15 72 6, line.on 24 26 66 6, line.on 24 37 72 6, line.on 24 48 60 6, line.on 24 59 40 6"
 
 [[rules]]
   rule = "Say something new"
   alt = "A line that appears once, not one copied from the page above."
-  do = "line 14 10 92, line 14 18 84, line 14 26 90, line.on 14 44 84 9, line.on 14 58 50 9"
-  dont = "line 14 10 92, line.on 14 18 84, line.on 14 26 50, line.on 14 44 84 9, line.on 14 58 50 9"
+  do = "panel 14 8 92 64, line 24 17.0 72, line 24 23.5 64, line 24 30.0 70, line.on 24 45 64 6, line.on 24 55 38 6"
+  dont = "panel 14 8 92 64, line 24 17.0 72, line.on 24 23.5 64, line.on 24 30 38, line.on 24 45 64 6, line.on 24 55 38 6"
 +++
 
 ```toml

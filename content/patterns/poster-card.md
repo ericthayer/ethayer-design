@@ -5,7 +5,7 @@ description = "Poster Card: Introduce a project with its artwork and link to its
 group = "Projects"
 weight = 1
 outputs = ["HTML", "example"]
-art = "box.on 36 6 48 68, pie.cut 40 10 40 3, dot.cut 52 20 8, line.cut 40 56 40 6, line.cut 40 65 26 5"
+art = "panel 8 16 30 48 3, box.gray-200 13 21 20 22 2, line 13 50 18, panel 82 16 30 48 3, box.gray-200 87 21 20 22 2, line 87 50 18, box.on 41 8 38 64 3, pie.white 46 14 28 3, line.white 46 52 28 4, line.white 46 61 18"
 a11y = [
   "The title is the link",
   "Focus outlines the whole card",
@@ -24,20 +24,20 @@ usedOn = [
 [[rules]]
   rule = "Artwork, not screenshots"
   alt = "A poster with a drawing, not one with a screenshot."
-  do = "box.on 38 6 44 68, pie.cut 42 10 36 3, dot.cut 53 20 8, line.cut 42 54 36 6, line.cut 42 64 22 5"
-  dont = "box.on 38 6 44 68, pic.white 42 12 36 26, line.cut 42 54 36 6, line.cut 42 64 22 5"
+  do = "box.on 41 8 38 64 3, pie.white 46 14 28 3, line.white 46 52 28 4, line.white 46 61 18"
+  dont = "box.on 41 8 38 64 3, box.white 46 16 28 22 2, dot.gray-400 67 22 2, path.gray-400 M49 35L56 24L62 32L65 28L71 35Z, line.white 46 52 28 4, line.white 46 61 18"
 
 [[rules]]
   rule = "One link per card"
   alt = "The whole card as one link, not a button inside it."
-  do = "box.on 38 6 44 68, pie.cut 42 10 36 3, line.cut 42 54 36 6, cursor 66 42"
-  dont = "box.on 38 6 44 68, pie.cut 42 10 26 3, line.cut 42 42 36 6, btn.cut 42 54 36 14, cursor 66 58"
+  do = "box.on 41 8 38 64 3, pie.white 46 14 28 3, line.white 46 52 28 4, line.white 46 61 18, cursor 64 40"
+  dont = "box.on 41 8 38 64 3, pie.white 46 14 22 3, line.white 46 43 28 4, box.white 46 54 28 12 2, line.gray-700 53 58.5 14, cursor 65 58"
 
 [[rules]]
   rule = "One short line"
   alt = "One line under the title, not a paragraph."
-  do = "box.on 38 6 44 68, pie.cut 42 10 36 3, line.cut 42 54 36 6, line.cut 42 65 28 3"
-  dont = "box.on 38 6 44 68, line.cut 42 14 36 6, line.cut 42 26 36 3, line.cut 42 33 34 3, line.cut 42 40 36 3, line.cut 42 47 30 3, line.cut 42 54 36 3, line.cut 42 61 20 3"
+  do = "box.on 41 8 38 64 3, pie.white 46 14 28 3, line.white 46 52 28 4, line.white 46 61 18"
+  dont = "box.on 41 8 38 64 3, line.white 46 16 28 4, line.white 46 26.0 28, line.white 46 32.5 26, line.white 46 39.0 28, line.white 46 45.5 24, line.white 46 52.0 28, line.white 46 58.5 16"
 +++
 
 ```go-html-template
