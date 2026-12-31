@@ -3,9 +3,9 @@
 </header>
 {{ $t := index site.Data.timelines .Params.timeline }}
 <main id="main" class="main-content" role="main">
-  <article class="deep-dive container pt-4 pb-4" aria-labelledby="deep-dive-title">
+  <article class="deep-dive container pt-4 pb-4" aria-labelledby="role">
     <header class="deep-dive__intro">
-      <h2 id="deep-dive-title" class="deep-dive__role">{{ $t.role }} <span class="deep-dive__dates">{{ $t.dates }}</span></h2>
+      <h2 id="role" class="deep-dive__role">{{ $t.role }} <span class="deep-dive__dates">{{ $t.dates }}</span></h2>
       <p class="deep-dive__lead">{{ $t.lead }}</p>
       {{ with $t.context }}<p class="deep-dive__context">{{ . }}</p>{{ end }}
       {{ range $t.story }}<p>{{ . }}</p>{{ end }}
@@ -18,7 +18,7 @@
     <section class="deep-dive__year" id="y-{{ .year | urlize }}" aria-labelledby="y-{{ .year | urlize }}-title">
       <header class="deep-dive__year-head">
         <p class="deep-dive__year-num" aria-hidden="true">{{ .year }}</p>
-        <h3 id="y-{{ .year | urlize }}-title" class="deep-dive__year-title"><span class="sr-only">{{ .year }}: </span>{{ .title }}</h3>
+        <h3 id="y-{{ .year | urlize }}-title" data-anchor="y-{{ .year | urlize }}" class="deep-dive__year-title"><span class="sr-only">{{ .year }}: </span>{{ .title }}</h3>
         <p class="deep-dive__year-intro">{{ .intro }}</p>
       </header>
       {{ range .sections }}
@@ -33,7 +33,7 @@
     {{ end }}
 
     <nav class="deep-dive__next button-group" aria-label="More">
-      <a class="btn btn--lg btn--tertiary btn--back" href="{{ "about/#ds-timeline-title" | relURL }}">Back to About</a>
+      <a class="btn btn--lg btn--tertiary btn--back" href="{{ "about/#design-systems" | relURL }}">Back to About</a>
       {{ with $t.caseStudy }}<a class="btn btn--lg btn--secondary" href="{{ . | relURL }}">{{ $t.caseStudyLabel }}</a>{{ end }}
       {{ with $.Params.other }}<a class="btn btn--lg" href="{{ . | relURL }}">{{ $.Params.otherLabel }}</a>{{ end }}
     </nav>

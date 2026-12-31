@@ -8,6 +8,7 @@
   {{ if eq .Section "versions" }}{{ partial "2_components/credits-dialog.html" . }}{{ end }}
   {{ if or .IsHome (eq .Section "versions") }}<script type="module" src="{{ "js/game/launch.js" | relURL }}"></script>{{ end }}
 
+  <script type="module" src="{{ "js/section-links/main.js" | relURL }}"></script>
   {{ partial "scripts/main-js.html" . }}
 
   </body>

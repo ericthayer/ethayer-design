@@ -2,9 +2,9 @@
 {{ partial "2_components/headlines/headline.html" . }}
 </header>
 <main id="main" class="main-content" role="main">
-  <section class="container mw-48em pt-4" aria-labelledby="site-credits-title">
+  <section class="container mw-48em pt-4" aria-labelledby="about-this-site">
     <div class="versions-credits">
-      <h2 id="site-credits-title" class="h4 mb-sm">About this site</h2>
+      <h2 id="about-this-site" class="h4 mb-sm">About this site</h2>
       <p class="mb-sm">Who designed and built this version, the tools and typefaces behind it, and how to reach me.</p>
       <button type="button" class="btn btn--secondary versions-credits__button" data-credits-open>Open Credits</button>
     </div>
@@ -15,7 +15,7 @@
       {{ $current := eq .version site.Params.versionTag }}
       {{ $source := .source | default (printf "%s/tree/v%s" site.Params.repoURL .version) }}
       <li class="version-list__item">
-        <h2 class="h4 mb-0">
+        <h2 id="v{{ index (split .version ".") 0 }}" class="h4 mb-0">
           v{{ .version }}{{ if $current }} <span class="version-list__badge">Current</span>{{ end }}
         </h2>
         <p class="version-list__date"><time datetime="{{ .date }}">{{ dateFormat "January 2006" .date }}</time></p>
