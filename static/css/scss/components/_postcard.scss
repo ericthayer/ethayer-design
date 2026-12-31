@@ -26,7 +26,7 @@ body:has(.contact-portrait) { --portrait: clamp(112px, 20vw, 200px); }
 .inquiry-intro {
   margin-bottom: #{"clamp(2.25rem, 5vw, 4rem)"};
 
-  #inquiry-heading {
+  #send-a-message {
     font: var(--weight-bold) var(--text-hero) / 1.04 var(--font-sans);
     letter-spacing: var(--tracking-tight);
   }

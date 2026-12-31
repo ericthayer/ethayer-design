@@ -1,5 +1,21 @@
 # Changelog
 
+## [6.11.0](https://github.com/ericthayer/ethayer-design/compare/v6.10.0...v6.11.0) (2026-12-31)
+
+### Features
+
+* link to any section by clicking its heading ([#54](https://github.com/ericthayer/ethayer-design/issues/54)) ([6fbe45e](https://github.com/ericthayer/ethayer-design/commit/6fbe45e9bb2934e97b1a5883b6832a996ec9dd7a))
+
+## [6.10.0](https://github.com/ericthayer/ethayer-design/compare/v6.9.0...v6.10.0) (2026-12-31)
+
+### Features
+
+* **menu:** open the desktop menu over the page, with Menu turning into Close ([#53](https://github.com/ericthayer/ethayer-design/issues/53)) ([0784022](https://github.com/ericthayer/ethayer-design/commit/07840225d8153fbba47d98a1705ec47192374dd9))
+
+### Bug fixes
+
+* **footer:** keep links and focus rings legible on teal ([#55](https://github.com/ericthayer/ethayer-design/issues/55)) ([25ea741](https://github.com/ericthayer/ethayer-design/commit/25ea741f309c331b47d181bf1eaeaabb4cf0358e))
+
 ## [6.9.0](https://github.com/ericthayer/ethayer-design/compare/v6.8.1...v6.9.0) (2026-12-30)
 
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkFrontMatter, checkPage } from './check-content.mjs';
+import { checkFrontMatter, checkPage, checkSectionIds } from './check-content.mjs';
 import { deadReason, outboundLinks } from './check-links.mjs';
 import { tags } from './lib-html.mjs';
 
@@ -62,4 +62,10 @@ test('only a clear "gone" counts as dead', async () => {
   for (const code of [200, 403, 429, 500, 999]) assert.equal(await deadReason('x', status(code)), null);
   assert.equal(await deadReason('x', async () => { throw Object.assign(new Error(), { cause: { code: 'ENOTFOUND' } }); }), 'domain not found');
   assert.equal(await deadReason('x', async () => { throw new Error('timeout'); }), null);
+});
+
+test('section headings need their own id', () => {
+  assert.deepEqual(checkSectionIds('<main><h2 id="career">Career</h2><h2 class="sr-only">Hidden</h2></main><footer><h2>Contact</h2></footer>'), []);
+  assert.deepEqual(checkSectionIds('<main><h2 class=h3>Results</h2></main>'), ['section heading needs an id: Results']);
+  assert.deepEqual(checkSectionIds('<main><h2 id=a>One</h2><h2 id=a>Two</h2></main>'), ['two section headings share the id a']);
 });

@@ -49,7 +49,7 @@
       <div class="case-study__beats">
         {{ range $b := . }}
         <section class="case-study__beat">
-          <h2 class="h3">{{ $b.heading }}{{ partial "1_elements/draft-label.html" $b }}</h2>
+          <h2 id="{{ anchorize $b.heading }}" class="h3">{{ $b.heading }}{{ partial "1_elements/draft-label.html" $b }}</h2>
           <p>{{ $b.body }}</p>
         </section>
         {{ end }}
