@@ -27,12 +27,7 @@
   .folio-menu .menu-art__pause:focus-visible { outline:3px solid var(--art-navy); outline-offset:3px; box-shadow:0 0 0 3px var(--art-cream), 0 0 0 9px var(--art-cream) }
 
   /* The logo keeps its place in the header, on a navy block over the art. */
-  dialog.folio-menu .folio-brand {
-    visibility:visible; position:fixed; z-index:1; inset:0 auto auto 0; min-height:0;
-    width:var(--brand-block-width); height:var(--brand-block-height); background:var(--color-surface-dark);
-  }
-  dialog.folio-menu .folio-brand .alt-logo { width:var(--brand-width) }
-  dialog.folio-menu .folio-brand:focus-visible { outline-offset:-4px }
+  dialog.folio-menu .folio-bar .folio-brand { position:fixed; z-index:1; background:var(--color-surface-dark) }
 }
 
 /* Order of play. Opening: the menu slides in, then the art unfolds from its

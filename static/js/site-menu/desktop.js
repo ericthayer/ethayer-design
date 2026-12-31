@@ -1,8 +1,6 @@
 import { createMenuArt } from './art.js';
 import { morph } from './morph.js';
 
-const WIDE = '(min-width: 48em)';
-
 /** True for a plain click that will load another page in this tab.
  * @param {MouseEvent} event
  * @param {HTMLAnchorElement} link
@@ -34,7 +32,7 @@ export function mountPanelMenu(menu, indexNumber = 0) {
     <div class="folio-index">
       <div class="folio-bar">
         <a href="/" aria-label="Eric Thayer home" class="folio-brand">Eric Thayer</a>
-        <button class="folio-close" autofocus><span class="folio-close-glyph" aria-hidden="true">×</span><span class="folio-close-icon" aria-hidden="true"></span><span class="folio-close-label">Close</span></button>
+        <button class="folio-close" autofocus><span class="folio-close-icon" aria-hidden="true"></span><span class="folio-close-label">Close</span></button>
       </div>
       <nav class="folio-sections" aria-label="Main sections"><ul class="folio-list"></ul></nav>
       <div class="folio-footer"></div>
@@ -71,7 +69,6 @@ export function mountPanelMenu(menu, indexNumber = 0) {
     list.append(item);
   }
   const root = document.documentElement;
-  const wide = window.matchMedia(WIDE);
   /** Keeps the logo exactly where the header shows it. */
   function alignBrand() {
     const box = header.querySelector('.site-title svg')?.getBoundingClientRect();
@@ -88,6 +85,7 @@ export function mountPanelMenu(menu, indexNumber = 0) {
     const place = {
       top:Math.max(0, button.top), right:window.innerWidth - button.right,
       width:button.width, height:button.height, inset:icon.left - button.left,
+      size:parseFloat(getComputedStyle(trigger).fontSize),
     };
     for (const [name, value] of Object.entries(place)) dialog.style.setProperty(`--close-${name}`, `${value}px`);
   }
@@ -112,15 +110,15 @@ export function mountPanelMenu(menu, indexNumber = 0) {
     root.classList.add('folio-open');
     fit(); // last: the header's size follows the window, scrollbar included
   }
-  /** Desktop plays one view transition; phones keep the panel's own slide. */
-  const run = (change, ...classes) => (wide.matches ? morph(['folio-morph', ...classes], change) : change());
+  /** The logo and button hold still while the panel slides. */
+  const run = (change, ...classes) => morph(['folio-morph', ...classes], change);
   const dismiss = () => { if (dialog.open) run(hide, 'folio-closing'); };
   trigger.onclick = () => run(show);
   dialog.oncancel = event => { event.preventDefault(); dismiss(); };
   dialog.onclick = event => {
     const link = event.target.closest('a');
-    // On desktop the open menu fades straight into the next page.
-    if (link && wide.matches && leavesPage(event, link)) return;
+    // The open menu fades straight into the next page.
+    if (link && leavesPage(event, link)) return;
     if (link || event.target === dialog || event.target.closest('.folio-close, .menu-art')) dismiss();
   };
   window.addEventListener('pagehide', hide);
