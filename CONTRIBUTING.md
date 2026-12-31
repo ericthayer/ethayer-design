@@ -22,7 +22,7 @@ Suggested scopes: `home`, `work`, `clients`, `resume`, `versions`, `theme`,
 `footer`, `content`.
 
 What a release updates, without hand edits, in one
-`chore(release): X.Y.Z [skip ci]` commit on `main`:
+`chore(release): X.Y.Z [skip actions]` commit on `main`:
 
 - `package.json`, `package-lock.json`, `CHANGELOG.md`
 - `config.toml` `params.versionTag`, the version shown in the footer
