@@ -6,3 +6,20 @@
 /hire-me     /contact/    301
 # Old résumé PDF, removed Dec 2026.
 /Eric-Thayer-Resume-UI-UX-Designer-and-Front-end-Developer.pdf    /resume/    301
+# Patterns moved into atomic design levels (Dec 2026).
+/patterns/color    /patterns/foundations/color/    301
+/patterns/type    /patterns/foundations/type/    301
+/patterns/space-and-motion    /patterns/foundations/space-and-motion/    301
+/patterns/buttons    /patterns/atoms/buttons/    301
+/patterns/tabs    /patterns/molecules/tabs/    301
+/patterns/pager    /patterns/molecules/pager/    301
+/patterns/poster-card    /patterns/molecules/poster-card/    301
+/patterns/screen-tile    /patterns/molecules/screen-tile/    301
+/patterns/screenshot-plate    /patterns/molecules/screenshot-plate/    301
+/patterns/pull-quote    /patterns/molecules/pull-quote/    301
+/patterns/page-banner    /patterns/organisms/page-banner/    301
+/patterns/main-menu    /patterns/organisms/main-menu/    301
+/patterns/process-section    /patterns/organisms/process-section/    301
+/patterns/quote-strip    /patterns/organisms/quote-strip/    301
+/patterns/contact-form    /patterns/organisms/contact-form/    301
+/patterns/dialog    /patterns/organisms/dialog/    301

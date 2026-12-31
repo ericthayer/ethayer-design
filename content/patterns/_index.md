@@ -2,15 +2,15 @@
 title = "Pattern Library · Eric Thayer"
 headline = "Pattern Library"
 subtitle = "See each part of this site, how to use it, and how to build it."
-intro = "Pick a picture to try the real thing, see how to use it and copy the code. In every picture, violet marks the part being explained. A check mark shows the right way and a cross shows what to avoid."
+intro = "Parts are sorted by size, from single values to whole sections. Pick a picture to try the real thing, see how to use it and copy the code. In every picture, violet marks the part being explained. A check mark shows the right way and a cross shows what to avoid."
 description = "The interface patterns behind ethayer.design: what each one is for, its rules and its source."
 headerStyle = "small bg-dark hero-graphite hero-pattern pattern-swatches"
 # Reached from the Credits dialog only, for now: out of search and the sitemap.
 # Remove noindex here and below to publish it more widely.
 noindex = true
 
-# The order of the groups on the page. Patterns sort by weight inside each.
-groups = ["Foundations", "Page", "Actions and navigation", "Projects", "Quotes", "Forms and dialogs"]
+# The levels are the folders here, smallest parts first (atomic design). Each has
+# its own page, and both levels and patterns sort by weight.
 
 [cascade]
   type = "patterns"

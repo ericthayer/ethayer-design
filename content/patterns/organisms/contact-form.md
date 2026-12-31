@@ -4,8 +4,7 @@ headline = "Contact Form"
 subtitle = "Ask for as little as it takes to reply."
 intro = "Use it on Contact, and as the starting point for any new form. Ask about budget or timeline in your reply, not here."
 description = "Contact Form: Ask for as little as it takes to reply."
-group = "Forms and dialogs"
-weight = 1
+weight = 5
 art = "panel 26 6 68 68, line.gray-700 34 13 18, panel 34 18 52 11 2, line.gray-700 34 35 24, panel 34 40 52 11 2, btn.on 34 58 22 10"
 a11y = [
   "A visible `label` on every field",

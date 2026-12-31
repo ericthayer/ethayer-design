@@ -2,9 +2,8 @@
 title = "Type · Pattern Library · Eric Thayer"
 headline = "Type"
 subtitle = "One typeface for reading, one for posters."
-intro = "Set everything you read or press in DM Sans. Save Knockout for titles on the [poster cards](/patterns/poster-card/). Reach for one of these sizes before adding a new one."
+intro = "Set everything you read or press in DM Sans. Save Knockout for titles on the [poster cards](/patterns/molecules/poster-card/). Reach for one of these sizes before adding a new one."
 description = "Type: One family for reading and interface, one for the poster art."
-group = "Foundations"
 weight = 2
 art = "text.gray-900 16 55 42 Aa, text.on.display 70 55 46 Aa"
 a11y = [

@@ -31,7 +31,7 @@ export function countRawColors(css) {
 export function checkRawColors(counts, allowed) {
   return Object.entries(counts)
     .filter(([file, count]) => count > (allowed[file] ?? 0))
-    .map(([file, count]) => `${file} has ${count} raw colors, up from ${allowed[file] ?? 0}. Use a token (/patterns/color/), or run: npm run patterns:accept`);
+    .map(([file, count]) => `${file} has ${count} raw colors, up from ${allowed[file] ?? 0}. Use a token (/patterns/foundations/color/), or run: npm run patterns:accept`);
 }
 
 const list = (matter, key) => {
@@ -61,6 +61,8 @@ export function checkRules(matter) {
   });
 }
 
+const hasText = (matter, key) => new RegExp(`^${key}\\s*=\\s*"[^"]`, 'm').test(matter);
+
 /** The files a pattern names as its source. */
 export const sourcesOf = text => list(text, 'sources');
 
@@ -68,8 +70,8 @@ export const sourcesOf = text => list(text, 'sources');
 export function checkPattern(name, text, has) {
   const matter = text.split(/^\+\+\+\s*$/m)[1] ?? '';
   const problems = [];
-  for (const key of ['headline', 'subtitle', 'intro', 'description', 'group', 'art']) {
-    if (!new RegExp(`^${key}\\s*=\\s*"[^"]`, 'm').test(matter)) problems.push(`needs ${key}`);
+  for (const key of ['headline', 'subtitle', 'intro', 'description', 'art']) {
+    if (!hasText(matter, key)) problems.push(`needs ${key}`);
   }
   if (!list(matter, 'sources').length) problems.push('needs sources');
   problems.push(...checkRules(matter));
@@ -111,14 +113,21 @@ export function checkLibrary(root = '.') {
   const index = readFileSync(join(root, 'content/patterns/_index.md'), 'utf8');
   const problems = checkRules(index.split(/^\+\+\+\s*$/m)[1] ?? '').map(problem => `content/patterns/_index.md ${problem}`);
   const documented = new Set();
-  for (const file of readdirSync(join(root, 'content/patterns'))) {
+  const files = readdirSync(join(root, 'content/patterns'), { recursive: true }).map(file => file.replaceAll('\\', '/')).sort();
+  for (const file of files) {
     if (!file.endsWith('.md') || file === '_index.md') continue;
     const text = readFileSync(join(root, 'content/patterns', file), 'utf8');
     if (/^draft\s*=\s*true/m.test(text)) continue;
-    const name = file.slice(0, -3);
+    if (file.endsWith('/_index.md')) { // a level, such as atoms
+      for (const key of ['headline', 'subtitle', 'intro', 'art']) if (!hasText(text, key)) problems.push(`content/patterns/${file} needs ${key}`);
+      continue;
+    }
+    if (!file.includes('/')) problems.push(`content/patterns/${file} belongs in a level, such as content/patterns/atoms/`);
+    const slug = file.slice(0, -3);
+    const name = slug.split('/').pop();
     sourcesOf(text).forEach(source => documented.add(source));
     problems.push(...checkPattern(name, text, has).map(problem => `content/patterns/${file} ${problem}`));
-    const example = `/patterns/${name}/example.html`; // check-content only reads index.html files
+    const example = `/patterns/${slug}/example.html`; // check-content only reads index.html files
     if (page(example)) {
       problems.push(...checkPage({ url: example, html: readFileSync(join(out, example), 'utf8') }, page).map(problem => `${example} ${problem}`));
     }

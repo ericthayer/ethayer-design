@@ -6,26 +6,29 @@
   <div class="plib container pt-4 pb-4">
     {{ partial "2_components/breadcrumbs.html" . }}
     <section class="plib-intro" aria-labelledby="intro">
-      <h2 id="intro">How it works</h2>
+      <h2 id="intro">{{ if .Sections }}How it works{{ else }}What they are{{ end }}</h2>
       <p>{{ .Params.intro | markdownify }}</p>
     </section>
-    {{/* One wall of pictures. Groups set the order. */}}
-    <ul class="plib-wall" role="list">
-      {{ range $group := .Params.groups }}
-      {{ range (where $.RegularPages "Params.group" $group).ByWeight }}
-      <li class="plib-tile">
-        <div class="plib-tile__picture">{{ partial "1_elements/pattern-art.html" .Params.art }}</div>
-        <a class="plib-tile__name" href="{{ .RelPermalink }}">{{ .Params.headline }}</a>
-      </li>
-      {{ end }}
-      {{ end }}
-    </ul>
-    {{ range .RegularPages }}{{ if not (in $.Params.groups .Params.group) }}{{ errorf "%s: group %q is not in content/patterns/_index.md" .File.Path .Params.group }}{{ end }}{{ end }}
+    {{/* The library shows every level; a level shows its own patterns. */}}
+    {{ range .Sections.ByWeight }}
+    <section class="plib-level" aria-labelledby="{{ .Params.headline | urlize }}">
+      <header>
+        <div class="plib-level__picture">{{ partial "1_elements/pattern-art.html" .Params.art }}</div>
+        <h2 id="{{ .Params.headline | urlize }}"><a href="{{ .RelPermalink }}">{{ .Params.headline }}</a></h2>
+        <p>{{ .Params.subtitle }}</p>
+      </header>
+      {{ partial "2_components/pattern-wall.html" .RegularPages.ByWeight }}
+    </section>
+    {{ else }}
+    {{ partial "2_components/pattern-wall.html" .RegularPages.ByWeight }}
+    {{ end }}
 
+    {{ with .Params.rules }}
     <section aria-labelledby="rules">
       <h2 id="rules" class="plib-title">Rules</h2>
-      {{ partial "2_components/pattern-pairs.html" .Params.rules }}
+      {{ partial "2_components/pattern-pairs.html" . }}
     </section>
+    {{ end }}
   </div>
 </main>
 {{ partial "4_templates/footer.html" . }}

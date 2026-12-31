@@ -4,7 +4,6 @@ headline = "Page Banner"
 subtitle = "Open a page with its title and what it’s about."
 intro = "Use it at the top of every page except Home and Resume. If the introduction needs more than a sentence, put the rest in the page below."
 description = "Page Banner: Open an inner page with its title and one line on what it holds."
-group = "Page"
 weight = 1
 outputs = ["HTML", "example"]
 art = "panel 24 9 72 62, path.on M28 9H92a4 4 0 0 1 4 4V36C84 32 75 41 60 39S36 32 24 37V13a4 4 0 0 1 4-4Z, line.white 33 17 34 5, line.white 33 26 22, line 33 48 54, line 33 55 46, line 33 62 30"

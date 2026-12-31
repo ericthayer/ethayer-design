@@ -22,7 +22,6 @@ headline = "Buttons"
 subtitle = "Show the next step."
 intro = "Use it for a step."
 description = "Buttons: show the next step."
-group = "Actions"
 art = "btn.on 12 29 44 22"
 outputs = ["HTML", "example"]
 sources = [

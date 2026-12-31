@@ -4,7 +4,6 @@ headline = "Space, Shape and Motion"
 subtitle = "Spacing, corners and timing that every part shares."
 intro = "Use these steps for gaps, corners and transitions so new parts feel like they belong. If nothing fits, check the layout around it before adding a one-off value."
 description = "Space, Shape and Motion: Spacing steps, corner sizes and timings that every part shares."
-group = "Foundations"
 weight = 3
 art = "box.f3.on 12.5 50 8 8 1, box.f2.on 25.5 42 16 16 3, box.f1.on 46.5 34 24 24 5, box.on 75.5 26 32 32 8, line.gray-400 12.5 62 95 1"
 a11y = [

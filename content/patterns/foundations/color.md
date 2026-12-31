@@ -4,7 +4,6 @@ headline = "Color"
 subtitle = "Pick a color by the job it does."
 intro = "Every color here is named for its job, such as text, links or borders. Find the job, then use that token. If you can’t name the job, you probably don’t need the color."
 description = "Color: Name the job a color does, then use the token for that job."
-group = "Foundations"
 weight = 1
 art = "box.on 22 15 23 23 4, box.f1.on 49 15 23 23 4, box.tint 76 15 23 23 4, box.gray-900 22 42 23 23 4, box 49 42 23 23 4, panel 76 42 23 23 4"
 a11y = [

@@ -64,9 +64,9 @@
       </div>
     </details>
 
-    {{/* The patterns either side, in the order of the index. */}}
+    {{/* The patterns either side, in the order of the library, across levels. */}}
     {{ $order := slice }}
-    {{ range $g := .CurrentSection.Params.groups }}{{ range (where $.CurrentSection.RegularPages "Params.group" $g).ByWeight }}{{ $order = $order | append . }}{{ end }}{{ end }}
+    {{ range (site.GetPage "/patterns").Sections.ByWeight }}{{ range .RegularPages.ByWeight }}{{ $order = $order | append . }}{{ end }}{{ end }}
     {{ $next := index $order 0 }}{{ $previous := index $order 0 }}
     {{ range $i, $p := $order }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $next = index $order (mod (add $i 1) (len $order)) }}{{ $previous = index $order (mod (add $i (sub (len $order) 1)) (len $order)) }}{{ end }}{{ end }}
     <nav class="plib-next button-group" aria-label="More patterns">

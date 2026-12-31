@@ -2,10 +2,9 @@
 title = "Quote Strip · Pattern Library · Eric Thayer"
 headline = "Quote Strip"
 subtitle = "Let several people vouch for the work."
-intro = "Use it for a handful of short testimonials. For one strong quote about one project, use a [pull quote](/patterns/pull-quote/) on that project’s page."
+intro = "Use it for a handful of short testimonials. For one strong quote about one project, use a [pull quote](/patterns/molecules/pull-quote/) on that project’s page."
 description = "Quote Strip: Let several people vouch for the work, one card at a time."
-group = "Quotes"
-weight = 1
+weight = 4
 outputs = ["HTML", "example"]
 art = "panel -14 22 38 38 3, line 4 34 14, line 4 42 10, panel 96 22 38 38 3, line 103 34 20, line 103 42 20, panel 32 12 56 56 4, text.on 38 47 34 “, line.gray-700 40 40 38, line.gray-700 40 48 28, line 40 58 16"
 a11y = [

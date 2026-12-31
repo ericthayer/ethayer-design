@@ -1,6 +1,7 @@
 +++
-# A pattern at /patterns/{{ .Name }}/. Create one with:
-#   npm run new patterns/name.md
+# A pattern at /patterns/<level>/{{ .Name }}/. The levels are foundations, atoms,
+# molecules and organisms. Create one with:
+#   npm run new patterns/molecules/name.md
 # Put its example in layouts/partials/patterns/{{ .Name }}.html (a <main> with the
 # class "main-content plib-stage"), calling the real component. For something a
 # frame can't show, delete `outputs` and add [live] with a label and href.
@@ -11,8 +12,7 @@ headline = "{{ replace .Name "-" " " | title }}"
 subtitle = ""     # one line in the banner: what it does
 intro = ""        # two sentences: when to use it, and what to use instead
 description = ""  # one sentence, for link previews only
-group = ""        # one of the groups in content/patterns/_index.md
-weight = 100      # order inside its group
+weight = 100      # order inside its level
 # Its picture on the wall. Shapes: layouts/partials/1_elements/pattern-art.html
 art = "box.on 20 14 80 52"
 outputs = ["HTML", "example"]

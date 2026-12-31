@@ -2,9 +2,8 @@
 title = "Main Menu · Pattern Library · Eric Thayer"
 headline = "Main Menu"
 subtitle = "Get to any main section from any page."
-intro = "Use it for the main sections only. For sets of content within one page, use [tabs](/patterns/tabs/). To move between projects, use the [pager](/patterns/pager/)."
+intro = "Use it for the main sections only. For sets of content within one page, use [tabs](/patterns/molecules/tabs/). To move between projects, use the [pager](/patterns/molecules/pager/)."
 description = "Main Menu: get to any main section from any page."
-group = "Actions and navigation"
 weight = 2
 outputs = ["HTML", "example"]
 art = "panel 12 8 96 64, pie.on 12 8 21.3 3, pie.tint 33.3 8 21.3 1, pie.tint 12 29.3 21.3 2, pie.f2.on 33.3 29.3 21.3 4, pie.f2.on 12 50.6 21.3 2, pie.on 33.3 50.6 21.3 3, line.on 65 24 18 4, line.gray-700 65 33 26, line.gray-700 65 42 16, line.gray-700 65 51 22, cross.on 97 14 5"

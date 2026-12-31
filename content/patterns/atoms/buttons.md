@@ -4,7 +4,6 @@ headline = "Buttons"
 subtitle = "Show the next step, and how much it matters."
 intro = "Use a button for a step you want people to take: solid for the main one, outlined for the alternative, and an arrow link for “read more”. Inside a sentence, use an underlined link instead."
 description = "Buttons: Show the next step, and how much it matters."
-group = "Actions and navigation"
 weight = 1
 outputs = ["HTML", "example"]
 art = "panel 14 8 92 64, line.gray-700 24 20 40 4, line 24 30 64, line 24 37 50, btn.on 24 50 30 13, btn.open.on 60 50 30 13"

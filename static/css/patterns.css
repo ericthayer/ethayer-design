@@ -49,6 +49,20 @@
 :is(.plib-tile,.plib-pair) { overflow:clip; border:1px solid var(--color-border); border-radius:var(--radius-lg); background:var(--color-surface) }
 .plib-wall { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-3) }
 @container (min-width:44rem) { .plib-wall { grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space-6) } }
+
+/* A level: what it is on the left, its patterns on the right. */
+.plib-level { display:grid; gap:var(--space-4) }
+.plib > .plib-level + .plib-level { margin-top:var(--space-12) }
+.plib-level__picture { width:5rem; margin-bottom:var(--space-3); overflow:clip; border:1px solid var(--color-border); border-radius:var(--radius-md) }
+.plib-level h2 { margin:0; font-size:1.625rem }
+.plib-level h2 a { color:var(--color-ink); text-decoration:underline; text-decoration-color:var(--color-gray-400); text-underline-offset:.18em }
+.plib-level h2 a:hover { color:var(--color-accent); text-decoration-color:currentColor }
+.plib-level h2 a:focus-visible { outline:3px solid var(--color-focus); outline-offset:2px }
+.plib-level p { max-width:34ch; margin:var(--space-1) 0 0; color:var(--color-text-muted); font-size:1rem; line-height:1.45; text-wrap:pretty }
+@container (min-width:44rem) {
+  .plib-level { grid-template-columns:minmax(0,1fr) minmax(0,3fr); gap:var(--space-6) }
+  .plib-level .plib-wall { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
 .plib-tile { position:relative }
 .plib-tile .plib-art { border-bottom:1px solid var(--color-border) }
 .plib-tile__name { display:block; padding:var(--space-3) var(--space-4); color:var(--color-ink); font-size:1.0625rem; font-weight:var(--weight-semibold); line-height:1.25; text-decoration:none }
