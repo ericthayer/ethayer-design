@@ -4493,10 +4493,9 @@ dialog.credits {
   display: none; }
 
 .explore {
+  --roomier: 2;
   padding-block: calc(clamp(1.5rem, 3vw, 3rem) * var(--roomier, 1)) calc((clamp(3rem, 6vw, 6rem) + 24px) * var(--roomier, 1)); }
-  @media (max-width: 41.99em) {
-    .explore {
-      --roomier: 1.2; } }
+
 .explore + .bio .focus-ticker {
   margin-top: 0; }
 

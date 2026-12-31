@@ -48,10 +48,8 @@
 }
 
 .explore {
+  --roomier: 2; // multiplies the space above and below
   padding-block: #{"calc(clamp(1.5rem, 3vw, 3rem) * var(--roomier, 1)) calc((clamp(3rem, 6vw, 6rem) + 24px) * var(--roomier, 1))"};
-
-  // Phones: 20% more room above and below.
-  @media (max-width: 41.99em) { --roomier: 1.2; }
 }
 
 // The section's own bottom padding is the space above the Focus ticker.
