@@ -1,4 +1,4 @@
-/* Site menu: a navy side panel that pushes the page on desktop and fills the screen on mobile. */
+/* Site menu: a navy panel that opens over the page on desktop and fills the screen on mobile. */
 .folio-open { overflow:hidden }
 :root { --folio-width:min(50vw,44rem); --folio-ease:cubic-bezier(.2,.76,.22,1) }
 
@@ -35,7 +35,8 @@ dialog.folio-menu {
   display:flex; align-items:center; gap:.5rem; min-height:44px; margin-left:auto;
   font:500 1rem/1 var(--display); letter-spacing:.06em; text-transform:uppercase;
 }
-.folio-close [aria-hidden] { font:300 1.75rem/1 Arial,sans-serif }
+.folio-close-glyph { font:300 1.75rem/1 Arial,sans-serif }
+.folio-close-icon { display:none }
 
 /* The list. */
 .folio-sections { align-self:center; margin:0 }
@@ -101,14 +102,64 @@ dialog.folio-menu .folio-footer a:is(:hover,:focus-visible),
     .folio-menu[open] { translate:100% 0 }
     .folio-menu[open]::backdrop { opacity:0 }
   }
-  .folio-close [aria-hidden] { display:inline-block; transition:rotate .45s var(--folio-ease) }
-  .folio-close:hover [aria-hidden] { rotate:90deg }
+  .folio-close-glyph { display:inline-block; transition:rotate .45s var(--folio-ease) }
+  .folio-close:hover .folio-close-glyph { rotate:90deg }
 }
 
-/* Desktop: push the page left by the panel's width while the menu is open. */
+/* Desktop: Close sits exactly over the Menu button (alignClose in desktop.js) and
+   copies its type and two-line icon, so the two read as one button. */
 @media (min-width:48em) {
-  .folio-open body > :is(.site-header,main,.site-footer,.corner-ribbon) { translate:calc(-1 * var(--folio-width)) 0 }
+  .folio-open body { padding-inline-end:var(--folio-scrollbar,0px) }
+  .folio-bar { min-height:44px }
+  .folio-open .folio-trigger > * { visibility:hidden } /* Close is drawn in its place */
+  .folio-menu .folio-close {
+    position:absolute; top:var(--close-top); right:var(--close-right);
+    width:var(--close-width); height:var(--close-height); padding-left:var(--close-inset);
+    font-size:var(--header-menu-size); gap:.625em;
+  }
+  .folio-close-label { font-size:.9em; letter-spacing:.035em; line-height:1 }
+  .folio-close-glyph { display:none }
+  .folio-close-icon { display:block; position:relative; flex:none; width:1.32em; height:.55em }
+  .folio-close-icon::before, .folio-close-icon::after {
+    content:""; position:absolute; inset-inline:0; top:calc(50% - 1px); height:2px; border-radius:2px;
+    background:currentColor; rotate:45deg;
+  }
+  .folio-close-icon::after { rotate:-45deg }
 }
-@media (min-width:48em) and (prefers-reduced-motion:no-preference) {
-  body > :is(.site-header,main,.site-footer,.corner-ribbon) { transition:translate .45s var(--folio-ease) }
+
+/* The view transition. Names exist only while it plays, so page-to-page
+   transitions never see them, and the page's own names are off so that every
+   part of the page dims together. */
+@media (min-width:48em) {
+  .folio-morph body :not(.folio-menu, .folio-menu *, .folio-trigger *),
+  .folio-open body :not(.folio-menu, .folio-menu *, .folio-trigger *) { view-transition-name:none !important }
+  .folio-morph :is(.folio-menu, .folio-menu::backdrop) { transition:none }
+  .folio-morph .folio-menu[open] { view-transition-name:folio-panel }
+  .folio-morph .folio-trigger[aria-expanded=false] .menu-toggle__icon,
+  .folio-morph .folio-menu[open] .folio-close-icon { view-transition-name:folio-icon }
+  .folio-morph .folio-trigger[aria-expanded=false] .menu-toggle__label,
+  .folio-morph .folio-menu[open] .folio-close-label { view-transition-name:folio-label }
+  .folio-morph .folio-menu .folio-close { color:var(--ink) } /* the pointer is already on it */
+
+  .folio-morph::view-transition-group(*) { animation-duration:.45s; animation-timing-function:var(--folio-ease) }
+  .folio-morph::view-transition-old(root), .folio-morph::view-transition-new(root) { animation-duration:.45s }
+  .folio-morph::view-transition-new(folio-panel):only-child { animation:folio-slide .45s var(--folio-ease) both }
+  .folio-morph::view-transition-old(folio-panel):only-child { animation:folio-slide-out .45s var(--folio-ease) both }
+  .folio-morph::view-transition-group(folio-icon), .folio-morph::view-transition-group(folio-label) { z-index:1 } /* above the panel */
+  /* The new icon is live, so its lines cross and uncross for real. */
+  .folio-morph::view-transition-old(folio-icon) { display:none }
+  .folio-morph::view-transition-new(folio-icon) { animation:none }
+  .folio-morph::view-transition-old(folio-label), .folio-morph::view-transition-new(folio-label) {
+    width:auto; height:100%; animation-duration:.25s;
+  }
+  .folio-morph .folio-close-icon::before { animation:folio-line-top .35s var(--folio-ease) }
+  .folio-morph .folio-close-icon::after { animation:folio-line-bottom .35s var(--folio-ease) }
+  .folio-closing .folio-trigger[aria-expanded=false] .menu-toggle__icon::before { transition:none; animation:folio-uncross-top .35s var(--folio-ease) }
+  .folio-closing .folio-trigger[aria-expanded=false] .menu-toggle__icon::after { transition:none; animation:folio-uncross-bottom .35s var(--folio-ease) }
 }
+@keyframes folio-slide { from { translate:100% 0 } }
+@keyframes folio-slide-out { to { translate:100% 0 } }
+@keyframes folio-uncross-top { from { transform:translateY(calc(.275em - 1px)) rotate(45deg); transform-origin:center } }
+@keyframes folio-uncross-bottom { from { transform:translateY(calc(1px - .275em)) rotate(-45deg); transform-origin:center } }
+@keyframes folio-line-top { from { top:0; rotate:0deg } }
+@keyframes folio-line-bottom { from { top:calc(100% - 2px); rotate:0deg; scale:.68 1; transform-origin:right center } }

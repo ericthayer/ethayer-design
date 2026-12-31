@@ -1,3 +1,16 @@
+import { morph } from './morph.js';
+
+const WIDE = '(min-width: 48em)';
+
+/** True for a plain click that will load another page in this tab.
+ * @param {MouseEvent} event
+ * @param {HTMLAnchorElement} link
+ */
+function leavesPage(event, link) {
+  return link.origin === location.origin && !link.hash && !link.target && !link.hasAttribute('download')
+    && event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
+}
+
 /** One dialog for every viewport, using the header's original button and links.
  * @param {HTMLElement} menu
  */
@@ -20,7 +33,7 @@ export function mountPanelMenu(menu, indexNumber = 0) {
     <div class="folio-index">
       <div class="folio-bar">
         <a href="/" aria-label="Eric Thayer home" class="folio-brand">Eric Thayer</a>
-        <button class="folio-close" autofocus><span aria-hidden="true">×</span><span class="folio-close-label">Close</span></button>
+        <button class="folio-close" autofocus><span class="folio-close-glyph" aria-hidden="true">×</span><span class="folio-close-icon" aria-hidden="true"></span><span class="folio-close-label">Close</span></button>
       </div>
       <nav class="folio-sections" aria-label="Main sections"><ul class="folio-list"></ul></nav>
       <div class="folio-footer"></div>
@@ -54,23 +67,47 @@ export function mountPanelMenu(menu, indexNumber = 0) {
     item.append(direct);
     list.append(item);
   }
-  const dismiss = () => {
+  const root = document.documentElement;
+  const wide = window.matchMedia(WIDE);
+  /** Puts Close exactly where the Menu button is, icon on icon. */
+  function alignClose() {
+    const button = trigger.getBoundingClientRect();
+    const icon = trigger.querySelector('.menu-toggle__icon').getBoundingClientRect();
+    const place = {
+      top:Math.max(0, button.top), right:window.innerWidth - button.right,
+      width:button.width, height:button.height, inset:icon.left - button.left,
+    };
+    for (const [name, value] of Object.entries(place)) dialog.style.setProperty(`--close-${name}`, `${value}px`);
+  }
+  function hide() {
     if (!dialog.open) return;
     dialog.close();
     report(false);
-    document.documentElement.classList.remove('folio-open');
-  };
-  trigger.onclick = () => {
+    root.classList.remove('folio-open');
+  }
+  function show() {
+    if (dialog.open) return;
+    // Hiding the page's scrollbar must not shift the page behind the panel.
+    root.style.setProperty('--folio-scrollbar', `${window.innerWidth - root.clientWidth}px`);
     dialog.showModal();
     dialog.scrollTop = 0;
     report(true);
-    document.documentElement.classList.add('folio-open');
-  };
+    root.classList.add('folio-open');
+    alignClose(); // last: the button's size follows the window, scrollbar included
+  }
+  /** Desktop plays one view transition; phones keep the panel's own slide. */
+  const run = (change, ...classes) => (wide.matches ? morph(['folio-morph', ...classes], change) : change());
+  const dismiss = () => { if (dialog.open) run(hide, 'folio-closing'); };
+  trigger.onclick = () => run(show);
   dialog.oncancel = event => { event.preventDefault(); dismiss(); };
   dialog.onclick = event => {
-    if (event.target === dialog || event.target.closest('.folio-close,a')) dismiss();
+    const link = event.target.closest('a');
+    // On desktop the open menu fades straight into the next page.
+    if (link && wide.matches && leavesPage(event, link)) return;
+    if (link || event.target === dialog || event.target.closest('.folio-close')) dismiss();
   };
-  window.addEventListener('pagehide', dismiss);
+  window.addEventListener('pagehide', hide);
+  window.addEventListener('resize', () => { if (dialog.open) alignClose(); });
   document.body.append(dialog);
   trigger.setAttribute('aria-controls', dialog.id);
   trigger.setAttribute('aria-haspopup', 'dialog');
