@@ -66,8 +66,8 @@
 // One calm grid: six same-size tiles, each screen filling its tile, and the
 // name below it instead of over it.
 .bento__grid {
-  --cols: 2;
-  --gap: #{"clamp(1rem, 2vw, 2rem)"};
+  --cols: 1;
+  --gap: #{"clamp(2rem, 2vw, 2.5rem)"};
   display: grid;
   gap: var(--gap) calc(var(--gap) * .75);
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
@@ -91,6 +91,11 @@
   background: var(--paper);
   overflow: hidden;
   position: relative;
+
+  // The loading color stops short of the waves, or it tints their edges.
+  &:has(> .bento-tile__shot) {
+    background: linear-gradient(var(--paper), var(--paper)) center / 100% calc(100% - 28 * var(--wave, 1px)) no-repeat;
+  }
 }
 .bento-tile__shot {
   display: block;
@@ -143,6 +148,12 @@
   line-height: 1.35;
   margin: 0;
   text-wrap: pretty;
+}
+
+// Two columns once the screen passes 500px; the grid itself is 65px narrower.
+@container bento (min-width: 434.5px) {
+  .bento__grid { --cols: 2; }
+  .bento-tile__media { --wave: #{"clamp(.5px, .15cqi, 1px)"}; } // small tiles: shallower waves, clear of the logos
 }
 
 @container bento (min-width: 48em) {
