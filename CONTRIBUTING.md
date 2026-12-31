@@ -142,12 +142,12 @@ words that help. It is linked from the Credits dialog and kept out of search (`n
 
 - **Before building something new,** look for a pattern that already does the job.
 - **Changing a part's rules or markup?** Update its page in the same pull request.
-- **Choosing a level:** patterns are sorted by atomic design, one folder each.
+- **Choosing a level:** one folder each, in the order of atomic design.
   - `foundations`: values, such as color. Nothing to place on a page.
-  - `atoms`: one element with one job.
-  - `molecules`: a few elements doing one job together.
-  - `organisms`: a whole section of a page.
-- **Adding a part:** `npm run new patterns/molecules/name.md`, then put its example in
+  - `components`: one element, or a few, doing one job (atoms and molecules).
+  - `patterns`: a whole section of a page (organisms).
+  - Templates and pages can follow later, each as a new folder with an `_index.md`.
+- **Adding a part:** `npm run new patterns/components/name.md`, then put its example in
   `layouts/partials/patterns/name.html`. Call the real component there, so the
   example can't fall behind it. The folder sets its address and breadcrumbs.
 - **Drawing a rule:** each rule is a do beside a don't, with a caption of four

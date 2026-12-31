@@ -2,9 +2,9 @@
 title = "Screenshot Plate · Pattern Library · Eric Thayer"
 headline = "Screenshot Plate"
 subtitle = "Show one screen up close, and say what to notice."
-intro = "Use it on project pages as evidence: one screen or a short clip, with a caption beside it. To link to a project from another page, use a [screen tile](/patterns/molecules/screen-tile/)."
+intro = "Use it on project pages as evidence: one screen or a short clip, with a caption beside it. To link to a project from another page, use a [screen tile](/patterns/components/screen-tile/)."
 description = "Screenshot Plate: Show one screen or clip at full size, with a caption beside it."
-weight = 5
+weight = 6
 outputs = ["HTML", "example"]
 art = "pic.on 10 15 68 50, line.gray-700 86 20 22, line 86 29 24, line 86 36 20, line 86 43 23, line 86 50 12"
 a11y = [

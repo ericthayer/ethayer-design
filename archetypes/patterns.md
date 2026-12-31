@@ -1,7 +1,7 @@
 +++
-# A pattern at /patterns/<level>/{{ .Name }}/. The levels are foundations, atoms,
-# molecules and organisms. Create one with:
-#   npm run new patterns/molecules/name.md
+# A pattern at /patterns/<level>/{{ .Name }}/. The levels are foundations,
+# components and patterns. Create one with:
+#   npm run new patterns/components/name.md
 # Put its example in layouts/partials/patterns/{{ .Name }}.html (a <main> with the
 # class "main-content plib-stage"), calling the real component. For something a
 # frame can't show, delete `outputs` and add [live] with a label and href.

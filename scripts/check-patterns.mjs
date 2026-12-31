@@ -118,11 +118,11 @@ export function checkLibrary(root = '.') {
     if (!file.endsWith('.md') || file === '_index.md') continue;
     const text = readFileSync(join(root, 'content/patterns', file), 'utf8');
     if (/^draft\s*=\s*true/m.test(text)) continue;
-    if (file.endsWith('/_index.md')) { // a level, such as atoms
+    if (file.endsWith('/_index.md')) { // a level, such as components
       for (const key of ['headline', 'subtitle', 'intro', 'art']) if (!hasText(text, key)) problems.push(`content/patterns/${file} needs ${key}`);
       continue;
     }
-    if (!file.includes('/')) problems.push(`content/patterns/${file} belongs in a level, such as content/patterns/atoms/`);
+    if (!file.includes('/')) problems.push(`content/patterns/${file} belongs in a level, such as content/patterns/components/`);
     const slug = file.slice(0, -3);
     const name = slug.split('/').pop();
     sourcesOf(text).forEach(source => documented.add(source));

@@ -9,7 +9,8 @@ headerStyle = "small bg-dark hero-graphite hero-pattern pattern-swatches"
 # Remove noindex here and below to publish it more widely.
 noindex = true
 
-# The levels are the folders here, smallest parts first (atomic design). Each has
+# The levels are the folders here, smallest parts first: foundations,
+# components (atoms and molecules), then patterns (organisms). Each has
 # its own page, and both levels and patterns sort by weight.
 
 [cascade]

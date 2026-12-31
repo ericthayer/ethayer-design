@@ -2,9 +2,9 @@
 title = "Screen Tile · Pattern Library · Eric Thayer"
 headline = "Screen Tile"
 subtitle = "Show a real screen from a project."
-intro = "Use it when a screen explains the work faster than a title. If the picture needs a caption or a closer look, use a [screenshot plate](/patterns/molecules/screenshot-plate/)."
+intro = "Use it when a screen explains the work faster than a title. If the picture needs a caption or a closer look, use a [screenshot plate](/patterns/components/screenshot-plate/)."
 description = "Screen Tile: Show a real screen from a project, with its name below."
-weight = 4
+weight = 5
 outputs = ["HTML", "example"]
 art = "pic 13 9 28 21, line 13 32 16, pic.on 46 9 28 21, line.on 46 32 20, pic 79 9 28 21, line 79 32 14, pic 13 42 28 21, line 13 65 20, pic 46 42 28 21, line 46 65 14, pic 79 42 28 21, line 79 65 16"
 a11y = [

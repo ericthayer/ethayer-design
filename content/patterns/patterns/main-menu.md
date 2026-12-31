@@ -2,7 +2,7 @@
 title = "Main Menu · Pattern Library · Eric Thayer"
 headline = "Main Menu"
 subtitle = "Get to any main section from any page."
-intro = "Use it for the main sections only. For sets of content within one page, use [tabs](/patterns/molecules/tabs/). To move between projects, use the [pager](/patterns/molecules/pager/)."
+intro = "Use it for the main sections only. For sets of content within one page, use [tabs](/patterns/components/tabs/). To move between projects, use the [pager](/patterns/components/pager/)."
 description = "Main Menu: get to any main section from any page."
 weight = 2
 outputs = ["HTML", "example"]

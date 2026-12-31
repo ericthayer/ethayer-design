@@ -2,9 +2,9 @@
 title = "Poster Card · Pattern Library · Eric Thayer"
 headline = "Poster Card"
 subtitle = "Introduce a project with its artwork."
-intro = "Use poster cards where people browse projects, each with its own page. To show what the interface looks like, use a [screen tile](/patterns/molecules/screen-tile/) instead."
+intro = "Use poster cards where people browse projects, each with its own page. To show what the interface looks like, use a [screen tile](/patterns/components/screen-tile/) instead."
 description = "Poster Card: Introduce a project with its artwork and link to its page."
-weight = 3
+weight = 4
 outputs = ["HTML", "example"]
 art = "panel 8 16 30 48 3, box.gray-200 13 21 20 22 2, line 13 50 18, panel 82 16 30 48 3, box.gray-200 87 21 20 22 2, line 87 50 18, box.on 41 8 38 64 3, pie.white 46 14 28 3, line.white 46 52 28 4, line.white 46 61 18"
 a11y = [
