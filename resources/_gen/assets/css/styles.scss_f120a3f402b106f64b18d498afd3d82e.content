@@ -6192,6 +6192,15 @@ body:has(.contact-portrait) {
   .site-footer a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px; }
+  .site-footer p.copyrights a {
+    display: inline-block; }
+    .site-footer p.copyrights a:focus-visible {
+      outline-offset: 1px; }
+
+.site-footer.site-footer a:not(.btn):is(:hover, :focus) {
+  color: var(--color-on-dark); }
+  .site-footer.site-footer a:not(.btn):is(:hover, :focus) .icon {
+    fill: currentColor; }
 
 @media (max-width: 37.4375em) {
   .site-footer .contact-banner > .flex {
