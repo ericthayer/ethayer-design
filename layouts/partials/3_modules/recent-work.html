@@ -1,8 +1,8 @@
 {{/* Home: seven featured posters, chosen in data/featured.toml. */}}
-<section class="recent-work pt-2 pb-4" aria-labelledby="recent-work-title">
+<section class="recent-work pt-2 pb-4" aria-labelledby="featured-work">
   <div class="container-xl">
     <header class="recent-work__header">
-      <h2 id="recent-work-title" class="h3 mb-0">Featured Work</h2>
+      <h2 id="featured-work" class="h3 mb-0">Featured Work</h2>
     </header>
     <div class="project-grid project-grid--lead">
       {{ range site.Data.featured.lead }}{{ with site.GetPage . }}

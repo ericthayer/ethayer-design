@@ -11,11 +11,11 @@
     (dict "name" "Inclusive Display Patterns" "where" "DMNS pattern library" "url" "https://dmns.netlify.app/pattern-library/")
     (dict "name" "Design Systems" "where" "AgriKit slide deck" "url" "https://state-of-agrikit.netlify.app/deck/")
   }}
-  <div class="focus-ticker" role="region" aria-labelledby="my-focus">
-    <h2 id="my-focus" class="focus-ticker__label">Focus</h2>
+  <div class="focus-ticker" role="region" aria-labelledby="focus">
+    <h2 id="focus" class="focus-ticker__label">Focus</h2>
     <div class="focus-ticker__viewport">
       {{ range $copy := slice 0 1 }}
-      <ul class="focus-ticker__track" role="list"{{ if $copy }} aria-hidden="true" inert{{ else }} aria-labelledby="my-focus"{{ end }}>
+      <ul class="focus-ticker__track" role="list"{{ if $copy }} aria-hidden="true" inert{{ else }} aria-labelledby="focus"{{ end }}>
         {{ range $focus }}
         <li><a href="{{ .url }}"><span class="focus-ticker__name">{{ .name | safeHTML }}</span><span class="focus-ticker__where">{{ .where }}</span></a></li>
         <li class="focus-ticker__sep" aria-hidden="true"></li>

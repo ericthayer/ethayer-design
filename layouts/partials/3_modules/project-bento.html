@@ -1,10 +1,10 @@
 {{/* Home: six more projects, after the testimonials.
      Chosen in data/featured.toml. */}}
 {{ with site.Data.featured.bento }}
-<section class="explore" aria-labelledby="explore-title">
+<section class="explore" aria-labelledby="more-to-explore">
   <div class="container-xl">
     <header class="recent-work__header">
-      <h2 id="explore-title" class="h3 mb-0">More to Explore</h2>
+      <h2 id="more-to-explore" class="h3 mb-0">More to Explore</h2>
     </header>
     <div class="bento"><div class="bento__grid">
       {{ range . }}{{ $tile := . }}{{ with site.GetPage .page }}

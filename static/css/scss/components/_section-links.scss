@@ -1,0 +1,69 @@
+// Section headings that copy their own link (js/section-links). The heading
+// looks the same until it is hovered or focused; then a link icon follows it.
+
+main :is(h2, h3)[id],
+main [id]:has(> header [data-anchor]) { scroll-margin-top: 1.5rem; }
+
+.section-link.section-link {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/%3E%3C/svg%3E");
+  background: none;
+  border: 0;
+  display: inline;
+  font: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+
+  &:is(:link, :visited, :hover, :focus, :active) { color: inherit !important; } // the global focus color is !important
+
+  // The margins cancel the icon's own size, so it follows the last word but
+  // headings keep their exact size and line breaks.
+  &::after {
+    --size: #{"clamp(1rem, .6em, 1.5rem)"};
+    background: currentColor;
+    content: "";
+    display: inline-block;
+    height: var(--size);
+    margin: calc(var(--size) / -2) calc(-.35em - var(--size)) calc(var(--size) / -2) .35em;
+    mask: var(--icon) center / contain no-repeat;
+    opacity: 0;
+    transition: opacity var(--duration-base) ease;
+    vertical-align: middle;
+    width: var(--size);
+  }
+
+  &:is(:hover, :focus-visible, [data-copied])::after { opacity: .75; }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  &[data-copied] {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 13 5 5L20 6'/%3E%3C/svg%3E");
+  }
+
+  // No hover to reveal it on touch screens, so it stays, quietly.
+  @media (hover: none) {
+    &::after { opacity: .4; }
+    .photo-arc__bar &:not([data-copied])::after { opacity: 0; } // no room beside the arrows
+  }
+  @media print { &::after { display: none; } }
+}
+
+.section-link-tip {
+  background: var(--color-surface-dark);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(white, .2); // its edge on dark sections
+  color: var(--color-on-dark);
+  font: 500 .875rem / 1 var(--font-sans);
+  padding: .55rem .75rem;
+  pointer-events: none;
+  position: fixed;
+  transition: opacity .15s;
+  z-index: 50;
+
+  &:empty { opacity: 0; }
+  @media print { display: none; }
+}

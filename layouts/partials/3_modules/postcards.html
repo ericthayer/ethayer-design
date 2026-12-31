@@ -4,8 +4,8 @@
      from the .stamp-* rules in _postcard.scss; _postcards.scss recolors each one. */}}
 {{ with site.Data.life }}
 {{ if or hugo.IsServer (not .draft) }}
-<section class="postcards" aria-labelledby="postcards-heading">
-  <h2 id="postcards-heading">{{ .heading }}</h2>
+<section class="postcards" aria-labelledby="postcards">
+  <h2 id="postcards">{{ .heading }}</h2>
   {{ with .intro }}<p>{{ . }}</p>{{ end }}
   <svg class="postcards__defs" width="0" height="0" aria-hidden="true" focusable="false">
     <mask id="postcards-stamp-edge"><rect width="100" height="120" fill="#fff"/><rect width="100" height="120" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 10"/></mask>
@@ -21,7 +21,7 @@
       </g>
     </symbol>
   </svg>
-  <ul class="postcards__list" role="list" tabindex="0" aria-labelledby="postcards-heading">
+  <ul class="postcards__list" role="list" tabindex="0" aria-labelledby="postcards">
     {{ range first 4 .photos }}
     <li>
       <figure>

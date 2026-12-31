@@ -4,16 +4,16 @@
      Rules are native attributes: a name needs a character that isn't a space, an
      email needs a dot after the @, a phone needs 7 digits in any format.
      js/form-errors adds the screen reader side. */}}
-<section id="contact" class="inquiry" aria-labelledby="inquiry-heading">
+<section id="contact" class="inquiry" aria-labelledby="send-a-message">
   <div class="inquiry-intro">
-    <h2 id="inquiry-heading">{{ .Params.contactHeading }}</h2>
+    <h2 id="send-a-message">{{ .Params.contactHeading }}</h2>
     <div>
       <p>Tell me about the project, the role, or the problem you’re working on.</p>
       <a href="mailto:ethayer.design@gmail.com">ethayer.design@gmail.com</a>
     </div>
   </div>
   <div class="postcard">
-    <form id="contact-form" class="inquiry-form is-open" name="contact" method="post" action="/thank-you/" netlify-honeypot="bot-field" netlify data-form-errors aria-labelledby="inquiry-heading">
+    <form id="contact-form" class="inquiry-form is-open" name="contact" method="post" action="/thank-you/" netlify-honeypot="bot-field" netlify data-form-errors aria-labelledby="send-a-message">
       <div class="postcard__postage" aria-hidden="true">
         <p class="postcard__to">Eric Thayer<br>Denver, CO</p>
         <svg class="postcard__stamp" viewBox="0 0 100 120" width="100" height="120" focusable="false">

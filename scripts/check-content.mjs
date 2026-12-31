@@ -4,7 +4,8 @@
 //
 //   case studies   required front matter is filled in and pictures exist
 //   every page     title, description, link preview picture, image alt text
-//                  and internal links that lead somewhere
+//                  internal links that lead somewhere, and a linkable id
+//                  on every section heading
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -48,11 +49,28 @@ export function checkPage({ url, html }, leadsSomewhere) {
   for (const image of tags(html, 'img')) {
     if (!('alt' in image)) problems.push(`image has no alt: ${image.src}`);
   }
+  problems.push(...checkSectionIds(html));
   const targets = ['a', 'link', 'img', 'script', 'source', 'video'].flatMap(name =>
     tags(html, name).flatMap(t => [t.href, t.src, t.poster]).filter(Boolean));
   for (const target of new Set(targets)) {
     const { origin, pathname } = new URL(target, SITE + url);
     if (origin === SITE && !leadsSomewhere(decodeURIComponent(pathname))) problems.push(`broken link: ${target}`);
+  }
+  return problems;
+}
+
+/** Section headings can be shared by link, so each visible one needs its own id. */
+export function checkSectionIds(html) {
+  const main = html.match(/<main[\s>][\s\S]*<\/main>/)?.[0] ?? '';
+  const problems = [];
+  const seen = new Set();
+  for (const [, attributes, text] of main.matchAll(/<h2([^>]*)>([\s\S]*?)<\/h2>/g)) {
+    if (/sr-only/.test(attributes)) continue;
+    const id = attributes.match(/\sid="?([^"\s>]+)/)?.[1];
+    const name = text.replace(/<[^>]+>/g, '').trim();
+    if (!id) problems.push(`section heading needs an id: ${name}`);
+    else if (seen.has(id)) problems.push(`two section headings share the id ${id}`);
+    seen.add(id);
   }
   return problems;
 }
