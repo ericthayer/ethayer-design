@@ -1,5 +1,5 @@
 +++
-title = "Project Pager · Pattern Library · Eric Thayer"
+title = "Project Pager · Design Library · Eric Thayer"
 headline = "Project Pager"
 subtitle = "Lead from one project to the next."
 intro = "It closes every project page, so there’s always somewhere to go next. Leave it off pages that aren’t part of a series."

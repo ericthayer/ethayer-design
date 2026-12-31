@@ -1,5 +1,5 @@
 +++
-title = "Page Banner · Pattern Library · Eric Thayer"
+title = "Page Banner · Design Library · Eric Thayer"
 headline = "Page Banner"
 subtitle = "Open a page with its title and what it’s about."
 intro = "Use it at the top of every page except Home and Resume. If the introduction needs more than a sentence, put the rest in the page below."

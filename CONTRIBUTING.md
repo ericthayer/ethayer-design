@@ -133,12 +133,12 @@ CSS or inline styles instead of raw values:
 - Sass variables stay for media queries, `mix()` and `rgba()`, which need the
   value at build time.
 
-## Pattern library
+## Design library
 
-`/patterns/` shows each reusable part: the real thing, how to use it, and its
+`/library/` shows each reusable part: the real thing, how to use it, and its
 source. **Show first, then tell briefly.** Draw what you can, and keep the few
 words that help. It is linked from the Credits dialog and kept out of search (`noindex` in
-`content/patterns/_index.md`).
+`content/library/_index.md`).
 
 - **Before building something new,** look for a pattern that already does the job.
 - **Changing a part's rules or markup?** Update its page in the same pull request.
@@ -147,7 +147,7 @@ words that help. It is linked from the Credits dialog and kept out of search (`n
   - `components`: one element, or a few, doing one job (atoms and molecules).
   - `patterns`: a whole section of a page (organisms).
   - Templates and pages can follow later, each as a new folder with an `_index.md`.
-- **Adding a part:** `npm run new patterns/components/name.md`, then put its example in
+- **Adding a part:** `npm run new library/components/name.md`, then put its example in
   `layouts/partials/patterns/name.html`. Call the real component there, so the
   example can't fall behind it. The folder sets its address and breadcrumbs.
 - **Drawing a rule:** each rule is a do beside a don't, with a caption of four

@@ -1,8 +1,8 @@
 +++
-title = "Screen Tile · Pattern Library · Eric Thayer"
+title = "Screen Tile · Design Library · Eric Thayer"
 headline = "Screen Tile"
 subtitle = "Show a real screen from a project."
-intro = "Use it when a screen explains the work faster than a title. If the picture needs a caption or a closer look, use a [screenshot plate](/patterns/components/screenshot-plate/)."
+intro = "Use it when a screen explains the work faster than a title. If the picture needs a caption or a closer look, use a [screenshot plate](/library/components/screenshot-plate/)."
 description = "Screen Tile: Show a real screen from a project, with its name below."
 weight = 5
 outputs = ["HTML", "example"]

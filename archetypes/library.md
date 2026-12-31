@@ -1,13 +1,13 @@
 +++
-# A pattern at /patterns/<level>/{{ .Name }}/. The levels are foundations,
+# A pattern at /library/<level>/{{ .Name }}/. The levels are foundations,
 # components and patterns. Create one with:
-#   npm run new patterns/components/name.md
+#   npm run new library/components/name.md
 # Put its example in layouts/partials/patterns/{{ .Name }}.html (a <main> with the
 # class "main-content plib-stage"), calling the real component. For something a
 # frame can't show, delete `outputs` and add [live] with a label and href.
 # Delete the "draft" line to publish it. `npm test` lists what is missing.
 draft = true
-title = "{{ replace .Name "-" " " | title }} · Pattern Library · Eric Thayer"
+title = "{{ replace .Name "-" " " | title }} · Design Library · Eric Thayer"
 headline = "{{ replace .Name "-" " " | title }}"
 subtitle = ""     # one line in the banner: what it does
 intro = ""        # two sentences: when to use it, and what to use instead

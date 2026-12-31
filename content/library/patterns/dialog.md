@@ -1,5 +1,5 @@
 +++
-title = "Dialog · Pattern Library · Eric Thayer"
+title = "Dialog · Design Library · Eric Thayer"
 headline = "Dialog"
 subtitle = "Show something extra without leaving the page."
 intro = "Use it for reference that people open on purpose, such as Credits. If everyone needs to see it, put it on the page."

@@ -1,5 +1,5 @@
 +++
-title = "Color · Pattern Library · Eric Thayer"
+title = "Color · Design Library · Eric Thayer"
 headline = "Color"
 subtitle = "Pick a color by the job it does."
 intro = "Every color here is named for its job, such as text, links or borders. Find the job, then use that token. If you can’t name the job, you probably don’t need the color."

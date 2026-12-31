@@ -1,6 +1,6 @@
 +++
-title = "Pattern Library · Eric Thayer"
-headline = "Pattern Library"
+title = "Design Library · Eric Thayer"
+headline = "Design Library"
 subtitle = "See each part of this site, how to use it, and how to build it."
 intro = "Parts are sorted by size, from single values to whole sections. Pick a picture to try the real thing, see how to use it and copy the code. In every picture, violet marks the part being explained. A check mark shows the right way and a cross shows what to avoid."
 description = "The interface patterns behind ethayer.design: what each one is for, its rules and its source."
@@ -14,7 +14,7 @@ noindex = true
 # its own page, and both levels and patterns sort by weight.
 
 [cascade]
-  type = "patterns"
+  type = "library"
   noindex = true
   headerStyle = "small bg-dark hero-graphite hero-pattern pattern-modules"
 

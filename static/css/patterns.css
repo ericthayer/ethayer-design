@@ -1,4 +1,4 @@
-/* The pattern library (/patterns/), and the page inside each example's frame.
+/* The design library (/library/), and the page inside each example's frame.
    Loaded only there. Tokens only: this file follows the rules it documents.
    Pictures first, then the few words that help. */
 .plib { container-type:inline-size; max-width:80rem }

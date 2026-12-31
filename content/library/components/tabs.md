@@ -1,8 +1,8 @@
 +++
-title = "Tabs · Pattern Library · Eric Thayer"
+title = "Tabs · Design Library · Eric Thayer"
 headline = "Tabs"
 subtitle = "Switch between sets of the same kind of thing."
-intro = "Use tabs for two to four sets that people view one at a time. For steps in order, use a [process section](/patterns/patterns/process-section/). For moving between pages, use the [main menu](/patterns/patterns/main-menu/)."
+intro = "Use tabs for two to four sets that people view one at a time. For steps in order, use a [process section](/library/patterns/process-section/). For moving between pages, use the [main menu](/library/patterns/main-menu/)."
 description = "Tabs: Switch between a few sets of the same kind of thing."
 weight = 2
 outputs = ["HTML", "example"]

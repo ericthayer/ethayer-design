@@ -1,8 +1,8 @@
 +++
-title = "Quote Strip · Pattern Library · Eric Thayer"
+title = "Quote Strip · Design Library · Eric Thayer"
 headline = "Quote Strip"
 subtitle = "Let several people vouch for the work."
-intro = "Use it for a handful of short testimonials. For one strong quote about one project, use a [pull quote](/patterns/components/pull-quote/) on that project’s page."
+intro = "Use it for a handful of short testimonials. For one strong quote about one project, use a [pull quote](/library/components/pull-quote/) on that project’s page."
 description = "Quote Strip: Let several people vouch for the work, one card at a time."
 weight = 4
 outputs = ["HTML", "example"]

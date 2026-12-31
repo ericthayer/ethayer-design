@@ -1,8 +1,8 @@
 +++
-title = "Pull Quote · Pattern Library · Eric Thayer"
+title = "Pull Quote · Design Library · Eric Thayer"
 headline = "Pull Quote"
 subtitle = "End a project on one line worth remembering."
-intro = "Use a testimonial if you have one, or the lesson you’d keep if you don’t. To show several quotes together, use the [quote strip](/patterns/patterns/quote-strip/)."
+intro = "Use a testimonial if you have one, or the lesson you’d keep if you don’t. To show several quotes together, use the [quote strip](/library/patterns/quote-strip/)."
 description = "Pull Quote: Close a project page on one line worth remembering."
 weight = 7
 outputs = ["HTML", "example"]

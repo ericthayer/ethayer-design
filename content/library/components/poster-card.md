@@ -1,8 +1,8 @@
 +++
-title = "Poster Card · Pattern Library · Eric Thayer"
+title = "Poster Card · Design Library · Eric Thayer"
 headline = "Poster Card"
 subtitle = "Introduce a project with its artwork."
-intro = "Use poster cards where people browse projects, each with its own page. To show what the interface looks like, use a [screen tile](/patterns/components/screen-tile/) instead."
+intro = "Use poster cards where people browse projects, each with its own page. To show what the interface looks like, use a [screen tile](/library/components/screen-tile/) instead."
 description = "Poster Card: Introduce a project with its artwork and link to its page."
 weight = 4
 outputs = ["HTML", "example"]

@@ -1,5 +1,5 @@
 {{/* One pattern: when to use it, the real thing, its rules, then the code. Front matter is
-     explained in archetypes/patterns.md and checked by scripts/check-patterns.mjs. */}}
+     explained in archetypes/library.md and checked by scripts/check-patterns.mjs. */}}
 {{ partial "4_templates/header.html" . }}
 {{ partial "2_components/headlines/headline.html" . }}
 </header>
@@ -66,7 +66,7 @@
 
     {{/* The patterns either side, in the order of the library, across levels. */}}
     {{ $order := slice }}
-    {{ range (site.GetPage "/patterns").Sections.ByWeight }}{{ range .RegularPages.ByWeight }}{{ $order = $order | append . }}{{ end }}{{ end }}
+    {{ range (site.GetPage "/library").Sections.ByWeight }}{{ range .RegularPages.ByWeight }}{{ $order = $order | append . }}{{ end }}{{ end }}
     {{ $next := index $order 0 }}{{ $previous := index $order 0 }}
     {{ range $i, $p := $order }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $next = index $order (mod (add $i 1) (len $order)) }}{{ $previous = index $order (mod (add $i (sub (len $order) 1)) (len $order)) }}{{ end }}{{ end }}
     <nav class="plib-next button-group" aria-label="More patterns">

@@ -1,5 +1,5 @@
 +++
-title = "Contact Form · Pattern Library · Eric Thayer"
+title = "Contact Form · Design Library · Eric Thayer"
 headline = "Contact Form"
 subtitle = "Ask for as little as it takes to reply."
 intro = "Use it on Contact, and as the starting point for any new form. Ask about budget or timeline in your reply, not here."

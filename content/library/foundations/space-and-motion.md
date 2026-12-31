@@ -1,5 +1,5 @@
 +++
-title = "Space, Shape and Motion · Pattern Library · Eric Thayer"
+title = "Space, Shape and Motion · Design Library · Eric Thayer"
 headline = "Space, Shape and Motion"
 subtitle = "Spacing, corners and timing that every part shares."
 intro = "Use these steps for gaps, corners and transitions so new parts feel like they belong. If nothing fits, check the layout around it before adding a one-off value."

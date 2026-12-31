@@ -1,8 +1,8 @@
 +++
-title = "Screenshot Plate · Pattern Library · Eric Thayer"
+title = "Screenshot Plate · Design Library · Eric Thayer"
 headline = "Screenshot Plate"
 subtitle = "Show one screen up close, and say what to notice."
-intro = "Use it on project pages as evidence: one screen or a short clip, with a caption beside it. To link to a project from another page, use a [screen tile](/patterns/components/screen-tile/)."
+intro = "Use it on project pages as evidence: one screen or a short clip, with a caption beside it. To link to a project from another page, use a [screen tile](/library/components/screen-tile/)."
 description = "Screenshot Plate: Show one screen or clip at full size, with a caption beside it."
 weight = 6
 outputs = ["HTML", "example"]

@@ -1,5 +1,5 @@
 +++
-title = "Buttons · Pattern Library · Eric Thayer"
+title = "Buttons · Design Library · Eric Thayer"
 headline = "Buttons"
 subtitle = "Show the next step, and how much it matters."
 intro = "Use a button for a step you want people to take: solid for the main one, outlined for the alternative, and an arrow link for “read more”. Inside a sentence, use an underlined link instead."

@@ -81,10 +81,10 @@ footer = "Built with Hugo on Netlify."
 [[sections]]
   kind = "links"
   id = "patterns"
-  heading = "Pattern library"
+  heading = "Design library"
   [[sections.items]]
-    label = "Browse the Patterns"
-    href = "/patterns/"
+    label = "Browse the Library"
+    href = "/library/"
     detail = "This site's parts, in pictures"
 
 [[sections]]

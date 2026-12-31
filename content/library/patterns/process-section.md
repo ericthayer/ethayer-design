@@ -1,5 +1,5 @@
 +++
-title = "Process Section · Pattern Library · Eric Thayer"
+title = "Process Section · Design Library · Eric Thayer"
 headline = "Process Section"
 subtitle = "Tell the story of how a project went."
 intro = "Pick the style that fits the story: a log when dates matter, decisions when reasons matter, cards for separate lessons, or notes for short stories. Leave it out if there’s nothing to tell."
