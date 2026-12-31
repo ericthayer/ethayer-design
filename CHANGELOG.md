@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.12.0](https://github.com/ericthayer/ethayer-design/compare/v6.11.0...v6.12.0) (2026-12-31)
+
+### Features
+
+* **patterns:** pattern library with usage rules, live examples and checks ([#56](https://github.com/ericthayer/ethayer-design/issues/56)) ([e1ce207](https://github.com/ericthayer/ethayer-design/commit/e1ce20745a9480a42d545ded22f8775ad772d5b0))
+
 ## [6.11.0](https://github.com/ericthayer/ethayer-design/compare/v6.10.0...v6.11.0) (2026-12-31)
 
 ### Features
