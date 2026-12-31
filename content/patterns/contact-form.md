@@ -1,6 +1,8 @@
 +++
 title = "Contact Form · Pattern Library · Eric Thayer"
 headline = "Contact Form"
+subtitle = "Ask for as little as it takes to reply."
+intro = "Use it on Contact, and as the starting point for any new form. Ask about budget or timeline in your reply, not here."
 description = "Contact Form: Ask for as little as it takes to reply."
 group = "Forms and dialogs"
 weight = 1
@@ -25,18 +27,21 @@ usedOn = [
 
 [[rules]]
   rule = "Ask for less"
+  why = "You only need a name and an email. Mark the rest optional."
   alt = "Two fields, not six."
   do = "panel 26 6 68 68, line 34 15 18, panel.on 34 20 52 11 2, line 34 37 24, panel.on 34 42 52 11 2, btn.on 34 59 20 9"
   dont = "panel 26 6 68 68, panel.on 34 11 52 6 1, panel.on 34 19 52 6 1, panel.on 34 27 52 6 1, panel.on 34 35 52 6 1, panel.on 34 43 52 6 1, panel.on 34 51 52 6 1, btn.on 34 61 20 8"
 
 [[rules]]
   rule = "Labels stay put"
+  why = "A label inside the field vanishes as soon as you type."
   alt = "A label above the field, not inside it."
   do = "text.on 22 32 10 Email, panel 22 37 76 17 2"
   dont = "panel 22 31 76 17 2, text.on 28 43 10 Email"
 
 [[rules]]
   rule = "Say the fix"
+  why = "“Invalid” says something is wrong, not what to do."
   alt = "An error that gives an example, not one that says Invalid."
   do = "panel.on 18 22 84 17 2, line 25 29.5 24, text.on 18 51 9 Try_jo@example.com"
   dont = "panel.on 18 22 84 17 2, line 25 29.5 24, text.on 18 51 9 Invalid"

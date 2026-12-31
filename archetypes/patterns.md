@@ -8,6 +8,8 @@
 draft = true
 title = "{{ replace .Name "-" " " | title }} · Pattern Library · Eric Thayer"
 headline = "{{ replace .Name "-" " " | title }}"
+subtitle = ""     # one line in the banner: what it does
+intro = ""        # two sentences: when to use it, and what to use instead
 description = ""  # one sentence, for link previews only
 group = ""        # one of the groups in content/patterns/_index.md
 weight = 100      # order inside its group
@@ -21,6 +23,7 @@ usedOn = []       # [["Home", "/"], ["Work", "/work/"]]
 # Three or four rules, each drawn: do beside don't.
 [[rules]]
   rule = ""  # caption, four words at most
+  why = ""   # the reason, 15 words at most
   alt = ""   # what the two pictures show, for screen readers
   do = ""
   dont = ""

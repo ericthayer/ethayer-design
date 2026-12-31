@@ -41,8 +41,10 @@ const list = (matter, key) => {
 
 /** The most words a rule's caption may have. The picture does the explaining. */
 export const CAPTION_WORDS = 4;
+/** The most words the reason under it may have. */
+export const REASON_WORDS = 15;
 
-/** Problems in a page's rules: each one is two pictures, a description of them and a short caption. */
+/** Problems in a page's rules: each one is two pictures, a description of them, a short caption and a reason. */
 export function checkRules(matter) {
   const rules = matter.split(/^\[\[rules\]\]\s*$/m).slice(1).map(block => block.split(/^\[/m)[0]);
   if (!rules.length) return ['needs a rule'];
@@ -50,9 +52,11 @@ export function checkRules(matter) {
     const value = key => block.match(new RegExp(`^\\s*${key}\\s*=\\s*"((?:[^"\\\\]|\\\\.)*)"`, 'm'))?.[1].trim() ?? '';
     const caption = value('rule');
     const name = `rule "${caption}"`;
-    const problems = ['rule', 'alt', 'do', 'dont'].filter(key => !value(key)).map(key => `${name} needs ${key}`);
+    const problems = ['rule', 'why', 'alt', 'do', 'dont'].filter(key => !value(key)).map(key => `${name} needs ${key}`);
     const words = caption.split(/\s+/).length;
     if (words > CAPTION_WORDS) problems.push(`${name} has ${words} words. Draw more and say it in ${CAPTION_WORDS}`);
+    const reason = value('why').split(/\s+/).length;
+    if (reason > REASON_WORDS) problems.push(`${name} has a reason of ${reason} words. Keep it to ${REASON_WORDS}`);
     return problems;
   });
 }
@@ -64,7 +68,7 @@ export const sourcesOf = text => list(text, 'sources');
 export function checkPattern(name, text, has) {
   const matter = text.split(/^\+\+\+\s*$/m)[1] ?? '';
   const problems = [];
-  for (const key of ['headline', 'description', 'group', 'art']) {
+  for (const key of ['headline', 'subtitle', 'intro', 'description', 'group', 'art']) {
     if (!new RegExp(`^${key}\\s*=\\s*"[^"]`, 'm').test(matter)) problems.push(`needs ${key}`);
   }
   if (!list(matter, 'sources').length) problems.push('needs sources');

@@ -4,6 +4,11 @@
 <link rel="stylesheet" href="{{ "css/patterns.css" | relURL }}?v={{ substr (md5 (readFile "static/css/patterns.css")) 0 8 }}">
 <main id="main" class="main-content" role="main">
   <div class="plib container pt-4 pb-4">
+    {{ partial "2_components/breadcrumbs.html" . }}
+    <section class="plib-intro" aria-labelledby="intro">
+      <h2 id="intro">How it works</h2>
+      <p>{{ .Params.intro | markdownify }}</p>
+    </section>
     {{/* One wall of pictures. Groups set the order. */}}
     <ul class="plib-wall" role="list">
       {{ range $group := .Params.groups }}
