@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.11.0](https://github.com/ericthayer/ethayer-design/compare/v6.10.0...v6.11.0) (2026-12-31)
+
+### Features
+
+* link to any section by clicking its heading ([#54](https://github.com/ericthayer/ethayer-design/issues/54)) ([6fbe45e](https://github.com/ericthayer/ethayer-design/commit/6fbe45e9bb2934e97b1a5883b6832a996ec9dd7a))
+
 ## [6.10.0](https://github.com/ericthayer/ethayer-design/compare/v6.9.0...v6.10.0) (2026-12-31)
 
 ### Features
