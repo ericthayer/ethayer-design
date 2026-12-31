@@ -26,6 +26,27 @@
     outline: 2px solid currentColor;
     outline-offset: 4px;
   }
+
+  // One box, so the hidden "release version" text can't notch the focus ring;
+  // the tighter offset keeps the ring off the separator dot.
+  p.copyrights a {
+    display: inline-block;
+
+    &:focus-visible {
+      outline-offset: 1px;
+    }
+  }
+}
+
+// The global link hover/focus color is purple, 1.4:1 on the footer: stay white,
+// which also keeps the currentColor outline visible. The doubled class beats
+// the global p a:not(.btn):hover and a:not(.btn):focus.
+.site-footer.site-footer a:not(.btn):is(:hover, :focus) {
+  color: var(--color-on-dark);
+
+  .icon {
+    fill: currentColor;
+  }
 }
 
 // Under 600px: icons on top, copyright below, always one column.
