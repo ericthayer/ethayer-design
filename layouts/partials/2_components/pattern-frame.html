@@ -1,0 +1,18 @@
+{{/* A live example in a frame, at its own width, so breakpoints behave as they do
+     on a real page. Context: the pattern's page. <pattern-frame> fits the height
+     and adds the phone width; without it the frame scrolls. */}}
+{{ with .OutputFormats.Get "example" }}
+<pattern-frame class="plib-frame">
+  <div class="plib-frame__bar">
+    <div class="plib-frame__widths" role="group" aria-label="Example width" hidden>
+      <button type="button" class="plib-frame__width" data-width="" aria-pressed="true">Full Width</button>
+      <button type="button" class="plib-frame__width" data-width="390" aria-pressed="false">Phone</button>
+    </div>
+    <a class="plib-frame__open" href="{{ .RelPermalink }}">Open Example<span class="sr-only">: {{ $.Params.headline }}</span></a>
+  </div>
+  <div class="plib-frame__stage">
+    <iframe src="{{ .RelPermalink }}" title="Example: {{ $.Params.headline }}" loading="lazy"></iframe>
+  </div>
+</pattern-frame>
+<script type="module" src="{{ "js/pattern-frame/main.js" | relURL }}"></script>
+{{ end }}

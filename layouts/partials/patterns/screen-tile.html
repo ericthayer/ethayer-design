@@ -1,0 +1,7 @@
+<main id="main" class="main-content plib-stage plib-stage--pad">
+  <div class="bento"><div class="bento__grid">
+    {{ range first 3 site.Data.featured.bento }}
+      {{ partial "2_components/bento-tile.html" (dict "page" (site.GetPage .page) "shape" .shape "shot" .shot "rest" .rest "paper" .paper "ink" .ink) }}
+    {{ end }}
+  </div></div>
+</main>

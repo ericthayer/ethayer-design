@@ -1,0 +1,5 @@
+{{ with site.GetPage "/work/slab16" }}
+<main id="main" class="main-content plib-stage plib-stage--pad">
+  <div class="case-study" style="--accent: {{ .Params.color | safeCSS }}">{{ partial "2_components/case-study-pager.html" . }}</div>
+</main>
+{{ end }}

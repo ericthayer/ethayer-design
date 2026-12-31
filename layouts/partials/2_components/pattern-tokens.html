@@ -1,0 +1,29 @@
+{{/* Design tokens, read straight from _tokens.scss so this can never disagree
+     with it. Context: dict "group" the comment that opens a set of tokens in that
+     file (Surfaces, Text, Type…) and "layer" (Theme by default, or Primitives).
+     The words beside each token are its own comment there. */}}
+{{ $want := .group }}{{ $wantLayer := .layer | default "Theme" }}
+{{ $layer := "" }}{{ $group := "" }}{{ $found := slice }}
+{{ range split (readFile "static/css/scss/utilities/_tokens.scss") "\n" }}
+  {{ $l := findRESubmatch `^\s+/\* -+ \d\. (\w+)` . }}
+  {{ $g := findRESubmatch `^\s+/\* ([A-Z]\w+)` . }}
+  {{ $t := findRESubmatch `^\s+(--[\w-]+):\s*(.+?);\s*(?:/\*\s*(.*?)\s*\*/)?\s*$` . }}
+  {{ if $l }}{{ $layer = index $l 0 1 }}{{ $group = "Color" }}
+  {{ else if $g }}{{ $group = index $g 0 1 }}
+  {{ else if and $t (eq $layer $wantLayer) (eq $group $want) }}
+    {{ $found = $found | append (dict "name" (index $t 0 1) "value" (index $t 0 2) "note" (index $t 0 3)) }}
+  {{ end }}
+{{ end }}
+{{ if not $found }}{{ errorf "pattern-tokens: nothing under %q in _tokens.scss" $want }}{{ end }}
+<ul class="plib-tokens" role="list">
+  {{ range $found }}
+  {{ $kind := "" }}
+  {{ if hasPrefix .name "--color" }}{{ $kind = "color" }}{{ else if hasPrefix .name "--space" }}{{ $kind = "space" }}{{ else if hasPrefix .name "--radius" }}{{ $kind = "radius" }}{{ else if hasPrefix .name "--text" }}{{ $kind = "text" }}{{ else if hasPrefix .name "--font" }}{{ $kind = "font" }}{{ else if hasPrefix .name "--weight" }}{{ $kind = "weight" }}{{ end }}
+  {{ $value := .value | replaceRE `^var\(--(?:color-)?(.+)\)$` "$1" | replaceRE `#\{"?(.*?)"?\}` "$1" }}
+  <li class="plib-token{{ with $kind }} plib-token--{{ . }}{{ end }}{{ if and (in .name "on-dark") (not (in .name "accent")) }} plib-token--on-dark{{ end }}" style="{{ printf "--token: var(%s)" .name | safeCSS }}">
+    {{ with $kind }}<span class="plib-token__sample" aria-hidden="true">{{ if in (slice "text" "font" "weight") . }}Aa{{ end }}</span>{{ end }}
+    <code class="plib-token__name">{{ .name }}</code>
+    <span class="plib-token__note">{{ with .note }}{{ . }}{{ else }}{{ if not (in $value "$") }}{{ $value }}{{ end }}{{ end }}</span>
+  </li>
+  {{ end }}
+</ul>

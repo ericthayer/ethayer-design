@@ -140,6 +140,7 @@ dialog.credits {
 
 @container (min-width: 34rem) {
   .credits__sections { grid-template-columns: 1fr 1fr; }
+  .credits__section--patterns,
   .credits__section--game,
   .credits__section--more { grid-column: 1 / -1; }
   .credits__section--more .credits__links { grid-template-columns: repeat(3, 1fr); }

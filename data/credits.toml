@@ -80,6 +80,15 @@ footer = "Built with Hugo on Netlify."
 
 [[sections]]
   kind = "links"
+  id = "patterns"
+  heading = "Pattern library"
+  [[sections.items]]
+    label = "Browse the Patterns"
+    href = "/patterns/"
+    detail = "How this site's buttons, cards and sections work, and when to use them"
+
+[[sections]]
+  kind = "links"
   id = "game"
   heading = "Hidden game"
   [[sections.items]]

@@ -1,0 +1,9 @@
+{{/* The page inside a pattern's frame: partials/patterns/<name>.html, which calls
+     the real components with real content. Links leave the frame. */}}
+{{ $head := partial "1_elements/head.html" . }}
+{{ $css := printf `<base target="_top"><link rel="stylesheet" href="%s"><link rel="stylesheet" href="%s"></head>` ("css/case-editorial.css" | relURL) ("css/patterns.css" | relURL) }}
+{{ replace $head "</head>" $css 1 | safeHTML }}
+{{ partial (printf "patterns/%s.html" .File.ContentBaseName) . }}
+{{ partial "scripts/main-js.html" . }}
+</body>
+</html>

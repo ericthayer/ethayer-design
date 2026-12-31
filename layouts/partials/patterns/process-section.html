@@ -1,0 +1,15 @@
+{{/* One project per style. The ids inside are made unique, as this is the only
+     page with more than one process section. */}}
+<main id="main" class="main-content plib-stage">
+  {{ range slice "/work/univia" "/work/slab16" "/work/token-map" "/work/rundown" }}
+  {{ with site.GetPage . }}
+  {{ $style := .Params.processStyle }}
+  <article class="case-study media-{{ .File.ContentBaseName }}" style="--accent: {{ .Params.color | safeCSS }}">
+    <div class="container case-study__grid">
+      <p class="plib-stage__name"><strong>{{ title $style }}</strong>, from {{ .Params.headline }}</p>
+      {{ partial "2_components/process-log.html" . | replaceRE "process-log-title" (printf "process-log-title-%s" $style) | safeHTML }}
+    </div>
+  </article>
+  {{ end }}
+  {{ end }}
+</main>

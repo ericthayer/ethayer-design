@@ -1,0 +1,8 @@
+{{/* The Tools page's own banner. */}}
+{{ with site.GetPage "/tools" }}
+<div class="main-content plib-stage">
+  <header id="site-header" class="site-header {{ .Params.headerStyle }}">
+    {{ partial "2_components/headlines/headline.html" . }}
+  </header>
+</div>
+{{ end }}

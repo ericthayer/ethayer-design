@@ -1,0 +1,12 @@
+{{/* Two of Merchants' own plates, one on each side. */}}
+{{ with site.GetPage "/clients/merchants" }}
+<main id="main" class="main-content plib-stage">
+  <article class="case-study" style="--accent: {{ .Params.color | safeCSS }}">
+    <div class="container case-study__grid">
+      {{ range $i, $item := first 2 (after 2 .Params.gallery) }}
+        {{ partial "2_components/case-study-plate.html" (dict "item" $item "layout" (cond (eq $i 0) "wide" "offset") "slug" "pattern") }}
+      {{ end }}
+    </div>
+  </article>
+</main>
+{{ end }}
