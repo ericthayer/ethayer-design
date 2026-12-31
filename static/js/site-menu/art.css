@@ -1,0 +1,55 @@
+/* The artwork beside the desktop menu (art.js). It covers the rest of the page,
+   so the menu never sits next to half a page. Phones have no room for it. */
+.menu-art { display:none }
+
+@media (min-width:48em) {
+  .menu-art {
+    --art-navy:var(--color-surface-dark); --art-rust:#b9503a; --art-cream:#eadfc8;
+    display:block; position:fixed; z-index:0; inset:0 var(--folio-width) 0 0;
+  }
+  .menu-art__wall {
+    position:absolute; inset:0; overflow:hidden; background:var(--art-navy);
+    display:grid; grid-template-columns:repeat(var(--columns,4),1fr); align-content:start;
+    grid-auto-rows:calc((100vw - var(--folio-width)) / var(--columns,4)); /* square */
+  }
+  .menu-art__tile { overflow:hidden; background:var(--ground) }
+  .menu-art__turn, .menu-art__tile i { display:block; width:100%; height:100% }
+  .menu-art__tile i { background:var(--disc); border-radius:100% 0 0 0; rotate:var(--start) }
+  .folio-menu .menu-art__pause {
+    display:none; position:absolute; left:1.5rem; bottom:1.5rem; width:48px; height:48px;
+    border-radius:50%; background:var(--art-navy); box-shadow:0 0 0 2px var(--art-cream);
+  }
+  .menu-art__pause::before {
+    content:""; position:absolute; inset:15px; background:currentColor;
+    clip-path:polygon(8% 0,36% 0,36% 100%,8% 100%,8% 0,64% 0,92% 0,92% 100%,64% 100%,64% 0);
+  }
+  [data-paused] .menu-art__pause::before { clip-path:polygon(18% 0,100% 50%,18% 100%) }
+  .folio-menu .menu-art__pause:focus-visible { outline:3px solid var(--art-navy); outline-offset:3px; box-shadow:0 0 0 3px var(--art-cream), 0 0 0 9px var(--art-cream) }
+
+  /* The logo keeps its place in the header, on a navy block over the art. */
+  dialog.folio-menu .folio-bar .folio-brand { position:fixed; z-index:1; background:var(--color-surface-dark) }
+}
+
+/* Order of play. Opening: the menu slides in, then the art unfolds from its
+   edge. Closing: the art folds away, then the menu leaves. */
+@media (min-width:48em) and (prefers-reduced-motion:no-preference) {
+  .menu-art__wall { animation:art-unfold .65s var(--folio-ease) .32s backwards }
+  .menu-art__tile i { animation:art-pop .6s var(--folio-ease) calc(.42s + var(--order) * .07s) backwards }
+  .menu-art__turn { animation:art-turn 20s cubic-bezier(.65,0,.25,1) calc(1.6s + var(--wait) * 1s) infinite }
+  [data-paused] .menu-art__turn { animation-play-state:paused }
+  .folio-menu .menu-art__pause { display:block; animation:art-fade .3s .9s backwards }
+
+  .folio-morph .folio-menu[open] .menu-art { view-transition-name:folio-art }
+  .folio-morph .folio-menu[open] .folio-brand { view-transition-name:folio-brand }
+  .folio-morph::view-transition-group(folio-brand) { z-index:1 }
+  .folio-morph::view-transition-new(folio-art):only-child { animation:none } /* live: it unfolds by itself */
+  .folio-morph::view-transition-new(folio-brand):only-child { animation:art-fade .3s .3s both }
+  .folio-closing::view-transition-old(folio-art):only-child { animation:art-fold .36s cubic-bezier(.5,0,.3,1) both }
+  .folio-closing::view-transition-old(folio-brand):only-child { animation:art-fade .25s reverse both }
+  .folio-morph.folio-closing::view-transition-old(folio-panel):only-child { animation-delay:.2s }
+}
+@keyframes art-unfold { from { clip-path:inset(0 0 0 100%) } to { clip-path:inset(0) } }
+@keyframes art-fold { from { clip-path:inset(0) } to { clip-path:inset(0 0 0 100%) } }
+@keyframes art-pop { from { scale:0 } }
+@keyframes art-fade { from { opacity:0 } }
+@keyframes art-turn { 0% { rotate:0deg } 5%,25% { rotate:90deg } 30%,50% { rotate:180deg } 55%,75% { rotate:270deg } 80%,100% { rotate:360deg } }
