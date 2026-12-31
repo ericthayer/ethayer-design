@@ -22,7 +22,7 @@ Suggested scopes: `home`, `work`, `clients`, `resume`, `versions`, `theme`,
 `footer`, `content`.
 
 What a release updates, without hand edits, in one
-`chore(release): X.Y.Z [skip ci]` commit on `main`:
+`chore(release): X.Y.Z [skip actions]` commit on `main`:
 
 - `package.json`, `package-lock.json`, `CHANGELOG.md`
 - `config.toml` `params.versionTag`, the version shown in the footer
@@ -33,6 +33,8 @@ What a release updates, without hand edits, in one
 
 It also tags `vX.Y.Z` and creates the GitHub release. Netlify deploys the
 merge first (still showing the old version) and then the release commit.
+The commit says `[skip actions]`, not `[skip ci]`, because Netlify skips
+`[skip ci]` commits too and the site would keep the old version.
 
 Config: `.releaserc.json`. Workflow: `.github/workflows/release.yml`. Don't
 edit versions or `CHANGELOG.md` by hand; semantic-release owns them.
