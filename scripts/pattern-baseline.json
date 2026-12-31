@@ -27,5 +27,6 @@
   "static/css/scss/utilities/mixins/_theme-backgrounds.scss": 32,
   "static/css/scss/utilities/mixins/_theme-colors.scss": 22,
   "static/css/scss/utilities/modifiers/_enhancements.scss": 9,
-  "static/css/site.css": 14
+  "static/css/site.css": 14,
+  "static/js/site-menu/art.css": 2
 }

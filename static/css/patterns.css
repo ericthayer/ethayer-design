@@ -123,6 +123,8 @@ body:has(> .plib-stage) { min-height:0 }
 .main-content.plib-stage { flex:none; width:100%; padding:0; overflow:clip }
 #main.plib-stage { margin:0 } /* #main keeps room for the footer's wave */
 .plib-stage--pad { padding:var(--space-8) clamp(var(--space-2),4vw,var(--space-8)) !important }
+/* Room for the menu to open: it fills whatever window it is in. */
+.plib-stage--menu { display:flex; flex-direction:column; min-height:46rem }
 .plib-stage__row + .plib-stage__row { margin-top:var(--space-8) }
 .plib-stage__name { margin:0 0 var(--space-3); color:var(--color-text-muted); font-size:.9375rem; letter-spacing:0 }
 .plib-stage__panel { padding-top:var(--space-6) }

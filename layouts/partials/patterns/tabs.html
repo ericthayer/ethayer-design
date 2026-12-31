@@ -3,7 +3,7 @@
     <div class="tab-set__slot" data-tab-list-slot></div>
     {{ range slice (dict "id" "recent" "label" "Recent" "text" "Case studies, newest first.") (dict "id" "product" "label" "Product" "text" "Client and product work.") (dict "id" "showcase" "label" "Showcase" "text" "Creative and experimental pens.") }}
     <section id="{{ .id }}" class="tab-set__panel plib-stage__panel" data-tab-label="{{ .label }}">
-      <h2 class="h4">{{ .label }}</h2>
+      <h2 class="h4" id="{{ .id }}-heading">{{ .label }}</h2>
       <p>{{ .text }}</p>
     </section>
     {{ end }}

@@ -4,7 +4,7 @@ headline = "Tabs"
 subtitle = "Switch between a few sets of the same kind of thing."
 description = "Tabs: Switch between a few sets of the same kind of thing."
 group = "Actions and navigation"
-weight = 2
+weight = 3
 outputs = ["HTML", "example"]
 use = [
   "Two to four sets people look at one at a time, such as Recent, Product and Showcase.",

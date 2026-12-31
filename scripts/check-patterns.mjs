@@ -66,7 +66,9 @@ export function checkPattern(name, text, has) {
 
 function stylesheets(root) {
   const counts = {};
-  for (const file of readdirSync(join(root, 'static/css'), { recursive: true }).map(f => `static/css/${f.replaceAll('\\', '/')}`).sort()) {
+  const files = ['static/css', 'static/js'].flatMap(folder => // some components keep their styles beside their script
+    readdirSync(join(root, folder), { recursive: true }).map(file => `${folder}/${file.replaceAll('\\', '/')}`).sort());
+  for (const file of files) {
     if (!/\.(css|scss)$/.test(file) || /\/(plugins|libs|styleguide)\//.test(file) || PALETTES.includes(file)) continue;
     const count = countRawColors(readFileSync(join(root, file), 'utf8'));
     if (count) counts[file] = count;

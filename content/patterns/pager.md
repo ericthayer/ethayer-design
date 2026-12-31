@@ -4,7 +4,7 @@ headline = "Project Pager"
 subtitle = "Lead from one project to the next."
 description = "Project Pager: Lead from one project to the next."
 group = "Actions and navigation"
-weight = 3
+weight = 4
 outputs = ["HTML", "example"]
 use = [
   "The end of every project page. It is the default next step.",

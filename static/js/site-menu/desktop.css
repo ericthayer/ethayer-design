@@ -77,7 +77,7 @@ dialog.folio-menu .folio-brand:focus-visible { outline-offset:-4px }
 .folio-footer .icon-link .icon { width:1em; height:1em }
 /* Outrank the global focus/hover purple on icons (0,4,2) and its hover scale. */
 dialog.folio-menu .folio-footer .nav-icons a.icon-link .icon { fill:currentColor; transform:none }
-.folio-footer .copyrights { margin:0; font-size:.875rem; color:var(--muted); text-align:left }
+.folio-footer .copyrights { flex:none; margin:0; font-size:.875rem; color:var(--muted); text-align:left }
 .folio-footer .contact-nav { width:auto }
 .folio-footer .copyrights a { text-decoration:underline; text-underline-offset:.2em }
 

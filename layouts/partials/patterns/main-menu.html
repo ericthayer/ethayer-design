@@ -1,0 +1,10 @@
+{{/* The Work page's own header, and the footer the panel copies its links from. */}}
+{{ with site.GetPage "/work" }}
+<div class="main-content plib-stage plib-stage--menu">
+  <header id="site-header" class="site-header {{ .Params.headerStyle }}">
+    {{ partial "2_components/menus/main-menu.html" . }}
+    {{ partial "2_components/headlines/headline.html" . }}
+  </header>
+  <footer class="site-footer pt-pb-1">{{ partial "3_modules/contact-banner.html" . }}</footer>
+</div>
+{{ end }}
