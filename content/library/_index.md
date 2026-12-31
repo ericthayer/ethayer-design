@@ -2,7 +2,7 @@
 title = "Design Library · Eric Thayer"
 headline = "Design Library"
 subtitle = "See each part of this site, how to use it, and how to build it."
-intro = "Parts are sorted by size, from single values to whole sections. Pick a picture to try the real thing, see how to use it and copy the code. In every picture, violet marks the part being explained. A check mark shows the right way and a cross shows what to avoid."
+intro = "These are the parts that make up this site. Foundations set the color, type and spacing. Components are single parts, such as buttons and cards. Patterns are whole sections, such as the main menu and the contact form."
 description = "The interface patterns behind ethayer.design: what each one is for, its rules and its source."
 headerStyle = "small bg-dark hero-graphite hero-pattern pattern-swatches"
 # Reached from the Credits dialog only, for now: out of search and the sitemap.

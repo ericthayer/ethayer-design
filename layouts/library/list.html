@@ -6,7 +6,7 @@
   <div class="plib container pt-4 pb-4">
     {{ partial "2_components/breadcrumbs.html" . }}
     <section class="plib-intro" aria-labelledby="intro">
-      <h2 id="intro">{{ if .Sections }}How it works{{ else }}What they are{{ end }}</h2>
+      <h2 id="intro">{{ if .Sections }}Building blocks{{ else }}What they are{{ end }}</h2>
       <p>{{ .Params.intro | markdownify }}</p>
     </section>
     {{/* The library shows every level; a level shows its own patterns. */}}
