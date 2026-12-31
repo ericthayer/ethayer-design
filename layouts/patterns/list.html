@@ -4,32 +4,23 @@
 <link rel="stylesheet" href="{{ "css/patterns.css" | relURL }}?v={{ substr (md5 (readFile "static/css/patterns.css")) 0 8 }}">
 <main id="main" class="main-content" role="main">
   <div class="plib container pt-4 pb-4">
-    <section class="plib-section" aria-labelledby="plib-rules">
-      <h2 id="plib-rules" class="plib-label">Rules for every page</h2>
-      <ol class="plib-rules" role="list">
-        {{ range .Params.rules }}
-        <li><strong>{{ .rule }}</strong> <span>{{ .why }}</span></li>
-        {{ end }}
-      </ol>
-    </section>
-
-    {{ range $group := .Params.groups }}
-    {{ $pages := where $.RegularPages "Params.group" $group }}
-    {{ with $pages.ByWeight }}
-    <section class="plib-section" aria-labelledby="plib-{{ $group | urlize }}">
-      <h2 id="plib-{{ $group | urlize }}" class="plib-label">{{ $group }}</h2>
-      <ul class="plib-index" role="list">
-        {{ range . }}
-        <li class="plib-index__item">
-          <h3 class="plib-index__name"><a href="{{ .RelPermalink }}">{{ .Params.headline }}</a></h3>
-          <p class="plib-index__need">{{ .Params.subtitle }}</p>
-        </li>
-        {{ end }}
-      </ul>
-    </section>
-    {{ end }}
-    {{ end }}
+    {{/* One wall of pictures. Groups set the order. */}}
+    <ul class="plib-wall" role="list">
+      {{ range $group := .Params.groups }}
+      {{ range (where $.RegularPages "Params.group" $group).ByWeight }}
+      <li class="plib-tile">
+        <div class="plib-tile__picture">{{ partial "1_elements/pattern-art.html" .Params.art }}</div>
+        <a class="plib-tile__name" href="{{ .RelPermalink }}">{{ .Params.headline }}</a>
+      </li>
+      {{ end }}
+      {{ end }}
+    </ul>
     {{ range .RegularPages }}{{ if not (in $.Params.groups .Params.group) }}{{ errorf "%s: group %q is not in content/patterns/_index.md" .File.Path .Params.group }}{{ end }}{{ end }}
+
+    <section aria-labelledby="rules">
+      <h2 id="rules" class="plib-title">Rules</h2>
+      {{ partial "2_components/pattern-pairs.html" .Params.rules }}
+    </section>
   </div>
 </main>
 {{ partial "4_templates/footer.html" . }}

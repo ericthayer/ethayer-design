@@ -1,22 +1,14 @@
 +++
 title = "Contact Form · Pattern Library · Eric Thayer"
 headline = "Contact Form"
-subtitle = "Ask for as little as it takes to reply."
 description = "Contact Form: Ask for as little as it takes to reply."
 group = "Forms and dialogs"
 weight = 1
-use = [
-  "Contact, once.",
-  "A starting point for any new form: labels above, errors below, one button.",
-]
-avoid = [
-  "Newsletter or login forms. They need their own rules.",
-  "Asking for budget, timeline or company up front. Ask in the reply.",
-]
+art = "panel 26 6 68 68, line.gray-700 34 13 18, panel 34 18 52 11 2, line.gray-700 34 35 24, panel 34 40 52 11 2, btn.on 34 58 22 10"
 a11y = [
-  "Every field has a visible `label`. Placeholders don’t count.",
-  "Sending with errors moves focus to the first one and reads out its message.",
-  "`autocomplete` is set on name, email and phone.",
+  "A visible `label` on every field",
+  "Errors take focus",
+  "`autocomplete` on name, email and phone",
 ]
 sources = [
   "layouts/partials/3_modules/contact-inquiry.html",
@@ -32,20 +24,22 @@ usedOn = [
   href = "/contact/#contact"
 
 [[rules]]
-  rule = "Require only what you need to answer."
-  why = "That is a name and an email address. Mark the rest “(optional)”."
+  rule = "Ask for less"
+  alt = "Two fields, not six."
+  do = "panel 26 6 68 68, line 34 15 18, panel.on 34 20 52 11 2, line 34 37 24, panel.on 34 42 52 11 2, btn.on 34 59 20 9"
+  dont = "panel 26 6 68 68, panel.on 34 11 52 6 1, panel.on 34 19 52 6 1, panel.on 34 27 52 6 1, panel.on 34 35 52 6 1, panel.on 34 43 52 6 1, panel.on 34 51 52 6 1, btn.on 34 61 20 8"
 
 [[rules]]
-  rule = "Put the rules in the HTML."
-  why = "`required`, `type` and `pattern` work without a script."
+  rule = "Labels stay put"
+  alt = "A label above the field, not inside it."
+  do = "text.on 22 32 10 Email, panel 22 37 76 17 2"
+  dont = "panel 22 31 76 17 2, text.on 28 43 10 Email"
 
 [[rules]]
-  rule = "Say how to fix it."
-  why = "“Enter an email address, like name@example.com”, not “Invalid email”."
-
-[[rules]]
-  rule = "Wait until they leave the field."
-  why = "Errors never appear while someone is still typing. They do clear while typing."
+  rule = "Say the fix"
+  alt = "An error that gives an example, not one that says Invalid."
+  do = "panel.on 18 22 84 17 2, line 25 29.5 24, text.on 18 51 9 Try_jo@example.com"
+  dont = "panel.on 18 22 84 17 2, line 25 29.5 24, text.on 18 51 9 Invalid"
 +++
 
 ```html
@@ -53,5 +47,3 @@ usedOn = [
 <input id="Email" name="Email" type="email" autocomplete="email" required>
 <span id="Email-error" class="postcard__error">Enter an email address, like name@example.com.</span>
 ```
-
-The message’s id is the field’s id plus `-error`. That is how `js/form-errors` finds it.

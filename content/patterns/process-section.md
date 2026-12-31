@@ -1,26 +1,14 @@
 +++
 title = "Process Section · Pattern Library · Eric Thayer"
 headline = "Process Section"
-subtitle = "Tell the story of how a project went, in the shape that fits it."
 description = "Process Section: Tell the story of how a project went, in the shape that fits it."
 group = "Projects"
 weight = 4
 outputs = ["HTML", "example"]
-exampleNote = "All four styles, from real projects. Scroll inside the frame to see each one."
-use = [
-  "**Log:** a long project with dates and turning points. Each entry has a type: failed, pivot, iterated or held.",
-  "**Decisions:** calls and the reasons for them, one per row.",
-  "**Cards:** two to four separate lessons.",
-  "**Notes:** two or three short stories that read best in order.",
-]
-avoid = [
-  "A list of features. Use the story blocks.",
-  "A project with nothing to tell. Leave it out.",
-  "More than one per page.",
-]
+art = "line 27.3 12 1.4 56, dot.on 28 16 4, line.gray-700 42 12 38, line 42 19 60, dot.on 28 40 4, line.gray-700 42 36 48, line 42 43 54, dot.on 28 64 4, line.gray-700 42 60 32, line 42 67 58"
 a11y = [
-  "Each type is a word as well as a color.",
-  "Entries are an ordered list, so a screen reader says how many there are.",
+  "Each type is a word and a color",
+  "An ordered list",
 ]
 sources = [
   "layouts/partials/2_components/process-log.html",
@@ -36,20 +24,22 @@ usedOn = [
 ]
 
 [[rules]]
-  rule = "Pick the shape from the content."
-  why = "If the dates matter, use a log. If the reasons matter, use decisions."
+  rule = "Show what failed"
+  alt = "A timeline with a failure in it, not one with only wins."
+  do = "line 27.3 14 1.4 52, dot.tint 28 16 6, tick.on 25.3 13 5, dot.on 28 40 6, cross.white 25.7 37.7 4.6, dot.tint 28 64 6, tick.on 25.3 61 5, line 42 14 58, line 42 38 46, line 42 62 54"
+  dont = "line 27.3 14 1.4 52, dot.tint 28 16 6, tick.on 25.3 13 5, dot.tint 28 40 6, tick.on 25.3 37 5, dot.tint 28 64 6, tick.on 25.3 61 5, line 42 14 58, line 42 38 46, line 42 62 54"
 
 [[rules]]
-  rule = "Head each entry with what happened."
-  why = "“We stopped building on the legacy library” beats “Phase two”."
+  rule = "Three sentences, tops"
+  alt = "Three lines under a heading, not eight."
+  do = "panel 14 8 92 64, line.gray-700 24 22 40 5, line.on 24 37 72, line.on 24 45 66, line.on 24 53 40"
+  dont = "panel 14 8 92 64, line.gray-700 24 14 40 5, line.on 24 24.0 72, line.on 24 30.4 66, line.on 24 36.8 72, line.on 24 43.2 60, line.on 24 49.6 72, line.on 24 56.0 68, line.on 24 62.400000000000006 34"
 
 [[rules]]
-  rule = "Include what went wrong."
-  why = "A log with no failures reads like a brochure."
-
-[[rules]]
-  rule = "Keep entries to three sentences."
-  why = "Longer ones belong in the body copy."
+  rule = "One per page"
+  alt = "One timeline, not two."
+  do = "panel 14 8 92 64, line.gray-700 24 16 36 4, line.on 27.3 30 1.4 30, dot.on 28 31 3, dot.on 28 45 3, dot.on 28 59 3, line 38 29.5 50, line 38 43.5 56, line 38 57.5 40"
+  dont = "panel 14 8 92 64, line.on 27.3 17 1.4 14, dot.on 28 18 3, dot.on 28 31 3, line 38 16.5 50, line 38 29.5 56, line.on 27.3 47 1.4 14, dot.on 28 48 3, dot.on 28 61 3, line 38 46.5 50, line 38 59.5 40"
 +++
 
 ```toml

@@ -1,26 +1,15 @@
 +++
 title = "Buttons · Pattern Library · Eric Thayer"
 headline = "Buttons"
-subtitle = "Show the next step, and how much it matters."
 description = "Buttons: Show the next step, and how much it matters."
 group = "Actions and navigation"
 weight = 1
 outputs = ["HTML", "example"]
-use = [
-  "**Primary:** the one next step in a region.",
-  "**Secondary:** an alternative beside a primary, or the main action inside content.",
-  "**Tertiary:** a “read more” link at the end of a block. The arrow points where it leads.",
-  "**Large:** the action that ends a section.",
-]
-avoid = [
-  "Two primaries side by side.",
-  "A link inside a sentence. Underline it instead.",
-  "A project’s accent color. Buttons are the same on every page.",
-]
+art = "panel 14 8 92 64, line.gray-700 24 20 40 4, line 24 30 64, line 24 37 50, btn.on 24 50 30 13, btn.open.on 60 50 30 13"
 a11y = [
-  "44px tall at least, 48px for large.",
-  "If several buttons share a label, add the subject with `aria-label`, keeping the visible words first: “Full Story: CoBank”.",
-  "Focus shows a 3px outline outside the button.",
+  "44px tall, 48px for large",
+  "Same label twice? Add the subject with `aria-label`",
+  "`a` goes, `button` does",
 ]
 sources = [
   "static/css/scss/elements/_buttons.scss",
@@ -33,20 +22,28 @@ usedOn = [
 ]
 
 [[rules]]
-  rule = "Name the result."
-  why = "“View Resume” says more than “Learn More”. Use title case and two to four words."
+  rule = "One solid button"
+  alt = "A solid button beside an outlined one, not two solid ones."
+  do = "btn.on 18 31 38 17, btn.open.on 64 31 38 17"
+  dont = "btn.on 18 31 38 17, btn.on 64 31 38 17"
 
 [[rules]]
-  rule = "Put the primary first."
-  why = "It leads in the row and in the tab order."
+  rule = "Solid goes first"
+  alt = "The solid button on the left, not on the right."
+  do = "line 18 20 50, btn.on 18 34 38 17, btn.open 64 34 38 17"
+  dont = "line 18 20 50, btn.open 18 34 38 17, btn.on 64 34 38 17"
 
 [[rules]]
-  rule = "Wrap neighbors in `.button-group`."
-  why = "It sets the gap and wraps the row when space runs out."
+  rule = "Name the result"
+  alt = "A button that says View Resume, not one that says Click Here."
+  do = "box.on 20 28 80 24 3, text.mid.white 60 43.8 11.5 View_Resume"
+  dont = "box.on 20 28 80 24 3, text.mid.white 60 43.8 11.5 Click_Here"
 
 [[rules]]
-  rule = "Use `a` to go somewhere and `button` to do something."
-  why = "They look the same here, but they behave differently for keyboards and screen readers."
+  rule = "Underline links in text"
+  alt = "An underlined word in a sentence, not a button in a sentence."
+  do = "panel 14 8 92 64, line 24 22 72, line 24 37 18, line.on 46 37 26, line.on 46 41.5 26 1.2, line 76 37 20, line 24 52 50"
+  dont = "panel 14 8 92 64, line 24 18 72, line 24 38 18, btn.on 46 31 26 16, line 76 38 20, line 24 56 50"
 +++
 
 ```html

@@ -1,21 +1,13 @@
 +++
 title = "Pull Quote · Pattern Library · Eric Thayer"
 headline = "Pull Quote"
-subtitle = "Close a project page on one line worth remembering."
 description = "Pull Quote: Close a project page on one line worth remembering."
 group = "Quotes"
 weight = 2
 outputs = ["HTML", "example"]
-use = [
-  "A testimonial about this project, with `quoteBy`.",
-  "The lesson you would keep, with `lesson`, when there is no testimonial.",
-]
-avoid = [
-  "Repeating a sentence from the page.",
-  "Several quotes at once. Use the quote strip.",
-]
+art = "text.on 14 68 76 “, line.gray-900 58 26 46 6, line.gray-900 58 38 38 6, line 58 52 22"
 a11y = [
-  "A testimonial is a `blockquote` with its source in a `figcaption`.",
+  "`blockquote`, with its source in `figcaption`",
 ]
 sources = [
   "layouts/partials/2_components/case-study-quote.html",
@@ -28,16 +20,22 @@ usedOn = [
 ]
 
 [[rules]]
-  rule = "One per page."
-  why = "If both are set, the testimonial wins."
+  rule = "One per page"
+  alt = "One quote, not two."
+  do = "panel 14 8 92 64, line 24 17 72, line 24 24 60, line.on 24 34 68 6, line.on 24 44 46 6, line 24 59 26"
+  dont = "panel 14 8 92 64, line.on 24 15 68 6, line.on 24 25 46 6, line 24 39 72, line.on 24 49 68 6, line.on 24 59 46 6"
 
 [[rules]]
-  rule = "Two sentences at most."
-  why = "It is set very large."
+  rule = "Two sentences, tops"
+  alt = "Two large lines, not five."
+  do = "panel 14 8 92 64, line.on 24 30 70 6, line.on 24 42 48 6"
+  dont = "panel 14 8 92 64, line.on 24 15 72 6, line.on 24 26 66 6, line.on 24 37 72 6, line.on 24 48 60 6, line.on 24 59 40 6"
 
 [[rules]]
-  rule = "Quote by name, not by pasting."
-  why = "`quoteBy` pulls the approved wording from one file."
+  rule = "Say something new"
+  alt = "A line that appears once, not one copied from the page above."
+  do = "panel 14 8 92 64, line 24 17.0 72, line 24 23.5 64, line 24 30.0 70, line.on 24 45 64 6, line.on 24 55 38 6"
+  dont = "panel 14 8 92 64, line 24 17.0 72, line.on 24 23.5 64, line.on 24 30 38, line.on 24 45 64 6, line.on 24 55 38 6"
 +++
 
 ```toml

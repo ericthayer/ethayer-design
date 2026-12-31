@@ -85,7 +85,7 @@ footer = "Built with Hugo on Netlify."
   [[sections.items]]
     label = "Browse the Patterns"
     href = "/patterns/"
-    detail = "How this site's buttons, cards and sections work, and when to use them"
+    detail = "This site's parts, in pictures"
 
 [[sections]]
   kind = "links"

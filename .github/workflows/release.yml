@@ -10,6 +10,8 @@
 # 3. commits those files to main as "chore(release): X.Y.Z [skip actions]",
 #    tags vX.Y.Z and creates the GitHub release.
 # Netlify then builds the release commit, so the live site shows the version.
+# The tag must be "skip actions": Netlify obeys "skip ci" too and would not
+# deploy the commit, leaving the site one version behind.
 #
 # main only accepts pull requests, so the release commit is pushed with a
 # repository admin's fine-grained token (secret RELEASE_TOKEN, or the older

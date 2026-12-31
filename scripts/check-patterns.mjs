@@ -2,8 +2,8 @@
 // Keeps the pattern library true and the stylesheets on tokens.
 // Run `npm run build` first. Prints one line per problem; exits 1 if any.
 //
-//   pattern pages  usage, rules and example are there; the files, pages and
-//                  tokens they name exist
+//   pattern pages  the pictures, rules and example are there; captions stay
+//                  short; the files, pages and tokens they name exist
 //   stylesheets    no file gains raw hex colors over pattern-baseline.json
 //
 // `--accept` rewrites the baseline from what the stylesheets hold now.
@@ -39,6 +39,24 @@ const list = (matter, key) => {
   return [...body.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map(match => match[1]);
 };
 
+/** The most words a rule's caption may have. The picture does the explaining. */
+export const CAPTION_WORDS = 4;
+
+/** Problems in a page's rules: each one is two pictures, a description of them and a short caption. */
+export function checkRules(matter) {
+  const rules = matter.split(/^\[\[rules\]\]\s*$/m).slice(1).map(block => block.split(/^\[/m)[0]);
+  if (!rules.length) return ['needs a rule'];
+  return rules.flatMap((block) => {
+    const value = key => block.match(new RegExp(`^\\s*${key}\\s*=\\s*"((?:[^"\\\\]|\\\\.)*)"`, 'm'))?.[1].trim() ?? '';
+    const caption = value('rule');
+    const name = `rule "${caption}"`;
+    const problems = ['rule', 'alt', 'do', 'dont'].filter(key => !value(key)).map(key => `${name} needs ${key}`);
+    const words = caption.split(/\s+/).length;
+    if (words > CAPTION_WORDS) problems.push(`${name} has ${words} words. Draw more and say it in ${CAPTION_WORDS}`);
+    return problems;
+  });
+}
+
 /** The files a pattern names as its source. */
 export const sourcesOf = text => list(text, 'sources');
 
@@ -46,11 +64,11 @@ export const sourcesOf = text => list(text, 'sources');
 export function checkPattern(name, text, has) {
   const matter = text.split(/^\+\+\+\s*$/m)[1] ?? '';
   const problems = [];
-  for (const key of ['headline', 'subtitle', 'description', 'group']) {
+  for (const key of ['headline', 'description', 'group', 'art']) {
     if (!new RegExp(`^${key}\\s*=\\s*"[^"]`, 'm').test(matter)) problems.push(`needs ${key}`);
   }
-  for (const key of ['use', 'avoid', 'sources']) if (!list(matter, key).length) problems.push(`needs ${key}`);
-  if (!/^\s*rule\s*=\s*"[^"]/m.test(matter)) problems.push('needs a rule');
+  if (!list(matter, 'sources').length) problems.push('needs sources');
+  problems.push(...checkRules(matter));
   for (const file of list(matter, 'sources')) if (!has.file(file)) problems.push(`source is missing: ${file}`);
   for (const path of list(matter, 'usedOn').filter(item => item.startsWith('/'))) {
     if (!has.page(path)) problems.push(`usedOn page is missing: ${path}`);
@@ -86,7 +104,8 @@ export function checkLibrary(root = '.') {
     page,
     token: name => tokens.includes(`${name}:`),
   };
-  const problems = [];
+  const index = readFileSync(join(root, 'content/patterns/_index.md'), 'utf8');
+  const problems = checkRules(index.split(/^\+\+\+\s*$/m)[1] ?? '').map(problem => `content/patterns/_index.md ${problem}`);
   const documented = new Set();
   for (const file of readdirSync(join(root, 'content/patterns'))) {
     if (!file.endsWith('.md') || file === '_index.md') continue;
