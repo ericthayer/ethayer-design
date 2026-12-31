@@ -1,21 +1,14 @@
 +++
 title = "Screen Tile · Pattern Library · Eric Thayer"
 headline = "Screen Tile"
-subtitle = "Show a real screen from a project, with its name below."
 description = "Screen Tile: Show a real screen from a project, with its name below."
 group = "Projects"
 weight = 2
 outputs = ["HTML", "example"]
-use = [
-  "More to Explore on Home: six projects the posters above don’t cover.",
-  "Work that a screenshot explains faster than a title.",
-]
-avoid = [
-  "The main project grid. Use poster cards.",
-  "A picture that needs a caption or a close look. Use a screenshot plate.",
-]
+art = "pic 8 8 32 24, line 8 35 18 3, pic.on 44 8 32 24, line.on 44 35 24 3, pic 80 8 32 24, line 80 35 20 3, pic 8 44 32 24, line 8 71 22 3, pic 44 44 32 24, line 44 71 16 3, pic 80 44 32 24, line 80 71 24 3"
 a11y = [
-  "The picture is decorative here. The project’s name is the link.",
+  "The name is the link",
+  "The picture is silent",
 ]
 sources = [
   "layouts/partials/2_components/bento-tile.html",
@@ -28,16 +21,22 @@ usedOn = [
 ]
 
 [[rules]]
-  rule = "Six tiles, no more."
-  why = "They fill two rows of three. Swap one out to add one."
+  rule = "Six tiles"
+  alt = "Two full rows of three, not a seventh tile alone on a third row."
+  do = "box.on 16 16 27 21, box.on 47 16 27 21, box.on 78 16 27 21, box.on 16 41 27 21, box.on 47 41 27 21, box.on 78 41 27 21"
+  dont = "box.on 16 6 27 20, box.on 47 6 27 20, box.on 78 6 27 20, box.on 16 30 27 20, box.on 47 30 27 20, box.on 78 30 27 20, box.on 16 54 27 20"
 
 [[rules]]
-  rule = "Crop to 4:3, about 1200 × 900."
-  why = "The tile shows the top of a taller picture, or its foot with `rest = \"bottom\"`."
+  rule = "Always 4:3"
+  alt = "Tiles of one shape, not a mix of tall and wide."
+  do = "pic.on 8 24 32 24, pic.on 44 24 32 24, pic.on 80 24 32 24"
+  dont = "pic.on 8 12 22 52, pic.on 36 24 50 18, pic.on 92 24 20 20"
 
 [[rules]]
-  rule = "Use a real screen."
-  why = "No device frames and no mockups."
+  rule = "No device frames"
+  alt = "A plain screen, not one inside a laptop."
+  do = "pic.on 24 13 72 54"
+  dont = "box.on 32 14 56 40 3, pic.white 36 18 48 32, path.on M20 58h80l-6 6H26z"
 +++
 
 ```toml

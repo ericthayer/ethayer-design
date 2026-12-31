@@ -1,21 +1,14 @@
 +++
 title = "Project Pager · Pattern Library · Eric Thayer"
 headline = "Project Pager"
-subtitle = "Lead from one project to the next."
 description = "Project Pager: Lead from one project to the next."
 group = "Actions and navigation"
 weight = 4
 outputs = ["HTML", "example"]
-use = [
-  "The end of every project page. It is the default next step.",
-]
-avoid = [
-  "Pages that aren’t in a series.",
-  "Long lists. Past about 12 projects the segments get too thin to tap on a phone.",
-]
+art = "arrow.on 34 32 -20, arrow.on 86 32 20, line 12 54 14 6, line 28 54 14 6, line.on 44 54 32 6, line 78 54 14 6, line 94 54 14 6"
 a11y = [
-  "It is a `nav` with its own label, and the current project has `aria-current=\"page\"`.",
-  "Every segment holds the project’s name for screen readers.",
+  "A labeled `nav`, with `aria-current=\"page\"`",
+  "Every segment is named",
 ]
 sources = [
   "layouts/partials/2_components/case-study-pager.html",
@@ -28,12 +21,22 @@ usedOn = [
 ]
 
 [[rules]]
-  rule = "Don’t set the order here."
-  why = "It follows `weight` in front matter, the same as the grid on Work."
+  rule = "Last on the page"
+  alt = "The pager at the foot of a project, not at the top."
+  do = "line 14 8 50 7, line 14 22 92, line 14 30 84, line 14 38 90, box.on 14 54 92 18, line.cut 20 61 24, line.cut 76 61 24"
+  dont = "box.on 14 8 92 18, line.cut 20 15 24, line.cut 76 15 24, line 14 36 50 7, line 14 50 92, line 14 58 84, line 14 66 90"
 
 [[rules]]
-  rule = "Don’t add Resume and Contact buttons above it."
-  why = "Add page-specific next steps with `next`, and only when there is one."
+  rule = "Nothing above it"
+  alt = "The pager alone, not under extra buttons."
+  do = "line 14 14 92, line 14 22 70, box.on 14 48 92 20, line.cut 20 56 24, line.cut 76 56 24"
+  dont = "line 14 8 92, btn.on 14 20 40 16, btn.on 62 20 40 16, box.on 14 48 92 20, line.cut 20 56 24, line.cut 76 56 24"
+
+[[rules]]
+  rule = "Twelve projects, tops"
+  alt = "Eight wide segments, not two dozen slivers."
+  do = "line 8 34 11 12, line 21.25 34 11 12, line.on 34.5 34 11 12, line 47.75 34 11 12, line 61 34 11 12, line 74.25 34 11 12, line 87.5 34 11 12, line 100.75 34 11 12"
+  dont = "line 8 34 2.4 12, line 12.35 34 2.4 12, line 16.7 34 2.4 12, line 21.05 34 2.4 12, line 25.4 34 2.4 12, line 29.75 34 2.4 12, line.on 34.1 34 2.4 12, line 38.45 34 2.4 12, line 42.8 34 2.4 12, line 47.15 34 2.4 12, line 51.5 34 2.4 12, line 55.85 34 2.4 12, line 60.2 34 2.4 12, line 64.55 34 2.4 12, line 68.9 34 2.4 12, line 73.25 34 2.4 12, line 77.6 34 2.4 12, line 81.95 34 2.4 12, line 86.3 34 2.4 12, line 90.65 34 2.4 12, line 95 34 2.4 12, line 99.35 34 2.4 12, line 103.7 34 2.4 12, line 108.05 34 2.4 12"
 +++
 
 ```go-html-template

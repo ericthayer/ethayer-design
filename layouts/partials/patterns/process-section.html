@@ -6,7 +6,7 @@
   {{ $style := .Params.processStyle }}
   <article class="case-study media-{{ .File.ContentBaseName }}" style="--accent: {{ .Params.color | safeCSS }}">
     <div class="container case-study__grid">
-      <p class="plib-stage__name"><strong>{{ title $style }}</strong>, from {{ .Params.headline }}</p>
+      <p class="plib-stage__name">{{ title $style }}</p>
       {{ partial "2_components/process-log.html" . | replaceRE `\bhow-it-went\b` (printf "how-it-went-%s" $style) | safeHTML }}
     </div>
   </article>

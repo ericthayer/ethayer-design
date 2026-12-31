@@ -1,6 +1,5 @@
-{{/* One pattern: a live example, then when to use it, the rules and the code.
-     Front matter is explained in archetypes/patterns.md and checked by
-     scripts/check-patterns.mjs. */}}
+{{/* One pattern: see it, see how to use it, then open the code. Front matter is
+     explained in archetypes/patterns.md and checked by scripts/check-patterns.mjs. */}}
 {{ partial "4_templates/header.html" . }}
 {{ partial "2_components/headlines/headline.html" . }}
 </header>
@@ -11,69 +10,54 @@
     <section aria-labelledby="plib-example">
       <h2 id="plib-example" class="sr-only">Example</h2>
       {{ partial "2_components/pattern-frame.html" . }}
-      {{ with .Params.exampleNote }}<p class="plib-frame__note">{{ . }}</p>{{ end }}
     </section>
     {{ end }}
     {{ with .Params.live }}
     <p class="plib-live"><a class="btn btn--secondary" href="{{ .href | relURL }}"{{ if $.Params.creditsDialog }} data-credits-open{{ end }}>{{ .label }}</a></p>
     {{ end }}
-    <div class="plib-usage">
-      <section class="plib-usage__do" aria-labelledby="plib-use">
-        <h2 id="plib-use" class="h4">Use it for</h2>
-        <ul>{{ range .Params.use }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
-      </section>
-      <section class="plib-usage__dont" aria-labelledby="plib-avoid">
-        <h2 id="plib-avoid" class="h4">Don’t use it for</h2>
-        <ul>{{ range .Params.avoid }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
-      </section>
-    </div>
+    {{ range .Params.tokenGroups }}{{ if not .tucked }}
+    <section aria-labelledby="tokens-{{ .title | urlize }}">
+      <h2 id="tokens-{{ .title | urlize }}" class="{{ if eq .title $.Params.headline }}sr-only{{ else }}plib-title{{ end }}">{{ .title }}</h2>
+      {{ partial "2_components/pattern-tokens.html" . }}
+    </section>
+    {{ end }}{{ end }}
 
-    <section class="plib-section" aria-labelledby="plib-rules">
-      <h2 id="plib-rules" class="plib-label">Rules</h2>
-      <ol class="plib-rules" role="list">
-        {{ range .Params.rules }}<li><strong>{{ .rule | markdownify }}</strong> <span>{{ .why | markdownify }}</span></li>{{ end }}
-      </ol>
+    <section aria-labelledby="rules">
+      <h2 id="rules" class="sr-only">Rules</h2>
+      {{ partial "2_components/pattern-pairs.html" .Params.rules }}
     </section>
 
-    {{ with .Params.a11y }}
-    <section class="plib-section" aria-labelledby="plib-a11y">
-      <h2 id="plib-a11y" class="plib-label">Accessibility</h2>
-      <ul class="plib-list">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
-    </section>
-    {{ end }}
-
-    {{ range .Params.tokenGroups }}
-    <section class="plib-section" aria-labelledby="tokens-{{ .title | urlize }}">
-      <h2 id="tokens-{{ .title | urlize }}" class="plib-label">{{ .title }}</h2>
-      <div>
-        {{ with .note }}<p>{{ . }}</p>{{ end }}
-        {{ partial "2_components/pattern-tokens.html" . }}
-      </div>
-    </section>
-    {{ end }}
-
-    {{ with .Content }}
-    <section class="plib-section" aria-labelledby="plib-code">
-      <h2 id="plib-code" class="plib-label">How to add it</h2>
-      <div class="plib-code">{{ . }}</div>
-    </section>
-    {{ end }}
-
-    <section class="plib-section" aria-labelledby="plib-where">
-      <h2 id="plib-where" class="plib-label">Where it lives</h2>
-      <div class="plib-where">
-        <div>
-          <h3 class="plib-where__title">Source</h3>
+    <details class="plib-build">
+      <summary>Build It</summary>
+      <div class="plib-build__body">
+        <section class="plib-code" aria-labelledby="code">
+          <h2 id="code" class="plib-build__title">Code</h2>
+          {{ .Content }}
+        </section>
+        {{ with .Params.a11y }}
+        <section aria-labelledby="accessibility">
+          <h2 id="accessibility" class="plib-build__title">Accessibility</h2>
+          <ul class="plib-checks" role="list">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+        </section>
+        {{ end }}
+        <section aria-labelledby="source">
+          <h2 id="source" class="plib-build__title">Source</h2>
           <ul role="list">{{ range .Params.sources }}<li><a href="{{ site.Params.repoURL }}/blob/main/{{ . }}"><code>{{ path.Base . }}</code></a></li>{{ end }}</ul>
-        </div>
+        </section>
+        {{ range .Params.tokenGroups }}{{ if .tucked }}
+        <section class="plib-build__wide" aria-labelledby="tokens-{{ .title | urlize }}">
+          <h2 id="tokens-{{ .title | urlize }}" class="plib-build__title">{{ .title }}</h2>
+          {{ partial "2_components/pattern-tokens.html" . }}
+        </section>
+        {{ end }}{{ end }}
         {{ with .Params.usedOn }}
-        <div>
-          <h3 class="plib-where__title">Used on</h3>
+        <section aria-labelledby="used-on">
+          <h2 id="used-on" class="plib-build__title">Used On</h2>
           <ul role="list">{{ range . }}<li><a href="{{ index . 1 }}">{{ index . 0 }}</a></li>{{ end }}</ul>
-        </div>
+        </section>
         {{ end }}
       </div>
-    </section>
+    </details>
 
     {{/* Next in the order of the index, across groups. */}}
     {{ $order := slice }}

@@ -1,44 +1,36 @@
 +++
 title = "Color · Pattern Library · Eric Thayer"
 headline = "Color"
-subtitle = "Name the job a color does, then use the token for that job."
 description = "Color: Name the job a color does, then use the token for that job."
 group = "Foundations"
 weight = 1
-use = [
-  "Surfaces, text, links, focus rings, borders and buttons, through the theme tokens further down.",
-  "One accent per project page, set by `color` in its front matter.",
-]
-avoid = [
-  "Decoration that has no job. If you can’t name what a color is for, leave it out.",
-  "White text on a project’s own color. About half of them fall short of 4.5:1.",
-  "Telling two things apart by color alone.",
-]
+art = "box.violet-600 0 0 40 40, pie.yellow-400 0 0 40 1, box.teal-700 40 0 40 40, pie.white 40 0 40 3, box.coral-500 80 0 40 40, pie.navy-900 80 0 40 2, box.yellow-400 0 40 40 40, pie.coral-500 0 40 40 2, box.white 40 40 40 40, dot.violet-600 60 60 20, box.navy-700 80 40 40 40, pie.cyan-300 80 40 40 4"
 a11y = [
-  "Text needs 4.5:1, or 3:1 from 24px. Lines and icons that carry meaning need 3:1.",
-  "Check hover and focus colors too, not only the resting state.",
+  "Text 4.5:1",
+  "Large text, icons and lines 3:1",
+  "Check hover and focus too",
 ]
 sources = [
   "static/css/scss/utilities/_tokens.scss",
 ]
-usedOn = [
-]
 
 [[rules]]
-  rule = "Theme tokens first."
-  why = "A primitive is only for a job no theme token covers."
+  rule = "One accent per page"
+  alt = "A page with one violet part, not a page with four colors."
+  do = "line 14 14 50 7, line 14 28 60, line 14 36 52, box 82 14 24 30, btn.on 14 52 34 14, box 82 50 24 16"
+  dont = "line.coral-500 14 14 50 7, line 14 28 60, line 14 36 52, box.yellow-400 82 14 24 30, btn.violet-600 14 52 34 14, box.teal-700 82 50 24 16"
 
 [[rules]]
-  rule = "A new color takes two lines."
-  why = "Add the primitive, then a theme token that names its job. Both go in `_tokens.scss`."
+  rule = "Muted, not faint"
+  alt = "Dark gray text, not pale gray text."
+  do = "text.gray-700 34 56 46 Aa"
+  dont = "text.gray-400 34 56 46 Aa"
 
 [[rules]]
-  rule = "Muted text stops at `--color-text-muted`."
-  why = "It is 6.8:1 on the page background. Lighter grays are for lines, not words."
-
-[[rules]]
-  rule = "Swap to the on-dark tokens over navy."
-  why = "`--color-accent` is too dark there. Use `--color-accent-on-dark`."
+  rule = "Go lighter on navy"
+  alt = "Cyan on navy, not violet on navy."
+  do = "box.navy-900 10 10 100 60, line.cyan-300 24 26 56 8, line.cyan-300 24 42 36 8"
+  dont = "box.navy-900 10 10 100 60, line.violet-600 24 26 56 8, line.violet-600 24 42 36 8"
 
 [[tokenGroups]]
   title = "Surfaces"
@@ -57,10 +49,10 @@ usedOn = [
   group = "Lines"
 
 [[tokenGroups]]
-  title = "Primitives"
+  title = "All Colors"
+  tucked = true # inside Build It: a theme token comes first
   group = "Color"
   layer = "Primitives"
-  note = "Raw values. Reach for these last."
 +++
 
 ```css

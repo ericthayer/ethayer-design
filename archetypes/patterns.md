@@ -8,20 +8,24 @@
 draft = true
 title = "{{ replace .Name "-" " " | title }} · Pattern Library · Eric Thayer"
 headline = "{{ replace .Name "-" " " | title }}"
-subtitle = ""     # one sentence: what it does for the reader
-description = ""  # the same, for link previews
+description = ""  # one sentence, for link previews only
 group = ""        # one of the groups in content/patterns/_index.md
 weight = 100      # order inside its group
+# Its picture on the wall. Shapes: layouts/partials/1_elements/pattern-art.html
+art = "box.on 20 14 80 52"
 outputs = ["HTML", "example"]
-use = []          # when this is the right choice
-avoid = []        # when it isn't, and what to use instead
-a11y = []         # keyboard, focus, names, contrast
+a11y = []         # a few words each: keyboard, focus, names, contrast
 sources = []      # files, from the repository root
 usedOn = []       # [["Home", "/"], ["Work", "/work/"]]
 
+# Three or four rules, each drawn: do beside don't.
 [[rules]]
-  rule = ""  # what to do
-  why = ""   # what goes wrong otherwise
+  rule = ""  # caption, four words at most
+  alt = ""   # what the two pictures show, for screen readers
+  do = ""
+  dont = ""
 +++
 
-How to add it: the shortest snippet that works.
+```html
+The shortest snippet that works. No prose.
+```

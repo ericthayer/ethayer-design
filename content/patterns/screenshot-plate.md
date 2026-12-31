@@ -1,23 +1,14 @@
 +++
 title = "Screenshot Plate · Pattern Library · Eric Thayer"
 headline = "Screenshot Plate"
-subtitle = "Show one screen or clip at full size, with a caption beside it."
 description = "Screenshot Plate: Show one screen or clip at full size, with a caption beside it."
 group = "Projects"
 weight = 3
 outputs = ["HTML", "example"]
-use = [
-  "Evidence on a project page: a screen, or a short clip of it working.",
-  "One idea per picture. The caption says what to notice.",
-]
-avoid = [
-  "Decoration between sections.",
-  "Two pictures that make the same point. Keep the better one.",
-  "Clips that need sound.",
-]
+art = "pic.on 8 14 72 52, line.on 87 22 26, line.on 87 32 22, line.on 87 42 25, line.on 87 52 14"
 a11y = [
-  "Video never plays on its own. It has controls and starts muted.",
-  "A side picture is decorative unless you give it `sliceAlt`. Then phones and screen readers get it too.",
+  "The caption is the alt text",
+  "Video starts muted, never by itself",
 ]
 sources = [
   "layouts/partials/2_components/case-study-plate.html",
@@ -31,20 +22,22 @@ usedOn = [
 ]
 
 [[rules]]
-  rule = "The first plate goes above the process section, the rest below."
-  why = "They alternate sides on their own. Don’t set a side by hand."
+  rule = "Alternate sides"
+  alt = "Captions right, then left, then right, not all on one side."
+  do = "pic.on 12 6 54 20, line 72 10 34, line 72 18 24, pic.on 54 30 54 20, line 12 34 34, line 12 42 24, pic.on 12 54 54 20, line 72 58 34, line 72 66 24"
+  dont = "pic.on 12 6 54 20, line 72 10 34, line 72 18 24, pic.on 12 30 54 20, line 72 34 34, line 72 42 24, pic.on 12 54 54 20, line 72 58 34, line 72 66 24"
 
 [[rules]]
-  rule = "Save at 1280 × 720 as WebP."
-  why = "Always give `width` and `height` if yours differs, so the page doesn’t jump."
+  rule = "One picture per point"
+  alt = "One picture, not three of the same thing."
+  do = "pic.on 24 14 72 48"
+  dont = "pic.on 6 24 34 26, pic.on 43 24 34 26, pic.on 80 24 34 26"
 
 [[rules]]
-  rule = "Write the caption for someone who can’t see the picture."
-  why = "The same text is its alt text."
-
-[[rules]]
-  rule = "Take private details out before you export."
-  why = "Check for names, email addresses, client work and file paths."
+  rule = "Hide private details"
+  alt = "Names covered, not readable."
+  do = "box 14 10 92 60 2, box.on 22 20 52 12, box.on 22 38 70 12, line 22 58 60"
+  dont = "box 14 10 92 60 2, text.on 21 31 11 Jo_Smith, text.on 21 49 11 jo@example.com, line 22 58 60"
 +++
 
 ```toml

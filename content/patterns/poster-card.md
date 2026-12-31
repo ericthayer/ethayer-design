@@ -1,23 +1,14 @@
 +++
 title = "Poster Card · Pattern Library · Eric Thayer"
 headline = "Poster Card"
-subtitle = "Introduce a project with its artwork and link to its page."
 description = "Poster Card: Introduce a project with its artwork and link to its page."
 group = "Projects"
 weight = 1
 outputs = ["HTML", "example"]
-use = [
-  "The project grids on Home, Work and Tools.",
-  "A set of projects the reader will browse, where each one has its own page.",
-]
-avoid = [
-  "Showing what the interface looks like. Use a screen tile.",
-  "A single project mentioned in passing. Use a link.",
-  "Articles, people or anything that isn’t a project.",
-]
+art = "box.on 36 6 48 68, pie.cut 40 10 40 3, dot.cut 52 20 8, line.cut 40 56 40 6, line.cut 40 65 26 5"
 a11y = [
-  "The artwork is decorative and hidden from screen readers. The title is the link text.",
-  "Keyboard focus outlines the whole card.",
+  "The title is the link",
+  "Focus outlines the whole card",
 ]
 sources = [
   "layouts/partials/2_components/project-card.html",
@@ -31,20 +22,22 @@ usedOn = [
 ]
 
 [[rules]]
-  rule = "The whole card is one link."
-  why = "Don’t put a second link or a button inside it."
+  rule = "Artwork, not screenshots"
+  alt = "A poster with a drawing, not one with a screenshot."
+  do = "box.on 38 6 44 68, pie.cut 42 10 36 3, dot.cut 53 20 8, line.cut 42 54 36 6, line.cut 42 64 22 5"
+  dont = "box.on 38 6 44 68, pic.white 42 12 36 26, line.cut 42 54 36 6, line.cut 42 64 22 5"
 
 [[rules]]
-  rule = "Write the tagline as one short sentence."
-  why = "It appears on hover and is always visible on touch screens, so it can’t hold anything essential."
+  rule = "One link per card"
+  alt = "The whole card as one link, not a button inside it."
+  do = "box.on 38 6 44 68, pie.cut 42 10 36 3, line.cut 42 54 36 6, cursor 66 42"
+  dont = "box.on 38 6 44 68, pie.cut 42 10 26 3, line.cut 42 42 36 6, btn.cut 42 54 36 14, cursor 66 58"
 
 [[rules]]
-  rule = "This is where Knockout lives."
-  why = "The title is part of the poster."
-
-[[rules]]
-  rule = "Colors come with the artwork."
-  why = "They are in `data/posters.json`. Without artwork the card falls back to the project’s screenshot."
+  rule = "One short line"
+  alt = "One line under the title, not a paragraph."
+  do = "box.on 38 6 44 68, pie.cut 42 10 36 3, line.cut 42 54 36 6, line.cut 42 65 28 3"
+  dont = "box.on 38 6 44 68, line.cut 42 14 36 6, line.cut 42 26 36 3, line.cut 42 33 34 3, line.cut 42 40 36 3, line.cut 42 47 30 3, line.cut 42 54 36 3, line.cut 42 61 20 3"
 +++
 
 ```go-html-template

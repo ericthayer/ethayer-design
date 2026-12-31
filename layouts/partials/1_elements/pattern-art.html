@@ -1,0 +1,56 @@
+{{/* Draws a small picture from one line of front matter, on a 120 × 80 grid:
+
+       {{ partial "1_elements/pattern-art.html" "btn.on 14 30 42 20, btn.open.on 64 30 42 20" }}
+
+     Each shape is its name, then numbers. Gray is the page; .on is the part being
+     explained. Other tones: .cut (the background), .open (outline), .f1 to .f3
+     (fading), or a color token without --color-, such as .teal-700.
+
+       box x y w h [r]    line x y w [h]     dot cx cy r        pie x y size corner
+       btn x y w h        pic x y w h        arrow x y w        cursor x y
+       tick x y size      cross x y size     text x y size words_joined
+       path d…
+
+     pie corners: 1 top left, then clockwise. arrow points left with a negative w.
+     Pictures are silent to screen readers; whatever holds one names it. */}}
+{{- $known := slice "on" "cut" "open" "f1" "f2" "f3" "mid" "display" -}}
+<svg class="plib-art" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+{{- range split . "," -}}
+  {{- $p := split (trim . " \n") " " -}}
+  {{- $names := split (index $p 0) "." -}}
+  {{- $shape := index $names 0 -}}
+  {{- $n := after 1 $p -}}
+  {{- $class := slice -}}{{- $color := "" -}}
+  {{- range after 1 $names -}}
+    {{- if in $known . -}}{{- $class = $class | append . -}}
+    {{- else -}}
+      {{- $color = . -}}
+      {{- if not (in (readFile "static/css/scss/utilities/_tokens.scss") (printf "--color-%s:" .)) -}}{{- errorf "pattern-art: no color token or tone called %q" . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $x := 0.0 -}}{{- $y := 0.0 -}}{{- $w := 0.0 -}}{{- $h := 0.0 -}}
+  {{- if ne $shape "path" -}}
+    {{- $x = float (index $n 0) -}}{{- $y = float (index $n 1) -}}
+    {{- with index $n 2 -}}{{- $w = float . -}}{{- end -}}
+    {{- if ne $shape "text" -}}{{- with index $n 3 -}}{{- $h = float . -}}{{- end -}}{{- end -}}
+  {{- end -}}
+  <g{{ with $class }} class="{{ delimit . " " }}"{{ end }}{{ with $color }} style="{{ printf "color:var(--color-%s)" . | safeCSS }}"{{ end }}>
+  {{- if eq $shape "box" -}}<rect x="{{ $x }}" y="{{ $y }}" width="{{ $w }}" height="{{ $h }}" rx="{{ index $n 4 | default 1 }}"/>
+  {{- else if eq $shape "line" -}}<rect x="{{ $x }}" y="{{ $y }}" width="{{ $w }}" height="{{ $h | default 4.0 }}" rx="1"/>
+  {{- else if eq $shape "dot" -}}<circle cx="{{ $x }}" cy="{{ $y }}" r="{{ $w }}"/>
+  {{- else if eq $shape "pie" -}}
+    {{- $r := add $x $w -}}{{- $b := add $y $w -}}
+    {{- $d := index (dict "1" (printf "M%v %vH%vA%v %v 0 0 1 %v %vZ" $x $y $r $w $w $x $b) "2" (printf "M%v %vV%vA%v %v 0 0 1 %v %vZ" $r $y $b $w $w $x $y) "3" (printf "M%v %vH%vA%v %v 0 0 1 %v %vZ" $r $b $x $w $w $r $y) "4" (printf "M%v %vV%vA%v %v 0 0 1 %v %vZ" $x $b $y $w $w $r $b)) (string (index $n 3)) -}}
+    <path d="{{ $d }}"/>
+  {{- else if eq $shape "btn" -}}<rect x="{{ $x }}" y="{{ $y }}" width="{{ $w }}" height="{{ $h }}" rx="1"/><rect class="label" x="{{ add $x (mul $w 0.22) }}" y="{{ sub (add $y (div $h 2)) 2 }}" width="{{ mul $w 0.56 }}" height="4" rx="1"/>
+  {{- else if eq $shape "pic" -}}<rect x="{{ $x }}" y="{{ $y }}" width="{{ $w }}" height="{{ $h }}" rx="1"/><circle class="label" cx="{{ add $x (mul $w 0.72) }}" cy="{{ add $y (mul $h 0.3) }}" r="{{ mul $h 0.12 }}"/><path class="label" d="M{{ add $x (mul $w 0.1) }} {{ add $y (mul $h 0.86) }}L{{ add $x (mul $w 0.38) }} {{ add $y (mul $h 0.36) }}L{{ add $x (mul $w 0.58) }} {{ add $y (mul $h 0.68) }}L{{ add $x (mul $w 0.68) }} {{ add $y (mul $h 0.54) }}L{{ add $x (mul $w 0.9) }} {{ add $y (mul $h 0.86) }}Z"/>
+  {{- else if eq $shape "arrow" -}}{{- $head := cond (gt $w 0) -6 6 -}}<path class="stroke" d="M{{ $x }} {{ $y }}h{{ $w }}m{{ $head }} -6l{{ mul $head -1 }} 6l{{ $head }} 6"/>
+  {{- else if eq $shape "cursor" -}}<path class="pointer" d="M{{ $x }} {{ $y }}v18l4.6 -4.2l3 7l4 -1.7l-3 -6.8h6.2z"/>
+  {{- else if eq $shape "tick" -}}<path class="stroke" d="M{{ $x }} {{ add $y (mul $w 0.55) }}l{{ mul $w 0.35 }} {{ mul $w 0.35 }}l{{ mul $w 0.65 }} -{{ mul $w 0.8 }}"/>
+  {{- else if eq $shape "cross" -}}<path class="stroke" d="M{{ $x }} {{ $y }}l{{ $w }} {{ $w }}m0 -{{ $w }}l-{{ $w }} {{ $w }}"/>
+  {{- else if eq $shape "text" -}}<text x="{{ $x }}" y="{{ $y }}" font-size="{{ $w }}">{{ replace (index $n 3) "_" " " }}</text>
+  {{- else if eq $shape "path" -}}<path d="{{ delimit $n " " }}"/>
+  {{- else -}}{{- errorf "pattern-art: no shape called %q in %q" $shape $ -}}
+  {{- end -}}</g>
+{{- end -}}
+</svg>

@@ -133,20 +133,26 @@ CSS or inline styles instead of raw values:
 
 ## Pattern library
 
-`/patterns/` documents each reusable part: when to use it, when not to, its
-rules and its source. It is linked from the Credits dialog and kept out of
-search (`noindex` in `content/patterns/_index.md`).
+`/patterns/` shows each reusable part: the real thing, how to use it, and its
+source. **Pictures explain; words only name.** If a word can be drawn, draw it.
+It is linked from the Credits dialog and kept out of search (`noindex` in
+`content/patterns/_index.md`).
 
 - **Before building something new,** look for a pattern that already does the job.
 - **Changing a part's rules or markup?** Update its page in the same pull request.
 - **Adding a part:** `npm run new patterns/name.md`, then put its example in
   `layouts/partials/patterns/name.html`. Call the real component there, so the
   example can't fall behind it. A new group also goes in `groups` in `_index.md`.
+- **Drawing a rule:** each rule is a do beside a don't, with a caption of four
+  words at most. A picture is one line of front matter, such as
+  `"btn.on 12 30 44 20, btn.open.on 64 30 44 20"`. The shapes are listed in
+  `layouts/partials/1_elements/pattern-art.html`.
 
 `npm test` checks the library after the content checks. It fails when:
 
-- a pattern page is missing its usage, rules or example, or names a file, page
+- a pattern page is missing its picture, rules or example, or names a file, page
   or token that no longer exists
+- a caption runs past four words
 - a stylesheet has more raw hex colors than `scripts/pattern-baseline.json`
   allows. Use a token instead. If a raw value is right, run
   `npm run patterns:accept` and say why in the pull request

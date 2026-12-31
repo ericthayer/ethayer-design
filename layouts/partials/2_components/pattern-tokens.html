@@ -1,7 +1,7 @@
 {{/* Design tokens, read straight from _tokens.scss so this can never disagree
      with it. Context: dict "group" the comment that opens a set of tokens in that
      file (Surfaces, Text, Type…) and "layer" (Theme by default, or Primitives).
-     The words beside each token are its own comment there. */}}
+     A token is shown doing its job, with its name and nothing else. */}}
 {{ $want := .group }}{{ $wantLayer := .layer | default "Theme" }}
 {{ $layer := "" }}{{ $group := "" }}{{ $found := slice }}
 {{ range split (readFile "static/css/scss/utilities/_tokens.scss") "\n" }}
@@ -15,15 +15,16 @@
   {{ end }}
 {{ end }}
 {{ if not $found }}{{ errorf "pattern-tokens: nothing under %q in _tokens.scss" $want }}{{ end }}
-<ul class="plib-tokens" role="list">
+{{ $kinds := dict "color" "color" "space" "space" "radius" "radius" "text" "text" "font" "font" "weight" "weight" "duration" "motion" "ease" "motion" "leading" "" "tracking" "" }}
+{{ if eq .group "Motion" }}<label class="plib-play"><input type="checkbox"> Play</label>{{ end }}
+<ul class="plib-tokens" role="list" data-shows="{{ .group | lower }}">
   {{ range $found }}
-  {{ $kind := "" }}
-  {{ if hasPrefix .name "--color" }}{{ $kind = "color" }}{{ else if hasPrefix .name "--space" }}{{ $kind = "space" }}{{ else if hasPrefix .name "--radius" }}{{ $kind = "radius" }}{{ else if hasPrefix .name "--text" }}{{ $kind = "text" }}{{ else if hasPrefix .name "--font" }}{{ $kind = "font" }}{{ else if hasPrefix .name "--weight" }}{{ $kind = "weight" }}{{ end }}
-  {{ $value := .value | replaceRE `^var\(--(?:color-)?(.+)\)$` "$1" | replaceRE `#\{"?(.*?)"?\}` "$1" }}
-  <li class="plib-token{{ with $kind }} plib-token--{{ . }}{{ end }}{{ if and (in .name "on-dark") (not (in .name "accent")) }} plib-token--on-dark{{ end }}" style="{{ printf "--token: var(%s)" .name | safeCSS }}">
-    {{ with $kind }}<span class="plib-token__sample" aria-hidden="true">{{ if in (slice "text" "font" "weight") . }}Aa{{ end }}</span>{{ end }}
+  {{ $kind := index $kinds (index (split (strings.TrimPrefix "--" .name) "-") 0) }}
+  {{ if $kind }}
+  <li class="plib-token plib-token--{{ $kind }}{{ if in .name "on-dark" }} plib-token--on-dark{{ end }}{{ if hasPrefix .name "--ease" }} plib-token--ease{{ end }}" style="{{ printf "--token: var(%s)" .name | safeCSS }}">
+    <span class="plib-token__sample" aria-hidden="true">{{ if or (in (slice "text" "font" "weight") $kind) (eq $.group "Text") }}Aa{{ end }}</span>
     <code class="plib-token__name">{{ .name }}</code>
-    <span class="plib-token__note">{{ with .note }}{{ . }}{{ else }}{{ if not (in $value "$") }}{{ $value }}{{ end }}{{ end }}</span>
   </li>
+  {{ end }}
   {{ end }}
 </ul>

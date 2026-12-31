@@ -1,45 +1,36 @@
 +++
 title = "Space, Shape and Motion · Pattern Library · Eric Thayer"
 headline = "Space, Shape and Motion"
-subtitle = "Spacing steps, corner sizes and timings that every part shares."
 description = "Space, Shape and Motion: Spacing steps, corner sizes and timings that every part shares."
 group = "Foundations"
 weight = 3
-use = [
-  "Gaps and padding, in steps of 4px.",
-  "Space between page sections, with `--space-section`.",
-  "Hover, open and close transitions.",
-]
-avoid = [
-  "One-off values to nudge a layout into place. Check the parent’s gap first.",
-  "Rounded corners on poster cards and screen tiles. They are square.",
-  "Motion that delays reading or repeats on its own.",
-]
+art = "box.on 10 60 8 8, box.on 24 52 16 16 2, box.on 46 40 26 28 5, box.on 78 26 32 42 10"
 a11y = [
-  "Anything you tap is at least `--touch-target` (44px) tall.",
+  "44px targets",
+  "No motion unless `prefers-reduced-motion` allows it",
 ]
 sources = [
   "static/css/scss/utilities/_tokens.scss",
   "static/css/scss/components/_motion.scss",
 ]
-usedOn = [
-]
 
 [[rules]]
-  rule = "Space with `gap`."
-  why = "The parent owns the space between its children, so nothing needs a last-child fix."
+  rule = "Same gap throughout"
+  alt = "Three blocks with equal gaps, not uneven ones."
+  do = "box.on 14 26 26 28, box.on 47 26 26 28, box.on 80 26 26 28"
+  dont = "box.on 8 26 26 28, box.on 38 26 26 28, box.on 86 26 26 28"
 
 [[rules]]
-  rule = "Match the corner to the object."
-  why = "2px for buttons, 6px for form fields, 10px for photos and screenshots."
+  rule = "Bigger object, rounder corner"
+  alt = "A square-cornered button and a rounded photo, not the reverse."
+  do = "btn.on 12 32 36 16, box.on 60 14 48 52 10, dot.cut 94 30 6, path.cut M66 58L78 34L88 48L93 42L103 58Z"
+  dont = "box.on 12 32 36 16 8, box.cut 21 38 18 4, pic.on 60 14 48 52"
 
 [[rules]]
-  rule = "Quick for hover, slower for layout."
-  why = "`--duration-fast` for color, `--duration-slow` for things that travel."
-
-[[rules]]
-  rule = "Write motion inside `prefers-reduced-motion: no-preference`."
-  why = "Then no motion is the default, not an exception to remember."
+  rule = "44px to tap"
+  alt = "A target as big as a fingertip, not smaller than one."
+  do = "box.on 38 18 44 44 4, dot.f2.white 60 40 17"
+  dont = "dot.f2 60 40 17, box.on 54 34 12 12 2"
 
 [[tokenGroups]]
   title = "Spacing"
@@ -53,10 +44,6 @@ usedOn = [
 [[tokenGroups]]
   title = "Motion"
   group = "Motion"
-
-[[tokenGroups]]
-  title = "Layout"
-  group = "Layout"
 +++
 
 ```css

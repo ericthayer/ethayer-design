@@ -1,26 +1,16 @@
 +++
 title = "Main Menu · Pattern Library · Eric Thayer"
 headline = "Main Menu"
-subtitle = "Get to any main section from any page."
 description = "Main Menu: get to any main section from any page."
 group = "Actions and navigation"
 weight = 2
 outputs = ["HTML", "example"]
-exampleNote = "Open the menu to try it, then switch to Phone and open it again."
-use = [
-  "The main sections of the site, on every page and at every screen size.",
-  "Email and social links, repeated at the foot of the panel.",
-]
-avoid = [
-  "Sets of content within a page. Use tabs.",
-  "Going from one project to the next. That is the pager’s job.",
-  "Every page on the site. Link the rest from the section they belong to.",
-]
+art = "pie.on 0 0 27 3, pie.on 27 0 27 1, pie.f2.on 0 27 27 2, pie.on 27 27 27 4, pie.on 0 54 27 1, pie.f2.on 27 54 27 3, line.on 66 20 26 7, line.on 66 33 34 7, line.on 66 46 22 7, line.on 66 59 30 7, cross.on 106 7 6"
 a11y = [
-  "It is a native `dialog`: focus stays inside, Escape closes it, and focus returns to the Menu button.",
-  "The current section has `aria-current` as well as a dot.",
-  "The artwork is decorative and has a pause button. With reduced motion it stays still.",
-  "Without JavaScript, Menu is a native disclosure that opens the same links.",
+  "Native `dialog`: Escape closes, focus returns",
+  "`aria-current` on the current link",
+  "Artwork pauses",
+  "Works without a script",
 ]
 sources = [
   "layouts/partials/2_components/menus/main-menu.html",
@@ -36,33 +26,32 @@ usedOn = [
 ]
 
 [[rules]]
-  rule = "Use one word per link, and six links at most."
-  why = "They are set very large, and all of them should fit on a phone without scrolling."
+  rule = "One word each"
+  alt = "Five short links, not five long ones."
+  do = "line.on 20 10 34 8, line.on 20 23 26 8, line.on 20 36 32 8, line.on 20 49 40 8, line.on 20 62 36 8"
+  dont = "line.on 8 10 104 8, line.on 8 23 92 8, line.on 8 36 100 8, line.on 8 49 84 8, line.on 8 62 96 8"
 
 [[rules]]
-  rule = "Keep Close exactly where Menu was."
-  why = "Whoever opened the menu can close it without moving. If you change one button’s size or type, change the other."
+  rule = "Close replaces Menu"
+  alt = "Close where Menu was, not in another corner."
+  do = "box 6 16 50 48, line.on 40 23 10 2, line.on 40 28 10 2, box 64 16 50 48, cross.on 99 22 8"
+  dont = "box 6 16 50 48, line.on 40 23 10 2, line.on 40 28 10 2, box 64 16 50 48, cross.on 70 50 8"
 
 [[rules]]
-  rule = "Hold the logo still."
-  why = "It keeps its place while the panel opens, so people know they haven’t left the page."
+  rule = "Line up both edges"
+  alt = "Icons at the left edge and copyright at the right edge, not floating between."
+  do = "box 14 8 92 40, dot.on 18 62 4, dot.on 30 62 4, dot.on 42 62 4, line.on 72 60 34, path.f1 M14 4h1v72h-1z, path.f1 M105 4h1v72h-1z"
+  dont = "box 14 8 92 40, dot.on 18 62 4, dot.on 30 62 4, dot.on 42 62 4, line.on 54 60 34, path.f1 M14 4h1v72h-1z, path.f1 M105 4h1v72h-1z"
 
 [[rules]]
-  rule = "Line the panel’s foot up with both edges."
-  why = "Icons start at the left edge and the copyright ends at the right. When they don’t fit in one row, both start at the left."
-
-[[rules]]
-  rule = "Edit the site footer, not a copy."
-  why = "The panel takes its icons and copyright from the footer when the page loads."
-
-[[rules]]
-  rule = "Leave the artwork off phones."
-  why = "The links need the whole screen there. It appears from 48em, beside the panel."
+  rule = "No artwork on phones"
+  alt = "A phone filled with links, not one half filled with artwork."
+  do = "box 41 4 38 72 5, line.on 47 18 20 6, line.on 47 30 26 6, line.on 47 42 18 6, line.on 47 54 24 6"
+  dont = "box 41 4 38 72 5, pie.on 41 8 18 1, pie.on 41 26 18 3, pie.on 41 44 18 2, line.on 62 18 12, line.on 62 28 14, line.on 62 38 10, line.on 62 48 13"
 +++
 
-Links come from `config.toml`, in order of `weight`. There is nothing to change in the template.
-
 ```toml
+# config.toml
 [[menu.main]]
   name = "Work"
   url = "/work/"
