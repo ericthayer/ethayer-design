@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.14.0](https://github.com/ericthayer/ethayer-design/compare/v6.13.0...v6.14.0) (2026-12-31)
+
+### Features
+
+* **patterns:** explain the library with pictures instead of words ([#58](https://github.com/ericthayer/ethayer-design/issues/58)) ([e9e224e](https://github.com/ericthayer/ethayer-design/commit/e9e224e554c0148b6dc39fa31f8d0f88e283f572))
+
 ## [6.13.0](https://github.com/ericthayer/ethayer-design/compare/v6.12.0...v6.13.0) (2026-12-31)
 
 ### Features
