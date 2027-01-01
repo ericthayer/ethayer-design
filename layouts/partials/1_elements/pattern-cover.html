@@ -1,0 +1,116 @@
+{{/* Editorial prints for the Library's card wall. Like the Work project
+     posters, each print uses its own limited paper/ink palette. The colors
+     belong to the artwork, not the UI theme. One motif per 3:2 print.
+     The original pattern-art drawings still teach the actual patterns;
+     new patterns without a print keep their instructional thumbnail. */}}
+{{- $slug := .File.TranslationBaseName -}}
+{{- $covers := slice "color" "type" "space-and-motion" "buttons" "tabs" "pager" "poster-card" "screen-tile" "screenshot-plate" "pull-quote" "page-banner" "main-menu" "process-section" "quote-strip" "contact-form" "dialog" -}}
+{{- if in $covers $slug -}}
+<svg class="plib-art plib-cover" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+  {{- if eq $slug "color" -}}
+  {{/* Overlapping color fields. */}}
+  <rect width="120" height="80" fill="#e8dfcb"/>
+  <circle cx="36" cy="40" r="28" fill="#cb6439"/>
+  <circle cx="60" cy="40" r="28" fill="#e0a100" opacity=".9"/>
+  <circle cx="84" cy="40" r="28" fill="#315641" opacity=".9"/>
+  {{- else if eq $slug "type" -}}
+  {{/* One letterform, set large enough to become the composition. */}}
+  <rect width="120" height="80" fill="#b8accd"/>
+  <path fill="#202228" fill-rule="evenodd" d="M13 85 47-5h26l34 90H83L77 66H43l-6 19zm36-39h22L60 13z"/>
+  {{- else if eq $slug "space-and-motion" -}}
+  {{/* Progressively scaled forms moving along one baseline. */}}
+  <rect width="120" height="80" fill="#c0cfad"/>
+  <g fill="#315641">
+    <rect x="7" y="58" width="9" height="9"/>
+    <rect x="23" y="51" width="16" height="16"/>
+    <rect x="46" y="42" width="25" height="25"/>
+    <rect x="78" y="27" width="40" height="40" rx="8"/>
+  </g>
+  {{- else if eq $slug "buttons" -}}
+  {{/* Solid and open forms, stripped of UI details. */}}
+  <rect width="120" height="80" fill="#df9077"/>
+  <circle cx="33" cy="40" r="23" fill="#202228"/>
+  <circle cx="87" cy="40" r="21.5" fill="none" stroke="#202228" stroke-width="3"/>
+  {{- else if eq $slug "tabs" -}}
+  {{/* Offset planes share the same frame. */}}
+  <rect width="120" height="80" fill="#b8cfd3"/>
+  <g fill="none" stroke="#344e75" stroke-width="3.5">
+    <path d="M-6 80V45H19V35H62V80"/>
+    <path d="M17 80V34H42V24H85V80"/>
+    <path d="M40 80V23H65V13H108V80"/>
+  </g>
+  {{- else if eq $slug "pager" -}}
+  {{/* Opposing directional marks, repeated in register. */}}
+  <rect width="120" height="80" fill="#334e73"/>
+  <path fill="none" stroke="#b9d2df" stroke-width="5" d="m43 8-32 32 32 32m14-64L25 40l32 32m20-64 32 32-32 32M63 8l32 32-32 32"/>
+  {{- else if eq $slug "poster-card" -}}
+  {{/* A print within a print: offset planes and a single circular cut. */}}
+  <rect width="120" height="80" fill="#ebdcc4"/>
+  <path fill="#202228" d="M22 9h48v62H22z"/>
+  <path fill="#d68570" d="M50 9h48v62H50z"/>
+  <path fill="#202228" d="M50 9a48 48 0 0 1 48 48H50z"/>
+  {{- else if eq $slug "screen-tile" -}}
+  {{/* Modular rhythm across a single grid. */}}
+  <rect width="120" height="80" fill="#28212b"/>
+  <path fill="#b8accd" d="M8 7h20v20H8zM35 7h20v20H35zM62 7h20v20H62zM89 7h20v20H89zM8 31h20v20H8zM35 31h20v20H35zM62 31h20v20H62zM89 31h20v20H89zM8 55h20v20H8zM35 55h20v20H35zM62 55h20v20H62zM89 55h20v20H89z"/>
+  <path fill="#e6c4bb" d="M62 31h20v20H62z"/>
+  {{- else if eq $slug "screenshot-plate" -}}
+  {{/* A focal point isolated by a photographic crop. */}}
+  <rect width="120" height="80" fill="#a1c9ce"/>
+  <circle cx="63" cy="40" r="28" fill="#24473d"/>
+  <path fill="none" stroke="#24473d" stroke-width="3.5" d="M15 26V10h16m58 0h16v16m0 28v16H89m-58 0H15V54"/>
+  {{- else if eq $slug "pull-quote" -}}
+  {{/* Quotation marks enlarged into a single graphic symbol. */}}
+  <rect width="120" height="80" fill="#1c222e"/>
+  <path fill="#e8dfcb" d="M9 12h41L34 36h16v32H12V39zm57 0h41L91 36h16v32H69V39z"/>
+  {{- else if eq $slug "page-banner" -}}
+  {{/* A broad horizontal, cropped like a print. */}}
+  <rect width="120" height="80" fill="#e8c583"/>
+  <path fill="#344e75" d="M0 0h120v31H0z"/>
+  <path fill="#344e75" d="M0 39h120v6H0zm0 13h120v6H0z"/>
+  {{- else if eq $slug "main-menu" -}}
+  {{/* An opening fan of three lines. */}}
+  <rect width="120" height="80" fill="#212521"/>
+  <g fill="none" stroke="#c0cfad" stroke-width="8">
+    <path d="M-5 18h49l76-16"/>
+    <path d="M-5 40h125"/>
+    <path d="M-5 62h49l76 16"/>
+  </g>
+  {{- else if eq $slug "process-section" -}}
+  {{/* Repeated milestones follow a rising diagonal. */}}
+  <rect width="120" height="80" fill="#e6dfd1"/>
+  <path fill="none" stroke="#24473d" stroke-width="4" d="M-10 81 129-4"/>
+  <g fill="#e6dfd1" stroke="#24473d" stroke-width="3.5">
+    <circle cx="15" cy="66" r="8"/>
+    <circle cx="39" cy="51" r="10"/>
+    <circle cx="65" cy="35" r="12"/>
+    <circle cx="94" cy="17" r="15"/>
+  </g>
+  {{- else if eq $slug "quote-strip" -}}
+  {{/* One typographic shape repeated three times. */}}
+  <rect width="120" height="80" fill="#e4beb3"/>
+  <g fill="#312843">
+    <path d="M-7 15h24L5 37h12v28H-7V40zm26 0h24L31 37h12v28H19V40z"/>
+    <path d="M47 15h24L59 37h12v28H47V40zm26 0h24L85 37h12v28H73V40z"/>
+    <path d="M101 15h24l-12 22h12v28h-24V40z"/>
+  </g>
+  {{- else if eq $slug "contact-form" -}}
+  {{/* Folded planes convey sending without depicting a form. */}}
+  <rect width="120" height="80" fill="#afd3c9"/>
+  <g fill="none" stroke="#16584f" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M15 55 108 12 71 71 56 44Z"/>
+    <path d="M56 44 108 12M56 44 46 68l17-13"/>
+  </g>
+  {{- else if eq $slug "dialog" -}}
+  {{/* A foreground plane interrupts nested background planes. */}}
+  <rect width="120" height="80" fill="#232229"/>
+  <g fill="none" stroke="#acb2c9" stroke-width="3.5">
+    <rect x="12" y="7" width="96" height="66"/>
+    <rect x="22" y="17" width="76" height="46"/>
+  </g>
+  <rect x="32" y="27" width="56" height="26" fill="#acb2c9"/>
+  {{- end -}}
+</svg>
+{{- else -}}
+{{ partial "1_elements/pattern-art.html" .Params.art }}
+{{- end -}}

@@ -5,8 +5,14 @@
   <li>
     <figure class="plib-pair">
       <div class="plib-pair__pictures" role="img" aria-label="{{ .alt }}">
-        <span class="plib-pair__do">{{ partial "1_elements/pattern-art.html" .do }}</span>
-        <span class="plib-pair__dont">{{ partial "1_elements/pattern-art.html" .dont }}</span>
+        <span class="plib-pair__do">
+          <span class="plib-pair__mark" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m2.5 8.5 3.5 4 7.5-9"/></svg></span>
+          {{ partial "1_elements/pattern-art.html" .do }}
+        </span>
+        <span class="plib-pair__dont">
+          <span class="plib-pair__mark" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></span>
+          {{ partial "1_elements/pattern-art.html" .dont }}
+        </span>
       </div>
       <figcaption>{{ .rule }} <span>{{ .why }}</span></figcaption>
     </figure>

@@ -13,9 +13,7 @@
     {{ range .Sections.ByWeight }}
     <section class="plib-level" aria-labelledby="{{ .Params.headline | urlize }}">
       <header>
-        <div class="plib-level__picture">{{ partial "1_elements/pattern-art.html" .Params.art }}</div>
         <h2 id="{{ .Params.headline | urlize }}"><a href="{{ .RelPermalink }}">{{ .Params.headline }}</a></h2>
-        <p>{{ .Params.subtitle }}</p>
       </header>
       {{ partial "2_components/pattern-wall.html" .RegularPages.ByWeight }}
     </section>
