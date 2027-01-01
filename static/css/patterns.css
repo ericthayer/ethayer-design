@@ -47,12 +47,12 @@
 
 /* Cards: a picture over its name. */
 :is(.plib-tile,.plib-pair) { overflow:clip; border:1px solid var(--color-border); border-radius:var(--radius-lg); background:var(--color-surface) }
-.plib-wall { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-3) }
-@container (min-width:44rem) { .plib-wall { grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space-6) } }
+.plib-wall { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-4) }
+@container (min-width:44rem) { .plib-wall { grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space-8) } }
 
 /* A level: what it is on the left, its patterns on the right. */
 .plib-level { display:grid; gap:var(--space-4) }
-.plib > .plib-level + .plib-level { margin-top:var(--space-12) }
+.plib > .plib-intro + .plib-level, .plib > .plib-level + section { margin-top:max(var(--space-16),var(--space-section)) }
 .plib-level__picture { width:5rem; margin-bottom:var(--space-3); overflow:clip; border:1px solid var(--color-border); border-radius:var(--radius-md) }
 .plib-level h2 { margin:0; font-size:1.625rem }
 .plib-level h2 a { color:var(--color-ink); text-decoration:underline; text-decoration-color:var(--color-gray-400); text-underline-offset:.18em }
