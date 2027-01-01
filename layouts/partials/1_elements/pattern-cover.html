@@ -1,0 +1,152 @@
+{{/* Editorial covers for the Library's card wall. The original pattern-art
+     drawings remain the source for teaching examples and do/don't rules.
+     Every cover uses the same 3:2 canvas and existing site color tokens.
+     New patterns without a cover keep their instructional thumbnail. */}}
+{{- $slug := .File.TranslationBaseName -}}
+{{- $covers := slice "color" "type" "space-and-motion" "buttons" "tabs" "pager" "poster-card" "screen-tile" "screenshot-plate" "pull-quote" "page-banner" "main-menu" "process-section" "quote-strip" "contact-form" "dialog" -}}
+{{- if in $covers $slug -}}
+<svg class="plib-art plib-cover" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+  {{- if eq $slug "color" -}}
+  {{/* Interlocking color fields, not a swatch chart. */}}
+  <path fill="var(--color-gray-25)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-violet-600)" d="M0 0h40v80H0z"/>
+  <path fill="var(--color-cyan-300)" d="M40 0h40v40H40z"/>
+  <path fill="var(--color-yellow-400)" d="M80 0h40v80H80z"/>
+  <path fill="var(--color-coral-500)" d="M40 40h40v40H40z"/>
+  <path fill="var(--color-ink)" d="M0 40a40 40 0 0 0 80 0H0Z"/>
+  <path fill="var(--color-gray-25)" d="M80 40a40 40 0 0 1-40-40h40z"/>
+  <path fill="var(--color-ink)" d="M80 0a40 40 0 0 1 40 40H80z"/>
+  <path fill="var(--color-violet-600)" d="M120 40a40 40 0 0 1-40 40V40z"/>
+  {{- else if eq $slug "type" -}}
+  {{/* Two type specimens, overscaled like a letterpress poster. */}}
+  <path fill="var(--color-gray-25)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-violet-600)" d="M75 0h45v80H75z"/>
+  <path fill="var(--color-ink)" fill-rule="evenodd" d="M-6 80 32 0h19l38 80H67l-9-21H22l-9 21zm36-39h20L40 16z"/>
+  <path fill="var(--color-gray-25)" fill-rule="evenodd" d="M116 33c-3-6-9-9-17-9-9 0-16 4-20 9l7 7c3-3 7-5 12-5 6 0 8 3 8 7v1h-9c-13 0-21 7-21 18 0 12 8 19 19 19 5 0 10-2 13-6v6h12V43c0-4-1-7-4-10zm-10 19v6c0 7-4 11-10 11-5 0-8-3-8-8s4-9 10-9z"/>
+  <path fill="var(--color-coral-500)" d="M0 0h9v9H0z"/>
+  {{- else if eq $slug "space-and-motion" -}}
+  {{/* Progressive scale and acceleration, arranged on a diagonal grid. */}}
+  <path fill="var(--color-violet-600)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-violet-50)" d="M12 64h8v8h-8zM25 52h16v16H25zM43 33h26v26H43z"/>
+  <rect x="68" y="5" width="45" height="45" rx="9" fill="var(--color-cyan-300)"/>
+  <path fill="var(--color-ink)" d="M83 5h30v30a30 30 0 0 1-30-30z"/>
+  <path fill="none" stroke="var(--color-violet-50)" stroke-width=".7" d="M12 76h101M12 73v6m16-6v6m16-6v6m16-6v6m16-6v6m16-6v6m16-6v6"/>
+  {{- else if eq $slug "buttons" -}}
+  {{/* A press and response: opposing solid and open forms. */}}
+  <path fill="var(--color-gray-25)" d="M0 0h120v80H0z"/>
+  <rect x="-12" y="13" width="89" height="27" rx="13.5" fill="var(--color-ink)"/>
+  <circle cx="61" cy="26.5" r="9" fill="var(--color-cyan-300)"/>
+  <rect x="42" y="43" width="89" height="27" rx="13.5" fill="none" stroke="var(--color-violet-600)" stroke-width="4"/>
+  <circle cx="56" cy="56.5" r="9" fill="var(--color-violet-600)"/>
+  <path fill="var(--color-coral-500)" d="M95 0h25v25z"/>
+  {{- else if eq $slug "tabs" -}}
+  {{/* Pages shifted in register, with a single active color field. */}}
+  <path fill="var(--color-navy-900)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-cyan-300)" d="M58 7h50v14h12v59H58z"/>
+  <path fill="var(--color-violet-600)" d="M30 19h50v14h12v47H30z"/>
+  <path fill="var(--color-gray-25)" d="M0 31h50v14h13v35H0z"/>
+  <path fill="var(--color-ink)" d="M8 57h43v3H8zm0 9h30v2H8zm0 8h17v2H8z"/>
+  <path fill="var(--color-yellow-400)" d="M0 31h50v5H0z"/>
+  {{- else if eq $slug "pager" -}}
+  {{/* Navigation reduced to two bold directional symbols. */}}
+  <path fill="var(--color-cyan-300)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-navy-900)" d="M0 0h60v80H0z"/>
+  <path fill="var(--color-gray-25)" d="M12 36 40 8v19h20v18H40v19z"/>
+  <path fill="var(--color-violet-600)" d="M108 44 80 72V53H60V35h20V16z"/>
+  <path fill="var(--color-gray-25)" d="M12 74h7v2h-7zm11 0h7v2h-7z"/>
+  <path fill="var(--color-navy-900)" d="M90 4h7v2h-7zm11 0h7v2h-7z"/>
+  {{- else if eq $slug "poster-card" -}}
+  {{/* A poster in a poster, with full-bleed cropped neighboring prints. */}}
+  <path fill="var(--color-yellow-100)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-ink)" d="M0 21h33v59H0z"/>
+  <path fill="var(--color-gray-25)" d="M0 21h28v28H0z"/>
+  <path fill="var(--color-cyan-300)" d="M91 14h29v66H91z"/>
+  <path fill="var(--color-navy-900)" d="M96 24h24v18H96z"/>
+  <path fill="var(--color-violet-600)" d="M34 4h53v72H34z"/>
+  <path fill="var(--color-yellow-400)" d="M34 4h53v48A53 53 0 0 1 34 4z"/>
+  <path fill="var(--color-ink)" d="M87 4v48A48 48 0 0 1 39 4z"/>
+  <path fill="var(--color-gray-25)" d="M40 59h39v3H40zm0 7h23v2H40z"/>
+  {{- else if eq $slug "screen-tile" -}}
+  {{/* A modular gallery, six tiles cut from a single geometric vocabulary. */}}
+  <path fill="var(--color-gray-25)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-navy-900)" d="M0 0h39v39H0zM81 41h39v39H81z"/>
+  <path fill="var(--color-cyan-300)" d="M41 0h38v39H41z"/>
+  <path fill="var(--color-violet-600)" d="M81 0h39v39H81zM0 41h39v39H0z"/>
+  <path fill="var(--color-yellow-400)" d="M41 41h38v39H41z"/>
+  <path fill="var(--color-gray-25)" d="M0 39 39 0v39zM81 0a39 39 0 0 1 39 39H81z"/>
+  <circle cx="60" cy="19.5" r="13" fill="var(--color-ink)"/>
+  <path fill="var(--color-cyan-300)" d="M0 41a39 39 0 0 1 39 39H0zM81 80l39-39v39z"/>
+  <path fill="var(--color-ink)" d="M60 41 79 80H41z"/>
+  {{- else if eq $slug "screenshot-plate" -}}
+  {{/* A detail called out from a cropped graphic plate. */}}
+  <path fill="var(--color-gray-25)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-navy-900)" d="M0 0h86v80H0z"/>
+  <circle cx="33" cy="40" r="30" fill="var(--color-cyan-300)"/>
+  <path fill="var(--color-violet-600)" d="M0 80 60 20l26 26v34z"/>
+  <circle cx="58" cy="43" r="12" fill="none" stroke="var(--color-gray-25)" stroke-width="2"/>
+  <path fill="none" stroke="var(--color-gray-25)" stroke-width="1.4" d="M70 43h16"/>
+  <path fill="none" stroke="var(--color-ink)" stroke-width="1.4" d="M86 43h28"/>
+  <path fill="var(--color-ink)" d="M91 34h23v3H91zm0 15h19v2H91zm0 6h13v2H91z"/>
+  <path fill="var(--color-coral-500)" d="M86 0h34v12H86z"/>
+  {{- else if eq $slug "pull-quote" -}}
+  {{/* Oversized quotation marks with a short typographic rhythm. */}}
+  <path fill="var(--color-violet-600)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-gray-25)" d="M7 15h40L31 44H7zm44 0h40L75 44H51z"/>
+  <path fill="var(--color-navy-900)" d="M0 53h120v27H0z"/>
+  <path fill="var(--color-cyan-300)" d="M45 59h67v5H45zm0 11h47v3H45z"/>
+  <path fill="var(--color-yellow-400)" d="M7 59h16v16H7z"/>
+  {{- else if eq $slug "page-banner" -}}
+  {{/* The horizon of a page becomes a single generous color band. */}}
+  <path fill="var(--color-gray-25)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-navy-900)" d="M0 0h120v56H0z"/>
+  <circle cx="103" cy="7" r="49" fill="var(--color-violet-600)"/>
+  <path fill="var(--color-cyan-300)" d="M0 56h120v9H0z"/>
+  <path fill="var(--color-gray-25)" d="M8 19h52v7H8zm0 14h34v3H8zM0 65h120v15H0z"/>
+  <path fill="var(--color-ink)" d="M8 70h45v3H8zm0 6h28v2H8z"/>
+  {{- else if eq $slug "main-menu" -}}
+  {{/* Three navigation bars, interrupted by a hinged color panel. */}}
+  <path fill="var(--color-yellow-400)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-ink)" d="M0 0h63v80H0z"/>
+  <path fill="var(--color-gray-25)" d="M0 15h63v9H0zm0 21h63v9H0zm0 21h63v9H0z"/>
+  <path fill="var(--color-violet-600)" d="M63 0 120 18v44L63 80z"/>
+  <path fill="var(--color-gray-25)" d="m93 29 4-4 13 13-13 13-4-4 9-9z"/>
+  {{- else if eq $slug "process-section" -}}
+  {{/* A stepped sequence with increasingly large milestones. */}}
+  <path fill="var(--color-gray-25)" d="M0 0h120v80H0z"/>
+  <path fill="none" stroke="var(--color-ink)" stroke-width="8" d="M-4 66h26V49h26V32h26V15h46"/>
+  <circle cx="18" cy="66" r="8" fill="var(--color-coral-500)"/>
+  <circle cx="43" cy="49" r="11" fill="var(--color-yellow-400)"/>
+  <circle cx="70" cy="32" r="15" fill="var(--color-cyan-300)"/>
+  <circle cx="103" cy="15" r="22" fill="var(--color-violet-600)"/>
+  <path fill="var(--color-ink)" d="M0 0h20v4H0zm60 75h60v5H60z"/>
+  {{- else if eq $slug "quote-strip" -}}
+  {{/* Three voices, one repeated angular figure in changing registers. */}}
+  <path fill="var(--color-navy-900)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-cyan-300)" d="M0 14h38v52H0z"/>
+  <path fill="var(--color-violet-600)" d="M41 0h38v80H41z"/>
+  <path fill="var(--color-yellow-400)" d="M82 14h38v52H82z"/>
+  <path fill="var(--color-ink)" d="M5 25h13L12 39H5zm16 0h13l-6 14h-7zM88 25h13l-6 14h-7zm16 0h13l-6 14h-7z"/>
+  <path fill="var(--color-gray-25)" d="M46 19h13l-6 19h-7zm16 0h13l-6 19h-7zM46 50h28v3H46zm0 8h20v2H46z"/>
+  <path fill="var(--color-ink)" d="M5 48h28v3H5zm0 8h20v2H5zm83-8h28v3H88zm0 8h20v2H88z"/>
+  {{- else if eq $slug "contact-form" -}}
+  {{/* Fields become graphic lines; the bright circle is the point of action. */}}
+  <path fill="var(--color-forest-100)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-forest-700)" d="M0 0h30v80H0z"/>
+  <path fill="var(--color-navy-900)" d="M11 13h55v5H11zm0 18h73v5H11zm0 18h47v5H11z"/>
+  <path fill="var(--color-gray-25)" d="M11 13h19v5H11zm0 18h19v5H11zm0 18h19v5H11z"/>
+  <circle cx="94" cy="54" r="30" fill="var(--color-yellow-400)"/>
+  <path fill="var(--color-ink)" d="m76 48 35-12-12 35-8-15-15-8zm17 5 4 8 6-17z" fill-rule="evenodd"/>
+  {{- else if eq $slug "dialog" -}}
+  {{/* A foreground plane interrupts the striped background. */}}
+  <path fill="var(--color-navy-900)" d="M0 0h120v80H0z"/>
+  <path fill="var(--color-cyan-300)" d="M0 0h12v80H0zm24 0h12v80H24zm24 0h12v80H48zm24 0h12v80H72zm24 0h12v80H96z"/>
+  <path fill="var(--color-violet-600)" d="M30 22h76v51H30z"/>
+  <path fill="var(--color-gray-25)" d="M18 10h76v51H18z"/>
+  <path fill="var(--color-ink)" d="M26 25h31v5H26zm0 12h53v3H26zm0 11h37v3H26z"/>
+  <path fill="none" stroke="var(--color-violet-600)" stroke-width="2.5" d="m81 16 7 7m0-7-7 7"/>
+  <path fill="var(--color-yellow-400)" d="M70 43h18v12H70z"/>
+  {{- end -}}
+</svg>
+{{- else -}}
+{{ partial "1_elements/pattern-art.html" .Params.art }}
+{{- end -}}
