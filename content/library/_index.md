@@ -49,8 +49,8 @@ noindex = true
 [[rules]]
   rule = "Never color alone"
   why = "Some people can’t tell the colors apart. Add a shape or a word."
-  alt = "A tick and a cross in color, not two plain dots."
-  do = "dot.violet-600 42 40 13, tick.white 36 34 11, dot.gray-700 78 40 13, cross.white 73 35 10"
+  alt = "A triangle and a square inside colored circles, not two plain dots."
+  do = "dot.violet-600 42 40 13, path.white M42 31L50 46H34Z, dot.gray-700 78 40 13, box.white 72 34 12 12 0"
   dont = "dot.violet-600 42 40 13, dot.gray-700 78 40 13"
 
 [[rules]]
