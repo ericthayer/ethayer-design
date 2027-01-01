@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.16.0](https://github.com/ericthayer/ethayer-design/compare/v6.15.0...v6.16.0) (2027-01-01)
+
+### Features
+
+* **library:** introduce Swiss-inspired pattern covers ([96c1a28](https://github.com/ericthayer/ethayer-design/commit/96c1a28a98a6f3e893672067225283bc7d5f6b26))
+
 ## [6.15.0](https://github.com/ericthayer/ethayer-design/compare/v6.14.0...v6.15.0) (2027-01-01)
 
 ### Features
