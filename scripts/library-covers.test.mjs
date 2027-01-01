@@ -11,13 +11,19 @@ const levels = {
 const read = path => readFileSync(path, 'utf8');
 const source = read('layouts/partials/1_elements/pattern-cover.html');
 
-test('each current Library card has a unique cover using site tokens', () => {
+test('each current Library card has a unique, limited-palette print', () => {
   const slugs = [...source.matchAll(/\beq \$slug "([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(slugs).size, slugs.length, 'cover slugs must be unique');
   for (const slug of Object.values(levels).flat()) assert.ok(slugs.includes(slug), slug);
-  const tokens = read('static/css/scss/utilities/_tokens.scss');
-  for (const token of new Set(source.match(/--color-[\w-]+/g))) {
-    assert.ok(tokens.includes(`${token}:`), `unknown token: ${token}`);
+  // Project posters use literal paper and ink colors inside the artwork, not
+  // UI theme tokens. Keep the new covers similarly restrained: at most three
+  // distinct ink colors plus the paper field, with no placeholder typography.
+  const prints = source.split(/\{\{- (?:if|else if) eq \$slug "[^"]+" -\}\}/).slice(1);
+  assert.equal(prints.length, slugs.length);
+  for (const [i, print] of prints.entries()) {
+    const palette = new Set([...print.matchAll(/(?:fill|stroke)="(#[\da-f]{6})"/gi)].map(match => match[1]));
+    assert.ok(palette.size >= 2 && palette.size <= 4, `palette: ${slugs[i]}`);
+    assert.doesNotMatch(print, /<text\b/, `placeholder text: ${slugs[i]}`);
   }
   assert.match(source, /pattern-art\.html" \.Params\.art/, 'future patterns keep their instructional art');
 });
