@@ -1,5 +1,5 @@
-{{/* Rules as pictures: do beside don't, with a caption of four words at most.
-     Context: the rules from front matter (rule, alt, do, dont). */}}
+{{/* Rules as pictures: do beside don't, with a caption of four words at most
+     and one short reason. Context: the rules from front matter (rule, why, alt, do, dont). */}}
 <ul class="plib-pairs" role="list">
   {{ range . }}
   <li>
@@ -8,7 +8,7 @@
         <span class="plib-pair__do">{{ partial "1_elements/pattern-art.html" .do }}</span>
         <span class="plib-pair__dont">{{ partial "1_elements/pattern-art.html" .dont }}</span>
       </div>
-      <figcaption>{{ .rule }}</figcaption>
+      <figcaption>{{ .rule }} <span>{{ .why }}</span></figcaption>
     </figure>
   </li>
   {{ end }}

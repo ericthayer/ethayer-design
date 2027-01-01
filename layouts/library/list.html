@@ -1,0 +1,34 @@
+{{ partial "4_templates/header.html" . }}
+{{ partial "2_components/headlines/headline.html" . }}
+</header>
+<link rel="stylesheet" href="{{ "css/patterns.css" | relURL }}?v={{ substr (md5 (readFile "static/css/patterns.css")) 0 8 }}">
+<main id="main" class="main-content" role="main">
+  <div class="plib container pt-4 pb-4">
+    {{ partial "2_components/breadcrumbs.html" . }}
+    <section class="plib-intro" aria-labelledby="intro">
+      <h2 id="intro">{{ if .Sections }}Building blocks{{ else }}What they are{{ end }}</h2>
+      <p>{{ .Params.intro | markdownify }}</p>
+    </section>
+    {{/* The library shows every level; a level shows its own patterns. */}}
+    {{ range .Sections.ByWeight }}
+    <section class="plib-level" aria-labelledby="{{ .Params.headline | urlize }}">
+      <header>
+        <div class="plib-level__picture">{{ partial "1_elements/pattern-art.html" .Params.art }}</div>
+        <h2 id="{{ .Params.headline | urlize }}"><a href="{{ .RelPermalink }}">{{ .Params.headline }}</a></h2>
+        <p>{{ .Params.subtitle }}</p>
+      </header>
+      {{ partial "2_components/pattern-wall.html" .RegularPages.ByWeight }}
+    </section>
+    {{ else }}
+    {{ partial "2_components/pattern-wall.html" .RegularPages.ByWeight }}
+    {{ end }}
+
+    {{ with .Params.rules }}
+    <section aria-labelledby="rules">
+      <h2 id="rules" class="plib-title">Rules</h2>
+      {{ partial "2_components/pattern-pairs.html" . }}
+    </section>
+    {{ end }}
+  </div>
+</main>
+{{ partial "4_templates/footer.html" . }}

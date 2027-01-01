@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Keeps the pattern library true and the stylesheets on tokens.
+// Keeps the design library true and the stylesheets on tokens.
 // Run `npm run build` first. Prints one line per problem; exits 1 if any.
 //
 //   pattern pages  the pictures, rules and example are there; captions stay
@@ -31,7 +31,7 @@ export function countRawColors(css) {
 export function checkRawColors(counts, allowed) {
   return Object.entries(counts)
     .filter(([file, count]) => count > (allowed[file] ?? 0))
-    .map(([file, count]) => `${file} has ${count} raw colors, up from ${allowed[file] ?? 0}. Use a token (/patterns/color/), or run: npm run patterns:accept`);
+    .map(([file, count]) => `${file} has ${count} raw colors, up from ${allowed[file] ?? 0}. Use a token (/library/foundations/color/), or run: npm run patterns:accept`);
 }
 
 const list = (matter, key) => {
@@ -41,8 +41,10 @@ const list = (matter, key) => {
 
 /** The most words a rule's caption may have. The picture does the explaining. */
 export const CAPTION_WORDS = 4;
+/** The most words the reason under it may have. */
+export const REASON_WORDS = 15;
 
-/** Problems in a page's rules: each one is two pictures, a description of them and a short caption. */
+/** Problems in a page's rules: each one is two pictures, a description of them, a short caption and a reason. */
 export function checkRules(matter) {
   const rules = matter.split(/^\[\[rules\]\]\s*$/m).slice(1).map(block => block.split(/^\[/m)[0]);
   if (!rules.length) return ['needs a rule'];
@@ -50,12 +52,16 @@ export function checkRules(matter) {
     const value = key => block.match(new RegExp(`^\\s*${key}\\s*=\\s*"((?:[^"\\\\]|\\\\.)*)"`, 'm'))?.[1].trim() ?? '';
     const caption = value('rule');
     const name = `rule "${caption}"`;
-    const problems = ['rule', 'alt', 'do', 'dont'].filter(key => !value(key)).map(key => `${name} needs ${key}`);
+    const problems = ['rule', 'why', 'alt', 'do', 'dont'].filter(key => !value(key)).map(key => `${name} needs ${key}`);
     const words = caption.split(/\s+/).length;
     if (words > CAPTION_WORDS) problems.push(`${name} has ${words} words. Draw more and say it in ${CAPTION_WORDS}`);
+    const reason = value('why').split(/\s+/).length;
+    if (reason > REASON_WORDS) problems.push(`${name} has a reason of ${reason} words. Keep it to ${REASON_WORDS}`);
     return problems;
   });
 }
+
+const hasText = (matter, key) => new RegExp(`^${key}\\s*=\\s*"[^"]`, 'm').test(matter);
 
 /** The files a pattern names as its source. */
 export const sourcesOf = text => list(text, 'sources');
@@ -64,8 +70,8 @@ export const sourcesOf = text => list(text, 'sources');
 export function checkPattern(name, text, has) {
   const matter = text.split(/^\+\+\+\s*$/m)[1] ?? '';
   const problems = [];
-  for (const key of ['headline', 'description', 'group', 'art']) {
-    if (!new RegExp(`^${key}\\s*=\\s*"[^"]`, 'm').test(matter)) problems.push(`needs ${key}`);
+  for (const key of ['headline', 'subtitle', 'intro', 'description', 'art']) {
+    if (!hasText(matter, key)) problems.push(`needs ${key}`);
   }
   if (!list(matter, 'sources').length) problems.push('needs sources');
   problems.push(...checkRules(matter));
@@ -96,7 +102,7 @@ function stylesheets(root) {
 
 export function checkLibrary(root = '.') {
   const out = join(root, 'public');
-  if (!existsSync(join(out, 'patterns/index.html'))) throw new Error('Build the site first: npm run build');
+  if (!existsSync(join(out, 'library/index.html'))) throw new Error('Build the site first: npm run build');
   const tokens = readFileSync(join(root, PALETTES[0]), 'utf8');
   const page = path => existsSync(join(out, path.endsWith('/') ? `${path}index.html` : path));
   const has = {
@@ -104,17 +110,24 @@ export function checkLibrary(root = '.') {
     page,
     token: name => tokens.includes(`${name}:`),
   };
-  const index = readFileSync(join(root, 'content/patterns/_index.md'), 'utf8');
-  const problems = checkRules(index.split(/^\+\+\+\s*$/m)[1] ?? '').map(problem => `content/patterns/_index.md ${problem}`);
+  const index = readFileSync(join(root, 'content/library/_index.md'), 'utf8');
+  const problems = checkRules(index.split(/^\+\+\+\s*$/m)[1] ?? '').map(problem => `content/library/_index.md ${problem}`);
   const documented = new Set();
-  for (const file of readdirSync(join(root, 'content/patterns'))) {
+  const files = readdirSync(join(root, 'content/library'), { recursive: true }).map(file => file.replaceAll('\\', '/')).sort();
+  for (const file of files) {
     if (!file.endsWith('.md') || file === '_index.md') continue;
-    const text = readFileSync(join(root, 'content/patterns', file), 'utf8');
+    const text = readFileSync(join(root, 'content/library', file), 'utf8');
     if (/^draft\s*=\s*true/m.test(text)) continue;
-    const name = file.slice(0, -3);
+    if (file.endsWith('/_index.md')) { // a level, such as components
+      for (const key of ['headline', 'subtitle', 'intro', 'art']) if (!hasText(text, key)) problems.push(`content/library/${file} needs ${key}`);
+      continue;
+    }
+    if (!file.includes('/')) problems.push(`content/library/${file} belongs in a level, such as content/library/components/`);
+    const slug = file.slice(0, -3);
+    const name = slug.split('/').pop();
     sourcesOf(text).forEach(source => documented.add(source));
-    problems.push(...checkPattern(name, text, has).map(problem => `content/patterns/${file} ${problem}`));
-    const example = `/patterns/${name}/example.html`; // check-content only reads index.html files
+    problems.push(...checkPattern(name, text, has).map(problem => `content/library/${file} ${problem}`));
+    const example = `/library/${slug}/example.html`; // check-content only reads index.html files
     if (page(example)) {
       problems.push(...checkPage({ url: example, html: readFileSync(join(out, example), 'utf8') }, page).map(problem => `${example} ${problem}`));
     }

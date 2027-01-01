@@ -19,8 +19,9 @@ test('a stylesheet may lose raw colors but not gain them', () => {
 const everything = { file: () => true, page: () => true, token: () => true };
 const good = `+++
 headline = "Buttons"
+subtitle = "Show the next step."
+intro = "Use it for a step."
 description = "Buttons: show the next step."
-group = "Actions"
 art = "btn.on 12 29 44 22"
 outputs = ["HTML", "example"]
 sources = [
@@ -32,6 +33,7 @@ usedOn = [
 
 [[rules]]
   rule = "Name the result."
+  why = "People should know what happens."
   alt = "View Resume, not Click Here."
   do = "text 10 40 12 View_Resume"
   dont = "text 10 40 12 Click_Here"
@@ -47,7 +49,7 @@ test('a complete pattern passes', () => {
 test('missing pictures, rules and an example are named', () => {
   const bare = '+++\nheadline = "Buttons"\n+++\n';
   const problems = checkPattern('buttons', bare, everything);
-  for (const want of ['needs art', 'needs a rule', 'needs sources']) assert.ok(problems.includes(want), want);
+  for (const want of ['needs subtitle', 'needs intro', 'needs art', 'needs a rule', 'needs sources']) assert.ok(problems.includes(want), want);
   assert.ok(problems.some(problem => problem.startsWith('needs an example')));
 });
 
@@ -58,13 +60,17 @@ test('files, pages and tokens that are gone are named', () => {
   ]);
 });
 
-test('a rule is two pictures and a short caption', () => {
-  const rule = (caption, rest = 'alt = "a"\n  do = "b"\n  dont = "c"') => `[[rules]]\n  rule = "${caption}"\n  ${rest}\n`;
+test('a rule is two pictures, a short caption and a short reason', () => {
+  const rule = (caption, rest = 'why = "y"\n  alt = "a"\n  do = "b"\n  dont = "c"') => `[[rules]]\n  rule = "${caption}"\n  ${rest}\n`;
   assert.deepEqual(checkRules(rule('Show, don’t tell') + rule('One solid button') + '[[tokenGroups]]\n  title = "Type"\n'), []);
   assert.deepEqual(checkRules(rule('Never put two solid buttons together')), [
     'rule "Never put two solid buttons together" has 6 words. Draw more and say it in 4',
   ]);
   assert.deepEqual(checkRules(rule('One solid button', 'why = "Because."')), [
     'rule "One solid button" needs alt', 'rule "One solid button" needs do', 'rule "One solid button" needs dont',
+  ]);
+  const long = Array(16).fill('word').join(' ');
+  assert.deepEqual(checkRules(rule('One solid button', `why = "${long}"\n  alt = "a"\n  do = "b"\n  dont = "c"`)), [
+    'rule "One solid button" has a reason of 16 words. Keep it to 15',
   ]);
 });

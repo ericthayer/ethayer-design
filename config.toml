@@ -56,7 +56,7 @@ assetDir = "static"
   filename = "sitemap.xml"
 
 # A pattern's example is a page of its own, so the frame that shows it has a real
-# viewport: /patterns/buttons/ embeds /patterns/buttons/example.html.
+# viewport: /library/components/buttons/ embeds /library/components/buttons/example.html.
 [outputFormats.example]
   mediaType = "text/html"
   baseName = "example"

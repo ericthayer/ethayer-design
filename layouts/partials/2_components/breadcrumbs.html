@@ -1,0 +1,11 @@
+{{/* The way back up: Home, each section above this page, then the page itself.
+     Names come from each page's headline. Context: the page.
+     The slashes are drawn in patterns.css, so screen readers skip them. */}}
+<nav class="breadcrumbs" aria-label="Breadcrumbs">
+  <ol role="list">
+    {{ range .Ancestors.Reverse }}
+    <li><a href="{{ .RelPermalink }}">{{ if .IsHome }}Home{{ else }}{{ .Params.headline | default .Title }}{{ end }}</a></li>
+    {{ end }}
+    <li><a href="{{ .RelPermalink }}" aria-current="page">{{ .Params.headline | default .Title }}</a></li>
+  </ol>
+</nav>

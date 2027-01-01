@@ -1,0 +1,9 @@
+{{/* Pictures of patterns, each linking to its page. Context: the pages, in order. */}}
+<ul class="plib-wall" role="list">
+  {{ range . }}
+  <li class="plib-tile">
+    <div class="plib-tile__picture">{{ partial "1_elements/pattern-art.html" .Params.art }}</div>
+    <a class="plib-tile__name" href="{{ .RelPermalink }}">{{ .Params.headline }}</a>
+  </li>
+  {{ end }}
+</ul>

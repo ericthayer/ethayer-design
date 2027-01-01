@@ -1,11 +1,16 @@
-{{/* One pattern: see it, see how to use it, then open the code. Front matter is
-     explained in archetypes/patterns.md and checked by scripts/check-patterns.mjs. */}}
+{{/* One pattern: when to use it, the real thing, its rules, then the code. Front matter is
+     explained in archetypes/library.md and checked by scripts/check-patterns.mjs. */}}
 {{ partial "4_templates/header.html" . }}
 {{ partial "2_components/headlines/headline.html" . }}
 </header>
 <link rel="stylesheet" href="{{ "css/patterns.css" | relURL }}?v={{ substr (md5 (readFile "static/css/patterns.css")) 0 8 }}">
 <main id="main" class="main-content" role="main">
   <article class="plib container pt-4 pb-4">
+    {{ partial "2_components/breadcrumbs.html" . }}
+    <section class="plib-intro" aria-labelledby="intro">
+      <h2 id="intro">When to use it</h2>
+      <p>{{ .Params.intro | markdownify }}</p>
+    </section>
     {{ if .OutputFormats.Get "example" }}
     <section aria-labelledby="plib-example">
       <h2 id="plib-example" class="sr-only">Example</h2>
@@ -59,13 +64,13 @@
       </div>
     </details>
 
-    {{/* Next in the order of the index, across groups. */}}
+    {{/* The patterns either side, in the order of the library, across levels. */}}
     {{ $order := slice }}
-    {{ range $g := .CurrentSection.Params.groups }}{{ range (where $.CurrentSection.RegularPages "Params.group" $g).ByWeight }}{{ $order = $order | append . }}{{ end }}{{ end }}
-    {{ $next := index $order 0 }}
-    {{ range $i, $p := $order }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $next = index $order (mod (add $i 1) (len $order)) }}{{ end }}{{ end }}
-    <nav class="plib-next button-group" aria-label="Patterns">
-      <a class="btn btn--tertiary btn--back" href="{{ .CurrentSection.RelPermalink }}">All Patterns</a>
+    {{ range (site.GetPage "/library").Sections.ByWeight }}{{ range .RegularPages.ByWeight }}{{ $order = $order | append . }}{{ end }}{{ end }}
+    {{ $next := index $order 0 }}{{ $previous := index $order 0 }}
+    {{ range $i, $p := $order }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $next = index $order (mod (add $i 1) (len $order)) }}{{ $previous = index $order (mod (add $i (sub (len $order) 1)) (len $order)) }}{{ end }}{{ end }}
+    <nav class="plib-next button-group" aria-label="More patterns">
+      <a class="btn btn--tertiary btn--back" href="{{ $previous.RelPermalink }}">{{ $previous.Params.headline }}</a>
       <a class="btn btn--tertiary" href="{{ $next.RelPermalink }}">{{ $next.Params.headline }}</a>
     </nav>
   </article>

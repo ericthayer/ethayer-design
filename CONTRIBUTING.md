@@ -133,28 +133,33 @@ CSS or inline styles instead of raw values:
 - Sass variables stay for media queries, `mix()` and `rgba()`, which need the
   value at build time.
 
-## Pattern library
+## Design library
 
-`/patterns/` shows each reusable part: the real thing, how to use it, and its
-source. **Pictures explain; words only name.** If a word can be drawn, draw it.
-It is linked from the Credits dialog and kept out of search (`noindex` in
-`content/patterns/_index.md`).
+`/library/` shows each reusable part: the real thing, how to use it, and its
+source. **Show first, then tell briefly.** Draw what you can, and keep the few
+words that help. It is linked from the Credits dialog and kept out of search (`noindex` in
+`content/library/_index.md`).
 
 - **Before building something new,** look for a pattern that already does the job.
 - **Changing a part's rules or markup?** Update its page in the same pull request.
-- **Adding a part:** `npm run new patterns/name.md`, then put its example in
+- **Choosing a level:** one folder each, in the order of atomic design.
+  - `foundations`: values, such as color. Nothing to place on a page.
+  - `components`: one element, or a few, doing one job (atoms and molecules).
+  - `patterns`: a whole section of a page (organisms).
+  - Templates and pages can follow later, each as a new folder with an `_index.md`.
+- **Adding a part:** `npm run new library/components/name.md`, then put its example in
   `layouts/partials/patterns/name.html`. Call the real component there, so the
-  example can't fall behind it. A new group also goes in `groups` in `_index.md`.
+  example can't fall behind it. The folder sets its address and breadcrumbs.
 - **Drawing a rule:** each rule is a do beside a don't, with a caption of four
-  words at most. A picture is one line of front matter, such as
-  `"btn.on 12 30 44 20, btn.open.on 64 30 44 20"`. The shapes are listed in
+  words at most and a reason of 15 at most. A picture is one line of front
+  matter, such as `"btn.on 12 30 44 20, btn.open.on 64 30 44 20"`. The shapes are listed in
   `layouts/partials/1_elements/pattern-art.html`.
 
 `npm test` checks the library after the content checks. It fails when:
 
-- a pattern page is missing its picture, rules or example, or names a file, page
+- a pattern page is missing its intro, picture, rules or example, or names a file, page
   or token that no longer exists
-- a caption runs past four words
+- a caption runs past four words, or a reason past 15
 - a stylesheet has more raw hex colors than `scripts/pattern-baseline.json`
   allows. Use a token instead. If a raw value is right, run
   `npm run patterns:accept` and say why in the pull request
