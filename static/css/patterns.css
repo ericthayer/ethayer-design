@@ -79,17 +79,23 @@
 @container (min-width:44rem) { .plib-pairs:has(> :nth-child(4):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)) } }
 .plib-pair { height:100%; margin:0 }
 .plib-pair__pictures { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
-.plib-pair__pictures > * { display:block }
-.plib-pair__dont .plib-art { --art-on:var(--color-text-muted) }
-.plib-pair__pictures > ::after {
-  content:""; display:block; height:2.5rem; background:var(--mark);
-  mask:var(--icon) center / 1.125rem no-repeat;
+/* The marks live in the illustrations' corners, with their own clear area. */
+.plib-pair__pictures > * {
+  display:block; position:relative; padding-block-start:var(--space-8);
+  background:var(--color-surface-sunken); border-bottom:1px solid var(--color-border);
 }
-.plib-pair__pictures .plib-art { border-bottom:1px solid var(--color-border) }
-.plib-pair__dont .plib-art { box-shadow:-1px 0 var(--color-border) }
-.plib-pair__do { --mark:var(--color-accent); --icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 8.5 3.5 4 7.5-9'/%3E%3C/svg%3E") }
-.plib-pair__dont { --mark:var(--color-text-muted); --icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round'%3E%3Cpath d='m3.5 3.5 9 9M12.5 3.5l-9 9'/%3E%3C/svg%3E") }
-.plib-pair figcaption { margin:0; padding:0 var(--space-4) var(--space-3); color:var(--color-ink); font-size:1.0625rem; font-weight:var(--weight-semibold); line-height:1.3; text-align:left }
+.plib-pair__do { --mark:var(--color-accent) }
+.plib-pair__dont { --mark:var(--color-text-muted); border-inline-start:1px solid var(--color-border) }
+.plib-pair__dont .plib-art { --art-on:var(--color-text-muted) }
+.plib-pair__mark {
+  position:absolute; inset-block-start:var(--space-2); inset-inline-start:var(--space-2);
+  display:grid; place-items:center; width:var(--space-6); height:var(--space-6);
+  border-radius:var(--radius-round); background:var(--mark); color:var(--color-white); pointer-events:none;
+}
+.plib-pair__dont .plib-pair__mark { inset-inline-start:auto; inset-inline-end:var(--space-2) }
+.plib-pair__mark svg { display:block; width:1rem; height:1rem; fill:none; stroke:currentColor; stroke-width:2.25; stroke-linecap:round; stroke-linejoin:round }
+@media (forced-colors:active) { .plib-pair__mark { forced-color-adjust:none } }
+.plib-pair figcaption { margin:0; padding:var(--space-3) var(--space-4); color:var(--color-ink); font-size:1.0625rem; font-weight:var(--weight-semibold); line-height:1.3; text-align:left }
 .plib-pair figcaption span { display:block; margin-top:var(--space-1); color:var(--color-text-muted); font-size:1rem; font-weight:var(--weight-body); line-height:1.45; text-wrap:pretty }
 .plib-live { margin-bottom:0 }
 
