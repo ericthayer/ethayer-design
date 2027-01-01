@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.15.0](https://github.com/ericthayer/ethayer-design/compare/v6.14.0...v6.15.0) (2027-01-01)
+
+### Features
+
+* **library:** rename to Design Library, sort into components and patterns, add helpful text ([#60](https://github.com/ericthayer/ethayer-design/issues/60)) ([6cb218b](https://github.com/ericthayer/ethayer-design/commit/6cb218b37199deea7f84e40e15f4e33ede73c410))
+
 ## [6.14.0](https://github.com/ericthayer/ethayer-design/compare/v6.13.0...v6.14.0) (2026-12-31)
 
 ### Features
