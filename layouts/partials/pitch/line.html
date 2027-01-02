@@ -1,0 +1,14 @@
+<section class="band line" id="line" aria-labelledby="line-title">
+  <div class="head">
+    <h2 id="line-title">{{ .line.title }}</h2>
+    <p>{{ .line.intro }}</p>
+  </div>
+  <div class="line__sides">
+    {{ range slice .line.discovery .line.delivery }}
+    <figure class="line__side line__side--{{ .name | urlize }}">
+      <figcaption>{{ .name }}</figcaption>
+      {{ range .shots }}<img src="{{ .src }}" alt="{{ .alt }}" loading="lazy">{{ end }}
+    </figure>
+    {{ end }}
+  </div>
+</section>

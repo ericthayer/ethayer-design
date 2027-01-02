@@ -1,0 +1,13 @@
+<section class="band" id="audiences" aria-labelledby="audiences-title">
+  <div class="head"><h2 id="audiences-title">{{ .audiences.title }}</h2></div>
+  {{ range .audiences.items }}
+  <article class="who" aria-labelledby="who-{{ .id }}">
+    <div class="who__copy">
+      <h3 id="who-{{ .id }}">{{ .name }}</h3>
+      <p>{{ .line }}</p>
+      <a class="btn" href="{{ .href }}">See {{ .label }}</a>
+    </div>
+    <div class="who__shot"><img src="{{ .image }}" alt="{{ .alt }}" loading="lazy"{{ with .vt }} style="view-transition-name:{{ . | safeCSS }}"{{ end }}></div>
+  </article>
+  {{ end }}
+</section>

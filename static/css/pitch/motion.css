@@ -1,0 +1,65 @@
+/* Pitch pages: all motion. Everything here is opt-in, so without support, or
+   with reduced motion, the page is already in its final state. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Page to page, and the named shots that morph into a case study's hero */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+
+  /* Arrival: the greeting, then the policy. Once. */
+  @keyframes rise { from { translate: 0 110%; } }
+  @keyframes settle { from { translate: 0 2rem; opacity: 0; } }
+  @keyframes grid-in { from { opacity: 0; } }
+  .hero h1 > span > span { animation: rise .9s cubic-bezier(.16, 1, .3, 1) both; }
+  .hero h1 > span + span > span { animation-delay: .35s; }
+  .hero__grid { animation: grid-in 1.6s both; }
+  @keyframes open-row { from { opacity: 0; scale: 1.6; } }
+  .hero__grid i { animation: open-row .9s 1.5s cubic-bezier(.16, 1, .3, 1) both; }
+  .hero > :is(.lede, .policy) { animation: settle .8s .75s cubic-bezier(.16, 1, .3, 1) both; }
+  .hero > .policy { animation-delay: .95s; }
+
+  /* Running the policy: js/pitch/policy-check.js sets data-morphing while the
+     conditions travel, so the names exist only for that transition. */
+  [data-morphing] { view-transition-name: policy; }
+  [data-morphing] li { --name: check-1; }
+  [data-morphing] li:nth-child(2) { --name: check-2; }
+  [data-morphing] li:nth-child(3) { --name: check-3; }
+  [data-morphing] li:nth-child(4) { --name: check-4; }
+  [data-morphing] li:nth-child(5) { --name: check-5; }
+  [data-morphing] li:nth-child(6) { --name: check-6; }
+  [data-morphing] .policy__checks :is(.policy__token, .policy__row h3) { view-transition-name: var(--name); view-transition-class: check; }
+  ::view-transition-group(.check) { animation-duration: .7s; animation-delay: .1s; }
+  ::view-transition-old(.check), ::view-transition-new(.check) { width: auto; height: auto; animation-duration: .35s; animation-delay: .2s; animation-fill-mode: both; }
+  ::view-transition-old(policy), ::view-transition-new(policy) { height: auto; }
+  @keyframes tick { from { stroke-dashoffset: 24; } }
+  .policy[data-passed] .tick { stroke-dasharray: 24; animation: tick .45s calc(.55s + var(--i) * 90ms) ease-out both; }
+
+  /* Tiles draw themselves when pointed at */
+  @keyframes pulse { to { stroke-dashoffset: -100; } }
+  a.tile:is(:hover, :focus-visible) .art__row .f { fill: color-mix(in srgb, var(--accent) 70%, var(--line-strong)); }
+  a.tile:is(:hover, :focus-visible) .art__dots .f { fill: var(--accent); }
+  a.tile:is(:hover, :focus-visible) .art__file { translate: 0 -8px; }
+  a.tile:is(:hover, :focus-visible) .art__pulse { animation: pulse 1.1s ease-in-out; }
+  ::view-transition-group(tile) { animation-duration: .45s; }
+  ::view-transition-old(tile), ::view-transition-new(tile) { height: 100%; width: 100%; object-fit: cover; object-position: top left; overflow: clip; }
+
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    /* The letter lights up as it's read. The unlit color still passes contrast. */
+    .letter__text { display: inline; color: transparent; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 100% no-repeat text, linear-gradient(var(--ink-soft), var(--ink-soft)) text; -webkit-box-decoration-break: slice; animation: read linear both; animation-timeline: --letter; animation-range: contain 0% contain 62%; }
+    .letter { view-timeline: --letter; }
+    @keyframes read { from { background-size: 0% 100%, auto; } to { background-size: 100% 100%, auto; } }
+
+    @keyframes meet-left { from { translate: -6% 0; } to { translate: 5% 0; } }
+    @keyframes meet-right { from { translate: 6% 4rem; } to { translate: -5% -2rem; } }
+    @media (min-width: 52rem) {
+      .line__side { animation: meet-left linear both; animation-timeline: view(); animation-range: entry 20% exit 20%; }
+      .line__side--delivery { animation-name: meet-right; }
+    }
+
+    /* Movement only, no fade: a reader can stop anywhere */
+    @keyframes stand { from { transform: rotateX(18deg) scale(.94); } to { transform: none; } }
+    .who__shot img { transform-origin: 50% 100%; animation: stand linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+
+    @keyframes gather { from { clip-path: circle(4% at var(--x) var(--y)); } to { clip-path: circle(110% at var(--x) var(--y)); } }
+    .close__dots { --x: calc(100% / var(--cols) * (var(--col) + .5)); --y: calc(100% / var(--rows) * (var(--row) + .5)); animation: gather linear both; animation-timeline: view(); animation-range: entry 40% cover 48%; }
+  }
+}

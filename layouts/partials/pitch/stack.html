@@ -1,0 +1,39 @@
+{{/* What I've used of theirs, and what I haven't. Each link opens its code in a
+     dialog; without JavaScript it goes to the file on GitHub. */}}
+<section class="band" id="stack" aria-labelledby="stack-title">
+  <div class="head head--center">
+    <h2 id="stack-title">{{ .stack.title }}</h2>
+    <p>{{ .stack.intro }}</p>
+  </div>
+  <code-tiles class="tiles">
+    {{ range .stack.items }}
+    {{ if .code }}
+    <a class="tile tile--{{ .id }}" href="{{ .href }}" data-dialog="code-{{ .id }}">
+      {{ partial (printf "pitch/art/%s.html" .id) . }}
+      <strong>{{ .name }}</strong>
+      <span>{{ .fact }}</span>
+    </a>
+    {{ else }}
+    <div class="tile tile--{{ .id }} tile--off">
+      {{ partial (printf "pitch/art/%s.html" .id) . }}
+      <strong>{{ .name }}</strong>
+      <span>{{ .fact }}</span>
+    </div>
+    {{ end }}
+    {{ end }}
+    {{ range .stack.items }}{{ if .code }}
+    <dialog class="code" id="code-{{ .id }}" aria-labelledby="code-{{ .id }}-title">
+      <div class="code__in">
+        <div class="code__top">
+          <h3 id="code-{{ .id }}-title">{{ .name }} in {{ .where }}</h3>
+          <form method="dialog"><button class="btn btn--small">Close</button></form>
+        </div>
+        <p>{{ .note }}</p>
+        {{ highlight (trim .code "\n") .lang "" }}
+        <a class="code__file" href="{{ .href }}">{{ .file }}</a>
+      </div>
+    </dialog>
+    {{ end }}{{ end }}
+  </code-tiles>
+  <p class="center"><a class="btn" href="{{ .stack.repo }}">{{ partial "pitch/art/github.html" . }}{{ .stack.repoLabel }}</a></p>
+</section>

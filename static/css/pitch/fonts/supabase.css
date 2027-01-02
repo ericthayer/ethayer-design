@@ -1,0 +1,4 @@
+/* Manrope, Inter and Source Code Pro (SIL Open Font License 1.1), Latin subsets. */
+@font-face { font-family: "Manrope"; src: url("manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Source Code Pro"; src: url("source-code-pro-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }

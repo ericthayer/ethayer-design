@@ -1,0 +1,15 @@
+<section class="band" id="traits" aria-labelledby="traits-title">
+  <div class="head">
+    <h2 id="traits-title">{{ .traits.title }}</h2>
+    <p>{{ .traits.intro }}</p>
+  </div>
+  <div class="traits">
+    {{ range .traits.items }}
+    <div class="trait">
+      <h3>{{ .name }}</h3>
+      {{ if .quote }}<blockquote><p>“{{ .quote }}”</p></blockquote><p class="trait__by">{{ .by }}</p>
+      {{ else }}<p>{{ .text }}</p>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
