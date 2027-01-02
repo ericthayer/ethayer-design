@@ -144,6 +144,7 @@ dialog.credits {
   .credits__section--game,
   .credits__section--more { grid-column: 1 / -1; }
   .credits__section--more .credits__links { grid-template-columns: repeat(3, 1fr); }
+  .credits__section--more .credits__links-item { margin: 0; } // equal heights across the row
 }
 
 .credits__section { align-content: start; display: grid; gap: .6em; }
@@ -194,17 +195,38 @@ dialog.credits {
   white-space: nowrap;
 }
 
+// The whole card is the link, filling its grid cell.
+.credits__links-item { display: grid; }
+
 .credits__link {
+  align-content: start;
   background: #F0F0F0;
   color: var(--color-ink);
   display: grid;
-  gap: 2px;
+  gap: 2px .75em;
+  grid-template-columns: minmax(0, 1fr) auto;
   min-height: 44px;
   padding: .75em 1em;
   text-decoration: none;
 
   @media (hover: hover) {
     &:hover { background: var(--color-gray-200); }
+  }
+
+  &:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+  // The site's arrow icon (drawn in site.css), level with the label.
+  &::after {
+    align-self: center;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .credits__link-detail { grid-column: 1 / -1; }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &::after { transition: transform .2s ease-out; }
+    &:hover::after { transform: translateX(.2em); }
   }
 }
 

@@ -60,25 +60,6 @@ footer = "Built with Hugo on Netlify."
     detail = "Hosted on Netlify"
 
 [[sections]]
-  kind = "notes"
-  id = "facts"
-  heading = "Fun facts"
-  items = [
-    "Recent Work reads the same project data as my three 2026 advent calendars.",
-    "The text font is one variable file that covers every weight and width on the page.",
-    "The version number in the footer opens the archive of every major version.",
-  ]
-
-[[sections]]
-  kind = "notes"
-  id = "tips"
-  heading = "Tips"
-  items = [
-    "Add `?credits` to this page's address to open this dialog on load.",
-    "Every case study links to the live project and, where it is public, its source.",
-  ]
-
-[[sections]]
   kind = "links"
   id = "patterns"
   heading = "Design library"
@@ -108,7 +89,7 @@ footer = "Built with Hugo on Netlify."
   [[sections.items]]
     label = "Advent 2026"
     href = "https://advent-design-boardwalk.netlify.app/"
-    detail = "A year of work as a boardwalk"
+    detail = "A year of design work"
   [[sections.items]]
     label = "Source Code"
     href = "https://github.com/ericthayer/ethayer-design"
