@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.17.0](https://github.com/ericthayer/ethayer-design/compare/v6.16.0...v6.17.0) (2027-01-02)
+
+### Features
+
+* **credits:** turn link cards into single click targets with an arrow ([#62](https://github.com/ericthayer/ethayer-design/issues/62)) ([54fd732](https://github.com/ericthayer/ethayer-design/commit/54fd732049786072e7ef70226935ea2b677ac5bb))
+
 ## [6.16.0](https://github.com/ericthayer/ethayer-design/compare/v6.15.0...v6.16.0) (2027-01-01)
 
 ### Features

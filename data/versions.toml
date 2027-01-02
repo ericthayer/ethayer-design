@@ -10,8 +10,8 @@
 # "Current" is whichever entry matches params.versionTag.
 # `source` defaults to the release's git tag (repo/tree/vX.Y.Z).
 [[release]]
-  version = "6.16.0"
-  date = "2027-01-01"
+  version = "6.17.0"
+  date = "2027-01-02"
   summary = "Recent Work and case studies, a Showcase of CodePen projects, a new Contact page, an About timeline, a side-panel menu and DM Sans type."
 
 [[release]]
