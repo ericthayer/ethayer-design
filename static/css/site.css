@@ -197,8 +197,7 @@ button span[aria-hidden="true"]:not([class],[hidden]) { display: inline-block; }
 .case-study__links a:not(.btn),
 .home-intro .home-resume,
 a.text-link,
-a.cta-link,
-a.credits__link {
+a.cta-link {
   text-decoration-line: underline;
   text-underline-offset: .18em;
   text-decoration-thickness: max(1px, .065em);

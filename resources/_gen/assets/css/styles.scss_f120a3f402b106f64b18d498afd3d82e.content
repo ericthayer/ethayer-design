@@ -3818,7 +3818,9 @@ dialog.credits {
   .credits__section--more {
     grid-column: 1 / -1; }
   .credits__section--more .credits__links {
-    grid-template-columns: repeat(3, 1fr); } }
+    grid-template-columns: repeat(3, 1fr); }
+  .credits__section--more .credits__links-item {
+    margin: 0; } }
 
 .credits__section {
   align-content: start;
@@ -3888,7 +3890,11 @@ dialog.credits {
   padding: 0 .35em;
   white-space: nowrap; }
 
+.credits__links-item {
+  display: grid; }
+
 .credits__link {
+  align-content: start;
   background: #F0F0F0;
   color: var(--color-ink);
   display: grid;
@@ -3899,6 +3905,10 @@ dialog.credits {
   @media (hover: hover) {
     .credits__link:hover {
       background: var(--color-gray-200); } }
+  .credits__link:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px; }
+
 .credits__link-label {
   font-family: "DM Sans", -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   .fonts-loaded .credits__link-label {
