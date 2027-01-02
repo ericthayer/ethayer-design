@@ -216,14 +216,11 @@ dialog.credits {
   &:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 
   // The site's arrow icon (drawn in site.css), level with the label.
-  // It points up and out when the link opens a new tab.
   &::after {
     align-self: center;
     grid-column: 2;
     grid-row: 1;
   }
-
-  &[target="_blank"]::after { rotate: -45deg; }
 
   .credits__link-detail { grid-column: 1 / -1; }
 
