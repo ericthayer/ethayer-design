@@ -1,0 +1,300 @@
+# The pitch to Supabase: /for/supabase/. Rendered by layouts/for/single.html.
+#
+# Every claim needs a source. `source` keys are notes for the next edit and are
+# not shown. Checked January 2, 2027.
+
+company = "Supabase"
+role = "Senior Product Designer"
+job = "https://jobs.ashbyhq.com/supabase/5fba74d3-460a-49e5-86cf-d566599bc631"
+
+# In page order. Each is a partial in layouts/partials/pitch/; `idea` picks the
+# file in pitch/ideas/ named after this data file.
+sections = ["hero", "letter", "stack", "line", "audiences", "idea", "traits", "close"]
+
+# Read from supabase.com's stylesheet and the two screenshots. Their colors,
+# type and radius; never their logo.
+[theme]
+fonts = "css/pitch/fonts/supabase.css"
+preload = ["css/pitch/fonts/manrope-latin-wght-normal.woff2", "css/pitch/fonts/inter-latin-wght-normal.woff2"]
+scheme = "dark"
+bar = "#121212"
+[theme.tokens]
+bg = "#121212"
+surface = "#171717"
+raised = "#1f1f1f"
+line = "#2e2e2e"
+line-strong = "#454545"
+ink = "#ededed"
+ink-soft = "#a8a8a8"
+accent = "#3ecf8e"
+accent-deep = "#006239"
+accent-deep-hover = "#00734a"
+on-accent = "#ffffff"
+warn = "#ffb454"
+display = '"Manrope", system-ui, sans-serif'
+body = '"Inter", system-ui, sans-serif'
+mono = '"Source Code Pro", ui-monospace, Menlo, monospace'
+radius = "6px"
+radius-lg = "12px"
+
+[contact]
+email = "ethayer.design@gmail.com"
+subject = "Senior Product Designer"
+
+[hero]
+lines = ["Dear Supabase,", "I already build here."]
+intro = "I’m Eric Thayer, a product designer who codes. You wrote six requirements. I wrote them as a policy."
+
+# The role as a row level security policy: one check per requirement in the post.
+[policy]
+file = "hire-eric.sql"
+open = ["create policy \"Hire Eric\"", "  on team for insert", "  with check ("]
+close = "  );"
+run = "Run It on Me"
+again = "Show the SQL"
+passed = "6 of 6 checks passed"
+bonusLabel = "All six bonus points, too"
+
+[[policy.checks]]
+token = "shipped_developer_tools"
+ask = "Shipped developer tools"
+proof = "Workbench, a no-code VR app builder. Agrikit, a React library for 100+ developers."
+href = "/work/cobank-ds/"
+source = "data/timelines/health-scholars.toml 2022; content/work/cobank-ds.md"
+[[policy.checks]]
+token = "finds_direction_without_a_brief"
+ask = "Vague problem to clear direction"
+proof = "Ran a four-day discovery sprint: interviews, user maps, sketches, prototype."
+href = "/timeline/health-scholars/"
+source = "data/timelines/health-scholars.toml 2019"
+[[policy.checks]]
+token = "prototypes_to_think"
+ask = "Prototypes to think"
+proof = "50+ coded prototypes at CoBank, built to test ideas early."
+href = "/timeline/cobank/"
+source = "data/timelines/cobank.toml 2025"
+[[policy.checks]]
+token = "works_without_a_formal_handoff"
+ask = "No formal handoff"
+proof = "Two CoBank teams piloted building straight from a working prototype. It worked."
+href = "/work/cobank-ds/"
+source = "content/work/cobank-ds.md, October 2026"
+[[policy.checks]]
+token = "explains_decisions_in_writing"
+ask = "Explains decisions in writing"
+proof = "My case studies log what held, what changed and what failed."
+href = "/work/univia/"
+source = "content/work/*.md, [[process]]"
+[[policy.checks]]
+token = "knows_when_to_ship"
+ask = "High bar, shipped at pace"
+proof = "Frontend Academy: 32 lessons, designed and built in three days."
+href = "/work/frontend-academy/"
+source = "content/work/frontend-academy.md"
+
+[[policy.bonus]]
+label = "Production code"
+href = "#stack"
+[[policy.bonus]]
+label = "Side projects with agents"
+href = "/work/agentic-orchestrator/"
+[[policy.bonus]]
+label = "MCP and CLI design"
+href = "/work/agents-config/"
+[[policy.bonus]]
+label = "Postgres"
+href = "#stack"
+[[policy.bonus]]
+label = "Design systems"
+href = "/work/cobank-ds/"
+[[policy.bonus]]
+label = "Open source"
+href = "https://github.com/ericthayer"
+
+[letter]
+text = "You made Postgres feel like something a designer could build on. I started one project, then four more. I use you, I recommend you, and I’d like to help the next person feel the same."
+photo = "/images/eric-thayer.webp"
+sign = "Eric Thayer"
+place = "Denver, Colorado"
+
+# Counted in the public repos univia, freesun, devlog, settle and finishlyne:
+# files in supabase/migrations, folders in supabase/functions less _shared.
+[stack]
+title = "I build on you"
+intro = "From five public projects on my GitHub. Open one to see the code."
+repo = "https://github.com/ericthayer"
+repoLabel = "View on GitHub"
+[[stack.items]]
+id = "database"
+name = "Database"
+fact = "63 migrations, with row level security"
+where = "Univia"
+file = "20261108015043_tenant_isolation.sql"
+href = "https://github.com/ericthayer/univia/blob/main/supabase/migrations/20261108015043_tenant_isolation.sql"
+lang = "sql"
+note = "Audits became private to the person who ran them."
+code = '''
+create policy "tenant_audits_select"
+  on public.accessibility_audits for select
+  to authenticated
+  using (user_id = (select auth.uid()));
+'''
+[[stack.items]]
+id = "auth"
+name = "Auth"
+fact = "Guests, email, Google and GitHub"
+where = "Univia"
+file = "session.ts"
+href = "https://github.com/ericthayer/univia/blob/main/src/services/session.ts"
+lang = "ts"
+note = "Try the product first, sign up later. Guests get a real session."
+code = '''
+if (!pendingAnonymousSession) {
+  pendingAnonymousSession = supabase.auth.signInAnonymously()
+'''
+[[stack.items]]
+id = "storage"
+name = "Storage"
+fact = "Private buckets, one folder per person"
+where = "Univia"
+file = "20251231232100_create_documents_storage_bucket.sql"
+href = "https://github.com/ericthayer/univia/blob/main/supabase/migrations/20251231232100_create_documents_storage_bucket.sql"
+lang = "sql"
+note = "Legal letters are private, so only the person who uploaded one can open it."
+code = '''
+create policy "Users can view own demand letter files"
+  on storage.objects for select
+  to authenticated
+  using (
+    bucket_id = 'demand-letters'
+    and (storage.foldername(name))[1] = (select auth.uid())::text
+  );
+'''
+[[stack.items]]
+id = "functions"
+name = "Edge Functions"
+fact = "19 functions, from site audits to Stripe webhooks"
+where = "Univia"
+file = "run-lighthouse-audit/SPEC.md"
+href = "https://github.com/ericthayer/univia/blob/main/supabase/functions/run-lighthouse-audit/SPEC.md"
+lang = "json"
+note = "If the phone audit works and the desktop one times out, you still get a report."
+code = '''
+{
+  "success": true,
+  "session_id": "uuid",
+  "mobile": { "status": "completed", "audit_id": "uuid" },
+  "desktop": { "status": "failed", "error_type": "PAGESPEED_TIMEOUT" }
+}
+'''
+[[stack.items]]
+id = "realtime"
+name = "Realtime"
+fact = "Not yet"
+[[stack.items]]
+id = "vector"
+name = "Vector"
+fact = "Not yet"
+
+# Discovery and delivery: two pictures for each side.
+[line]
+title = "My titles say engineer. My work starts with people."
+intro = "Discovery is where I’m strongest. I also build and ship what I design."
+[line.discovery]
+name = "Discovery"
+[[line.discovery.shots]]
+src = "/images/timeline/health-scholars/sprint-user-map.webp"
+alt = "A whiteboard user map for a dashboard, covered in “How might we” sticky notes and voting dots"
+[[line.discovery.shots]]
+src = "/images/timeline/cobank/ia-card-sorting.webp"
+alt = "A CoBank team sorting information architecture cards on a whiteboard"
+[line.delivery]
+name = "Delivery"
+[[line.delivery.shots]]
+src = "/images/advent/day-01.webp"
+alt = "Univia’s audit performance dashboard"
+[[line.delivery.shots]]
+src = "/images/advent/day-15.webp"
+alt = "The Slack Water brand guide, with its logo and tide app"
+
+[audiences]
+title = "You’re designing for three users now. So have I."
+[[audiences.items]]
+id = "developers"
+name = "Developers"
+line = "100+ developers build with the 72 components in CoBank’s design system. I lead it."
+href = "/work/cobank-ds/"
+label = "the CoBank Design System"
+image = "/images/advent/day-16.webp"
+alt = "The CoBank Design System home page: “Human at heart. Forward by design.”"
+vt = "shot-cobank-ds"
+source = "content/work/cobank-ds.md"
+[[audiences.items]]
+id = "ai-builders"
+name = "People new to code"
+line = "Workbench let people who don’t code build VR training apps."
+href = "/timeline/health-scholars/"
+label = "Health Scholars"
+image = "/images/projects/workbench-flow-editor.webp"
+alt = "The Workbench flow editor: a “When User Says” node wired to nodes that change variables, set help text and run an action"
+source = "data/timelines/health-scholars.toml 2022; picture from Eric, cropped to the canvas"
+[[audiences.items]]
+id = "agents"
+name = "Agents"
+line = "In Mend, an agent can draft a plan. Only a person can approve it."
+href = "/clients/mend/"
+label = "Mend"
+image = "/images/projects/mend-review.webp"
+alt = "A two-step plan in Mend under “Needs your review”, with a Confirm decision button and the line “Your assistant can only prepare this form.”"
+source = "content/clients/mend.md; screenshot of the live app, its sample case, plan staged through its stage_recovery_plan tool"
+
+# The bespoke section: layouts/partials/pitch/ideas/supabase.html.
+# RLS Tester preview, April 24, 2026: https://supabase.com/changelog/45233-feature-preview-rls-tester
+[idea]
+title = "Where I’d start: who can see this?"
+intro = "My app Univia began as a public tool, where anyone could read any audit. Making audits private came down to one line of SQL. Your RLS Tester checks a policy once it’s written. For people new to SQL, I’d explore asking the question first."
+foot = "A conversation starter, not a spec. I’d take it to users before anyone builds it."
+href = "https://supabase.com/changelog/45233-feature-preview-rls-tester"
+
+# Their five traits, in their words and order, from supabase.com/careers.
+[traits]
+title = "Human powered"
+intro = "Your five traits, and where you’d see them in me."
+[[traits.items]]
+name = "Egoless"
+quote = "He wanted to improve the way our teams work together."
+by = "Dustin Parham, CTO, Health Scholars"
+source = "data/testimonials.toml"
+[[traits.items]]
+name = "Kaizen Mindset"
+text = "325 releases of one component library."
+source = "content/work/cobank-ds.md"
+[[traits.items]]
+name = "Truth Seeking"
+text = "I publish what fails. My own token map’s red missed the contrast minimum by 0.14."
+source = "content/work/token-map.md: 4.36 against 4.5"
+[[traits.items]]
+name = "Batteries Included"
+text = "The only front-end steward of a system 100+ developers use."
+source = "content/work/cobank-ds.md"
+[[traits.items]]
+name = "Undeniable"
+quote = "Our designers and developers actually use the system Eric built."
+by = "Matt Timmons, Director of UX, CoBank"
+source = "data/testimonials.toml"
+
+[close]
+title = "I wrote the insert. You commit."
+intro = "About 400 people on your team. One open row."
+code = '''
+begin;
+
+insert into team (name, role)
+values (
+  'Eric Thayer',
+  'Senior Product Designer'
+);
+
+-- your turn
+commit;
+'''

@@ -1,0 +1,37 @@
+{{/* A pitch page: /for/<company>/. Its own document, without the site's header,
+     footer or styles, so each company's theme starts clean.
+     Words, proof and theme: data/pitches/<pitch>.toml. */}}
+{{- $pitch := index site.Data.pitches .Params.pitch -}}
+{{- if not $pitch }}{{ errorf "%s: no data/pitches/%s.toml" .File.Path .Params.pitch }}{{ end -}}
+{{- $theme := $pitch.theme -}}
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode | default "en-us" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }}</title>
+  {{ partial "1_elements/share-meta.html" . }}
+  <meta name="author" content="{{ site.Params.author }}">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="{{ $theme.bar }}">
+  <link rel="shortcut icon" href="/favicon.ico">
+  {{ range $theme.preload }}<link rel="preload" href="{{ . | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{ end }}<link rel="stylesheet" href="{{ $theme.fonts | relURL }}">
+  <style>:root{color-scheme:{{ $theme.scheme | safeCSS }};{{ range $name, $value := $theme.tokens }}--{{ $name | safeCSS }}:{{ $value | safeCSS }};{{ end }}}</style>
+  {{ range slice "base" "sections" "motion" }}{{ $css := resources.Get (printf "css/pitch/%s.css" .) }}<link rel="stylesheet" href="{{ printf "/css/pitch/%s.css" . }}?v={{ substr (md5 $css.Content) 0 8 }}">
+  {{ end }}<script>document.documentElement.classList.add("js")</script>
+  {{ partial "scripts/analytics-js.html" . }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {{ partial "pitch/nav.html" $pitch }}
+  <main id="main">
+    {{ range $pitch.sections }}
+    {{ if eq . "idea" }}{{ partial (printf "pitch/ideas/%s.html" $.Params.pitch) $pitch }}
+    {{ else }}{{ partial (printf "pitch/%s.html" .) $pitch }}{{ end }}
+    {{ end }}
+  </main>
+  {{ partial "pitch/footer.html" $pitch }}
+  <script type="module" src="/js/pitch/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{{/* The role as SQL. Running it morphs each condition into the proof for it.
+     Without JavaScript the proof shows from the start. */}}
+<policy-check class="policy" id="policy" data-run="{{ .run }}" data-again="{{ .again }}">
+  <h2 class="sr-only">How I fit the role</h2>
+  <div class="policy__bar">
+    <span class="policy__file">{{ .file }}</span>
+    <button type="button" class="btn btn--primary" data-run-button hidden>{{ .run }}</button>
+  </div>
+  <div class="policy__sql" aria-hidden="true">{{/* non-breaking, or the minifier eats the indent */}}{{ range .open }}<code>{{ replace . "  " "\u00a0\u00a0" }}</code>{{ end }}</div>
+  <ol class="policy__checks">
+    {{ range $i, $check := .checks }}
+    <li style="--i:{{ $i }}">
+      <code class="policy__token" aria-hidden="true">{{ if $i }}<b>and</b> {{ end }}{{ .token }}</code>
+      <div class="policy__row">
+        {{ partial "pitch/art/check.html" . }}
+        <h3><a href="{{ .href }}">{{ .ask }}</a></h3>
+        <p>{{ .proof }}</p>
+      </div>
+    </li>
+    {{ end }}
+  </ol>
+  <div class="policy__sql policy__sql--end" aria-hidden="true"><code>{{ replace .close "  " "\u00a0\u00a0" }}</code></div>
+  <div class="policy__result">
+    <p class="policy__passed" role="status" data-passed="{{ .passed }}">{{ .passed }}</p>
+    <h3>{{ .bonusLabel }}</h3>
+    <ul>{{ range .bonus }}<li><a href="{{ .href }}">{{ .label }}</a></li>{{ end }}</ul>
+  </div>
+</policy-check>

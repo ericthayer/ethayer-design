@@ -1,0 +1,13 @@
+<section class="close" id="close" aria-labelledby="close-title">
+  <div class="close__team" aria-hidden="true"><span class="close__dots"></span><span class="close__open"></span></div>
+  <div class="head head--center">
+    <h2 id="close-title">{{ .close.title }}</h2>
+    <p>{{ .close.intro }}</p>
+  </div>
+  {{ highlight (trim .close.code "\n") "sql" "" }}
+  <div class="actions">
+    <a class="btn btn--primary" href="{{ partial "pitch/mailto.html" . | safeURL }}">Email Eric</a>
+    <a class="btn" href="/resume/">See My Resume</a>
+  </div>
+  <p class="close__mail">{{ .contact.email }}</p>
+</section>

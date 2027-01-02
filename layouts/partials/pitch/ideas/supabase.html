@@ -1,0 +1,41 @@
+{{/* Who can see this? Radios and :has() do all of it: no JavaScript.
+     The rules that hide rows and pick the sentence are in css/pitch/sections.css. */}}
+{{- $rules := slice
+  (dict "id" "everyone" "label" "Everyone" "name" "Everyone can read audits" "to" "anon, authenticated" "using" "true")
+  (dict "id" "members" "label" "Anyone signed in" "name" "Members can read audits" "to" "authenticated" "using" "true")
+  (dict "id" "owner" "label" "Only its owner" "name" "Owners read their audits" "to" "authenticated" "using" "(select auth.uid()) = user_id") -}}
+{{- $people := slice (dict "id" "visitor" "label" "A visitor") (dict "id" "ana" "label" "Ana") (dict "id" "ben" "label" "Ben") -}}
+{{- $rows := slice (dict "site" "bakery.example" "score" 94 "owner" "ana") (dict "site" "clinic.example" "score" 71 "owner" "ben") (dict "site" "florist.example" "score" 88 "owner" "ana") (dict "site" "garage.example" "score" 62 "owner" "ben") -}}
+<section class="band" id="idea" aria-labelledby="idea-title">
+  <div class="head">
+    <h2 id="idea-title">{{ .idea.title }}</h2>
+    <p>{{ .idea.intro }} <a href="{{ .idea.href }}">About the RLS Tester</a></p>
+  </div>
+  <div class="access">
+    <div class="access__ask">
+      <fieldset>
+        <legend>Who can read an audit?</legend>
+        {{ range $i, $rule := $rules }}<label><input type="radio" name="rule" value="{{ .id }}"{{ if not $i }} checked{{ end }}><span>{{ .label }}</span></label>{{ end }}
+      </fieldset>
+      <fieldset>
+        <legend>See it as</legend>
+        {{ range $i, $person := $people }}<label><input type="radio" name="viewer" value="{{ .id }}"{{ if not $i }} checked{{ end }}><span>{{ .label }}</span></label>{{ end }}
+      </fieldset>
+    </div>
+    <div class="access__view">
+      <p class="access__say" role="status">
+        {{ range $people }}<span data-viewer="{{ .id }}">{{ .label }}</span>{{ end }} sees
+        {{ range slice "0" "2" "4" }}<b data-count="{{ . }}">{{ . }} of 4</b>{{ end }} audits
+      </p>
+      <ul class="access__rows">
+        {{ range $rows }}
+        <li data-owner="{{ .owner }}"><span class="access__site">{{ .site }}</span><span>{{ title .owner }}</span><span>{{ .score }}</span></li>
+        {{ end }}
+      </ul>
+    </div>
+    <div class="access__sql">
+      {{ range $rules }}<div data-rule="{{ .id }}">{{ highlight (printf "create policy \"%s\"\n  on audits for select\n  to %s\n  using (%s);" .name .to .using) "sql" "" }}</div>{{ end }}
+    </div>
+  </div>
+  <p class="note">{{ .idea.foot }}</p>
+</section>

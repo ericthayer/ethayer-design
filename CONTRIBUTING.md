@@ -113,6 +113,13 @@ the live site. Single story, process and gallery entries can be drafts too.
 - **Checks:** every pull request runs `npm test`. A weekly job opens an issue
   when a link to another site dies.
 
+## Pitch pages
+
+`/for/<company>/` pages are written for one company and reachable only by link:
+no menu, search, sitemap or list shows them. They aren't private, since this
+repository is public. Words, proof and theme are in `data/pitches/<company>.toml`,
+and the shared layout is `layouts/for/single.html`.
+
 ## Home page projects
 
 `data/featured.toml` picks the projects on the home page: `lead` for the poster

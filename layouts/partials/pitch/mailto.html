@@ -1,0 +1,1 @@
+{{- return printf "mailto:%s?subject=%s" .contact.email (replace (urlquery (printf "%s at %s" .contact.subject .company)) "+" "%20") -}}
