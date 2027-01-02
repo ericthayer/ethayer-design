@@ -89,7 +89,7 @@ footer = "Built with Hugo on Netlify."
   [[sections.items]]
     label = "Advent 2026"
     href = "https://advent-design-boardwalk.netlify.app/"
-    detail = "A year of work as a boardwalk"
+    detail = "A year of design work"
   [[sections.items]]
     label = "Source Code"
     href = "https://github.com/ericthayer/ethayer-design"
