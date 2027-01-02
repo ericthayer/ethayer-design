@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.18.0](https://github.com/ericthayer/ethayer-design/compare/v6.17.0...v6.18.0) (2027-01-02)
+
+### Features
+
+* **for:** add a link-only pitch page for Supabase ([#63](https://github.com/ericthayer/ethayer-design/issues/63)) ([013f29e](https://github.com/ericthayer/ethayer-design/commit/013f29e51cfc3af0d3586fdee6cefdc3bfd96372))
+
 ## [6.17.0](https://github.com/ericthayer/ethayer-design/compare/v6.16.0...v6.17.0) (2027-01-02)
 
 ### Features
